@@ -215,6 +215,7 @@
                   equivalenceGroups={data.equivalenceGroups}
                   pillMedia={data.pillMedia}
                   formularyItems={data.formularyItems}
+                  curatedSet={data.curatedSet}
                   onretry={() => reinterpret.open()}
                   onassignclass={() => pharmClassRule.open()}
                   onedit={(keys) => (editKeys = keys)}

@@ -6,6 +6,8 @@
  * @module
  */
 import { toNdc11 } from '#lib/catalog/ndc.ts';
+import { withRowIds, type ProseReconstitution } from '#lib/labels/dry-fill-volume.ts';
+import type { ExternalPackage } from '#lib/catalog/types.ts';
 import type { FdaProduct } from '../providers/openfda';
 
 /**
@@ -30,6 +32,12 @@ export type ProductSet = {
 	excludes?: RegExp;
 	/** One line for the search result: what loading it adds. */
 	description: string;
+	/**
+	 * Curated reconstitution for a set of dry-fill vials, given to every member
+	 * package whose label parse found none. A set is hand-picked, so its
+	 * preparation is known rather than left to the label scraper.
+	 */
+	reconstitution?: ProseReconstitution[];
 };
 
 const APPROVED = new Set(['NDA', 'ANDA', 'NDA AUTHORIZED GENERIC']);
@@ -201,13 +209,7 @@ export const PRODUCT_SETS: ProductSet[] = [
 			'active_ingredients.name:"SODIUM CHLORIDE" AND (brand_name:"flush" OR generic_name:"flush")',
 		qualifies: isSalineFlush,
 		// No 'sodium chloride flush' alias: a prefix match would offer it for a plain 'sodium chloride' search.
-		aliases: [
-			'saline flush',
-			'ns flush',
-			
-			
-			'flush syringe'
-		],
+		aliases: ['saline flush', 'ns flush', 'flush syringe'],
 		phrases: [/\b(?:saline|ns|sodium chloride|normal saline) flush\b/, /\bflush syringes?\b/],
 		excludes: /heparin|bacteriostatic/,
 		description:
@@ -239,11 +241,32 @@ export const PRODUCT_SETS: ProductSet[] = [
 		],
 		phrases: [/\bcathflo\b/, /\balteplase 2 ?mg\b/, /\btpa 2 ?mg\b/],
 		description:
-			'Its label prints 2.2 mg with overfill for a 2 mg dose, and its RxNorm link is unreliable. Adds the Cathflo Activase packages from the openFDA NDC directory.'
+			'Its label prints 2.2 mg with overfill for a 2 mg dose, and its RxNorm link is unreliable. Adds the Cathflo Activase packages from the openFDA NDC directory.',
+		// Labeled: reconstitute the 2 mg vial with 2.2 mL Sterile Water for Injection to 1 mg/mL.
+		reconstitution: [
+			{
+				vialMassMg: 2,
+				diluentMl: 2.2,
+				concentrations: [{ name: 'ALTEPLASE', mgPerMl: 1 }],
+				diluents: ['SWFI']
+			}
+		]
 	}
 ];
 
 export const productSet = (key: string) => PRODUCT_SETS.find((set) => set.key === key) ?? null;
+
+/**
+ * A member package with its set's curated reconstitution, when the set has one
+ * and the label gave the package none. Label rows, and a user's own overrides of
+ * them, always win; the package is returned unchanged then.
+ */
+export function withSetReconstitution<
+	T extends Pick<ExternalPackage, 'reconstitution' | 'isDryFill'>
+>(set: ProductSet | null | undefined, item: T): T {
+	if (!set?.reconstitution?.length || item.reconstitution?.length) return item;
+	return { ...item, isDryFill: true, reconstitution: withRowIds(set.reconstitution) };
+}
 
 const normalized = (text: string) =>
 	text

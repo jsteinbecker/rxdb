@@ -9,9 +9,11 @@ import {
 	isSterileWaterForInjection,
 	productSet,
 	setPackageNdcs,
-	setsMatching
+	setsMatching,
+	withSetReconstitution
 } from './product-sets';
 import type { FdaProduct } from '../providers/openfda';
+import type { ExternalPackage } from '#lib/catalog/types.ts';
 
 const swfi = (over: Partial<FdaProduct> = {}): FdaProduct => ({
 	product_ndc: '0409-4887',
@@ -219,6 +221,37 @@ test('searches offer the matching new set and nothing else', () => {
 			[key],
 			query
 		);
-	for (const query of ['alteplase 100 mg', 'heparin 5000 units', 'sodium chloride', 'normal saline'])
+	for (const query of [
+		'alteplase 100 mg',
+		'heparin 5000 units',
+		'sodium chloride',
+		'normal saline'
+	])
 		assert.deepEqual(setsMatching(query), [], query);
+});
+
+test('a curated set gives its reconstitution only to packages the label left without one', () => {
+	const cathflo = productSet('cathflo');
+	const none: Pick<ExternalPackage, 'isDryFill' | 'reconstitution'> = {
+		isDryFill: false,
+		reconstitution: []
+	};
+	const bare = withSetReconstitution(cathflo, none);
+	assert.equal(bare.isDryFill, true);
+	assert.equal(bare.reconstitution.length, 1);
+	assert.equal(bare.reconstitution[0].diluentMl, 2.2);
+	assert.deepEqual(bare.reconstitution[0].concentrations, [{ name: 'ALTEPLASE', mgPerMl: 1 }]);
+	assert.deepEqual(bare.reconstitution[0].diluents, ['SWFI']);
+	assert.match(bare.reconstitution[0].id ?? '', /^r[0-9a-f]{8}$/);
+
+	const labeled = {
+		isDryFill: true,
+		reconstitution: [{ vialMassMg: 2, diluentMl: 2.2, concentrations: [] }]
+	};
+	assert.equal(withSetReconstitution(cathflo, labeled), labeled);
+
+	// Sets of ready-to-use solutions have nothing to add.
+	const water = none;
+	assert.equal(withSetReconstitution(productSet('swfi'), water), water);
+	assert.equal(withSetReconstitution(null, water), water);
 });

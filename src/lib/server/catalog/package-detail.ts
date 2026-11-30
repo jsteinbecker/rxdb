@@ -8,10 +8,14 @@ import { toNdc11 } from '#lib/catalog/ndc.ts';
 import { prisma } from '#lib/server/infrastructure/database.ts';
 import { itemName } from '#lib/formulary/item-name.ts';
 import { stagedTree, syncExternalPackages } from '#lib/server/catalog/sync.ts';
+import { productSet, withSetReconstitution } from '#lib/server/catalog/product-sets.ts';
 import { defaultScope, loadedItems, localNamesOf } from '#lib/server/formulary/membership.ts';
 import { withPharmClassRules } from '#lib/server/curation/pharm-class-view.ts';
 import { withLocalConcepts } from '#lib/server/curation/local-concept-view.ts';
-import { supersedeTarget, type SupersedeTarget } from '#lib/server/curation/local-concept-target.ts';
+import {
+	supersedeTarget,
+	type SupersedeTarget
+} from '#lib/server/curation/local-concept-target.ts';
 
 import { localConceptDraft, type DraftSource } from '#lib/curation/local-concept-draft.ts';
 import { type IonicRow, type LocalConceptInput } from '#lib/curation/local-concept-input.ts';
@@ -78,7 +82,13 @@ export async function loadPackageDetail(input: string) {
 		},
 		select: {
 			formularyItem: {
-				select: { id: true, displayName: true, nameOverride: true, strengthStyle: true, ingredientOrder: true }
+				select: {
+					id: true,
+					displayName: true,
+					nameOverride: true,
+					strengthStyle: true,
+					ingredientOrder: true
+				}
 			}
 		}
 	});
@@ -87,9 +97,15 @@ export async function loadPackageDetail(input: string) {
 	const styles = settings.strengthStyles;
 	const scopeId = scope.id;
 	// A superseded concept's item reads by its local name; a nameOverride still wins (itemName).
-	const localNames = links.length
-		? localNamesOf(await loadedItems(prisma, scopeId))
-		: new Map<string, string>();
+	const loaded = links.length ? await loadedItems(prisma, scopeId) : [];
+	const localNames = links.length ? localNamesOf(loaded) : new Map<string, string>();
+	// A package on a curated set's item is hand-picked: RxNorm gaps are expected, not warnings.
+	const linkedIds = new Set(links.map(({ formularyItem }) => formularyItem.id));
+	const curated =
+		loaded
+			.filter((entry) => linkedIds.has(entry.formularyItemId) && entry.target.kind === 'set')
+			.map((entry) => productSet((entry.target as { key: string }).key))
+			.find((set) => set !== null) ?? null;
 	const formularyItems = links.map(({ formularyItem }) => ({
 		id: formularyItem.id,
 		displayName: itemName(
@@ -104,8 +120,10 @@ export async function loadPackageDetail(input: string) {
 		scopeId,
 		await withPharmClassRules(prisma, scopeId, packages.slice(0, 1))
 	);
+	const shownItem = withSetReconstitution(curated, shown);
 	return {
-		item: shown,
+		item: shownItem,
+		curatedSet: curated ? { key: curated.key, name: curated.name } : null,
 		// Streamed: the supersede target can scan the cached concepts, and the
 		// type-ahead list is large; only the local concept dialog needs either.
 		localConceptEditor: localConceptEditorFor(scopeId, shown).catch((cause) => {
