@@ -31,7 +31,7 @@ import { expireProviderResponses } from '../providers/transport';
 import type { ExternalPackage, RxConcept, StagedConcept, StagedPackage } from '../../catalog/types';
 import type { PackageHints } from './enrich-packages';
 import { collectPackages } from './collection';
-import { productSet, setPackageNdcs } from './product-sets';
+import { productSet, setPackageNdcs, withSetReconstitution } from './product-sets';
 import { exclusionReason } from '../../catalog/package-facts';
 import {
 	loadConceptSnapshots,
@@ -288,10 +288,19 @@ export async function loadStagedNode(
 			: `Collecting ${ndcs.length} package${ndcs.length === 1 ? '' : 's'}`
 	);
 	// Joins a search warm-up already collecting this concept's packages.
-	const packages =
+	const collected =
 		concept && !force
 			? await conceptPackages(concept)
 			: await syncExternalPackages(ndcs, { force });
+	// A curated set's dry-fill vials get its known reconstitution where the label gave none.
+	const packages = set ? collected.map((item) => withSetReconstitution(set, item)) : collected;
+	const prepared = packages.filter((item, index) => item !== collected[index]);
+	if (prepared.length) {
+		await stageCollection(prisma, [], prepared);
+		jobNote(
+			`${set!.name}: reconstitution added to ${prepared.length} package${prepared.length === 1 ? '' : 's'}`
+		);
+	}
 	jobNote(`${packages.length} of ${ndcs.length} packages returned by sources`);
 	jobStage('Linking packages to the formulary');
 	const result = await loadToFormulary(prisma, scope.id, target, concept, packages, set?.name);
@@ -319,9 +328,13 @@ export async function rebuildProductForms() {
 		const result = await refreshProductForms(prisma);
 		jobNote(`${result.forms} product forms (${result.created} new, ${result.retired} retired)`);
 		const dc = result.dosableComponents;
-		jobNote(`Dosable components: ${dc.created} new, ${dc.retired} retired; ${dc.linked} items linked, ${dc.unlinked} unlinked`);
+		jobNote(
+			`Dosable components: ${dc.created} new, ${dc.retired} retired; ${dc.linked} items linked, ${dc.unlinked} unlinked`
+		);
 		if (result.skipped.length)
-			jobNote(`${result.skipped.length} packages left out of product forms: ${[...new Set(result.skipped.map((s) => s.reason))].join(', ')}`);
+			jobNote(
+				`${result.skipped.length} packages left out of product forms: ${[...new Set(result.skipped.map((s) => s.reason))].join(', ')}`
+			);
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);
 		logger('product-forms').warn('Product form rebuild failed', { message });

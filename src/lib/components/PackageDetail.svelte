@@ -62,6 +62,7 @@ marks, and `editing` offers a pencil beside each overridable property.
             editKeys = [],
             pillMedia = undefined,
             formularyItems = undefined,
+            curatedSet = null,
             onretry = undefined,
             onassignclass = undefined,
             onedit,
@@ -83,6 +84,12 @@ marks, and `editing` offers a pencil beside each overridable property.
              * row can only say whether the NDC was loaded as an item of its own.
              */
             formularyItems?: { id: string; displayName: string; strengthStyle?: string | null }[];
+            /**
+             * The curated product set this package was loaded through. Its members are
+             * hand-picked because RxNorm misses or mislinks them, so RxNav gaps are expected
+             * and not shown as warnings.
+             */
+            curatedSet?: { key: string; name: string } | null;
             /** Fetches the package again; offered where a provider did not answer. */
             onretry?: () => void;
             /** Opens the "Assign class…" dialog from the pharmacologic class menu. */
@@ -462,9 +469,15 @@ marks, and `editing` offers a pencil beside each overridable property.
                   item.listed === null && 'the FDA NDC Directory has no entry for this exact package',
                   item.splPresent === null && 'DailyMed did not say whether it has a label',
                   !d?.label && 'no openFDA label came back',
-                  !d?.rxnav && 'RxNav did not answer'
+                  !d?.rxnav && !curatedSet && 'RxNav did not answer'
             ].filter((reason) => !!reason)
       );
+      /** Provider failures worth a warning: a curated set's members don't depend on RxNav. */
+      const shownProviderErrors = $derived(
+            (item.providerErrors ?? []).filter((failure) => !curatedSet || !/rxnav|rxnorm/i.test(failure.source))
+      );
+      /** Only RxNav is missing, and a curated set doesn't need it. */
+      const incompleteShown = $derived(!item.complete && (!curatedSet || incompleteReasons.length > 0));
       const sourceNumber = (id: SourceId) => sources.findIndex((source) => source.id === id) + 1;
       const splIndex = (ingredient: LabelIngredient) => d?.spl?.ingredients.indexOf(ingredient) ?? -1;
       /** One reconstitution row's actions menu open at a time. */
@@ -700,6 +713,9 @@ marks, and `editing` offers a pencil beside each overridable property.
             >
       {/if}
 {/snippet}
+{#snippet curatedNote()}
+	<span class="muted"> · expected: curated in {curatedSet?.name}</span>
+{/snippet}
 {#snippet ok(good: boolean | null | undefined)}
 	{#if good}<span class="ok" aria-label="OK">✓</span>{/if}
 {/snippet}
@@ -740,16 +756,16 @@ marks, and `editing` offers a pencil beside each overridable property.
 {/snippet}
 
 <div class="detail" class:show-sources={showSources}>
-      {#if item.providerErrors?.length}
+      {#if shownProviderErrors.length}
             <p class="wide provider-errors" role="status">
                   <b>Incomplete:</b>
-                  {#each item.providerErrors as failure, i (failure.source)}{i ? '; ' : ''}{failure.source}
+                  {#each shownProviderErrors as failure, i (failure.source)}{i ? '; ' : ''}{failure.source}
                         {failure.message}{failure.status === 429 && failure.source === 'openFDA'
                               ? ' (set OPENFDA_API_KEY for a higher quota)'
-                              : ''}{/each}. Values from {item.providerErrors.length === 1 ? 'it' : 'them'}
+                              : ''}{/each}. Values from {shownProviderErrors.length === 1 ? 'it' : 'them'}
                   are missing or kept from an earlier fetch.
             </p>
-      {:else if !item.complete}
+      {:else if incompleteShown && !item.providerErrors?.length}
             <p class="muted wide provider-errors" role="status">
                   <b>Incomplete:</b>
                   {incompleteReasons.length
@@ -983,9 +999,9 @@ marks, and `editing` offers a pencil beside each overridable property.
                         <dd>{@render ok(item.splInactivated === false)}{item.splInactivated ? 'Yes' : 'No'}{@render src('spl')}</dd>
                   {/if}
                   <dt>RxNav NDC status</dt>
-                  <dd>{@render ok(item.rxcuiStatus?.toUpperCase() === 'ACTIVE')}{item.rxcuiStatus ?? '—'}{@render edit(['rxcuiStatus'], 'RxNav NDC status', 'rxnav')}</dd>
+                  <dd>{@render ok(item.rxcuiStatus?.toUpperCase() === 'ACTIVE')}{item.rxcuiStatus ?? '—'}{#if curatedSet && item.rxcuiStatus?.toUpperCase() !== 'ACTIVE'}{@render curatedNote()}{/if}{@render edit(['rxcuiStatus'], 'RxNav NDC status', 'rxnav')}</dd>
                   <dt>RxNav marketing status</dt>
-                  <dd>{@render ok(rxnavMarketingStatus?.toUpperCase() === 'ACTIVE')}{rxnavMarketingStatus ?? '—'}{@render src('rxnav')}</dd>
+                  <dd>{@render ok(rxnavMarketingStatus?.toUpperCase() === 'ACTIVE')}{rxnavMarketingStatus ?? '—'}{#if curatedSet && rxnavMarketingStatus?.toUpperCase() !== 'ACTIVE'}{@render curatedNote()}{/if}{@render src('rxnav')}</dd>
                   <dt class="group">Species</dt>
                   <dd class="group">
                         {flag(item.isVeterinary, 'Veterinary', 'Human')}{@render edit(['isVeterinary'], 'species', 'ndc')}
