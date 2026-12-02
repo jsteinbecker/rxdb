@@ -29,6 +29,15 @@
 		differs: 'Differs from the standard',
 		review: 'Needs review'
 	};
+	const CROSS_VERDICT: Record<string, string> = {
+		consistent: 'One concentration across sizes',
+		proportional: 'Same concentration, value not stated',
+		'size-dependent': 'Differs by vial size',
+		conflict: 'Labels contradict each other',
+		insufficient: 'Not enough to compare'
+	};
+	const itemName = (id: string) =>
+		dosable.formularyItems.find((item) => item.id === id)?.name ?? id;
 	const needsRecon = $derived(
 		dosable.formularyItems.some(
 			(item) => item.concentration && item.concentration.status !== 'not-needed'
@@ -67,6 +76,46 @@
 				The value most of this drug's vials are made up to, from their labels. Each item takes it
 				when any of its labels states it.
 			</p>
+			{#if dosable.crossCheck}
+				{@const cc = dosable.crossCheck}
+				<div class="crosscheck">
+					<h3>Cross-check across vial sizes</h3>
+					<p>
+						<span
+							class="badge"
+							class:done={cc.verdict === 'consistent'}
+							class:warn={cc.verdict === 'size-dependent' || cc.verdict === 'conflict'}
+							>{CROSS_VERDICT[cc.verdict]}</span
+						>
+						{#if cc.mgPerMl !== null}<strong>{conc(cc.mgPerMl)}</strong>{/if}
+					</p>
+					<ul class="notes">
+						{#each cc.notes as note (note)}<li>{note}</li>{/each}
+					</ul>
+					{#if cc.items.length}
+						<table>
+							<thead
+								><tr><th>Item</th><th>Diluent per gram</th><th>Displacement</th><th>Result</th></tr
+								></thead
+							>
+							<tbody>
+								{#each cc.items as item (item.itemId)}
+									<tr>
+										<td>{itemName(item.itemId)}</td>
+										<td>{item.ratios.map((r) => `${r.mlPerG} mL/g (${r.ndcs.length} NDC)`).join(', ')}</td>
+										<td>{item.displacements.length ? `${item.displacements.join(', ')} mL/g` : 'not stated'}</td>
+										<td
+											>{item.predictedMgPerMl !== null
+												? conc(item.predictedMgPerMl)
+												: `under ${conc(item.upperBoundMgPerMl)}`}</td
+										>
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					{/if}
+				</div>
+			{/if}
 		</section>
 	{/if}
 
@@ -239,6 +288,22 @@
 	.badge.warn {
 		background: #fdf0dc;
 		color: #8a5300;
+	}
+	.crosscheck {
+		margin-top: 1rem;
+	}
+	.crosscheck h3 {
+		font-size: 1rem;
+		margin: 0 0 0.25rem;
+	}
+	.crosscheck table {
+		border-collapse: collapse;
+		font-size: 0.875rem;
+	}
+	.crosscheck th,
+	.crosscheck td {
+		text-align: left;
+		padding: 0.2rem 0.75rem 0.2rem 0;
 	}
 	.conc-value {
 		display: flex;

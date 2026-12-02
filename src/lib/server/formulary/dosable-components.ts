@@ -13,6 +13,7 @@ import { packageTitle } from '../../catalog/package-title';
 import { ingredientLabel } from '../../formulary/hierarchy';
 import { loadPackageSnapshots } from '../catalog/snapshot-store';
 import { standardConcentration, FLAG_TEXT } from '../../compounds/standard-concentration';
+import { dilutionCrossCheck } from '../../compounds/dilution-crosscheck';
 
 export interface DosableSummary {
 	id: string;
@@ -138,9 +139,7 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 		db,
 		live.flatMap((item) => (packagesOf.get(item.formularyItemId) ?? []).map((pkg) => pkg.ndc))
 	);
-	const concentration = standardConcentration(
-		row.route,
-		live.map((item) => ({
+	const concentrationInputs = live.map((item) => ({
 			itemId: item.formularyItemId,
 			packages: (packagesOf.get(item.formularyItemId) ?? []).map((pkg) => {
 				const snapshot = snapshots.get(pkg.ndc)?.item;
@@ -152,15 +151,18 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 					reconstitution: snapshot?.reconstitution ?? []
 				};
 			})
-		})),
-		row.ingredients.length > 1
-	);
+		}));
+	const combination = row.ingredients.length > 1;
+	const concentration = standardConcentration(row.route, concentrationInputs, combination);
+	// Do the vial sizes' diluent volumes point at one concentration at all?
+	const crossCheck = dilutionCrossCheck(row.route, concentrationInputs, combination);
 	const concentrationOf = new Map(concentration.items.map((item) => [item.itemId, item]));
 
 	return {
 		id: row.id,
 		label: componentLabel(row),
 		concentration: { status: concentration.status, mgPerMl: concentration.mgPerMl },
+		crossCheck,
 		route: row.route,
 		ingredients: row.ingredients.map((entry) => ingredientLabel(entry.ingredient.name)),
 		source: row.source,
