@@ -90,7 +90,7 @@
 						{#if cc.mgPerMl !== null}<strong>{conc(cc.mgPerMl)}</strong>{/if}
 					</p>
 					<ul class="notes">
-						{#each cc.notes as note (note)}<li>{note}</li>{/each}
+						{#each cc.notes as note, i (i)}<li>{note}</li>{/each}
 					</ul>
 					{#if cc.items.length}
 						<table>
@@ -154,7 +154,7 @@
 								{/if}
 								{#if item.concentration.notes.length}
 									<ul class="notes">
-										{#each item.concentration.notes as note (note)}<li>{note}</li>{/each}
+										{#each item.concentration.notes as note, i (i)}<li>{note}</li>{/each}
 									</ul>
 								{/if}
 							</div>

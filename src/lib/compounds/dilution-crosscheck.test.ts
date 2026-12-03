@@ -90,3 +90,13 @@ test('a single item with nothing to compare is insufficient', () => {
 	const result = dilutionCrossCheck('IV', [{ itemId: '1g', packages: [pkg('a', [row(1000, 7.4)])] }]);
 	assert.equal(result.verdict, 'insufficient');
 });
+
+test('the same internal conflict on several items is noted once (vancomycin IV)', () => {
+	const result = dilutionCrossCheck('IV', [
+		{ itemId: '1g', packages: [pkg('a', [row(1000, 20)]), pkg('b', [row(1000, 10)])] },
+		{ itemId: '500mg', packages: [pkg('c', [row(500, 10)]), pkg('d', [row(500, 5)])] }
+	]);
+	assert.equal(result.verdict, 'conflict');
+	assert.equal(result.notes.length, new Set(result.notes).size);
+	assert.equal(result.notes.filter((n) => n.startsWith('Labels for one item')).length, 1);
+});
