@@ -59,6 +59,8 @@ marks, and `editing` offers a pencil beside each overridable property.
       let {
             item,
             editing = false,
+            cards = false,
+            headerFacts = false,
             editKeys = [],
             pillMedia = undefined,
             formularyItems = undefined,
@@ -110,6 +112,10 @@ marks, and `editing` offers a pencil beside each overridable property.
             onstoplocalconcept?: () => void;
             /** Each appearance's photo and measured layout; may still be on its way. */
             pillMedia?: PillMedia | Promise<PillMedia>;
+            /** Lays sections out as matching cards on the detail page grid (the NDC page). */
+            cards?: boolean;
+            /** The page header already shows the NDC, brand, generic and labeler; don't repeat them. */
+            headerFacts?: boolean;
       } = $props();
 
       const d = $derived(item.details);
@@ -755,7 +761,7 @@ marks, and `editing` offers a pencil beside each overridable property.
       >
 {/snippet}
 
-<div class="detail" class:show-sources={showSources}>
+<div class="detail" class:show-sources={showSources} class:cards class:detail-grid={cards}>
       {#if shownProviderErrors.length}
             <p class="wide provider-errors" role="status">
                   <b>Incomplete:</b>
@@ -776,7 +782,7 @@ marks, and `editing` offers a pencil beside each overridable property.
       {/if}
       <!-- What the package looks like comes first: it is how a pharmacist confirms they hold the right one. -->
       {#if appearances.length}
-      <section class="wide identification">
+      <section class:detail-section={cards} class="wide identification">
             <h4>Appearance{@render edit(
                   appearances.flatMap((_, i) => [
                         ...['colors', 'shape', 'sizeMm', 'score', 'profile', 'imprint'].map(
@@ -847,13 +853,16 @@ marks, and `editing` offers a pencil beside each overridable property.
       </section>
       {/if}
 
-      <section>
+      <div class="column" class:detail-column={cards}>
+      <section class:detail-section={cards}>
             <h4>Package</h4>
             <dl>
+                  {#if !headerFacts}
                   <dt class="key">NDC</dt>
                   <dd class="key">
                         <span class="mono">{formatNdc(item.ndc)}</span>
                   </dd>
+                  {/if}
                   <dt>Product NDC</dt>
                   <dd>
                         <span class="mono">{item.productCode ?? '—'}</span>{@render edit(['productCode'], 'product NDC', 'ndc')}
@@ -863,6 +872,7 @@ marks, and `editing` offers a pencil beside each overridable property.
                         {item.description ?? '—'}{@render edit(['description'], 'description', 'ndc')}
                         {@render correctionMark('uou')}
                   </dd>
+                  {#if !headerFacts}
                   <dt class="key">Brand</dt>
                   <dd class="key">{item.brandName ?? '—'}{@render edit(['brandName'], 'brand name', 'ndc')}</dd>
                   <dt class="key">Generic</dt>
@@ -872,8 +882,9 @@ marks, and `editing` offers a pencil beside each overridable property.
                         <a href={resolve('/formulary/labeler/[code]', { code: item.ndc.slice(0, 5) })}>{item.labelerName ?? '—'}</a>
                         <span class="mono">({item.labelerCode ?? '?'})</span>{@render edit(['labelerName', 'labelerCode'], 'labeler', 'ndc')}
                   </dd>
-                  <dt class="group">Dose form</dt>
-                  <dd class="group">
+                  {/if}
+                  <dt class:group={!headerFacts}>Dose form</dt>
+                  <dd class:group={!headerFacts}>
                         {#if doseForm}<span title={doseForm.display !== doseForm.raw ? `Stored as ${doseForm.raw}` : undefined}>{doseForm.display}</span>{#if doseFormGrouped}<span
                               class="muted" aria-label="Equivalence group"> ≡</span>{/if}{:else}—{/if}{@render edit(['doseForm'], 'dose form', 'ndc')}
                         {#if item.doseFormCorrection}
@@ -953,105 +964,10 @@ marks, and `editing` offers a pencil beside each overridable property.
             </dl>
       </section>
 
-      <section>
-            <h4>Status and regulatory</h4>
-            <dl>
-                  <dt>FDA NDC directory</dt>
-                  <dd>
-                        {@render ok(item.listed === true)}{item.listed === true
-                              ? 'Exact NDC found'
-                              : item.listed === false
-                                    ? 'No exact NDC entry found'
-                                    : 'Unknown'}{#if item.listed !== true && d?.product}
-                              <span class="muted">· product found via {d.packaging?.siblings.length
-                                    ? `sibling NDC${d.packaging.siblings.length === 1 ? '' : 's'} ${d.packaging.siblings.map((s) => s.ndc).join(', ')}`
-                                    : `product code ${item.productCode ?? item.ndc.slice(0, 9)}`}</span>
-                        {/if}{@render edit(['listed'], 'FDA NDC directory', 'ndc')}
-                  </dd>
-                  <dt>DailyMed SPL</dt>
-                  <dd>
-                        {@render ok(item.splPresent === true || Boolean(d?.spl?.siblingNdc))}{d?.spl?.siblingNdc && item.splPresent !== true
-                              ? `Found via sibling NDC ${d.spl.siblingNdc}`
-                              : flag(item.splPresent, 'Found', 'Not found')}{@render edit(['splPresent'], 'DailyMed SPL', 'spl')}
-                  </dd>
-                  <dt>Catalog eligibility</dt>
-                  <dd class:bad={item.exclusionReason} class:warn={discontinuing}>
-                        {@render ok(!item.exclusionReason && !discontinuing)}{item.exclusionReason === 'manual' ? `Excluded: ${item.manualExclusion}` : (item.exclusionReason ?? 'Eligible')}
-                        {#if discontinuing}
-                              · discontinuing {discontinuing.date} ({discontinuing.days} day{discontinuing.days === 1
-                              ? ''
-                              : 's'})
-                        {/if}{@render src('catalog')}
-                  </dd>
-                  <dt>Formulary</dt>
-                  <dd class="key">
-                        {#if formularyItems}
-                              {@render ok(formularyItems.length > 0)}{#if formularyItems.length}On formulary as
-                                    {#each formularyItems as formularyItem, index (formularyItem.id)}{index ? ', ' : ''}<a
-                                          href={resolve('/formulary/items/[id]', {id: formularyItem.id})}
-                                    >{formularyItem.displayName}</a>{/each}{:else}Not on formulary{/if}
-                        {:else}
-                              {@render ok(item.loaded)}{item.loaded ? 'Loaded as its own item' : 'Not loaded as its own item'}
-                        {/if}{@render src('catalog')}
-                  </dd>
-                  {#if item.splInactivated != null}
-                        <dt>SPL inactivated</dt>
-                        <dd>{@render ok(item.splInactivated === false)}{item.splInactivated ? 'Yes' : 'No'}{@render src('spl')}</dd>
-                  {/if}
-                  <dt>RxNav NDC status</dt>
-                  <dd>{@render ok(item.rxcuiStatus?.toUpperCase() === 'ACTIVE')}{item.rxcuiStatus ?? '—'}{#if curatedSet && item.rxcuiStatus?.toUpperCase() !== 'ACTIVE'}{@render curatedNote()}{/if}{@render edit(['rxcuiStatus'], 'RxNav NDC status', 'rxnav')}</dd>
-                  <dt>RxNav marketing status</dt>
-                  <dd>{@render ok(rxnavMarketingStatus?.toUpperCase() === 'ACTIVE')}{rxnavMarketingStatus ?? '—'}{#if curatedSet && rxnavMarketingStatus?.toUpperCase() !== 'ACTIVE'}{@render curatedNote()}{/if}{@render src('rxnav')}</dd>
-                  <dt class="group">Species</dt>
-                  <dd class="group">
-                        {flag(item.isVeterinary, 'Veterinary', 'Human')}{@render edit(['isVeterinary'], 'species', 'ndc')}
-                  </dd>
-                  <dt>Product type</dt>
-                  <dd>
-                        {d?.product?.productType ?? '—'}{@render edit(['details.product.productType'], 'product type', 'ndc')}
-                  </dd>
-                  <dt>Marketing category</dt>
-                  <dd>
-                        {d?.product?.marketingCategory ?? '—'}{@render edit(['details.product.marketingCategory'], 'marketing category', 'ndc')}
-                  </dd>
-                  <dt>Application</dt>
-                  <dd>
-                        <span class="mono">{d?.product?.applicationNumber ?? '—'}</span>{@render edit(['details.product.applicationNumber'], 'application', 'ndc')}
-                  </dd>
-                  <dt>DEA schedule</dt>
-                  <dd>
-                        {d?.product?.deaSchedule ?? 'None'}{@render edit(['details.product.deaSchedule'], 'DEA schedule', 'ndc')}
-                  </dd>
-                  <dt>Marketing</dt>
-                  <dd>
-                        {date(d?.packaging?.marketingStartDate ?? d?.product?.marketingStartDate) ?? '?'} →
-                        {date(item.marketingEndDate) ?? 'present'}{@render edit(['marketingEndDate'], 'marketing end date', 'ndc')}
-                  </dd>
-                  <dt>Listing expires</dt>
-                  <dd>{date(d?.product?.listingExpirationDate) ?? '—'}{@render src('ndc')}</dd>
-                  <dt>Sample</dt>
-                  <dd>
-                        {d?.packaging?.sample === true ? 'Yes' : d?.packaging?.sample === false ? 'No' : '—'}{@render src('ndc')}
-                  </dd>
-                  {#if d?.product?.rxcuis.length}
-                        <dt>openFDA RxCUIs</dt>
-                        <dd>{#each d.product.rxcuis as id, i (id)}{i ? '; ' : ''}<RxCui rxcui={id} />{/each}{@render src('ndc')}</dd>
-                  {/if}
-                  {#if d?.product?.uniis.length}
-                        <dt>UNIIs</dt>
-                        <dd class="mono">
-                              {#each d.product.uniis as unii, i (unii)}{i ? ', ' : ''}<a
-                                    href={resolve('/formulary/unii/[unii]', { unii })}>{unii}</a
-                              >{/each}{@render src('ndc')}
-                        </dd>
-                  {/if}
-            </dl>
-      </section>
-
       {#if d?.product?.pharmClasses.length || hiddenClasses.length || canAssignClass || d?.packaging?.siblings.length}
             <div class="stack">
             {#if d?.product?.pharmClasses.length || hiddenClasses.length || canAssignClass}
-                  <section>
+                  <section class:detail-section={cards}>
                         <div class="pharm-head">
                               <h4>Pharmacologic class{@render src('ndc')}</h4>
                               {#if canAssignClass}
@@ -1106,7 +1022,7 @@ marks, and `editing` offers a pencil beside each overridable property.
             {/if}
 
             {#if d?.packaging?.siblings.length}
-                  <section>
+                  <section class:detail-section={cards}>
                         <h4>Sibling packages{@render src('ndc')}</h4>
                         <div class="table-wrap mini-wrap">
                               <table class="data-table mini-table">
@@ -1152,10 +1068,106 @@ marks, and `editing` offers a pencil beside each overridable property.
             {/if}
             </div>
       {/if}
+      </div>
+
+      <section class:detail-section={cards}>
+            <h4>Status and regulatory</h4>
+            <dl>
+                  <dt>FDA NDC directory</dt>
+                  <dd>
+                        {@render ok(item.listed === true)}{item.listed === true
+                              ? 'Exact NDC found'
+                              : item.listed === false
+                                    ? 'No exact NDC entry found'
+                                    : 'Unknown'}{#if item.listed !== true && d?.product}
+                              <span class="muted">· product found via {d.packaging?.siblings.length
+                                    ? `sibling NDC${d.packaging.siblings.length === 1 ? '' : 's'} ${d.packaging.siblings.map((s) => s.ndc).join(', ')}`
+                                    : `product code ${item.productCode ?? item.ndc.slice(0, 9)}`}</span>
+                        {/if}{@render edit(['listed'], 'FDA NDC directory', 'ndc')}
+                  </dd>
+                  <dt>DailyMed SPL</dt>
+                  <dd>
+                        {@render ok(item.splPresent === true || Boolean(d?.spl?.siblingNdc))}{d?.spl?.siblingNdc && item.splPresent !== true
+                              ? `Found via sibling NDC ${d.spl.siblingNdc}`
+                              : flag(item.splPresent, 'Found', 'Not found')}{@render edit(['splPresent'], 'DailyMed SPL', 'spl')}
+                  </dd>
+                  <dt>Catalog eligibility</dt>
+                  <dd class:bad={item.exclusionReason} class:warn={discontinuing}>
+                        {@render ok(!item.exclusionReason && !discontinuing)}{item.exclusionReason === 'manual' ? `Excluded: ${item.manualExclusion}` : (item.exclusionReason ?? 'Eligible')}
+                        {#if discontinuing}
+                              · discontinuing {discontinuing.date} ({discontinuing.days} day{discontinuing.days === 1
+                              ? ''
+                              : 's'})
+                        {/if}{@render src('catalog')}
+                  </dd>
+                  <dt>Formulary</dt>
+                  <dd class:key={!cards}>
+                        {#if formularyItems}
+                              {@render ok(formularyItems.length > 0)}{#if formularyItems.length}On formulary as
+                                    {#each formularyItems as formularyItem, index (formularyItem.id)}{index ? ', ' : ''}<a
+                                          href={resolve('/formulary/items/[id]', {id: formularyItem.id})}
+                                    >{formularyItem.displayName}</a>{/each}{:else}Not on formulary{/if}
+                        {:else}
+                              {@render ok(item.loaded)}{item.loaded ? 'Loaded as its own item' : 'Not loaded as its own item'}
+                        {/if}{@render src('catalog')}
+                  </dd>
+                  {#if item.splInactivated != null}
+                        <dt>SPL inactivated</dt>
+                        <dd class:bad={item.splInactivated}>{item.splInactivated ? 'Yes' : 'No'}{@render src('spl')}</dd>
+                  {/if}
+                  <dt>RxNav NDC status</dt>
+                  <dd>{@render ok(item.rxcuiStatus?.toUpperCase() === 'ACTIVE')}{item.rxcuiStatus ?? '—'}{#if curatedSet && item.rxcuiStatus?.toUpperCase() !== 'ACTIVE'}{@render curatedNote()}{/if}{@render edit(['rxcuiStatus'], 'RxNav NDC status', 'rxnav')}</dd>
+                  <dt>RxNav marketing status</dt>
+                  <dd>{@render ok(rxnavMarketingStatus?.toUpperCase() === 'ACTIVE')}{rxnavMarketingStatus ?? '—'}{#if curatedSet && rxnavMarketingStatus?.toUpperCase() !== 'ACTIVE'}{@render curatedNote()}{/if}{@render src('rxnav')}</dd>
+                  <dt class="group">Species</dt>
+                  <dd class="group">
+                        {flag(item.isVeterinary, 'Veterinary', 'Human')}{@render edit(['isVeterinary'], 'species', 'ndc')}
+                  </dd>
+                  <dt>Product type</dt>
+                  <dd class:empty={!d?.product?.productType}>
+                        {d?.product?.productType ?? '—'}{@render edit(['details.product.productType'], 'product type', 'ndc')}
+                  </dd>
+                  <dt>Marketing category</dt>
+                  <dd class:empty={!d?.product?.marketingCategory}>
+                        {d?.product?.marketingCategory ?? '—'}{@render edit(['details.product.marketingCategory'], 'marketing category', 'ndc')}
+                  </dd>
+                  <dt>Application</dt>
+                  <dd class:empty={!d?.product?.applicationNumber}>
+                        <span class="mono">{d?.product?.applicationNumber ?? '—'}</span>{@render edit(['details.product.applicationNumber'], 'application', 'ndc')}
+                  </dd>
+                  <dt>DEA schedule</dt>
+                  <dd>
+                        {d?.product?.deaSchedule ?? 'None'}{@render edit(['details.product.deaSchedule'], 'DEA schedule', 'ndc')}
+                  </dd>
+                  <dt>Marketing</dt>
+                  <dd>
+                        {date(d?.packaging?.marketingStartDate ?? d?.product?.marketingStartDate) ?? '?'} →
+                        {date(item.marketingEndDate) ?? 'present'}{@render edit(['marketingEndDate'], 'marketing end date', 'ndc')}
+                  </dd>
+                  <dt>Listing expires</dt>
+                  <dd class:empty={!d?.product?.listingExpirationDate}>{date(d?.product?.listingExpirationDate) ?? '—'}{@render src('ndc')}</dd>
+                  <dt>Sample</dt>
+                  <dd>
+                        {d?.packaging?.sample === true ? 'Yes' : d?.packaging?.sample === false ? 'No' : '—'}{@render src('ndc')}
+                  </dd>
+                  {#if d?.product?.rxcuis.length}
+                        <dt>openFDA RxCUIs</dt>
+                        <dd>{#each d.product.rxcuis as id, i (id)}{i ? '; ' : ''}<RxCui rxcui={id} />{/each}{@render src('ndc')}</dd>
+                  {/if}
+                  {#if d?.product?.uniis.length}
+                        <dt>UNIIs</dt>
+                        <dd class="mono">
+                              {#each d.product.uniis as unii, i (unii)}{i ? ', ' : ''}<a
+                                    href={resolve('/formulary/unii/[unii]', { unii })}>{unii}</a
+                              >{/each}{@render src('ndc')}
+                        </dd>
+                  {/if}
+            </dl>
+      </section>
 
       <!-- A tablet or capsule has nothing to reconstitute; offer the section only to forms that might. -->
       {#if chambers || volume || liquid || item.reconstitution.length || (editing && !isSolidDoseForm(item.doseForm))}
-            <section class="wide">
+            <section class:detail-section={cards} class="wide">
                   <h4>{chambers ? 'Activation' : 'Reconstitution'}, concentration and volume{@render src('spl')}</h4>
                   {#if liquid}
                         <!-- Nothing to reconstitute: the container already holds its final concentration. -->
@@ -1189,26 +1201,31 @@ marks, and `editing` offers a pencil beside each overridable property.
                              only when there is nothing to draw. While editing, a drawn diagram keeps
                              just a row of labelled override buttons. -->
                         {@const drawn = !!chambers || (!!diagram && ((volume.finalVolumeMl ?? 0) > 0 || (volume.diluentMl ?? 0) > 0))}
-                        {#if !drawn}
+                        {@const displacementKnown = volume.powderDisplacementMl != null || (volume.finalVolumeMl != null && volume.diluentMl != null)}
+                        {@const anyKnown = volume.finalVolumeMl !== null || volume.concentrationMgPerMl !== null || volume.diluentMl !== null}
+                        {@const anyMissing = volume.finalVolumeMl === null || volume.concentrationMgPerMl === null || volume.diluentMl === null || !displacementKnown || volume.meaning === 'unknown'}
+                        {#if !drawn && (anyKnown || !editing)}
+                        <!-- Only resolved values get a slot; on the detail cards, what's missing is
+                             listed once in the muted override line below instead of as dashes. -->
                         <p class="resolved-summary">
-                              <span class="stat"><strong>Resolved volume:</strong>
+                              {#if volume.finalVolumeMl !== null || !cards}<span class="stat"><strong>Resolved volume:</strong>
                               {#if volume.finalVolumeMl === null}Unresolved{:else}{@render qty(volume.finalVolumeMl, 'mL')} final{/if}{@render edit(
                               ['resolvedVolume.finalVolumeMl'],
                               'resolved volume'
-                        )}</span>
-                              {#if volume.concentrationMgPerMl !== null || editing}
+                        )}</span>{/if}
+                              {#if volume.concentrationMgPerMl !== null || (editing && !cards)}
                                     <span class="stat"><strong>Resolved concentration:</strong>
                                     {#if volume.concentrationMgPerMl === null}— mg/mL{:else}{@render qty(volume.concentrationMgPerMl, 'mg/mL')}{/if}{@render edit(
                                     ['resolvedVolume.concentrationMgPerMl'],
                                     'resolved concentration'
                               )}</span>{/if}
-                              {#if volume.diluentMl !== null || editing}
+                              {#if volume.diluentMl !== null || (editing && !cards)}
                                     <span class="stat"><strong>Diluent added:</strong>
                                     {#if volume.diluentMl === null}— mL{:else}{@render qty(volume.diluentMl, 'mL')}{/if}{@render edit(
                                     ['resolvedVolume.diluentMl'],
                                     'diluent added'
                               )}</span>{/if}
-                              {#if volume.powderDisplacementMl != null || (volume.finalVolumeMl != null && volume.diluentMl != null) || editing}
+                              {#if displacementKnown || (editing && !cards)}
                                     {@const displacement = volume.powderDisplacementMl ??
                                     (volume.finalVolumeMl != null && volume.diluentMl != null
                                           ? Math.max(0, volume.finalVolumeMl - volume.diluentMl)
@@ -1239,15 +1256,27 @@ marks, and `editing` offers a pencil beside each overridable property.
                               the concentration here is taken from the volume.
                         </p>
                         {/if}
-                        {#if drawn && editing}
+                        {#if editing && (drawn || (cards && anyMissing))}
                         <p class="muted resolved-summary">
+                              {#if drawn}
                               Override resolved: final volume{@render edit(['resolvedVolume.finalVolumeMl'], 'resolved volume')}
                               · concentration{@render edit(['resolvedVolume.concentrationMgPerMl'], 'resolved concentration')}
                               · diluent added{@render edit(['resolvedVolume.diluentMl'], 'diluent added')}
                               · powder displacement{@render edit(['resolvedVolume.powderDisplacementMl'], 'powder displacement')}
                               · package volume meaning ({volume.meaning}){@render edit(['resolvedVolume.meaning'], 'package volume meaning')}
+                              {:else}
+                              {@const missing = [
+                                    volume.finalVolumeMl === null && (['final volume', 'resolvedVolume.finalVolumeMl']),
+                                    volume.concentrationMgPerMl === null && (['concentration', 'resolvedVolume.concentrationMgPerMl']),
+                                    volume.diluentMl === null && (['diluent added', 'resolvedVolume.diluentMl']),
+                                    !displacementKnown && (['powder displacement', 'resolvedVolume.powderDisplacementMl']),
+                                    volume.meaning === 'unknown' && (['package volume meaning', 'resolvedVolume.meaning'])
+                              ].filter((entry): entry is [string, string] => !!entry)}
+                              Not resolved:
+                              {#each missing as [label, key], i (key)}{i ? ' · ' : ' '}{label}{@render edit([key], label)}{/each}
+                              {/if}
                         </p>
-                        {:else if !drawn || volume.meaning !== 'final'}
+                        {:else if (!drawn || volume.meaning !== 'final') && !(cards && volume.meaning === 'unknown')}
                         <!-- "Final" is already the diagram's top label; other meanings still need saying. -->
                         <p class="muted">
                               Package volume meaning: {volume.meaning}.{@render edit(
@@ -1288,7 +1317,7 @@ marks, and `editing` offers a pencil beside each overridable property.
                                           {@const rowKey = `reconstitution.${step.id ?? i}`}
                                           <tr>
                                                 <td
-                                                >{step.routes?.join(', ') ?? 'Not stated'}{@render edit(
+                                                >{#if step.routes?.length}{step.routes.join(', ')}{:else}<span class="empty">Not stated</span>{/if}{@render edit(
                                                       [`${rowKey}.routes`],
                                                       'routes'
                                                 )}
@@ -1297,7 +1326,7 @@ marks, and `editing` offers a pencil beside each overridable property.
                                                 </td
                                                 >
                                                 <td
-                                                >{#if step.vialMassMg === null}Not stated{:else}{@render qty(step.vialMassMg, 'mg')}{/if}{@render edit(
+                                                >{#if step.vialMassMg === null}<span class="empty">Not stated</span>{:else}{@render qty(step.vialMassMg, 'mg')}{/if}{@render edit(
                                                       [`${rowKey}.vialMassMg`],
                                                       'vial content'
                                                 )}</td
@@ -1309,7 +1338,7 @@ marks, and `editing` offers a pencil beside each overridable property.
                                                 )}</td
                                                 >
                                                 <td
-                                                >{step.diluents?.join(' or ') ?? chambers?.diluent ?? 'Not stated'}{@render edit(
+                                                >{#if step.diluents?.length || chambers?.diluent}{step.diluents?.length ? step.diluents.join(' or ') : chambers?.diluent}{:else}<span class="empty">Not stated</span>{/if}{@render edit(
                                                       [`${rowKey}.diluents`],
                                                       'diluent'
                                                 )}</td
@@ -1320,7 +1349,7 @@ marks, and `editing` offers a pencil beside each overridable property.
                                                       {:else if calc.finalVolumeMl != null}{@render calcChip(
                                                             calc.finalVolumeMl, 'mL',
                                                             `Calculated: ${step.vialMassMg} mg ÷ ${step.concentrations[0].mgPerMl} mg/mL`
-                                                      )}{:else}Not stated
+                                                      )}{:else}<span class="empty">Not stated</span>
                                                       {/if}{@render edit(
                                                       [`${rowKey}.finalVolumeMl`],
                                                       'final volume'
@@ -1341,7 +1370,7 @@ marks, and `editing` offers a pencil beside each overridable property.
                                                             {#if calc.mgPerMl != null}{@render calcChip(
                                                                   calc.mgPerMl, 'mg/mL',
                                                                   `Calculated: ${step.vialMassMg} mg ÷ ${step.finalVolumeMl} mL`
-                                                            )}{:else}Not stated
+                                                            )}{:else}<span class="empty">Not stated</span>
                                                             {/if}
                                                       {/each}
                                                 </td
@@ -1398,7 +1427,7 @@ marks, and `editing` offers a pencil beside each overridable property.
             </section>
       {/if}
 
-      <section class="wide">
+      <section class:detail-section={cards} class="wide">
             <h4>Ingredients{@render src('spl')}</h4>
             {#if active.length || inactive.length || ionic.length}
                   <div class="table-wrap">
@@ -1482,7 +1511,7 @@ marks, and `editing` offers a pencil beside each overridable property.
             {/if}
       </section>
 
-      <section class="wide">
+      <section class:detail-section={cards} class="wide">
             <h4>Label (DailyMed / openFDA)</h4>
             <dl>
                   <dt>SPL</dt>
@@ -1552,7 +1581,7 @@ marks, and `editing` offers a pencil beside each overridable property.
       </section>
 
       {#if d?.rxnav}
-            <section class="wide">
+            <section class:detail-section={cards} class="wide">
                   <div class="pharm-head">
                         <h4>RxNorm</h4>
                         {#if onlocalconcept}
@@ -1648,7 +1677,7 @@ marks, and `editing` offers a pencil beside each overridable property.
       {/if}
       {#if otherRxnavProps.length}
             <!-- The same facts as above, as RxNav states them: for checking, not reading. -->
-            <details class="wide source-data">
+            <details class="wide source-data" class:detail-section={cards}>
                   <summary>Source data: RxNav NDC properties ({otherRxnavProps.length}){@render src('rxnav')}</summary>
                   <dl>
                         {#each otherRxnavProps as prop, i (i)}
@@ -2670,5 +2699,112 @@ marks, and `editing` offers a pencil beside each overridable property.
 
       .source-data dl {
             margin-top: 0.5rem;
+      }
+      /* Compact (home page rows): the column wrapper adds nothing to the auto-fit grid. */
+      .column:not(.detail-column) {
+            display: contents;
+      }
+
+      /* Cards (the NDC page): the detail page template's sections, list and headings.
+         Scoped rules above outrank the global template classes, so they are restated here. */
+      .detail.cards {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 0;
+      }
+
+      .cards .stack {
+            gap: var(--space-4);
+      }
+
+      .cards h4 {
+            margin: 0 0 var(--space-3);
+            color: var(--color-ink);
+            font-size: var(--text-sm);
+            font-weight: var(--weight-bold);
+            letter-spacing: 0;
+            text-transform: none;
+      }
+
+      .cards dl {
+            grid-template-columns: minmax(7.5rem, max-content) minmax(0, 1fr);
+            gap: var(--space-2) var(--space-4);
+            font-size: var(--text-sm);
+            line-height: 1.4;
+      }
+
+      .cards dt {
+            color: var(--color-ink-muted);
+            font-size: inherit;
+            font-weight: var(--weight-regular);
+            white-space: normal;
+      }
+
+      .cards dd,
+      .cards dd.mono,
+      .cards dd .mono,
+      .cards .mono {
+            font-size: inherit;
+      }
+
+      .cards dt.group,
+      .cards dd.group {
+            margin-top: var(--space-2);
+            padding-top: var(--space-3);
+            border-top: 1px solid var(--color-border);
+      }
+
+      .cards a {
+            color: var(--color-accent-ink);
+            text-decoration: none;
+      }
+
+      .cards a:hover {
+            text-decoration: underline;
+      }
+
+      .cards .ok {
+            color: var(--color-success-ink);
+      }
+
+      .cards .pharm-classes {
+            gap: var(--space-2);
+            font-size: var(--text-sm);
+      }
+
+      .cards .class-type,
+      .cards .pharm-class .class-type {
+            color: var(--color-ink-faint);
+            font-size: var(--text-xs);
+      }
+
+      .cards .resolved-summary {
+            font-size: var(--text-sm);
+      }
+
+      .cards .wide > p.muted {
+            font-size: var(--text-xs);
+      }
+
+      .cards th {
+            background: var(--color-bg);
+            color: var(--color-ink-muted);
+            font-size: var(--text-xs);
+            font-weight: var(--weight-medium);
+            letter-spacing: 0;
+            text-transform: none;
+      }
+
+      .cards td {
+            font-size: var(--text-sm);
+      }
+
+      .cards .table-wrap {
+            border-color: var(--color-border);
+            box-shadow: none;
+      }
+
+      .empty {
+            color: var(--color-ink-faint);
       }
 </style>

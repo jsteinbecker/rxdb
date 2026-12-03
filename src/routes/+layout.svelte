@@ -1,5 +1,6 @@
 <script lang="ts">
       import '#lib/styles/tokens.css';
+      import '#lib/styles/detail.css';
       import favicon from '#lib/assets/favicon.svg';
       import {navigating, page} from '$app/state';
       import NavProgress from '#lib/components/loading/NavProgress.svelte';

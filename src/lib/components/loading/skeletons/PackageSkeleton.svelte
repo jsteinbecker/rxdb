@@ -1,68 +1,116 @@
 <!--
 @component
-Loading stand-in for an NDC page: the record header, then the package detail's ruled
-three-column grid of labeled facts and its full-width sections.
+Loading stand-in for an NDC page, in the detail page template's shape: the record header
+(eyebrow, title, one meta line, actions on the right), then the section cards: Package
+over Pharmacologic class on the left, Status and regulatory on the right, and the
+full-width sections under them.
 -->
 <script lang="ts">
 	import Bone from '../Bone.svelte';
-	import RecordHeader from './RecordHeader.svelte';
 
 	let { ndc, title = '' } = $props<{ ndc: string; title?: string }>();
 	const widths = ['60%', '45%', '70%', '38%', '55%', '50%', '64%'];
 </script>
 
-<RecordHeader {title} bone="58%" lines={['14rem', '9rem']} actions>
-	{#snippet eyebrow()}NDC · <span class="mono">{ndc}</span>{/snippet}
-</RecordHeader>
+{#snippet card(rows: number)}
+	<section class="detail-section">
+		<div class="head"><Bone w="8rem" h="0.75rem" /></div>
+		<dl>
+			{#each widths.slice(0, rows) as w, i (i)}<Bone w="6rem" h="0.65rem" /><Bone {w} h="0.65rem" />{/each}
+		</dl>
+	</section>
+{/snippet}
 
-<div class="detail">
-	{#each ['Package', 'Status and regulatory', 'Pill'] as _, c (c)}
-		<section>
-			<Bone w="9rem" h="0.7rem" />
-			<dl>
-				{#each widths as w, i (i)}<Bone w="5.5rem" h="0.6rem" /><Bone {w} h="0.6rem" />{/each}
-			</dl>
-		</section>
-	{/each}
-	{#each ['12rem', '8rem'] as w, i (i)}
-		<section class="wide"><Bone {w} h="0.7rem" /><Bone w="40%" h="0.6rem" /></section>
+<span class="back"><span aria-hidden="true">←</span> Formulary</span>
+<header>
+	<div class="text">
+		<p class="eyebrow">NDC <span class="mono">{ndc}</span></p>
+		<h1>{#if title}{title}{:else}<Bone w="58%" h="0.85em" />{/if}</h1>
+		<p class="meta"><Bone w="20rem" h="0.7rem" /></p>
+	</div>
+	<div class="actions"><Bone w="9.5rem" h="2.25rem" /><Bone w="2.25rem" h="2.25rem" /></div>
+</header>
+
+<div class="detail-grid">
+	<div class="detail-column">
+		{@render card(7)}
+		{@render card(3)}
+	</div>
+	<div class="detail-column">
+		{@render card(7)}
+		{@render card(4)}
+	</div>
+	{#each ['14rem', '8rem'] as w, i (i)}
+		<section class="detail-section wide"><div class="head"><Bone {w} h="0.75rem" /></div><Bone w="40%" h="0.65rem" /></section>
 	{/each}
 </div>
 
 <style>
+	.back {
+		display: inline-flex;
+		gap: 0.4rem;
+		margin-bottom: var(--space-4);
+		color: var(--color-ink-muted);
+		font-size: var(--text-sm);
+		font-weight: var(--weight-medium);
+	}
+
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: var(--space-3) var(--space-6);
+		margin-bottom: var(--space-5);
+	}
+
+	.text {
+		flex: 1 1 24rem;
+	}
+
+	.eyebrow {
+		display: flex;
+		gap: var(--space-2);
+		margin: 0 0 var(--space-1);
+		color: var(--color-ink-faint);
+		font-size: var(--text-xs);
+		font-weight: var(--weight-medium);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
 	.mono {
+		color: var(--color-ink-muted);
 		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-		letter-spacing: 0.02em;
+		letter-spacing: 0;
 	}
 
-	.detail {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1rem 1.5rem;
-		padding-top: 0.75rem;
-		border-top: 1px solid #e3e8ee;
+	h1 {
+		display: flex;
+		align-items: center;
+		min-height: 1.25em;
+		margin: 0;
+		font-size: var(--text-xl);
+		line-height: 1.25;
 	}
 
-	section {
-		display: grid;
-		align-content: start;
-		gap: 0.75rem;
+	.meta {
+		margin: var(--space-2) 0 0;
 	}
 
-	.wide {
-		grid-column: 1 / -1;
+	.actions {
+		display: flex;
+		gap: var(--space-2);
+		margin-left: auto;
+	}
+
+	.head {
+		margin-bottom: var(--space-4);
 	}
 
 	dl {
 		display: grid;
-		grid-template-columns: 7rem minmax(0, 1fr);
-		gap: 0.45rem 0.75rem;
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		gap: var(--space-3) var(--space-4);
 		margin: 0;
-	}
-
-	@media (max-width: 900px) {
-		.detail {
-			grid-template-columns: minmax(0, 1fr);
-		}
 	}
 </style>
