@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import Bone from '#lib/components/loading/Bone.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import { Badge, Button, Card } from '#lib/components/ui/index.ts';
 	import { untrack } from 'svelte';
@@ -378,9 +379,12 @@
 			“Tablet, Coated” and “Tablet, Film Coated” shown as “Tablet, Coated”. Spellings that differ
 			only in case, punctuation, word order, plurals or common abbreviations match on their own.
 		</p>
+		{#await data.facets}
+			<div class="facets-loading" aria-busy="true"><Bone h="2.25rem" /><Bone h="2.25rem" w="70%" /></div>
+		{:then facets}
 		<EquivalenceGroups
 			groups={data.settings.equivalenceGroups}
-			values={data.dimensionValues}
+			values={facets.dimensionValues}
 			message={form?.section === 'groups' && 'message' in form ? form.message : null}
 			savedGroup={form?.section === 'groups' && 'savedGroup' in form ? form.savedGroup : null}
 		/>
@@ -395,11 +399,14 @@
 			over every rule.
 		</p>
 
+		{#await data.facets}
+			<div class="facets-loading" aria-busy="true"><Bone h="2.25rem" /><Bone h="2.25rem" w="70%" /></div>
+		{:then facets}
 		<StrengthStyleRules
 			rules={data.settings.strengthStyles}
-			ingredients={data.dimensionValues.ingredient?.map((value) => value.label) ?? []}
-			doseForms={data.dimensionValues.doseForm?.map((value) => value.label) ?? []}
-			samples={data.strengthSamples}
+			ingredients={facets.dimensionValues.ingredient?.map((value) => value.label) ?? []}
+			doseForms={facets.dimensionValues.doseForm?.map((value) => value.label) ?? []}
+			samples={facets.strengthSamples}
 			equivalenceGroups={data.settings.equivalenceGroups}
 			message={form?.section === 'strengthStyles' && 'message' in form ? form.message : null}
 		/>
@@ -722,5 +729,9 @@
 		margin: 0.25rem 0 0;
 		padding-left: 1.1rem;
 		font-weight: 600;
+	}
+	.facets-loading {
+		display: grid;
+		gap: 0.5rem;
 	}
 </style>

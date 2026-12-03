@@ -369,19 +369,19 @@
             </section>
       {/if}
 
-                  {#if data.related}
+                  {#await data.related then relatedItems}{#if relatedItems}
                   <nav class="related field" aria-label="Related formulary items">
         <span class="related-label"
-        >{data.related.basis === 'ingredient+doseForm'
+        >{relatedItems.basis === 'ingredient+doseForm'
               ? 'Same ingredient & dose form'
               : 'Same ingredient'}</span
         >
                         <ul>
-                              {#each data.related.items as related (related.id)}
+                              {#each relatedItems.items as related (related.id)}
                                     <li>
                                           <a href="/formulary/items/{related.id}" data-nav-title={related.name}
                                           ><BrandedName text={related.name} />
-                                                {#if data.related.basis === 'ingredient' && related.doseForm}
+                                                {#if relatedItems.basis === 'ingredient' && related.doseForm}
                                                       <small>{related.doseForm}</small>{/if}
                                           </a
                                           >
@@ -389,7 +389,7 @@
                               {/each}
                         </ul>
                   </nav>
-            {/if}
+            {/if}{/await}
       </aside>
 
       <div class="content">

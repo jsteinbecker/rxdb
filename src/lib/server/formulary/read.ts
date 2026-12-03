@@ -27,10 +27,18 @@ export async function formularyRows(
 	 * formularyItemId -> local concept name; the user's nameOverride still wins.
 	 * A promise is awaited only after the rows are read, so callers can load both at once.
 	 */
-	localNames: Map<string, string> | Promise<Map<string, string>> = new Map()
+	localNames: Map<string, string> | Promise<Map<string, string>> = new Map(),
+	options: {
+		/**
+		 * Only this item's packages, plus any package of the same product (NDC
+		 * labeler + product code), which dose-type resolution may borrow from.
+		 * Skips loading snapshots for the rest of the formulary.
+		 */
+		forItem?: string;
+	} = {}
 ): Promise<FormularyRow[]> {
 	const styles = await scopeStrengthStyles(db, scopeId);
-	const links = await db.formularyItemPackage.findMany({
+	let links = await db.formularyItemPackage.findMany({
 		where: {
 			validTo: null,
 			formularyItem: { scopeId, entity: { retiredAt: null } },
@@ -80,9 +88,17 @@ export async function formularyRows(
 			}
 		}
 	});
-	const ndcs = links.flatMap(
-		(link) => link.package.entity.externalIdentifiers[0]?.normalizedValue ?? []
-	);
+	const ndcOf = (link: (typeof links)[number]) =>
+		link.package.entity.externalIdentifiers[0]?.normalizedValue;
+	if (options.forItem) {
+		const products = new Set(
+			links.flatMap((link) =>
+				link.formularyItem.id === options.forItem ? (ndcOf(link)?.slice(0, 9) ?? []) : []
+			)
+		);
+		links = links.filter((link) => products.has(ndcOf(link)?.slice(0, 9) ?? ''));
+	}
+	const ndcs = links.flatMap((link) => ndcOf(link) ?? []);
 	const snapshots = await loadPackageSnapshots(db, ndcs, { withoutLabel: true });
 	const directory = await productDirectory(db, ndcs);
 	const names = await localNames;
