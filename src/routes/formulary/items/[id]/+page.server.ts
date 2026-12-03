@@ -56,9 +56,15 @@ export const load: PageServerLoad = async ({ params }) => {
 	if (!item) error(404, 'That item is not on this formulary.');
 	const settings = parseSettings(scope.settings);
 	// Projected once over the whole formulary, as the tree reads them, so every view agrees.
+	// Only this item's product family: the whole formulary is thousands of rows
+	// and loading their snapshots took seconds. Related items need every row,
+	// so they stream in after the page renders.
 	const rows = projectRows(
-		await formularyRows(prisma, scope.id, localNames),
+		await formularyRows(prisma, scope.id, localNames, { forItem: item.formularyItemId }),
 		settings.equivalenceGroups
+	);
+	const related = formularyRows(prisma, scope.id, localNames).then((all) =>
+		relatedItems(all, item.formularyItemId)
 	);
 	const packages = itemPackages(rows, item.formularyItemId);
 	const snapshots = await loadPackageSnapshots(
@@ -163,7 +169,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		packages,
 		// The unstyled name: its strengths are parsed, and a display rule's "1:4,000" is not one.
 		summary: summarizeItem(packages, summaryItems, item.nameOverride ?? item.sourceName),
-		related: relatedItems(rows, item.formularyItemId)
+		related
 	};
 };
 

@@ -12,17 +12,21 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
 	const scope = await defaultScope(prisma);
-	const rows = await formularyRows(prisma, scope.id);
-	return {
-		scope: { id: scope.id, name: scope.name },
-		settings: parseSettings(scope.settings),
-		itemCount: (await loadedItems(prisma, scope.id)).length,
+	// Building every formulary row takes seconds; only two sections need it, so
+	// they stream in and the rest of the page renders at once.
+	const facets = formularyRows(prisma, scope.id).then((rows) => ({
 		/** Each dimension's current values, for building equivalence groups. */
 		dimensionValues: Object.fromEntries(
 			DIMENSIONS.map((dimension) => [dimension.key, dimensionValues(rows, dimension.key)])
 		),
 		/** Each distinct product's stored strengths, so a strength rule previews what it changes. */
 		strengthSamples: strengthSamples(rows)
+	}));
+	return {
+		scope: { id: scope.id, name: scope.name },
+		settings: parseSettings(scope.settings),
+		itemCount: (await loadedItems(prisma, scope.id)).length,
+		facets
 	};
 };
 
