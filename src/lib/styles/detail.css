@@ -1,0 +1,80 @@
+/*
+ * Detail page template: the section cards, their grid and the label/value list. Global so
+ * a component that renders its own <section>/<dl> (PackageDetail) can opt in with these
+ * class names; the Svelte wrappers in #lib/components/detail use the same ones.
+ */
+.detail-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-4);
+	align-items: start;
+}
+
+.detail-grid > .wide,
+.detail-grid > .detail-section.wide {
+	grid-column: 1 / -1;
+}
+
+.detail-column {
+	display: grid;
+	gap: var(--space-4);
+	align-content: start;
+	min-width: 0;
+}
+
+@media (max-width: 900px) {
+	.detail-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.detail-section {
+	min-width: 0;
+	padding: var(--space-4) var(--space-5);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+}
+
+.detail-section-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-3);
+	margin-bottom: var(--space-3);
+}
+
+.detail-section-title {
+	margin: 0;
+	color: var(--color-ink);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-bold);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.fields {
+	display: grid;
+	grid-template-columns: minmax(7.5rem, max-content) minmax(0, 1fr);
+	gap: var(--space-2) var(--space-4);
+	align-items: baseline;
+	margin: 0;
+	font-size: var(--text-sm);
+	line-height: 1.4;
+}
+
+.fields > dt {
+	color: var(--color-ink-muted);
+	font-weight: var(--weight-regular);
+}
+
+.fields > dd {
+	margin: 0;
+	color: var(--color-ink);
+	overflow-wrap: anywhere;
+}
+
+.fields > dd.empty,
+.fields .empty {
+	color: var(--color-ink-faint);
+}

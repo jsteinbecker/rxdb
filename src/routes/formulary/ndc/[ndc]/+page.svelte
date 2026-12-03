@@ -4,7 +4,9 @@
       import {afterNavigate, replaceState} from '$app/navigation';
       import {page} from '$app/state';
       import {formatNdc} from "#lib/catalog/ndc.ts";
-      import PageHeader from '#lib/components/PageHeader.svelte';
+      import {DetailHeader} from '#lib/components/detail/index.ts';
+      import {Button} from '#lib/components/ui/index.ts';
+      import {splitBrand} from '#lib/medication/brand-name.ts';
       import MgPerMl from '#lib/components/helpers/MgPerMl.svelte';
       import {enhance} from '$app/forms';
       import PackageDetail from '#lib/components/PackageDetail.svelte';
@@ -89,6 +91,8 @@
       const displayTitle = $derived(styledName(rxNormPackageTitle(item) ?? '', itemStyle) || null);
       const labelName = $derived(labelProductName(item));
       // The header is usually the formulary item's own RxNorm name; it isn't repeated.
+      // The brand moves from a superheading to the meta line, where the label name says it anyway.
+      const heading = $derived(splitBrand(styledName(packageTitle(item), itemStyle)));
 </script>
 
 <svelte:head>
@@ -99,12 +103,22 @@
       <a class="back" href={resolve('/formulary')} onclick={back}>
             <span aria-hidden="true">←</span> Formulary
       </a>
-      <PageHeader title={styledName(packageTitle(item), itemStyle)} compact>
+      <DetailHeader eyebrow="NDC" code={formatNdc(item.ndc)} title={heading.name}>
             {#snippet name(text: string)}
                   {#each text.split(/(\d+(?:[.,]\d+)*)\s*mg\/ml/gi) as part, i (i)}{#if i % 2 === 1}<MgPerMl value={part}/>{:else}{part}{/if}{/each}
             {/snippet}
-            {#snippet eyebrow()}NDC · <span class="mono">{formatNdc(item.ndc)}</span>{/snippet}
+            {#snippet meta()}
+                  {#if labelName}<span>Labeled as {labelName}</span>{:else if heading.brand}<span>{heading.brand}</span>{/if}
+                  {#if item.labelerName}<a href={resolve('/formulary/labeler/[code]', {code: item.ndc.slice(0, 5)})}>{item.labelerName}</a>{/if}
+            {/snippet}
             {#snippet actions()}
+                  {#each data.formularyItems as formularyItem (formularyItem.id)}
+                        <Button
+                              href={resolve('/formulary/items/[id]', {id: formularyItem.id})}
+                              data-nav-title={formularyItem.displayName}
+                              title={formularyItem.displayName}
+                        >{data.formularyItems.length === 1 ? 'View formulary item' : formularyItem.displayName}</Button>
+                  {/each}
                   <div class="menu">
                         <button class="ellipsis" popovertarget="ndc-actions" type="button" aria-label="More actions" title="More actions">⋯</button>
                         <div id="ndc-actions" class="menu-popover" popover bind:this={actionsMenu} role="menu">
@@ -119,22 +133,9 @@
                         </div>
                   </div>
             {/snippet}
-            {#if labelName}<p class="label-name">Labeled as {labelName}</p>{/if}
-            {#if item.labelerName}<p><a href={resolve('/formulary/labeler/[code]', {code: item.ndc.slice(0, 5)})}>{item.labelerName}</a></p>{/if}
-            {#if data.formularyItems.length}
-                  <p class="formulary-links">
-                        {#each data.formularyItems as formularyItem (formularyItem.id)}
-                              <a
-                                    class="formulary-button"
-                                    href={resolve('/formulary/items/[id]', {id: formularyItem.id})}
-                                    data-nav-title={formularyItem.displayName}
-                                    title={formularyItem.displayName}
-                              >View Formulary Item</a>
-                        {/each}
-                  </p>
-            {/if}
+            {#snippet notices()}
             {#if item.manualExclusion}
-                  <form class="exclusion" method="POST" action="?/include" use:enhance>
+                  <form class="notice exclusion" method="POST" action="?/include" use:enhance>
                         <input type="hidden" name="revision" value={item.editRevision} />
                         <span class="excluded">Excluded from formulary:</span> {item.manualExclusion}
                         <button class="link" type="submit">Include again</button>
@@ -150,13 +151,14 @@
                         </span>
                   </div>
             {:else if item.quarantineRelease}
-                  <form class="exclusion" method="POST" action="?/requarantine" use:enhance>
+                  <form class="notice exclusion" method="POST" action="?/requarantine" use:enhance>
                         <input type="hidden" name="revision" value={item.editRevision} />
                         <span class="released">Accepted without reconstitution:</span> {item.quarantineRelease}
                         <button class="link" type="submit">Undo</button>
                   </form>
             {/if}
-      </PageHeader>
+            {/snippet}
+      </DetailHeader>
       <dialog bind:this={releaseDialog}>
             <form
                   method="POST"
@@ -210,6 +212,8 @@
             <PackageDetail
                   {editKeys}
                   editing
+                  cards
+                  headerFacts
                   {item}
                   siblings={data.siblings}
                   equivalenceGroups={data.equivalenceGroups}
@@ -269,9 +273,10 @@
       .back {
             display: inline-flex;
             gap: 0.4rem;
-            margin-bottom: 1.5rem;
-            color: #3464a5;
-            font-weight: 650;
+            margin-bottom: var(--space-4);
+            color: var(--color-ink-muted);
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
             text-decoration: none;
       }
 
@@ -279,36 +284,14 @@
             text-decoration: underline;
       }
 
-      .formulary-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-      }
-
-      .formulary-button {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.4rem 0.9rem;
-            border: 1px solid #c9d6e8;
-            border-radius: 7px;
-            background: #fff;
-            color: #3464a5;
-            font-weight: 650;
-            text-decoration: none;
-      }
-
-      .formulary-button:hover {
-            background: #eef3fa;
-      }
-
       .ellipsis {
             anchor-name: --ndc-actions;
-            width: 2.2rem;
-            height: 2.2rem;
-            border: 1px solid #c9d6e8;
-            border-radius: 7px;
-            background: #fff;
-            color: #3464a5;
+            width: 2.25rem;
+            height: 2.25rem;
+            border: 1px solid var(--color-border-strong);
+            border-radius: var(--radius-md);
+            background: var(--color-surface);
+            color: var(--color-ink-muted);
             font: inherit;
             font-size: 1.2rem;
             line-height: 1;
@@ -407,12 +390,17 @@
             margin-left: 0.5rem;
       }
 
+      .quarantine,
+      .notice {
+            margin: 0;
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-md);
+            background: var(--color-neutral-bg);
+            font-size: var(--text-sm);
+      }
+
       .quarantine {
-            margin: 0.5rem 0 0;
-            padding: 0.5rem 0.75rem;
-            border: 1px solid #e8c48a;
-            border-radius: 0.45rem;
-            background: #fff7e8;
+            background: var(--color-warning-bg);
       }
 
       .quarantined {
@@ -490,8 +478,4 @@
             cursor: pointer;
       }
 
-      .mono {
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            letter-spacing: 0;
-      }
 </style>
