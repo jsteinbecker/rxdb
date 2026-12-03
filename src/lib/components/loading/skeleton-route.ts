@@ -16,7 +16,12 @@ const BY_ROUTE: Record<string, SkeletonKind> = {
 	'/formulary/labeler/[code]': 'usage',
 	'/compounds': 'compounds',
 	'/compounds/[id]': 'compound',
-	'/settings': 'settings'
+	'/settings': 'settings',
+	'/formulary/dosables': 'dosables',
+	'/formulary/dosables/[id]': 'dosable',
+	'/formulary/pharm-classes': 'pharm-classes',
+	'/formulary/local-concepts': 'local-concepts',
+	'/formulary/quarantine': 'quarantine'
 };
 
 export const skeletonFor = (routeId: string | null | undefined): SkeletonKind | null =>
