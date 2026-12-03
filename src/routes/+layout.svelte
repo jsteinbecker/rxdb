@@ -1,4 +1,5 @@
 <script lang="ts">
+      import '#lib/styles/tokens.css';
       import favicon from '#lib/assets/favicon.svg';
       import {navigating, page} from '$app/state';
       import NavProgress from '#lib/components/loading/NavProgress.svelte';
@@ -109,8 +110,8 @@
 
 	:global(body) {
 		margin: 0;
-		background: #f7f8fa;
-		color: #18212f;
+		background: var(--color-bg);
+		color: var(--color-ink);
 		font-family: Inter, ui-sans-serif, system-ui, sans-serif;
 	}
 
@@ -170,7 +171,7 @@
 	 */
 	.page > :global(main) {
 		box-sizing: content-box;
-		max-width: var(--page-width, 1280px);
+		max-width: var(--page-width, var(--page-default));
 		margin: 0 auto 0 0;
 		padding: 1.75rem 2rem 4rem;
 	}

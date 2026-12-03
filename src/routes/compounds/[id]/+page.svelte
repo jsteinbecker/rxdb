@@ -1,6 +1,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import PageHeader from '#lib/components/PageHeader.svelte';
+  import { Badge } from '#lib/components/ui/index.ts';
   import { invalidateAll } from '$app/navigation';
   import AddComponentPanel from '#lib/components/AddComponentPanel.svelte';
   import CompoundLineRow from '#lib/components/CompoundLineRow.svelte';
@@ -228,7 +229,7 @@
       <div class="titlebar">
         <h1 title="Named automatically from its components">{compound.name}</h1>
         <span class="count">{plural(compound.lines.length, 'component')}</span>
-        {#if locked}<span class="badge">Finalized</span>{/if}
+        {#if locked}<Badge tone="success">Finalized</Badge>{/if}
         {#if locked}
           <span class="route">Route <strong>{compound.route ?? '—'}</strong></span>
         {:else}
@@ -450,14 +451,6 @@
   .count {
     color: #5c6777;
     font-size: 0.9rem;
-  }
-  .badge {
-    padding: 0.1rem 0.55rem;
-    border-radius: 999px;
-    background: #e6f2ea;
-    color: #1f6b3a;
-    font-size: 0.75rem;
-    font-weight: 700;
   }
   .actions {
     display: flex;
