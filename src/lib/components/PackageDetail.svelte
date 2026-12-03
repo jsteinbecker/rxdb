@@ -2713,6 +2713,31 @@ marks, and `editing` offers a pencil beside each overridable property.
             border-top: 0;
       }
 
+      .detail.cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-4);
+            align-items: start;
+      }
+
+      @media (max-width: 900px) {
+            .detail.cards {
+                  grid-template-columns: minmax(0, 1fr);
+            }
+      }
+
+      /* The pencil sits at the value's right edge instead of wrapping onto a line of its own. */
+      .cards dd {
+            position: relative;
+            padding-right: 1.5rem;
+      }
+
+      .cards dd > .edit {
+            position: absolute;
+            top: 0;
+            right: 0;
+            margin: 0;
+      }
+
       .cards .stack {
             gap: var(--space-4);
       }
