@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Card } from '#lib/components/ui/index.ts';
 	type Size = { bytes: number; tables: { name: string; bytes: number }[]; at: string };
 
 	let size = $state<Size | null>(null);
@@ -43,8 +44,7 @@
 	const delta = $derived(size && previous !== null ? size.bytes - previous : 0);
 </script>
 
-<section class="card" aria-labelledby="db-size-heading">
-	<h2 id="db-size-heading">Database size</h2>
+<Card title="Database size">
 	{#if size}
 		<p class="total" aria-live="polite">
 			{format(size.bytes)}
@@ -64,20 +64,9 @@
 	{:else}
 		<p class="small">Measuring…</p>
 	{/if}
-</section>
+</Card>
 
 <style>
-	.card {
-		border: 1px solid #e3e8ee;
-		border-radius: 0.75rem;
-		background: white;
-		padding: 1.25rem;
-		margin: 1.25rem 0;
-	}
-	h2 {
-		margin: 0 0 0.75rem;
-		font-size: 1.05rem;
-	}
 	.total {
 		font-size: 1.5rem;
 		font-weight: 600;
