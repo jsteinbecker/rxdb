@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { Badge } from '#lib/components/ui/index.ts';
 	import { resolve } from '$app/paths';
 	import { INJECTION_ROUTES } from '#lib/labels/reconstitution-terms.ts';
 
@@ -39,7 +40,7 @@
 				<li>
 					<a href={resolve('/compounds/[id]', { id: compound.id })}>{compound.name}</a>
 					<span class="count">{plural(compound.components, 'component')}</span>
-					{#if compound.status !== 'draft'}<span class="badge">Finalized</span>{/if}
+					{#if compound.status !== 'draft'}<Badge tone="success" style="margin-left: auto">Finalized</Badge>{/if}
 				</li>
 			{/each}
 		</ul>
@@ -112,15 +113,6 @@
 	.count {
 		color: #5c6777;
 		font-size: 0.85rem;
-	}
-	.badge {
-		margin-left: auto;
-		padding: 0.1rem 0.5rem;
-		border-radius: 999px;
-		background: #e6f2ea;
-		color: #1f6b3a;
-		font-size: 0.75rem;
-		font-weight: 700;
 	}
 	.empty {
 		margin-top: 1.5rem;

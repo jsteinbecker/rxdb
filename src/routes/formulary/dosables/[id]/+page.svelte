@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { Badge } from '#lib/components/ui/index.ts';
 	import BrandedName from '#lib/components/BrandedName.svelte';
 	import { resolve } from '$app/paths';
 	import { formatNdc } from '#lib/catalog/ndc.ts';
@@ -66,11 +67,9 @@
 			<h2 id="conc-heading">Standard reconstituted concentration</h2>
 			<p class="conc-value">
 				<strong>{conc(dosable.concentration.mgPerMl)}</strong>
-				{#if dosable.concentration.status === 'agreed'}<span class="badge done"
-						>All labels agree</span
-					>
-				{:else if dosable.concentration.status === 'majority'}<span class="badge">Most common</span>
-				{:else}<span class="badge warn">Needs review</span>{/if}
+				{#if dosable.concentration.status === 'agreed'}<Badge tone="success">All labels agree</Badge>
+				{:else if dosable.concentration.status === 'majority'}<Badge>Most common</Badge>
+				{:else}<Badge tone="warning">Needs review</Badge>{/if}
 			</p>
 			<p class="hint">
 				The value most of this drug's vials are made up to, from their labels. Each item takes it
@@ -81,16 +80,17 @@
 				<div class="crosscheck">
 					<h3>Cross-check across vial sizes</h3>
 					<p>
-						<span
-							class="badge"
-							class:done={cc.verdict === 'consistent'}
-							class:warn={cc.verdict === 'size-dependent' || cc.verdict === 'conflict'}
-							>{CROSS_VERDICT[cc.verdict]}</span
+						<Badge
+							tone={cc.verdict === 'consistent'
+								? 'success'
+								: cc.verdict === 'size-dependent' || cc.verdict === 'conflict'
+									? 'warning'
+									: 'info'}>{CROSS_VERDICT[cc.verdict]}</Badge
 						>
 						{#if cc.mgPerMl !== null}<strong>{conc(cc.mgPerMl)}</strong>{/if}
 					</p>
 					<ul class="notes">
-						{#each cc.notes as note (note)}<li>{note}</li>{/each}
+						{#each cc.notes as note, i (i)}<li>{note}</li>{/each}
 					</ul>
 					{#if cc.items.length}
 						<table>
@@ -133,14 +133,14 @@
 							<a href={resolve('/formulary/items/[id]', { id: item.id })}
 								><BrandedName text={item.name} /></a
 							>
-							{#if item.source === 'manual'}<span class="badge">Manual</span>{/if}
-							{#if item.retired}<span class="badge muted">Unlinked</span>{/if}
+							{#if item.source === 'manual'}<Badge>Manual</Badge>{/if}
+							{#if item.retired}<Badge tone="neutral">Unlinked</Badge>{/if}
 						</div>
 						{#if item.concentration && item.concentration.status !== 'not-needed'}
 							<div class="item-conc">
 								Reconstituted: <strong>{conc(item.concentration.mgPerMl)}</strong>
-								<span class="badge" class:warn={item.concentration.status === 'review'}
-									>{ITEM_STATUS[item.concentration.status]}</span
+								<Badge tone={item.concentration.status === 'review' ? 'warning' : 'info'}
+									>{ITEM_STATUS[item.concentration.status]}</Badge
 								>
 								{#if item.concentration.options.length > 1}
 									<span class="hint"
@@ -154,7 +154,7 @@
 								{/if}
 								{#if item.concentration.notes.length}
 									<ul class="notes">
-										{#each item.concentration.notes as note (note)}<li>{note}</li>{/each}
+										{#each item.concentration.notes as note, i (i)}<li>{note}</li>{/each}
 									</ul>
 								{/if}
 							</div>
@@ -190,7 +190,7 @@
 				{#each dosable.compoundList as compound (compound.id)}
 					<li>
 						<a href={resolve('/compounds/[id]', { id: compound.id })}>{compound.name}</a>
-						{#if compound.status !== 'draft'}<span class="badge done">Finalized</span>{/if}
+						{#if compound.status !== 'draft'}<Badge tone="success">Finalized</Badge>{/if}
 						<span class="hint">
 							{#each compound.lines as line, index}{index ? '; ' : ''}{line.role}: {pinText(
 									line
@@ -273,22 +273,6 @@
 		color: #5c6777;
 		font-size: 0.85rem;
 	}
-	.badge {
-		padding: 0.1rem 0.5rem;
-		border-radius: 999px;
-		background: #e8eef8;
-		color: #2c4f80;
-		font-size: 0.72rem;
-		font-weight: 700;
-	}
-	.badge.muted {
-		background: #eef0f3;
-		color: #5c6777;
-	}
-	.badge.warn {
-		background: #fdf0dc;
-		color: #8a5300;
-	}
 	.crosscheck {
 		margin-top: 1rem;
 	}
@@ -326,9 +310,5 @@
 		font-size: 0.8rem;
 		list-style: disc;
 		padding-left: 1.1rem;
-	}
-	.badge.done {
-		background: #e6f2ea;
-		color: #1f6b3a;
 	}
 </style>

@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import Bone from '#lib/components/loading/Bone.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { Badge, Button, Card } from '#lib/components/ui/index.ts';
 	import { untrack } from 'svelte';
 	import { DEFAULT_LEVELS, levelLabel } from "#lib/formulary/hierarchy.ts";
 	import HierarchyBuilder from '#lib/components/HierarchyBuilder.svelte';
@@ -119,8 +120,7 @@
 			};
 		}}
 	>
-		<section class="card">
-			<h2>General</h2>
+		<Card title="General">
 			<label class="field">
 				<span>Formulary name</span>
 				<input name="name" bind:value={name} maxlength="120" required />
@@ -142,10 +142,9 @@
 					</span>
 				</span>
 			</label>
-		</section>
+		</Card>
 
-		<section class="card">
-			<h2>Formulary display</h2>
+		<Card title="Formulary display">
 			<fieldset>
 				<legend>When the formulary opens</legend>
 				{#each [['none', 'Everything collapsed'], ['first', 'First level expanded'], ['all', 'Everything expanded']] as [value, label] (value)}
@@ -165,7 +164,7 @@
 					</span>
 				</span>
 			</label>
-		</section>
+		</Card>
 
 		{#if saveError}
 			<p class="notice error" role="alert">{saveError}</p>
@@ -177,7 +176,7 @@
 			{/if}
 		{/if}
 		<div class="actions">
-			<button class="primary" disabled={saving}>{saving ? 'Saving…' : 'Save settings'}</button>
+			<Button variant="primary" disabled={saving}>{saving ? 'Saving…' : 'Save settings'}</Button>
 		</div>
 	</form>
 
@@ -192,8 +191,7 @@
 			};
 		}}
 	>
-		<section class="card" aria-labelledby="naming-heading">
-			<h2 id="naming-heading">Compound naming</h2>
+		<Card title="Compound naming">
 			<p class="small">
 				Compounds are named from their components as they are added. Use
 				<code>{'{tokens}'}</code> for values; text in <code>[brackets]</code> is left out when a
@@ -240,15 +238,15 @@
 				{/if}
 			{/if}
 			<div class="actions">
-				<button class="primary" disabled={savingNaming}>
+				<Button variant="primary" disabled={savingNaming}>
 					{savingNaming ? 'Saving…' : 'Save naming rules'}
-				</button>
+				</Button>
 				<button name="reset" value="true" formnovalidate>Restore defaults</button>
 			</div>
-		</section>
+		</Card>
 	</form>
 
-	<section class="card" aria-labelledby="views-heading">
+	<Card aria-labelledby="views-heading">
 		<div class="row between">
 			<div>
 				<h2 id="views-heading">Views</h2>
@@ -272,7 +270,7 @@
 						>
 							<span class="desc">
 								{view.name}
-								{#if isDefault}<span class="badge">Default</span>{/if}
+								{#if isDefault}<Badge tone="accent" style="margin-left: 0.35rem">Default</Badge>{/if}
 								<span class="small">
 									{view.levels.map(levelLabel).join(' › ') || 'Flat package list'}
 								</span>
@@ -324,9 +322,9 @@
 				<HierarchyBuilder bind:levels />
 
 				<div class="row editor-actions">
-					<button class="primary" disabled={savingView || !viewName.trim() || !dirty}>
+					<Button variant="primary" disabled={savingView || !viewName.trim() || !dirty}>
 						{savingView ? 'Saving…' : editing === null ? 'Create view' : 'Save changes'}
-					</button>
+					</Button>
 					{#if editing !== null && dirty}
 						<button type="button" class="ghost" onclick={() => openView(editing)}>Discard</button>
 					{/if}
@@ -353,14 +351,14 @@
 						</button>
 					{/if}
 					{#if editing !== null}
-						<button
+						<Button
 							type="submit"
-							class="danger"
+							variant="danger"
 							formaction="?/deleteView"
 							formnovalidate
-							onclick={(event) => {
+							onclick={(event: MouseEvent) => {
 								if (!confirm(`Delete the view “${editing}”?`)) event.preventDefault();
-							}}>Delete</button
+							}}>Delete</Button
 						>
 					{/if}
 				</div>
@@ -373,10 +371,9 @@
 				{/if}
 			</form>
 		</div>
-	</section>
+	</Card>
 
-	<section class="card" aria-labelledby="groups-heading">
-		<h2 id="groups-heading">Equivalence groups</h2>
+	<Card title="Equivalence groups">
 		<p class="hint">
 			Values that should read as one node wherever the hierarchy splits on that attribute — e.g.
 			“Tablet, Coated” and “Tablet, Film Coated” shown as “Tablet, Coated”. Spellings that differ
@@ -391,11 +388,9 @@
 			message={form?.section === 'groups' && 'message' in form ? form.message : null}
 			savedGroup={form?.section === 'groups' && 'savedGroup' in form ? form.savedGroup : null}
 		/>
-		{/await}
-	</section>
+	</Card>
 
-	<section class="card" aria-labelledby="strength-styles-heading">
-		<h2 id="strength-styles-heading">Strength display</h2>
+	<Card title="Strength display">
 		<p class="hint">
 			Ingredients whose strength is shown in special terms, such as sodium chloride as “0.9%” or
 			epinephrine with lidocaine as “1:100,000”. This changes names, package titles, the hierarchy
@@ -415,11 +410,9 @@
 			equivalenceGroups={data.settings.equivalenceGroups}
 			message={form?.section === 'strengthStyles' && 'message' in form ? form.message : null}
 		/>
-		{/await}
-	</section>
+	</Card>
 
-	<section class="card danger-zone">
-		<h2>Danger zone</h2>
+	<Card title="Danger zone" tone="danger">
 		<div class="row between">
 			<div>
 				<strong>Clear formulary</strong>
@@ -429,10 +422,10 @@
 				</p>
 			</div>
 			{#if !clearOpen}
-				<button
+				<Button
 					type="button"
-					class="danger"
-					onclick={() => (clearOpen = true)}>Clear formulary…</button
+					variant="danger"
+					onclick={() => (clearOpen = true)}>Clear formulary…</Button
 				>
 			{/if}
 		</div>
@@ -476,8 +469,10 @@
 					<p class="notice error" role="alert">{clearError ?? form?.message}</p>
 				{/if}
 				<div class="row">
-					<button class="danger solid" disabled={clearing || confirmName.trim() !== data.scope.name}
-						>{clearing ? 'Clearing…' : 'Clear formulary'}</button
+					<Button
+						variant="danger-solid"
+						disabled={clearing || confirmName.trim() !== data.scope.name}
+						>{clearing ? 'Clearing…' : 'Clear formulary'}</Button
 					>
 					<button
 						type="button"
@@ -490,7 +485,7 @@
 				</div>
 			</form>
 		{/if}
-	</section>
+	</Card>
 </main>
 
 <style>
@@ -508,13 +503,6 @@
 		font-size: 1.05rem;
 	}
 
-	.card {
-		border: 1px solid #e3e8ee;
-		border-radius: 0.75rem;
-		background: white;
-		padding: 1.25rem;
-		margin: 1.25rem 0;
-	}
 
 	.field {
 		display: grid;
@@ -628,15 +616,6 @@
 		flex: 1;
 	}
 
-	.badge {
-		margin-left: 0.35rem;
-		padding: 0.05rem 0.45rem;
-		border-radius: 999px;
-		background: #e8f0fb;
-		color: #204f91;
-		font-size: 0.75rem;
-		font-weight: 650;
-	}
 
 	.view-builder {
 		min-width: 0;
@@ -701,29 +680,9 @@
 		color: #3a4452;
 	}
 
-	button.primary {
-		border: 1px solid #204f91;
-		background: #2a5ea8;
-		color: white;
-		padding: 0.6rem 1.1rem;
-	}
 
-	button.danger {
-		flex: none;
-		border: 1px solid #e3b4b4;
-		background: white;
-		color: #9a2a2a;
-	}
 
-	button.danger:hover:not(:disabled) {
-		background: #fdecec;
-	}
 
-	button.danger.solid {
-		background: #b33434;
-		border-color: #9a2a2a;
-		color: white;
-	}
 
 	button:disabled {
 		opacity: 0.5;
@@ -735,14 +694,7 @@
 		justify-content: flex-end;
 	}
 
-	.danger-zone {
-		border-color: #e3b4b4;
-		margin-top: 2.5rem;
-	}
 
-	.danger-zone h2 {
-		color: #9a2a2a;
-	}
 
 	.confirm {
 		display: grid;

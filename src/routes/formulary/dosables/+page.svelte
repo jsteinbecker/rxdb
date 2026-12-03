@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { Badge } from '#lib/components/ui/index.ts';
 	import { resolve } from '$app/paths';
 
 	let { data } = $props();
@@ -59,8 +60,8 @@
 					<span class="count">{plural(dosable.items, 'formulary item')}</span>
 					{#if dosable.compounds}<span class="count">· {plural(dosable.compounds, 'compound')}</span
 						>{/if}
-					{#if dosable.source === 'manual'}<span class="badge">Manual</span>{/if}
-					{#if dosable.retired}<span class="badge muted">Retired</span>{/if}
+					{#if dosable.source === 'manual'}<Badge style="margin-left: auto">Manual</Badge>{/if}
+					{#if dosable.retired}<Badge tone="neutral" style={dosable.source === 'manual' ? undefined : 'margin-left: auto'}>Retired</Badge>{/if}
 				</li>
 			{/each}
 		</ul>
@@ -122,22 +123,6 @@
 	.count {
 		color: #5c6777;
 		font-size: 0.85rem;
-	}
-	.badge {
-		margin-left: auto;
-		padding: 0.1rem 0.5rem;
-		border-radius: 999px;
-		background: #e8eef8;
-		color: #2c4f80;
-		font-size: 0.75rem;
-		font-weight: 700;
-	}
-	.badge.muted {
-		background: #eef0f3;
-		color: #5c6777;
-	}
-	.badge + .badge {
-		margin-left: 0;
 	}
 	.empty {
 		margin-top: 1.5rem;

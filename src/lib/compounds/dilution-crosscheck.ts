@@ -162,10 +162,11 @@ export function dilutionCrossCheck(
 	}
 
 	const conflicted = out.filter((item) => item.internalConflict);
-	for (const item of conflicted)
-		notes.push(
-			`Labels for one item give different diluent volumes per gram (${item.ratios.map((r) => `${r.mlPerG} mL/g`).join(', ')}).`
-		);
+	for (const item of conflicted) {
+		// Several items (e.g. vial sizes) can share the same label disagreement; say it once.
+		const note = `Labels for one item give different diluent volumes per gram (${item.ratios.map((r) => `${r.mlPerG} mL/g`).join(', ')}).`;
+		if (!notes.includes(note)) notes.push(note);
+	}
 	if (displacementConflict)
 		notes.push(
 			`Labels that state a final concentration imply different powder displacements (${[...new Set(allDisplacements.map((d) => round(d, 2)))].join(', ')} mL/g).`
