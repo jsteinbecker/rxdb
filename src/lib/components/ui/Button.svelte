@@ -10,7 +10,7 @@ given `href`. Other attributes (`type`, `disabled`, `onclick`, `formaction`…) 
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
 	type Variant = 'primary' | 'secondary' | 'danger' | 'danger-solid' | 'ghost';
 	let {
@@ -29,7 +29,7 @@ given `href`. Other attributes (`type`, `disabled`, `onclick`, `formaction`…) 
 </script>
 
 {#if href}
-	<a class="btn {variant} {size} {className}" {href}>{@render children()}</a>
+	<a class="btn {variant} {size} {className}" {href} {...rest as HTMLAnchorAttributes}>{@render children()}</a>
 {:else}
 	<button class="btn {variant} {size} {className}" {...rest}>{@render children()}</button>
 {/if}
