@@ -37,6 +37,11 @@ const load = <T>(name: string): T =>
 
 export const loadCorpus = () => load<CorpusLabel[]>('corpus.json');
 export const loadGold = () => load<GoldLabel[]>('gold.json');
+/** Labels never used while changing the parser: score them, don't tune to them. */
+export const loadHeldOut = () => ({
+	corpus: load<CorpusLabel[]>('heldout-corpus.json'),
+	gold: load<GoldLabel[]>('heldout-gold.json')
+});
 
 const HEDGE = new Set([
 	'computed',
@@ -115,7 +120,11 @@ export function report(summary: ReturnType<typeof summarize>) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-	const { summary } = runBenchmark();
+	const heldOut = process.argv.includes('--heldout');
+	const { summary } = heldOut
+		? runBenchmark(loadHeldOut().corpus, loadHeldOut().gold)
+		: runBenchmark();
+	if (heldOut) console.log('Held-out set');
 	console.log(report(summary));
 	if (process.argv.includes('--json')) console.log(JSON.stringify(summary, null, 2));
 }

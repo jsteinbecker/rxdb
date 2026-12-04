@@ -41,7 +41,8 @@
     "mgPerMl": 50
    }
   ],
-  "notes": "Concentration stated once in prose above a two-column vial/diluent table; renal dosing table is a mL/min distractor."
+  "notes": "Concentration stated once in prose above a two-column vial/diluent table; renal dosing table is a mL/min distractor.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "decitabine",
@@ -71,7 +72,8 @@
     "mgPerMl": 5
    }
   ],
-  "notes": "Vial size not named in the excerpt; 0.1-1 mg/mL is the infusion dilution, not the vial."
+  "notes": "Vial size not named in the excerpt; 0.1-1 mg/mL is the infusion dilution, not the vial.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "cefazolin",
@@ -124,7 +126,8 @@
     "mgPerMl": 330
    }
   ],
-  "notes": "Pediatric dosing grid mentions 125 and 225 mg/mL dilutions; not reconstitution steps."
+  "notes": "Pediatric dosing grid mentions 125 and 225 mg/mL dilutions; not reconstitution steps.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "pantoprazole-sodium",
@@ -155,7 +158,8 @@
     "mgPerMl": 4
    }
   ],
-  "notes": "0.4 and 0.8 mg/mL are bag concentrations after further dilution."
+  "notes": "0.4 and 0.8 mg/mL are bag concentrations after further dilution.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "amphotericin-b",
@@ -184,7 +188,8 @@
     "route": "IV",
     "mgPerMl": 4
    }
-  ]
+  ],
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "cyclophosphamide",
@@ -243,7 +248,8 @@
     "mgPerMl": 20
    }
   ],
-  "notes": "Concentration cell spans all rows (rowspan dropped in openFDA HTML for rows 2-3)."
+  "notes": "Concentration cell spans all rows (rowspan dropped in openFDA HTML for rows 2-3).",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "ceftriaxone-sodium",
@@ -378,7 +384,8 @@
     "mgPerMl": 250
    }
   ],
-  "notes": "IM table is a matrix: concentration across the header, diluent in cells."
+  "notes": "IM table is a matrix: concentration across the header, diluent in cells.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "bortezomib",
@@ -422,7 +429,8 @@
     "mgPerMl": 2.5
    }
   ],
-  "notes": "Route is a table column; IV and SC differ 2.5x."
+  "notes": "Route is a table column; IV and SC differ 2.5x.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "azacitidine",
@@ -467,7 +475,8 @@
     "route": "IV",
     "mgPerMl": 10
    }
-  ]
+  ],
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "ampicillin-sodium",
@@ -553,7 +562,8 @@
     "mgPerMl": null
    }
   ],
-  "notes": "IV steps state no concentration; any IV value must be flagged computed."
+  "notes": "IV steps state no concentration; any IV value must be flagged computed.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "nafcillin-sodium",
@@ -602,7 +612,8 @@
     "mgPerMl": null
    }
   ],
-  "notes": "Direct IV '15 to 30 mL' is a dilution of a dose, not a vial step; stability table lists mg/mL ranges."
+  "notes": "Direct IV '15 to 30 mL' is a dilution of a dose, not a vial step; stability table lists mg/mL ranges.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "imipenem-and-cilastatin-sodium",
@@ -634,7 +645,8 @@
     "mgPerMl": null
    }
   ],
-  "notes": "'approximately 10 mL'; no concentration stated."
+  "notes": "'approximately 10 mL'; no concentration stated.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "bendamustine-hydrochloride",
@@ -678,7 +690,8 @@
     "mgPerMl": 5
    }
   ],
-  "notes": "90 mg/mL belongs to the solution product, not the powder."
+  "notes": "90 mg/mL belongs to the solution product, not the powder.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "allopurinol",
@@ -707,7 +720,8 @@
     "route": "IV",
     "mgPerMl": 20
    }
-  ]
+  ],
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "ertapenem-sodium",
@@ -752,7 +766,8 @@
     "mgPerMl": null
    }
   ],
-  "notes": "20 mg/mL is the pediatric infusion limit, not the vial."
+  "notes": "20 mg/mL is the pediatric infusion limit, not the vial.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "ampicillin",
@@ -782,7 +797,8 @@
     "mgPerMl": 100
    }
   ],
-  "notes": "Pharmacy bulk 10 g (size not in the D&A excerpt for every printing); stability table mg/mL are dilutions."
+  "notes": "Pharmacy bulk 10 g (size not in the D&A excerpt for every printing); stability table mg/mL are dilutions.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "pemetrexed-disodium",
@@ -811,7 +827,8 @@
     "route": "IV",
     "mgPerMl": 25
    }
-  ]
+  ],
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "oxacillin-sodium",
@@ -842,7 +859,8 @@
     "mgPerMl": 100
    }
   ],
-  "notes": "Frozen-stability row '250/1.5 mL' is a distractor."
+  "notes": "Frozen-stability row '250/1.5 mL' is a distractor.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "piperacillin-and-tazobactam",
@@ -870,7 +888,8 @@
    }
   ],
   "standards": [],
-  "notes": "Total 225 mg/mL or piperacillin 200 mg/mL both acceptable. Aminoglycoside table lists diluent volumes for doses, not vials."
+  "notes": "Total 225 mg/mL or piperacillin 200 mg/mL both acceptable. Aminoglycoside table lists diluent volumes for doses, not vials.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "leucovorin-calcium",
@@ -918,7 +937,8 @@
     "mgPerMl": 20
    }
   ],
-  "notes": "Label gives no route for reconstitution steps."
+  "notes": "Label gives no route for reconstitution steps.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "fosaprepitant",
@@ -949,7 +969,8 @@
     "mgPerMl": null
    }
   ],
-  "notes": "1 mg/mL is the 150 mL bag, not the vial."
+  "notes": "1 mg/mL is the 150 mL bag, not the vial.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "cefazolin-sodium",
@@ -1006,7 +1027,8 @@
     "mgPerMl": 330
    }
   ],
-  "notes": "Table header mislabels the concentration column 'Amount of Diluent'."
+  "notes": "Table header mislabels the concentration column 'Amount of Diluent'.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "tigecycline",
@@ -1036,7 +1058,8 @@
     "mgPerMl": 10
    }
   ],
-  "notes": "6% overage: 5 mL withdrawn = 50 mg."
+  "notes": "6% overage: 5 mL withdrawn = 50 mg.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "micafungin",
@@ -1081,7 +1104,8 @@
     "mgPerMl": 20
    }
   ],
-  "notes": "Same 5 mL for both vials; concentration differs by vial."
+  "notes": "Same 5 mL for both vials; concentration differs by vial.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "esomeprazole-sodium",
@@ -1111,7 +1135,8 @@
     "mgPerMl": null
    }
   ],
-  "notes": "0.8 mg/mL is after dilution to 50 mL."
+  "notes": "0.8 mg/mL is after dilution to 50 mL.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "meropenem",
@@ -1140,7 +1165,8 @@
     "route": "IV",
     "mgPerMl": 50
    }
-  ]
+  ],
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "dactinomycin",
@@ -1171,7 +1197,8 @@
     "mgPerMl": 0.5
    }
   ],
-  "notes": "500 mcg per mL; vial is 0.5 mg."
+  "notes": "500 mcg per mL; vial is 0.5 mg.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "olanzapine-pamoate",
@@ -1226,7 +1253,8 @@
     "mgPerMl": 150
    }
   ],
-  "notes": "Table's first column is the dose, second the vial strength."
+  "notes": "Table's first column is the dose, second the vial strength.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "ampicillin-injection",
@@ -1332,7 +1360,8 @@
     "mgPerMl": null
    }
   ],
-  "notes": "The PR 39 ampicillin pattern from another manufacturer."
+  "notes": "The PR 39 ampicillin pattern from another manufacturer.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "cefotetan",
@@ -1410,7 +1439,8 @@
     "mgPerMl": 95
    }
   ],
-  "notes": "2 g IV row gives '10 to 20' mL and '182 to 95' mg/mL; both ends are steps. Route comes from prose heading above each table."
+  "notes": "2 g IV row gives '10 to 20' mL and '182 to 95' mg/mL; both ends are steps. Route comes from prose heading above each table.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "cefotaxime",
@@ -1455,7 +1485,8 @@
     "mgPerMl": 95
    }
   ],
-  "notes": "Route is in the strength stub '(IM)'/'(IV)'."
+  "notes": "Route is in the strength stub '(IM)'/'(IV)'.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "nafcillin",
@@ -1498,7 +1529,8 @@
     "route": "IV",
     "mgPerMl": null
    }
-  ]
+  ],
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "ampicillin-sodium-sulbactam-sodium",
@@ -1527,7 +1559,8 @@
    }
   ],
   "standards": [],
-  "notes": "92 mL added as 50 + 42 aliquots; the 50 and 42 are not separate steps."
+  "notes": "92 mL added as 50 + 42 aliquots; the 50 and 42 are not separate steps.",
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "deferoxamine-mesylate",
@@ -1601,7 +1634,8 @@
     "route": "IM",
     "mgPerMl": 213
    }
-  ]
+  ],
+  "reviewed": "Josh, 2026-12-04"
  },
  {
   "id": "glucagon",
@@ -1637,6 +1671,7 @@
     "route": "IV",
     "mgPerMl": 1
    }
-  ]
+  ],
+  "reviewed": "Josh, 2026-12-04"
  }
 ]

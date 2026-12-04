@@ -18,10 +18,14 @@ Run: `npm run bench:labels` (report), `node --import tsx --test src/lib/labels/b
 
 ## Limits of the gold
 
-Claude Opus 5.5 (`claude-opus-5-5`) wrote the gold from the same trimmed text the parser sees. No human has reviewed it yet. 15 labels (`spotChecked: true`) were re-read against the raw table cells in a second pass. Known judgement calls:
+Claude Opus 5.5 (`claude-opus-5-5`) wrote the gold from the same trimmed text the parser sees. Josh reviewed every label on 2026-12-04 (via a rendered review sheet) and approved it as written (`reviewed` field). 15 labels (`spotChecked: true`) were re-read against the raw table cells in a second pass. Known judgement calls:
 - Where the excerpt doesn't name the vial size (decitabine, pantoprazole, azacitidine, allopurinol, dactinomycin, glucagon, imipenem), the instruction's `vialMassMg` is null and the standard uses the marketed vial size.
 - Combinations (piperacillin/tazobactam, ampicillin/sulbactam) accept the total or the lead ingredient's concentration.
 - A range ("10 to 20 mL → 182 to 95 mg/mL") becomes one step per end.
 - Pharmacy-bulk vial sizes come from text outside the trimmed excerpt in some printings.
 
-Have a pharmacist review `gold.json` before treating the scores as ground truth. To add a label, append its excerpt to `corpus.json` and its annotation to `gold.json`, then update the floors in `label-bench.test.ts`.
+To add a label, append its excerpt to `corpus.json` and its annotation to `gold.json`, then update the floors in `label-bench.test.ts`.
+
+## Held-out set
+
+`heldout-corpus.json` and `heldout-gold.json` hold 17 more labels, fetched 2026-12-04 after the parser fixes in #41. They share no drug with the main set and were never used to change the parser. Score them with `npm run bench:labels -- --heldout`. Don't fix the parser against them: once you do, they stop being held out, so move them into the main set and pull a new held-out set. Claude Opus 5.5 wrote this gold, and no person has reviewed it yet.

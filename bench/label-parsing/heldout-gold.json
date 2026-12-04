@@ -1,0 +1,560 @@
+[
+ {
+  "id": "ceftobiprole-medocaril-sodium",
+  "setId": "2bd685df-7dc6-78a6-e063-6294a90a580b",
+  "generic": "ceftobiprole medocaril sodium",
+  "tags": [
+   "prose",
+   "salt-mass",
+   "final-volume",
+   "dilution-distractor"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 667,
+    "diluentMl": 10,
+    "finalVolumeMl": 10.6,
+    "concentrationMgPerMl": 66.7,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 667,
+    "route": "IV",
+    "mgPerMl": 66.7
+   }
+  ],
+  "notes": "Vial and concentration are stated as the salt (667 mg = 500 mg ceftobiprole). 2.67 and 5.33 mg/mL are infusion bags."
+ },
+ {
+  "id": "treosulfan",
+  "setId": "2d06b03c-17aa-0492-e063-6294a90abd8f",
+  "generic": "treosulfan",
+  "tags": [
+   "table",
+   "g-per-ml",
+   "two-vials"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 20,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 50,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 5000,
+    "diluentMl": 100,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 50,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": 50
+   },
+   {
+    "vialMassMg": 5000,
+    "route": "IV",
+    "mgPerMl": 50
+   }
+  ],
+  "notes": "Concentration given as 0.05 g/mL."
+ },
+ {
+  "id": "andexanet-alfa",
+  "setId": "2d9d90a6-63e6-46ef-96ff-dd6519ae7b6c",
+  "generic": "andexanet alfa",
+  "tags": [
+   "prose",
+   "biologic"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 200,
+    "diluentMl": 20,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 200,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "No concentration stated in the excerpt."
+ },
+ {
+  "id": "belinostat",
+  "setId": "2e8ef36b-71fa-4492-a16f-577d5f7d111d",
+  "generic": "belinostat",
+  "tags": [
+   "prose",
+   "unnamed-vial",
+   "named-per-ml"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 9,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 50,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 500,
+    "route": "IV",
+    "mgPerMl": 50
+   }
+  ],
+  "notes": "'50 mg of belinostat per mL'; 500 mg vial not named in the excerpt."
+ },
+ {
+  "id": "verteporfin-for-injection",
+  "setId": "2f0a34ce-3c57-4ac8-b28e-512be807272f",
+  "generic": "verteporfin for injection",
+  "tags": [
+   "prose",
+   "unnamed-vial",
+   "final-volume"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 7,
+    "finalVolumeMl": 7.5,
+    "concentrationMgPerMl": 2,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 15,
+    "route": "IV",
+    "mgPerMl": 2
+   }
+  ],
+  "notes": "15 mg vial not named in the excerpt."
+ },
+ {
+  "id": "belimumab",
+  "setId": "2fa3c528-1777-4628-8a55-a69dae2381a3",
+  "generic": "belimumab",
+  "tags": [
+   "prose",
+   "bulleted",
+   "result-before-steps"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 120,
+    "diluentMl": 1.5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 80,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 400,
+    "diluentMl": 4.8,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 80,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 120,
+    "route": "IV",
+    "mgPerMl": 80
+   },
+   {
+    "vialMassMg": 400,
+    "route": "IV",
+    "mgPerMl": 80
+   }
+  ],
+  "notes": "The 80 mg/mL sentence comes before the two vial steps."
+ },
+ {
+  "id": "mycophenolate-mofetil-hydrochloride",
+  "setId": "32001417-130d-4c08-8e63-94ba3627ce5f",
+  "generic": "mycophenolate mofetil hydrochloride",
+  "tags": [
+   "table",
+   "prose",
+   "unnamed-vial"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 14,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 500,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "'approximately 2 x 15 mL' implies about 15 mL per vial but is not stated as a final volume; no concentration stated."
+ },
+ {
+  "id": "gemtuzumab-ozogamicin",
+  "setId": "32fd2bb2-1cfa-4250-feb8-d7956c794e05",
+  "generic": "gemtuzumab ozogamicin",
+  "tags": [
+   "prose",
+   "bulleted",
+   "deliverable-volume"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 4.5,
+    "diluentMl": 5,
+    "finalVolumeMl": 4.5,
+    "concentrationMgPerMl": 1,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 4.5,
+    "route": "IV",
+    "mgPerMl": 1
+   }
+  ],
+  "notes": "'delivers 4.5 mL (4.5 mg)'. 0.075-0.234 mg/mL is the syringe/bag."
+ },
+ {
+  "id": "ethacrynate-sodium",
+  "setId": "3313ed5d-7991-408f-872b-d5a701aa6d83",
+  "generic": "ethacrynate sodium",
+  "tags": [
+   "prose",
+   "unnamed-vial"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 50,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 50,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "No concentration stated."
+ },
+ {
+  "id": "levoleucovorin",
+  "setId": "344f65ac-9f04-49d7-b7c3-4ba19bd7b429",
+  "generic": "levoleucovorin",
+  "tags": [
+   "prose"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 175,
+    "diluentMl": 3.6,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 50,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 175,
+    "route": "IV",
+    "mgPerMl": 50
+   }
+  ]
+ },
+ {
+  "id": "ganciclovir-sodium",
+  "setId": "35addab5-09db-4f8a-9c69-6fbce33ecc37",
+  "generic": "ganciclovir sodium",
+  "tags": [
+   "prose",
+   "salt-mass",
+   "result-later"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 10,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 50,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 500,
+    "route": "IV",
+    "mgPerMl": 50
+   }
+  ],
+  "notes": "Vial is 543 mg salt = 500 mg; 50 mg/mL is stated two sentences later, in the infusion step."
+ },
+ {
+  "id": "infliximab-dyyb",
+  "setId": "37eaca10-d812-48bc-8b8e-b836bfa9968f",
+  "generic": "infliximab-dyyb",
+  "tags": [
+   "prose",
+   "biologic"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 100,
+    "diluentMl": 10,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 10,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 100,
+    "route": "IV",
+    "mgPerMl": 10
+   }
+  ]
+ },
+ {
+  "id": "brentuximab-vedotin",
+  "setId": "3904f8dd-1aef-3490-e48f-bd55f32ed67f",
+  "generic": "brentuximab vedotin",
+  "tags": [
+   "prose",
+   "bulleted"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 50,
+    "diluentMl": 10.5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 5,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 50,
+    "route": "IV",
+    "mgPerMl": 5
+   }
+  ]
+ },
+ {
+  "id": "terlipressin",
+  "setId": "3a35b86c-f451-4fac-8499-43019e4da354",
+  "generic": "terlipressin",
+  "tags": [
+   "prose",
+   "mg-per-5ml",
+   "unnamed-vial"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 0.17,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 0.85,
+    "route": "IV",
+    "mgPerMl": 0.17
+   }
+  ],
+  "notes": "'0.85 mg/5 mL' = 0.17 mg/mL; vial 0.85 mg."
+ },
+ {
+  "id": "teprotumumab",
+  "setId": "3e6c54a1-cefd-4a5b-a855-ab9f268b6cce",
+  "generic": "teprotumumab",
+  "tags": [
+   "prose",
+   "final-volume",
+   "result-later"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 10,
+    "finalVolumeMl": 10.5,
+    "concentrationMgPerMl": 47.6,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 500,
+    "route": "IV",
+    "mgPerMl": 47.6
+   }
+  ],
+  "notes": "Vial size is in the sentence before the step."
+ },
+ {
+  "id": "palifermin",
+  "setId": "426f6e64-2c20-4a61-6d65-7320426f6e64",
+  "generic": "palifermin",
+  "tags": [
+   "prose",
+   "unnamed-vial"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 1.2,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 5,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 6.25,
+    "route": "IV",
+    "mgPerMl": 5
+   }
+  ],
+  "notes": "6.25 mg vial not named in the excerpt."
+ },
+ {
+  "id": "gemcitabine-hydrochloride",
+  "setId": "44bcc16c-341d-49e8-a1c6-95d084667aca",
+  "generic": "gemcitabine hydrochloride",
+  "tags": [
+   "prose",
+   "two-vials-one-sentence"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 200,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 38,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 25,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 38,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 200,
+    "route": "IV",
+    "mgPerMl": 38
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": 38
+   }
+  ]
+ }
+]
