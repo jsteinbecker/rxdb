@@ -1,0 +1,1642 @@
+[
+ {
+  "id": "vancomycin-hydrochloride",
+  "setId": "00946db3-d6c5-4534-a870-1ec6e63eda43",
+  "generic": "vancomycin hydrochloride",
+  "tags": [
+   "table",
+   "distractor-tables"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 500,
+    "diluentMl": 10,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 50,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 20,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 50,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 500,
+    "route": "IV",
+    "mgPerMl": 50
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": 50
+   }
+  ],
+  "notes": "Concentration stated once in prose above a two-column vial/diluent table; renal dosing table is a mL/min distractor."
+ },
+ {
+  "id": "decitabine",
+  "setId": "00caa305-fef4-471b-b9c3-4bcf5fe7b244",
+  "generic": "decitabine",
+  "tags": [
+   "prose",
+   "unnamed-vial"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 10,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 5,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 50,
+    "route": "IV",
+    "mgPerMl": 5
+   }
+  ],
+  "notes": "Vial size not named in the excerpt; 0.1-1 mg/mL is the infusion dilution, not the vial."
+ },
+ {
+  "id": "cefazolin",
+  "setId": "00dd6da7-50a8-44c9-b2dc-7948973df392",
+  "generic": "cefazolin",
+  "tags": [
+   "table",
+   "multi-route",
+   "final-volume",
+   "distractor-tables"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 500,
+    "diluentMl": 2,
+    "finalVolumeMl": 2.2,
+    "concentrationMgPerMl": 225,
+    "routes": [
+     "IM",
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 2.5,
+    "finalVolumeMl": 3,
+    "concentrationMgPerMl": 330,
+    "routes": [
+     "IM",
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 500,
+    "route": "IM",
+    "mgPerMl": 225
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IM",
+    "mgPerMl": 330
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": 330
+   }
+  ],
+  "notes": "Pediatric dosing grid mentions 125 and 225 mg/mL dilutions; not reconstitution steps."
+ },
+ {
+  "id": "pantoprazole-sodium",
+  "setId": "014f9762-6948-46b7-8659-5c89f35ad8bf",
+  "generic": "pantoprazole sodium",
+  "tags": [
+   "prose",
+   "unnamed-vial",
+   "dilution-distractor"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 10,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 4,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 40,
+    "route": "IV",
+    "mgPerMl": 4
+   }
+  ],
+  "notes": "0.4 and 0.8 mg/mL are bag concentrations after further dilution."
+ },
+ {
+  "id": "amphotericin-b",
+  "setId": "02aadef1-390b-4270-b56d-33452eb89dde",
+  "generic": "amphotericin b",
+  "tags": [
+   "prose",
+   "liposomal"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 50,
+    "diluentMl": 12,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 4,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 50,
+    "route": "IV",
+    "mgPerMl": 4
+   }
+  ]
+ },
+ {
+  "id": "cyclophosphamide",
+  "setId": "02e64046-687d-449e-e063-6294a90a6c32",
+  "generic": "cyclophosphamide",
+  "tags": [
+   "table",
+   "rowspan",
+   "duplicate-tables"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 500,
+    "diluentMl": 25,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 20,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 50,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 20,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 100,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 20,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 500,
+    "route": "IV",
+    "mgPerMl": 20
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": 20
+   },
+   {
+    "vialMassMg": 2000,
+    "route": "IV",
+    "mgPerMl": 20
+   }
+  ],
+  "notes": "Concentration cell spans all rows (rowspan dropped in openFDA HTML for rows 2-3)."
+ },
+ {
+  "id": "ceftriaxone-sodium",
+  "setId": "03283208-8616-4117-9d2b-aa8046017a4f",
+  "generic": "ceftriaxone sodium",
+  "tags": [
+   "table",
+   "matrix",
+   "multi-route",
+   "alternatives"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 250,
+    "diluentMl": 0.9,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 500,
+    "diluentMl": 1.8,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 500,
+    "diluentMl": 1,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 350,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 3.6,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 2.1,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 350,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 7.2,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 4.2,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 350,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 250,
+    "diluentMl": 2.4,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 100,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 500,
+    "diluentMl": 4.8,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 100,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 9.6,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 100,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 19.2,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 100,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1000,
+    "route": "IM",
+    "mgPerMl": 250,
+    "alsoMgPerMl": [
+     350
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": 100
+   },
+   {
+    "vialMassMg": 250,
+    "route": "IM",
+    "mgPerMl": 250
+   }
+  ],
+  "notes": "IM table is a matrix: concentration across the header, diluent in cells."
+ },
+ {
+  "id": "bortezomib",
+  "setId": "04aafa6a-a50d-4a47-a831-be8e8bb992ac",
+  "generic": "bortezomib",
+  "tags": [
+   "table",
+   "route-per-row"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 3.5,
+    "diluentMl": 3.5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 1,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 3.5,
+    "diluentMl": 1.4,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 2.5,
+    "routes": [
+     "SC"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 3.5,
+    "route": "IV",
+    "mgPerMl": 1
+   },
+   {
+    "vialMassMg": 3.5,
+    "route": "SC",
+    "mgPerMl": 2.5
+   }
+  ],
+  "notes": "Route is a table column; IV and SC differ 2.5x."
+ },
+ {
+  "id": "azacitidine",
+  "setId": "060d56e7-1a24-87c1-7f40-149ecf424f7c",
+  "generic": "azacitidine",
+  "tags": [
+   "prose",
+   "route-per-step",
+   "suspension",
+   "unnamed-vial"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 4,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 25,
+    "routes": [
+     "SC"
+    ]
+   },
+   {
+    "vialMassMg": null,
+    "diluentMl": 10,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 10,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 100,
+    "route": "SC",
+    "mgPerMl": 25
+   },
+   {
+    "vialMassMg": 100,
+    "route": "IV",
+    "mgPerMl": 10
+   }
+  ]
+ },
+ {
+  "id": "ampicillin-sodium",
+  "setId": "06ca924c-5f3a-4924-90f4-5ba623daaa0e",
+  "generic": "ampicillin sodium",
+  "tags": [
+   "prose",
+   "displacement",
+   "multi-route"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 3.5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 6.8,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 250,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 500,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 7.4,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 14.8,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1000,
+    "route": "IM",
+    "mgPerMl": 250
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": null
+   },
+   {
+    "vialMassMg": 2000,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "IV steps state no concentration; any IV value must be flagged computed."
+ },
+ {
+  "id": "nafcillin-sodium",
+  "setId": "090fda61-b9c8-640e-e063-6294a90a7363",
+  "generic": "nafcillin sodium",
+  "tags": [
+   "prose",
+   "final-volume"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 3.4,
+    "finalVolumeMl": 4,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 6.6,
+    "finalVolumeMl": 8,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1000,
+    "route": "IM",
+    "mgPerMl": 250
+   },
+   {
+    "vialMassMg": 2000,
+    "route": "IM",
+    "mgPerMl": 250
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "Direct IV '15 to 30 mL' is a dilution of a dose, not a vial step; stability table lists mg/mL ranges."
+ },
+ {
+  "id": "imipenem-and-cilastatin-sodium",
+  "setId": "0a1dd9b9-ada1-4bff-9dcb-18961254e9e8",
+  "generic": "imipenem and cilastatin sodium",
+  "tags": [
+   "prose",
+   "combination",
+   "unnamed-vial",
+   "suspension"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 10,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 500,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "'approximately 10 mL'; no concentration stated."
+ },
+ {
+  "id": "bendamustine-hydrochloride",
+  "setId": "0df025d2-c093-427a-b599-f605e71fe835",
+  "generic": "bendamustine hydrochloride",
+  "tags": [
+   "prose",
+   "two-vials"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 25,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 5,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 100,
+    "diluentMl": 20,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 5,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 25,
+    "route": "IV",
+    "mgPerMl": 5
+   },
+   {
+    "vialMassMg": 100,
+    "route": "IV",
+    "mgPerMl": 5
+   }
+  ],
+  "notes": "90 mg/mL belongs to the solution product, not the powder."
+ },
+ {
+  "id": "allopurinol",
+  "setId": "10cc918f-aa44-415b-932d-2404695ac449",
+  "generic": "allopurinol",
+  "tags": [
+   "prose",
+   "unnamed-vial"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 25,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 20,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 500,
+    "route": "IV",
+    "mgPerMl": 20
+   }
+  ]
+ },
+ {
+  "id": "ertapenem-sodium",
+  "setId": "124775ed-1271-4581-be52-b7a08c91283d",
+  "generic": "ertapenem sodium",
+  "tags": [
+   "prose",
+   "multi-route",
+   "lidocaine-diluent"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 10,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 3.2,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IM"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": null
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IM",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "20 mg/mL is the pediatric infusion limit, not the vial."
+ },
+ {
+  "id": "ampicillin",
+  "setId": "12b6ac82-ca74-4f88-99ea-ae4a1c419b70",
+  "generic": "ampicillin",
+  "tags": [
+   "prose",
+   "pharmacy-bulk"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 10000,
+    "diluentMl": 94,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 100,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 10000,
+    "route": "IV",
+    "mgPerMl": 100
+   }
+  ],
+  "notes": "Pharmacy bulk 10 g (size not in the D&A excerpt for every printing); stability table mg/mL are dilutions."
+ },
+ {
+  "id": "pemetrexed-disodium",
+  "setId": "14974d4e-2f01-4e02-aea2-c28b3ca0781c",
+  "generic": "pemetrexed disodium",
+  "tags": [
+   "prose",
+   "bulleted"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 750,
+    "diluentMl": 30,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 25,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 750,
+    "route": "IV",
+    "mgPerMl": 25
+   }
+  ]
+ },
+ {
+  "id": "oxacillin-sodium",
+  "setId": "152758c0-d225-4761-abeb-3f1cb0190806",
+  "generic": "oxacillin sodium",
+  "tags": [
+   "prose",
+   "pharmacy-bulk",
+   "distractor-tables"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 10000,
+    "diluentMl": 93,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 100,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 10000,
+    "route": "IV",
+    "mgPerMl": 100
+   }
+  ],
+  "notes": "Frozen-stability row '250/1.5 mL' is a distractor."
+ },
+ {
+  "id": "piperacillin-and-tazobactam",
+  "setId": "17a400ae-cbaa-4d07-95f4-c6917dfc0585",
+  "generic": "piperacillin and tazobactam",
+  "tags": [
+   "table",
+   "pharmacy-bulk",
+   "combination"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 40500,
+    "diluentMl": 152,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 225,
+    "routes": [
+     "IV"
+    ],
+    "alsoMgPerMl": [
+     200
+    ]
+   }
+  ],
+  "standards": [],
+  "notes": "Total 225 mg/mL or piperacillin 200 mg/mL both acceptable. Aminoglycoside table lists diluent volumes for doses, not vials."
+ },
+ {
+  "id": "leucovorin-calcium",
+  "setId": "1cb701ca-2478-4268-9d69-80293965d59d",
+  "generic": "leucovorin calcium",
+  "tags": [
+   "prose",
+   "multi-vial",
+   "route-unstated"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 100,
+    "diluentMl": 10,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 10,
+    "routes": []
+   },
+   {
+    "vialMassMg": 200,
+    "diluentMl": 20,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 10,
+    "routes": []
+   },
+   {
+    "vialMassMg": 350,
+    "diluentMl": 17.5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 20,
+    "routes": []
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 100,
+    "route": "IV",
+    "mgPerMl": 10
+   },
+   {
+    "vialMassMg": 350,
+    "route": "IV",
+    "mgPerMl": 20
+   }
+  ],
+  "notes": "Label gives no route for reconstitution steps."
+ },
+ {
+  "id": "fosaprepitant",
+  "setId": "1e6b36b2-3c8b-4ac4-827e-d6f00d999032",
+  "generic": "fosaprepitant",
+  "tags": [
+   "table",
+   "steps",
+   "dilution-distractor"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 150,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 150,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "1 mg/mL is the 150 mL bag, not the vial."
+ },
+ {
+  "id": "cefazolin-sodium",
+  "setId": "22dfc2e4-07a7-8d13-e063-6394a90a3e9f",
+  "generic": "cefazolin sodium",
+  "tags": [
+   "prose",
+   "multi-route",
+   "final-volume"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 2.5,
+    "finalVolumeMl": 3,
+    "concentrationMgPerMl": 330,
+    "routes": [
+     "IM",
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 5,
+    "finalVolumeMl": 6,
+    "concentrationMgPerMl": 330,
+    "routes": [
+     "IM",
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 3000,
+    "diluentMl": 7.5,
+    "finalVolumeMl": 9,
+    "concentrationMgPerMl": 330,
+    "routes": [
+     "IM",
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1000,
+    "route": "IM",
+    "mgPerMl": 330
+   },
+   {
+    "vialMassMg": 2000,
+    "route": "IV",
+    "mgPerMl": 330
+   }
+  ],
+  "notes": "Table header mislabels the concentration column 'Amount of Diluent'."
+ },
+ {
+  "id": "tigecycline",
+  "setId": "230484a8-408c-dcc1-d0c4-d9dd9a46831b",
+  "generic": "tigecycline",
+  "tags": [
+   "prose",
+   "overage"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 50,
+    "diluentMl": 5.3,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 10,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 50,
+    "route": "IV",
+    "mgPerMl": 10
+   }
+  ],
+  "notes": "6% overage: 5 mL withdrawn = 50 mg."
+ },
+ {
+  "id": "micafungin",
+  "setId": "230fcff4-ad4b-ea25-e063-6394a90a1fab",
+  "generic": "micafungin",
+  "tags": [
+   "prose",
+   "multi-vial",
+   "shared-diluent"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 50,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 10,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 100,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 20,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 50,
+    "route": "IV",
+    "mgPerMl": 10
+   },
+   {
+    "vialMassMg": 100,
+    "route": "IV",
+    "mgPerMl": 20
+   }
+  ],
+  "notes": "Same 5 mL for both vials; concentration differs by vial."
+ },
+ {
+  "id": "esomeprazole-sodium",
+  "setId": "23395673-116d-4a8e-b0ce-59f9ca5b3daf",
+  "generic": "esomeprazole sodium",
+  "tags": [
+   "prose",
+   "dilution-distractor"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 40,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 40,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "0.8 mg/mL is after dilution to 50 mL."
+ },
+ {
+  "id": "meropenem",
+  "setId": "240325ba-47a8-4ad1-bcab-6772069ee790",
+  "generic": "meropenem",
+  "tags": [
+   "table",
+   "final-volume"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 40,
+    "finalVolumeMl": 40,
+    "concentrationMgPerMl": 50,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 2000,
+    "route": "IV",
+    "mgPerMl": 50
+   }
+  ]
+ },
+ {
+  "id": "dactinomycin",
+  "setId": "2aaca42a-3b79-4151-a727-83253556a540",
+  "generic": "dactinomycin",
+  "tags": [
+   "prose",
+   "mcg",
+   "unnamed-vial"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 1.1,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 0.5,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 0.5,
+    "route": "IV",
+    "mgPerMl": 0.5
+   }
+  ],
+  "notes": "500 mcg per mL; vial is 0.5 mg."
+ },
+ {
+  "id": "olanzapine-pamoate",
+  "setId": "11544cba-64a9-49cb-8d74-da228053b252",
+  "generic": "olanzapine pamoate",
+  "tags": [
+   "table",
+   "kit",
+   "dose-vs-vial",
+   "suspension"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 210,
+    "diluentMl": 1.3,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 150,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 300,
+    "diluentMl": 1.8,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 150,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 405,
+    "diluentMl": 2.3,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 150,
+    "routes": [
+     "IM"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 300,
+    "route": "IM",
+    "mgPerMl": 150
+   },
+   {
+    "vialMassMg": 405,
+    "route": "IM",
+    "mgPerMl": 150
+   }
+  ],
+  "notes": "Table's first column is the dose, second the vial strength."
+ },
+ {
+  "id": "ampicillin-injection",
+  "setId": "302e6df7-37c5-4625-8a61-3e2f302addf2",
+  "generic": "ampicillin injection",
+  "tags": [
+   "table",
+   "prose",
+   "displacement",
+   "multi-route",
+   "mg-in-mgml-column"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 250,
+    "diluentMl": 1,
+    "finalVolumeMl": 1,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 500,
+    "diluentMl": 1.8,
+    "finalVolumeMl": 2,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 3.5,
+    "finalVolumeMl": 4,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 6.8,
+    "finalVolumeMl": 8,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 250,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 500,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 7.4,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 14.8,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1000,
+    "route": "IM",
+    "mgPerMl": 250
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": null
+   },
+   {
+    "vialMassMg": 2000,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "The PR 39 ampicillin pattern from another manufacturer."
+ },
+ {
+  "id": "cefotetan",
+  "setId": "33b13b93-58ce-44c7-b9a2-af3b3a333f80",
+  "generic": "cefotetan",
+  "tags": [
+   "table",
+   "multi-route",
+   "ranges",
+   "final-volume"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 10,
+    "finalVolumeMl": 10.5,
+    "concentrationMgPerMl": 95,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 10,
+    "finalVolumeMl": 11,
+    "concentrationMgPerMl": 182,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 20,
+    "finalVolumeMl": 21,
+    "concentrationMgPerMl": 95,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 2,
+    "finalVolumeMl": 2.5,
+    "concentrationMgPerMl": 400,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 3,
+    "finalVolumeMl": 4,
+    "concentrationMgPerMl": 500,
+    "routes": [
+     "IM"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1000,
+    "route": "IM",
+    "mgPerMl": 400
+   },
+   {
+    "vialMassMg": 2000,
+    "route": "IM",
+    "mgPerMl": 500
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": 95
+   }
+  ],
+  "notes": "2 g IV row gives '10 to 20' mL and '182 to 95' mg/mL; both ends are steps. Route comes from prose heading above each table."
+ },
+ {
+  "id": "cefotaxime",
+  "setId": "434fb630-c8d6-4583-b3ee-8e4ba6552c3d",
+  "generic": "cefotaxime",
+  "tags": [
+   "table",
+   "route-in-stub",
+   "final-volume"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 3,
+    "finalVolumeMl": 3.4,
+    "concentrationMgPerMl": 300,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 10,
+    "finalVolumeMl": 10.4,
+    "concentrationMgPerMl": 95,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1000,
+    "route": "IM",
+    "mgPerMl": 300
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": 95
+   }
+  ],
+  "notes": "Route is in the strength stub '(IM)'/'(IV)'."
+ },
+ {
+  "id": "nafcillin",
+  "setId": "4d3b0076-3780-413f-9052-b23be5f18f01",
+  "generic": "nafcillin",
+  "tags": [
+   "prose",
+   "final-volume"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": 1000,
+    "diluentMl": 3.4,
+    "finalVolumeMl": 4,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 6.6,
+    "finalVolumeMl": 8,
+    "concentrationMgPerMl": 250,
+    "routes": [
+     "IM"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1000,
+    "route": "IM",
+    "mgPerMl": 250
+   },
+   {
+    "vialMassMg": 1000,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ]
+ },
+ {
+  "id": "ampicillin-sodium-sulbactam-sodium",
+  "setId": "573aca0c-111e-4ed3-9bcd-18136cae12cc",
+  "generic": "ampicillin sodium, sulbactam sodium",
+  "tags": [
+   "prose",
+   "pharmacy-bulk",
+   "combination",
+   "split-aliquot"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 15000,
+    "diluentMl": 92,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 150,
+    "routes": [
+     "IV"
+    ],
+    "alsoMgPerMl": [
+     100
+    ]
+   }
+  ],
+  "standards": [],
+  "notes": "92 mL added as 50 + 42 aliquots; the 50 and 42 are not separate steps."
+ },
+ {
+  "id": "deferoxamine-mesylate",
+  "setId": "598fba68-f46e-4b6e-894c-63c2940b2063",
+  "generic": "deferoxamine mesylate",
+  "tags": [
+   "table",
+   "route-per-row",
+   "three-routes"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 500,
+    "diluentMl": 2,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 213,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 500,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 95,
+    "routes": [
+     "IV",
+     "SC"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 8,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 213,
+    "routes": [
+     "IM"
+    ]
+   },
+   {
+    "vialMassMg": 2000,
+    "diluentMl": 20,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 95,
+    "routes": [
+     "IV",
+     "SC"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 500,
+    "route": "IM",
+    "mgPerMl": 213
+   },
+   {
+    "vialMassMg": 500,
+    "route": "IV",
+    "mgPerMl": 95
+   },
+   {
+    "vialMassMg": 2000,
+    "route": "SC",
+    "mgPerMl": 95
+   },
+   {
+    "vialMassMg": 2000,
+    "route": "IM",
+    "mgPerMl": 213
+   }
+  ]
+ },
+ {
+  "id": "glucagon",
+  "setId": "8c8acad6-44cc-43aa-966b-027e053be8f5",
+  "generic": "glucagon",
+  "tags": [
+   "prose",
+   "unnamed-vial",
+   "multi-route"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": false,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 1,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 1,
+    "routes": [
+     "IV",
+     "IM"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1,
+    "route": "IM",
+    "mgPerMl": 1
+   },
+   {
+    "vialMassMg": 1,
+    "route": "IV",
+    "mgPerMl": 1
+   }
+  ]
+ }
+]
