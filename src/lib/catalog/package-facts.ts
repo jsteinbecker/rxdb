@@ -34,6 +34,8 @@ import {
 	rowsForVial,
 	statedReconstitutedConcentrations,
 	withLabelConcentrations,
+	tableContextFromProse,
+	withTableContext,
 	withRowIds
 } from '../labels/dry-fill-volume';
 import { type LabelBlock, labelSectionBlocks } from '../labels/spl-sections';
@@ -115,7 +117,10 @@ export function parsePackageFacts(
 		!oralSolid && (label || splXml)
 			? dedupeProseReconstitutions([
 					...parseReconstitutionProse(text),
-					...fromReconstitutionRows(reconstitutionFromLabel(tables)),
+					...withTableContext(
+						fromReconstitutionRows(reconstitutionFromLabel(tables)),
+						tableContextFromProse(text)
+					),
 					...fromBottleRows([...bottleReconstitutionFromLabel(tables), ...parseBottleProse(text)])
 				])
 			: [];

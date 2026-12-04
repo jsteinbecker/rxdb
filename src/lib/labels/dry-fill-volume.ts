@@ -326,18 +326,51 @@ export function expandRespectively(list: string[]): string[] {
 	return out;
 }
 
+/**
+ * A sentence that only reports what the step before it makes: ampicillin's
+ * "dissolve in 3.5 or 6.8 mL …, respectively. The resulting solution will
+ * provide a concentration of 250 mg per mL." It names no volume to add, so it
+ * is never an instruction itself; it completes the one just read.
+ */
+const RESULT_SENTENCE =
+	/^(?:the|this|each|such)\s+(?:resulting|reconstituted|final)?\s*solutions?\b.*\b(?:provides?|yields?|gives?|contains?|results?\s+in|will\s+(?:provide|yield|give|contain|have|be))\b.*\d\s*(?:mcg|ug|mg|gm|grams?|g)\s*(?:\/|\s+per\s+)\s*mL\b/i;
+const DILUENT_ANYWHERE =
+	/\b(?:with|add|dissolve\w*|reconstitut\w*)\b[^.]*?\b[\d.]+\s*mL\b(?!\s*(?:\/|of\s+solution))/i;
+
+const statedIn = (sentence: string): StatedConcentration[] =>
+	[...sentence.matchAll(CONCENTRATION)].flatMap((match) => {
+		const mgPerMl = toMg(match[1], match[2]);
+		return mgPerMl === null ? [] : [{ name: match[3] ? normalizeName(match[3]) : null, mgPerMl }];
+	});
+
 export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 	const rows: ProseReconstitution[] = [];
 	const seen = new Set<string>();
 	// Route named by the nearest heading above ("Intramuscular Injection"),
 	// until the next heading replaces or clears it.
 	let headingRoutes: ReconstitutionRoute[] = [];
+	// Rows from the instruction sentences just read, which a following
+	// "The resulting solution will provide a concentration of 250 mg per mL"
+	// completes. Any other sentence in between ends the run.
+	let previous: ProseReconstitution[] = [];
 
 	for (const sentence of expandRespectively(sentences(text))) {
 		if (isHeading(sentence)) {
 			headingRoutes = routesIn(sentence);
+			previous = [];
 			continue;
 		}
+		const followOn = RESULT_SENTENCE.test(sentence) && !DILUENT_ANYWHERE.test(sentence);
+		if (followOn) {
+			const stated = statedIn(sentence);
+			for (const row of previous)
+				if (!row.concentrations.length) row.concentrations.push(...stated);
+			previous = [];
+			continue;
+		}
+		const before = rows.length;
+		const carried = previous;
+		previous = [];
 		// One sentence can carry several instructions. Sandoz's bulk label
 		// writes "the pharmacy bulk bottle of 13.5 grams with exactly 51 mL and
 		// 40.5 grams with exactly 152 mL of a compatible reconstitution
@@ -495,6 +528,7 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 				...(diluents ? { diluents } : {})
 			});
 		}
+		if (rows.length > before) previous = [...carried, ...rows.slice(before)];
 	}
 
 	return dedupeProseReconstitutions(rows);
@@ -1150,3 +1184,55 @@ export const comparableVolumeMl = (
 	labeledMl: number | null,
 	resolved: ResolvedDryFillVolume | null
 ): number | null => resolved?.finalVolumeMl ?? labeledMl;
+
+// ── What the prose says about the table it points at ────────────────────────
+
+/** A sentence pointing at a table for its volumes: "… listed in the table below". */
+const POINTS_AT_TABLE =
+	/\b(?:(?:in|from|per)\s+the\s+(?:table|chart)\s+(?:below|that follows|following)|(?:the\s+)?following\s+table|table\s+below)\b/i;
+const PREPARES = /\b(?:dissolv\w*|reconstitut\w*|add\w*|prepar\w*|dilut\w*)\b/i;
+
+/** Route and diluents the prose assigns to the reconstitution table it introduces. */
+export interface TableContext {
+	routes: ReconstitutionRoute[] | null;
+	diluents: string[] | null;
+}
+
+/**
+ * openFDA hands tables over without their surroundings, and ampicillin's
+ * "For Intramuscular Use – Dissolve contents of a vial with the amount of
+ * Sterile Water for Injection, USP, or Bacteriostatic Water for Injection,
+ * USP, listed in the table below" is the only place its table's route and
+ * diluents are written. Each is taken only when every such sentence agrees:
+ * a label introducing an IM table and an IV table leaves both unset.
+ */
+export function tableContextFromProse(text: string): TableContext {
+	const routeSets = new Map<string, ReconstitutionRoute[]>();
+	const diluentSets = new Map<string, string[]>();
+	for (const sentence of sentences(text)) {
+		if (!POINTS_AT_TABLE.test(sentence) || !PREPARES.test(sentence)) continue;
+		const routes = administrationRoutesIn(sentence) ?? routesIn(sentence);
+		if (routes.length) routeSets.set(`${routes}`, routes);
+		const diluents = diluentList(diluentsIn(sentence));
+		if (diluents) diluentSets.set(`${diluents}`, diluents);
+	}
+	return {
+		routes: routeSets.size === 1 ? [...routeSets.values()][0] : null,
+		diluents: diluentSets.size === 1 ? [...diluentSets.values()][0] : null
+	};
+}
+
+/** Table rows that leave route or diluent unnamed take what the prose gives the table. */
+export const withTableContext = (
+	rows: readonly ProseReconstitution[],
+	{ routes, diluents }: TableContext
+): ProseReconstitution[] =>
+	rows.map((row) =>
+		row.bottle
+			? row
+			: {
+					...row,
+					...(!row.routes?.length && routes ? { routes: [...routes] } : {}),
+					...(!row.diluents?.length && diluents ? { diluents: [...diluents] } : {})
+				}
+	);

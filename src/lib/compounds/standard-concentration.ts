@@ -92,7 +92,48 @@ interface Candidate {
 	unattributed: boolean;
 }
 
-function candidatesOf(row: ProseReconstitution, combination: boolean): Candidate[] {
+/**
+ * mL a vial's powder adds to its diluent, measured on the label's own rows:
+ * ampicillin's 1 g takes 3.5 mL and yields 4 mL to withdraw, so it displaces
+ * 0.5 mL. Only rows stating both volumes count, and the smallest such gap is
+ * used so an overfilled "available volume" doesn't inflate it.
+ */
+function measuredDisplacementMl(
+	row: ProseReconstitution,
+	siblings: readonly ProseReconstitution[]
+) {
+	const gaps = siblings.flatMap((other) =>
+		other !== row &&
+		!other.bottle &&
+		other.vialMassMg !== null &&
+		row.vialMassMg !== null &&
+		near(other.vialMassMg, row.vialMassMg) &&
+		other.finalVolumeMl != null &&
+		other.diluentMl > 0 &&
+		other.finalVolumeMl >= other.diluentMl
+			? [other.finalVolumeMl - other.diluentMl]
+			: []
+	);
+	return gaps.length ? Math.min(...gaps) : null;
+}
+
+/**
+ * Snap a worked-out value onto the round figure a label would state, when one
+ * lies within 2%: 1 g in 7.4 mL plus 0.5 mL displacement is 126.6 mg/mL by
+ * arithmetic, but the volumes are printed to 0.1 mL and the 2 g vial of the
+ * same step gives exactly 125.
+ */
+const roundFigure = (mgPerMl: number) => {
+	const step = mgPerMl >= 20 ? 5 : mgPerMl >= 2 ? 1 : 0.1;
+	const snapped = Math.round(mgPerMl / step) * step;
+	return Math.abs(snapped - mgPerMl) <= 0.02 * mgPerMl ? round(snapped) : round(mgPerMl);
+};
+
+function candidatesOf(
+	row: ProseReconstitution,
+	combination: boolean,
+	siblings: readonly ProseReconstitution[] = []
+): Candidate[] {
 	if (row.concentrations.length) {
 		// A combination's label may give one value per ingredient; keep the lead's.
 		const named = row.concentrations.filter((c) => c.name);
@@ -116,6 +157,18 @@ function candidatesOf(row: ProseReconstitution, combination: boolean): Candidate
 			}
 		];
 	if (!row.diluentMl) return [];
+	// Another step for the same vial shows how much the powder displaces; the
+	// label's direct-IV volumes then give a real, if unstated, concentration.
+	const displaced = measuredDisplacementMl(row, siblings);
+	if (displaced !== null)
+		return [
+			{
+				mgPerMl: roundFigure(row.vialMassMg / (row.diluentMl + displaced)),
+				computed: true,
+				displacement: false,
+				unattributed: false
+			}
+		];
 	return [
 		{
 			mgPerMl: round(row.vialMassMg / row.diluentMl),
@@ -145,7 +198,7 @@ function itemOptions(input: ItemInput, route: string, combination: boolean) {
 		let chosen = rows.filter((row) => row.routes?.includes(route as never));
 		if (chosen.length) onlyRouteless = false;
 		else chosen = rows.filter((row) => !row.routes?.length);
-		const candidates = chosen.flatMap((row) => candidatesOf(row, combination));
+		const candidates = chosen.flatMap((row) => candidatesOf(row, combination, rows));
 		if (!candidates.length) {
 			silent.push(pkg.ndc);
 			continue;
