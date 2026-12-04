@@ -1876,6 +1876,11 @@ model DosableComponent {
       nameOverride  String?   @map("name_override")
       /// derived (rebuilt from the formulary) | manual (added by hand; rebuilds leave it alone)
       source        String    @default("derived")
+      /// The vial concentration a person assigned for this route: the strength every vial is
+      /// made up to. Null = use the value voted from labels. Rebuilds leave it alone.
+      standardMgPerMl   Decimal?  @map("standard_mg_per_ml") @db.Decimal
+      standardNote      String?   @map("standard_note")
+      standardSetAt     DateTime? @map("standard_set_at") @db.Timestamptz(6)
       retiredAt     DateTime? @map("retired_at") @db.Timestamptz(6)
       createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
       updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)

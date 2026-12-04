@@ -84,6 +84,9 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 			route: true,
 			source: true,
 			retiredAt: true,
+			standardMgPerMl: true,
+			standardNote: true,
+			standardSetAt: true,
 			ingredients: {
 				orderBy: { ordinal: 'asc' },
 				select: { ingredient: { select: { name: true } } }
@@ -163,6 +166,17 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 		label: componentLabel(row),
 		concentration: { status: concentration.status, mgPerMl: concentration.mgPerMl },
 		crossCheck,
+		/** The concentration a person assigned; wins over the label vote when set. */
+		assigned:
+			row.standardMgPerMl === null
+				? null
+				: {
+						mgPerMl: Number(row.standardMgPerMl),
+						note: row.standardNote,
+						setAt: row.standardSetAt?.toISOString() ?? null
+					},
+		/** Values worth offering as the standard: the vote, the cross-check, and each label value. */
+		suggestions: suggestedConcentrations(concentration, crossCheck),
 		route: row.route,
 		ingredients: row.ingredients.map((entry) => ingredientLabel(entry.ingredient.name)),
 		source: row.source,
@@ -184,4 +198,60 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 			.sort((a, b) => Number(a.retired) - Number(b.retired) || a.name.localeCompare(b.name)),
 		compoundList: [...compounds.values()].sort((a, b) => a.name.localeCompare(b.name))
 	};
+}
+
+interface Suggestion {
+	mgPerMl: number;
+	/** Why it is offered: "Label vote", "Cross-check", or how many NDCs state it. */
+	source: string;
+}
+
+/** Candidate standards for the picker, one per value (within 1%), best evidence first. */
+function suggestedConcentrations(
+	vote: ReturnType<typeof standardConcentration>,
+	crossCheck: ReturnType<typeof dilutionCrossCheck>
+): Suggestion[] {
+	const out: Suggestion[] = [];
+	const add = (mgPerMl: number | null | undefined, source: string) => {
+		if (mgPerMl == null || !(mgPerMl > 0)) return;
+		if (out.some((entry) => Math.abs(entry.mgPerMl - mgPerMl) / entry.mgPerMl < 0.01)) return;
+		out.push({ mgPerMl, source });
+	};
+	add(vote.mgPerMl, 'Most labels');
+	add(crossCheck?.mgPerMl, 'Cross-check across vial sizes');
+	const stated = new Map<number, Set<string>>();
+	for (const item of vote.items)
+		for (const option of item.options) {
+			if (option.computed) continue;
+			const ndcs = stated.get(option.mgPerMl) ?? new Set<string>();
+			option.ndcs.forEach((ndc) => ndcs.add(ndc));
+			stated.set(option.mgPerMl, ndcs);
+		}
+	[...stated.entries()]
+		.sort((a, b) => b[1].size - a[1].size)
+		.forEach(([mgPerMl, ndcs]) => add(mgPerMl, `Stated on ${ndcs.size} NDC${ndcs.size === 1 ? '' : 's'}`));
+	return out;
+}
+
+/**
+ * Assign (or with null, clear) the standard vial concentration of a drug and route.
+ * Returns false when the component is not in the scope.
+ */
+export async function setStandardConcentration(
+	db: PrismaClient,
+	scopeId: string,
+	id: string,
+	mgPerMl: number | null,
+	note: string | null
+): Promise<boolean> {
+	if (mgPerMl !== null && !(Number.isFinite(mgPerMl) && mgPerMl > 0))
+		throw new RangeError('The concentration must be a positive number of mg/mL.');
+	const { count } = await db.dosableComponent.updateMany({
+		where: { id, scopeId },
+		data:
+			mgPerMl === null
+				? { standardMgPerMl: null, standardNote: null, standardSetAt: null }
+				: { standardMgPerMl: mgPerMl, standardNote: note?.trim() || null, standardSetAt: new Date() }
+	});
+	return count > 0;
 }

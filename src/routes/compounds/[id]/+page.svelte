@@ -1,5 +1,6 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
+  import { resolve } from '$app/paths';
   import {DetailHeader} from '#lib/components/detail/index.ts';
   import { Badge, Button } from '#lib/components/ui/index.ts';
   import { invalidateAll } from '$app/navigation';
@@ -352,6 +353,7 @@
           <span role="columnheader"><span class="sr-only">Options</span></span>
         </div>
         {#each lines as line (line.slotId)}
+          {@const stored = compound.lines.find((entry) => entry.slotId === line.slotId)}
           <CompoundLineRow
             {line}
             {locked}
@@ -364,8 +366,8 @@
             chosen={chosenIndex(line.slotId)}
             calculated={calculatedFor(line)}
             onchoose={(index) => choose(line.slotId, index)}
+            dosableHref={stored?.component ? resolve('/formulary/dosables/[id]', { id: stored.component.id }) : null}
           />
-          {@const stored = compound.lines.find((entry) => entry.slotId === line.slotId)}
           {#if stored?.component && stored.pinOptions.length}
             <ConstituentPin
               slotId={line.slotId}
