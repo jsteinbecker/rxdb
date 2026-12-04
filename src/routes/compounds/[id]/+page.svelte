@@ -1,6 +1,6 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import PageHeader from '#lib/components/PageHeader.svelte';
+  import {DetailHeader} from '#lib/components/detail/index.ts';
   import { Badge } from '#lib/components/ui/index.ts';
   import { invalidateAll } from '$app/navigation';
   import AddComponentPanel from '#lib/components/AddComponentPanel.svelte';
@@ -224,15 +224,15 @@
 />
 
 <main>
-  <PageHeader compact>
-    {#snippet title()}
-      <div class="titlebar">
-        <h1 title="Named automatically from its components">{compound.name}</h1>
-        <span class="count">{plural(compound.lines.length, 'component')}</span>
-        {#if locked}<Badge tone="success">Finalized</Badge>{/if}
-        {#if locked}
-          <span class="route">Route <strong>{compound.route ?? '—'}</strong></span>
-        {:else}
+  <DetailHeader eyebrow="Compound" title={compound.name}>
+    {#snippet meta()}
+      <span>{plural(compound.lines.length, 'component')}</span>
+      {#if locked}<span><Badge tone="success">Finalized</Badge></span>{/if}
+      {#if locked}<span>Route {compound.route ?? '—'}</span>{/if}
+    {/snippet}
+    {#snippet actions()}
+      <div class="actions">
+        {#if !locked}
           <form method="POST" action="?/setRoute" use:enhance class="route">
             <label>
               Route
@@ -249,8 +249,6 @@
             </label>
           </form>
         {/if}
-
-        <div class="actions">
           {#if locked}
             <form method="POST" action="?/setSaved" use:enhance>
               <input type="hidden" name="saved" value="false" />
@@ -292,11 +290,10 @@
               {/if}
             </div>
           {/if}
-        </div>
       </div>
     {/snippet}
-    {#if form?.message}<p class="notice" role="alert">{form.message}</p>{/if}
-  </PageHeader>
+  </DetailHeader>
+  {#if form?.message}<p class="notice" role="alert">{form.message}</p>{/if}
 
   {#if pickerOpen && !locked}
     <AddComponentPanel
@@ -442,12 +439,6 @@
 </main>
 
 <style>
-  .titlebar {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
   .count {
     color: #5c6777;
     font-size: 0.9rem;
