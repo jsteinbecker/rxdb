@@ -2,8 +2,8 @@
 	import { isIonName } from "#lib/medication/ions.ts";
 	import {formatNdc, productCode} from "#lib/catalog/ndc.ts";
 	import {productTitle} from "#lib/catalog/package-title.ts";
-	import PageHeader from '#lib/components/PageHeader.svelte';
-import {resolve} from '$app/paths';
+	import {DetailHeader, StatStrip} from '#lib/components/detail/index.ts';
+	import {resolve} from '$app/paths';
 	import {styledName, styledStrength} from "#lib/client/strength-display.svelte.ts";
 
 let { data } = $props();
@@ -93,29 +93,25 @@ const counts = $derived({
 </svelte:head>
 
 <main>
-	<a class="back" href={resolve('/formulary')}><span aria-hidden="true">←</span> Formulary</a>
-	<PageHeader title={data.names[0] ?? `UNII ${data.unii}`} compact>
-		{#snippet eyebrow()}Ingredient · UNII · <span class="mono">{data.unii}</span>{/snippet}
-		{#if data.names.length > 1}<p>Also labeled as {data.names.slice(1).join(', ')}</p>{/if}
-		<p>
-			<a
-				href="https://precision.fda.gov/uniisearch/srs/unii/{data.unii}"
-				target="_blank"
-				rel="noreferrer">FDA GSRS record ↗</a
-			>
-		</p>
-	</PageHeader>
+	<DetailHeader eyebrow="Ingredient · UNII" code={data.unii} title={data.names[0] ?? `UNII ${data.unii}`}>
+		{#snippet meta()}
+			{#if data.names.length > 1}<span>Also labeled as {data.names.slice(1).join(', ')}</span>{/if}
+			<a href="https://precision.fda.gov/uniisearch/srs/unii/{data.unii}" target="_blank" rel="noreferrer">FDA GSRS record ↗</a>
+		{/snippet}
+	</DetailHeader>
 
-	<dl class="stats">
-		<div><dt>Products</dt><dd>{productCount}</dd></div>
-		<div><dt>Packages</dt><dd>{data.usages.length}</dd></div>
-		<div><dt>As active</dt><dd>{counts.active}</dd></div>
-		<div><dt>As excipient</dt><dd>{counts.inactive}</dd></div>
-		<div><dt>As moiety</dt><dd>{counts.moiety}</dd></div>
-	</dl>
+	<StatStrip
+		stats={[
+			{label: 'Products', value: productCount},
+			{label: 'Packages', value: data.usages.length},
+			{label: 'As active', value: counts.active},
+			{label: 'As excipient', value: counts.inactive},
+			{label: 'As moiety', value: counts.moiety}
+		]}
+	/>
 
 	{#if data.usages.length}
-		<table>
+		<table class="data-table">
 			<thead><tr><th>Product</th><th>Packages (NDC)</th><th>Labeler</th><th>Appears as</th></tr></thead>
 			{#each groups as group (group.kind)}
 			<tbody>
@@ -164,29 +160,14 @@ const counts = $derived({
 </main>
 
 <style>
-	a {color: #3464a5;}
-	.back {display: inline-flex;gap: 0.4rem;margin-bottom: 1.5rem;font-weight: 650;text-decoration: none;}
-	.muted {color: #5c6777;}
-	.stats {display: flex;flex-wrap: wrap;gap: 0.75rem;margin: 0 0 1.25rem;}
-	.stats div {background: #fff;border: 1px solid #e3e8ee;border-radius: 8px;padding: 0.5rem 0.9rem;}
-	.stats dt {color: #5c6777;font-size: 0.75rem;}
-	.stats dd {margin: 0;font-size: 1.2rem;font-weight: 700;}
-	table {width: 100%;border-collapse: collapse;background: #fff;font-size: 0.875rem;}
-	th, td {border-bottom: 1px solid #e3e8ee;padding: 0.45rem 0.6rem;text-align: left;vertical-align: top;}
-	th {color: #5c6777;font-weight: 650;}
-	tr.group th {background: #f5f7fa;color: #3a4556;padding-top: 0.6rem;}
-	.mono {font-family: ui-monospace, SFMono-Regular, Menlo, monospace;white-space: nowrap;}
-	.product-name {font-weight: 650;}
-	.package + .package {margin-top: 0.4rem;}
-	.package .package-detail {font-size: 0.8rem;}
-	.appears + .appears {margin-top: 0.35rem;}
-	.role-detail {margin-top: 0.15rem;color: #5c6777;font-size: 0.8rem;}
-	.package-detail {margin-top: 0.15rem;color: #5c6777;}
-	.role {display: inline-block;margin: 0 0.25rem 0.15rem 0;border-radius: 999px;padding: 0.05rem 0.5rem;font-size: 0.75rem;background: #eef1f5;color: #3a4556;}
-	.role.active {background: #e4ecf8;color: #26508a;}
-	.role.inactive {background: #f3efe6;color: #6b5426;}
-	.role.moiety, .role.ionic {background: #eaf4ee;color: #2c6644;}
-	@media (max-width: 640px) {
-		table {display: block;overflow-x: auto;}
-	}
+	a {color: var(--color-accent-ink);}
+	.muted {color: var(--color-ink-muted);}
+	.product-name {font-weight: var(--weight-medium);}
+	.package + .package {margin-top: var(--space-1);}
+	.appears + .appears {margin-top: var(--space-1);}
+	.package-detail, .role-detail {margin-top: 0.15rem;color: var(--color-ink-muted);font-size: var(--text-xs);}
+	.role {display: inline-block;margin: 0 var(--space-1) 0.15rem 0;border-radius: var(--radius-pill);padding: 0.05rem var(--space-2);font-size: var(--text-xs);background: var(--color-neutral-bg);color: var(--color-neutral-ink);}
+	.role.active {background: var(--color-info-bg);color: var(--color-info-ink);}
+	.role.inactive {background: var(--color-warning-bg);color: var(--color-warning-ink);}
+	.role.moiety, .role.ionic {background: var(--color-success-bg);color: var(--color-success-ink);}
 </style>

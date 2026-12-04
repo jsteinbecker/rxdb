@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { formatNdc } from "#lib/catalog/ndc.ts";
-	import PageHeader from '#lib/components/PageHeader.svelte';
+	import {DetailHeader} from '#lib/components/detail/index.ts';
 	import FormularyIcon from '#lib/components/FormularyIcon.svelte';
 	import { doseFormAbbreviation, packageDescriptionCase, productNameCase } from "#lib/catalog/package-text.ts";
 	import { applyStrengthStyles } from "#lib/medication/strength-style.ts";
@@ -76,20 +76,14 @@
 </svelte:head>
 
 <main>
-	<a class="back" href={resolve('/formulary')}><span aria-hidden="true">←</span> Formulary</a>
-	<PageHeader title={data.names[0] ?? `Labeler ${data.code}`} compact>
-		{#snippet eyebrow()}Labeler · <span class="mono">{data.code}</span>{/snippet}
-		{#if data.names.length > 1}<p>Also labeled as {data.names.slice(1).join(', ')}</p>{/if}
-		<p>
-			<a
-				href="https://api.fda.gov/drug/ndc.json?search=product_ndc:{data.code}-*&limit=100"
-				target="_blank"
-				rel="noreferrer">openFDA NDC products ↗</a
-			>
-		</p>
-	</PageHeader>
+	<DetailHeader eyebrow="Labeler" code={data.code} title={data.names[0] ?? `Labeler ${data.code}`}>
+		{#snippet meta()}
+			{#if data.names.length > 1}<span>Also labeled as {data.names.slice(1).join(', ')}</span>{/if}
+			<a href="https://api.fda.gov/drug/ndc.json?search=product_ndc:{data.code}-*&limit=100" target="_blank" rel="noreferrer">openFDA NDC products ↗</a>
+		{/snippet}
+	</DetailHeader>
 
-	<dl class="stats">
+	<dl class="stat-strip">
 		<div>
 			<dt>Packages</dt>
 			<dd>{data.packages.length}</dd>
@@ -125,7 +119,7 @@
 	</label>
 
 	{#if data.packages.length}
-		<table>
+		<table class="data-table">
 			<thead>
 				<tr><th>NDC</th><th>Package</th><th>Dose form</th></tr>
 			</thead>
@@ -183,108 +177,13 @@
 </main>
 
 <style>
-	a {
-		color: #3464a5;
-	}
-	.back {
-		display: inline-flex;
-		gap: 0.4rem;
-		margin-bottom: 1.5rem;
-		font-weight: 650;
-		text-decoration: none;
-	}
-	.muted {
-		color: #5c6777;
-	}
-	.stats {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin: 0 0 1.25rem;
-	}
-	.stats div {
-		background: #fff;
-		border: 1px solid #e3e8ee;
-		border-radius: 8px;
-		padding: 0.5rem 0.9rem;
-	}
-	.stats dt {
-		color: #5c6777;
-		font-size: 0.75rem;
-	}
-	.stats dd {
-		margin: 0;
-		font-size: 1.2rem;
-		font-weight: 700;
-	}
-	table {
-		width: 100%;
-		border-collapse: collapse;
-		background: #fff;
-		font-size: 0.875rem;
-	}
-	th,
-	td {
-		border-bottom: 1px solid #e3e8ee;
-		padding: 0.45rem 0.6rem;
-		text-align: left;
-		vertical-align: top;
-	}
-	th {
-		color: #5c6777;
-		font-weight: 650;
-	}
-	.mono {
-		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-		white-space: nowrap;
-	}
-	.product-name {
-		font-weight: 650;
-	}
-	.strength {
-		margin-left: 0.35rem;
-		font-weight: 500;
-		color: #3a4556;
-	}
-	.package-detail {
-		margin-top: 0.15rem;
-		color: #5c6777;
-	}
-	.basis {
-		margin-left: 0.35rem;
-		color: #8a5a00;
-		font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-		font-size: 0.7rem;
-		font-weight: 600;
-	}
-	.grouping {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin: 0 0 0.75rem;
-		color: #5c6777;
-		font-size: 0.875rem;
-	}
-	tr.group th {
-		background: #f0f3f7;
-		color: #18212f;
-	}
-	.ndc a {
-		margin-left: 0.3rem;
-	}
-	.dose-form {
-		font-size: 0.75rem;
-		font-weight: 750;
-		letter-spacing: 0.03em;
-		color: #3a4556;
-		text-decoration: none;
-		white-space: nowrap;
-		cursor: help;
-	}
-	@media (max-width: 640px) {
-		table {
-			display: block;
-			overflow-x: auto;
-		}
-	}
+	a {color: var(--color-accent-ink);}
+	.muted {color: var(--color-ink-muted);}
+	.product-name {font-weight: var(--weight-medium);}
+	.strength {margin-left: var(--space-1);font-weight: var(--weight-regular);color: var(--color-ink-muted);}
+	.package-detail {margin-top: 0.15rem;color: var(--color-ink-muted);}
+	.basis {margin-left: var(--space-1);color: var(--color-warning-ink);font-family: inherit;font-size: var(--text-xs);font-weight: var(--weight-medium);}
+	.grouping {display: inline-flex;align-items: center;gap: var(--space-2);margin: 0 0 var(--space-3);color: var(--color-ink-muted);font-size: var(--text-sm);}
+	.ndc a {margin-left: var(--space-1);}
+	.dose-form {font-size: var(--text-xs);font-weight: var(--weight-bold);letter-spacing: 0.03em;color: var(--color-ink-muted);text-decoration: none;white-space: nowrap;cursor: help;}
 </style>
