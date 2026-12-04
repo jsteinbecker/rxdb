@@ -12,12 +12,11 @@ marks, and `editing` offers a pencil beside each overridable property.
 	import RxCui from '#lib/components/RxCui.svelte';
       import type { StagedPackage } from '../catalog/types';
       import type { LabelIngredient } from '../catalog/types';
-      import {appearanceText, isSolidDoseForm, SHAPE_CODES} from "#lib/labels/spl-characteristics.ts";
+      import {isSolidDoseForm, SHAPE_CODES} from "#lib/labels/spl-characteristics.ts";
       import {refineAppearances} from "#lib/labels/spl-appearance-text.ts";
-      import PillMockup from './PillMockup.svelte';
+      import PackageAppearance from "#lib/components/package/PackageAppearance.svelte";
       import RouteBadges from './RouteBadges.svelte';
-      import {drugsComImprint, drugsComImprintUrl, drugsComNdcUrl} from "#lib/catalog/drugs-com.ts";
-      import {pillImageKey, type PillMedia, type PillPhotoRef, pillPhotoUrl} from "#lib/imprints/pill-image-layout.ts";
+      import {type PillMedia, type PillPhotoRef} from "#lib/imprints/pill-image-layout.ts";
       import {resolve} from '$app/paths';
       import {constituentName, ionDisplayName} from "#lib/medication/ions.ts";
       import {nestIngredients, type Constituent, type IngredientGroup} from "#lib/medication/ingredient-constituents.ts";
@@ -793,63 +792,7 @@ marks, and `editing` offers a pencil beside each overridable property.
                   'pill appearance',
                   'spl'
             )}</h4>
-            <div class="appearance-grid">
-                  {#if isSolidDoseForm(item.doseForm)}
-                        {#await pillMedia}
-                              {#each appearances as appearance, i (appearance.productCode ?? i)}
-                                    <figure class="appearance-card">
-                                          <PillMockup {appearance} doseForm={item.doseForm}/>
-                                          <figcaption>{appearanceText(appearance)}</figcaption>
-                                    </figure>
-                              {/each}
-                        {:then media}
-                              {#each appearances as appearance, i (appearance.productCode ?? i)}
-                                    {@const photo = media?.photos[i] ?? labelPhotoOf(appearance)}
-                                    <figure class="appearance-card">
-                                          <PillMockup
-                                                {appearance}
-                                                doseForm={item.doseForm}
-                                                layout={photo
-                                                      ? (media?.layouts[pillImageKey(photo.setId, photo.image)] ?? null)
-                                                      : null}
-                                                photoUrl={photo ? pillPhotoUrl(photo) : null}
-                                          />
-                                          <figcaption>{appearanceText(appearance)}</figcaption>
-                                    </figure>
-                              {/each}
-                        {:catch}
-                              {#each appearances as appearance, i (appearance.productCode ?? i)}
-                                    {@const photo = labelPhotoOf(appearance)}
-                                    <figure class="appearance-card">
-                                          <PillMockup
-                                                {appearance}
-                                                doseForm={item.doseForm}
-                                                photoUrl={photo ? pillPhotoUrl(photo) : null}
-                                          />
-                                          <figcaption>{appearanceText(appearance)}</figcaption>
-                                    </figure>
-                              {/each}
-                        {/await}
-                  {:else}
-                        {#each appearances as appearance, i (appearance.productCode ?? i)}
-                              <figure class="appearance-card text-only">
-                                    <figcaption>{appearanceText(appearance)}</figcaption>
-                              </figure>
-                        {/each}
-                  {/if}
-            </div>
-            {#if drugsComNdcUrl(item.ndc)}
-                  <p class="pill-links">
-                        <span class="pill-links-label">Look up on Drugs.com</span>
-                        <a href={drugsComNdcUrl(item.ndc)} target="_blank" rel="noopener noreferrer">This NDC</a>
-                        {#each [...new Set(appearances
-                              .map((a) => drugsComImprint(a.imprint))
-                              .filter((x) => !!x))] as imprint (imprint)}
-                              <a href={drugsComImprintUrl(imprint)} target="_blank" rel="noopener noreferrer"
-                              >Imprint “{imprint}”</a>
-                        {/each}
-                  </p>
-            {/if}
+            <PackageAppearance {appearances} doseForm={item.doseForm} ndc={item.ndc} {pillMedia} {labelPhotoOf}/>
       </section>
       {/if}
 
@@ -1811,11 +1754,6 @@ marks, and `editing` offers a pencil beside each overridable property.
             flex: 0 0 100%;
       }
 
-      .identification .appearance-grid,
-      .identification .pill-links {
-            margin: 0;
-      }
-
       .citations {
             border-top: 1px solid #e3e8ee;
             padding-top: 0.6rem;
@@ -2612,53 +2550,12 @@ marks, and `editing` offers a pencil beside each overridable property.
             opacity: 0.8;
       }
 
-      .appearance-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin: 0.25rem 0 0.75rem;
-      }
 
-      .appearance-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            margin: 0;
-            padding: 0.75rem;
-            max-width: 16rem;
-            border: 1px solid #e0e7f0;
-            border-radius: 8px;
-      }
 
-      .appearance-card.text-only {
-            align-items: flex-start;
-            max-width: none;
-      }
 
-      .appearance-card figcaption {
-            font-size: 0.85rem;
-            line-height: 1.35;
-            text-align: center;
-      }
 
-      .appearance-card.text-only figcaption {
-            text-align: left;
-      }
 
-      .pill-links {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            gap: 0.25rem 0.75rem;
-            font-size: 0.8rem;
-            color: var(--muted, #777);
-            margin: 0 0 0.75rem;
-      }
 
-      .pill-links-label {
-            font-weight: 600;
-      }
 
       /* Provider marks stay out of the way until a value is hovered or they are asked for. */
       .cite.source {
