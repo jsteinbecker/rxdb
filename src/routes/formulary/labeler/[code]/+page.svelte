@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { formatNdc } from "#lib/catalog/ndc.ts";
-	import PageHeader from '#lib/components/PageHeader.svelte';
+	import {DetailGrid, DetailHeader, DetailSection} from '#lib/components/detail/index.ts';
+	import {Button} from '#lib/components/ui/index.ts';
 	import FormularyIcon from '#lib/components/FormularyIcon.svelte';
 	import { doseFormAbbreviation, packageDescriptionCase, productNameCase } from "#lib/catalog/package-text.ts";
 	import { applyStrengthStyles } from "#lib/medication/strength-style.ts";
@@ -76,45 +77,24 @@
 </svelte:head>
 
 <main>
-	<a class="back" href={resolve('/formulary')}><span aria-hidden="true">←</span> Formulary</a>
-	<PageHeader title={data.names[0] ?? `Labeler ${data.code}`} compact>
-		{#snippet eyebrow()}Labeler · <span class="mono">{data.code}</span>{/snippet}
-		{#if data.names.length > 1}<p>Also labeled as {data.names.slice(1).join(', ')}</p>{/if}
-		<p>
-			<a
-				href="https://api.fda.gov/drug/ndc.json?search=product_ndc:{data.code}-*&limit=100"
-				target="_blank"
-				rel="noreferrer">openFDA NDC products ↗</a
-			>
-		</p>
-	</PageHeader>
+	<DetailHeader eyebrow="Labeler" code={data.code} title={data.names[0] ?? `Labeler ${data.code}`}>
+		{#snippet meta()}
+			<span>{data.packages.length} packages</span>
+			<span>{counts.products} products</span>
+			<span>{counts.onFormulary} on formulary</span>
+			<span
+				title="Labeled formats — 4-4-2: {data.zero.counts['4-4-2']}, 5-3-2: {data.zero.counts['5-3-2']}, 5-4-1: {data.zero.counts['5-4-1']}, undetermined: {data.zero.counts.unknown}"
+				>NDC10 {zeroSummary}{#if data.zero.segment}&nbsp;<span class="basis">{data.zero.basis}</span>{/if}</span>
+			{#if data.names.length > 1}<span>Also labeled as {data.names.slice(1).join(', ')}</span>{/if}
+		{/snippet}
+		{#snippet actions()}
+			<Button href="https://api.fda.gov/drug/ndc.json?search=product_ndc:{data.code}-*&limit=100" target="_blank" rel="noreferrer">openFDA NDC products ↗</Button>
+		{/snippet}
+	</DetailHeader>
 
-	<dl class="stats">
-		<div>
-			<dt>Packages</dt>
-			<dd>{data.packages.length}</dd>
-		</div>
-		<div>
-			<dt>Products</dt>
-			<dd>{counts.products}</dd>
-		</div>
-		<div>
-			<dt>On formulary</dt>
-			<dd>{counts.onFormulary}</dd>
-		</div>
-		<div
-			title="Labeled formats — 4-4-2: {data.zero.counts['4-4-2']}, 5-3-2: {data.zero.counts[
-				'5-3-2'
-			]}, 5-4-1: {data.zero.counts['5-4-1']}, undetermined: {data.zero.counts.unknown}"
-		>
-			<dt>NDC10 format</dt>
-			<dd>
-				{zeroSummary}
-				{#if data.zero.segment}<span class="basis">{data.zero.basis}</span>{/if}
-			</dd>
-		</div>
-	</dl>
-
+	<DetailGrid>
+	<DetailSection title="Packages" wide>
+	{#snippet actions()}
 	<label class="grouping">
 		Group by
 		<select bind:value={grouping}>
@@ -123,6 +103,7 @@
 			{/each}
 		</select>
 	</label>
+	{/snippet}
 
 	{#if data.packages.length}
 		<table>
@@ -180,42 +161,16 @@
 			No cached package carries this labeler code yet. Packages appear here once they are synced.
 		</p>
 	{/if}
+	</DetailSection>
+	</DetailGrid>
 </main>
 
 <style>
 	a {
 		color: #3464a5;
 	}
-	.back {
-		display: inline-flex;
-		gap: 0.4rem;
-		margin-bottom: 1.5rem;
-		font-weight: 650;
-		text-decoration: none;
-	}
 	.muted {
 		color: #5c6777;
-	}
-	.stats {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin: 0 0 1.25rem;
-	}
-	.stats div {
-		background: #fff;
-		border: 1px solid #e3e8ee;
-		border-radius: 8px;
-		padding: 0.5rem 0.9rem;
-	}
-	.stats dt {
-		color: #5c6777;
-		font-size: 0.75rem;
-	}
-	.stats dd {
-		margin: 0;
-		font-size: 1.2rem;
-		font-weight: 700;
 	}
 	table {
 		width: 100%;
@@ -261,7 +216,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		margin: 0 0 0.75rem;
+		margin: 0;
 		color: #5c6777;
 		font-size: 0.875rem;
 	}
