@@ -1,0 +1,15 @@
+name: Label-parsing benchmark
+on:
+  pull_request:
+    paths: ['src/lib/labels/**', 'src/lib/catalog/**', 'src/lib/compounds/**', 'bench/label-parsing/**']
+  push:
+    branches: [main]
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: node --import tsx --test src/lib/labels/bench/label-bench.test.ts
+      - run: npm run bench:labels >> "$GITHUB_STEP_SUMMARY"
