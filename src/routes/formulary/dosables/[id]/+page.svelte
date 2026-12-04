@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PageHeader from '#lib/components/PageHeader.svelte';
+	import {DetailHeader} from '#lib/components/detail/index.ts';
 	import { Badge } from '#lib/components/ui/index.ts';
 	import BrandedName from '#lib/components/BrandedName.svelte';
 	import { resolve } from '$app/paths';
@@ -51,19 +51,17 @@
 </svelte:head>
 
 <main>
-	<p class="crumbs"><a href={resolve('/formulary/dosables')}>Dosable components</a> /</p>
-	<PageHeader title={dosable.label}>
-		<p>
-			{dosable.ingredients.join(' / ')} · route {dosable.route}
-			{#if dosable.source === 'manual'}
-				· added by hand{/if}
-			{#if dosable.retired}
-				· <strong>retired</strong>: no current formulary package carries it{/if}
-		</p>
-	</PageHeader>
+	<DetailHeader eyebrow="Dosable component" title={dosable.label}>
+		{#snippet meta()}
+			<span>{dosable.ingredients.join(' / ')}</span>
+			<span>Route {dosable.route}</span>
+			{#if dosable.source === 'manual'}<span>Added by hand</span>{/if}
+			{#if dosable.retired}<span><strong>Retired</strong>: no current formulary package carries it</span>{/if}
+		{/snippet}
+	</DetailHeader>
 
 	{#if needsRecon}
-		<section aria-labelledby="conc-heading" class="conc">
+		<section aria-labelledby="conc-heading" class="detail-section conc">
 			<h2 id="conc-heading">Standard reconstituted concentration</h2>
 			<p class="conc-value">
 				<strong>{conc(dosable.concentration.mgPerMl)}</strong>
@@ -119,7 +117,7 @@
 		</section>
 	{/if}
 
-	<section aria-labelledby="items-heading">
+	<section aria-labelledby="items-heading" class="detail-section">
 		<h2 id="items-heading">
 			Formulary items <span class="count"
 				>{plural(dosable.formularyItems.length, 'item')} · {plural(ndcCount, 'NDC')}</span
@@ -181,7 +179,7 @@
 		{/if}
 	</section>
 
-	<section aria-labelledby="compounds-heading">
+	<section aria-labelledby="compounds-heading" class="detail-section">
 		<h2 id="compounds-heading">
 			Used in compounds <span class="count">{dosable.compoundList.length}</span>
 		</h2>
@@ -209,17 +207,12 @@
 	main {
 		--page-width: 860px;
 	}
-	.crumbs {
-		margin: 0 0 0.25rem;
-		font-size: 0.85rem;
-		color: #5c6777;
-	}
-	section {
-		margin-top: 1.75rem;
+	section + section {
+		margin-top: var(--space-4);
 	}
 	h2 {
-		font-size: 1rem;
-		margin: 0 0 0.6rem;
+		font-size: var(--text-sm);
+		margin: 0 0 var(--space-3);
 	}
 	.count {
 		color: #5c6777;
@@ -230,6 +223,9 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+	.items > li:first-child {
+		border-top: 0;
 	}
 	.items > li {
 		padding: 0.7rem 0;
