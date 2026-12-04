@@ -388,6 +388,7 @@
 			message={form?.section === 'groups' && 'message' in form ? form.message : null}
 			savedGroup={form?.section === 'groups' && 'savedGroup' in form ? form.savedGroup : null}
 		/>
+		{/await}
 	</Card>
 
 	<Card title="Strength display">
@@ -410,6 +411,7 @@
 			equivalenceGroups={data.settings.equivalenceGroups}
 			message={form?.section === 'strengthStyles' && 'message' in form ? form.message : null}
 		/>
+		{/await}
 	</Card>
 
 	<Card title="Danger zone" tone="danger">

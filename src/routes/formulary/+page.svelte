@@ -155,7 +155,7 @@
 	afterNavigate(() => (mounted = true));
 	$effect(() => {
 		if (!mounted) return;
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		url.searchParams.set('levels', levels.join(','));
 		if (url.search !== page.url.search) replaceState(resolve(`/formulary?${url.searchParams}`), {});
 	});
