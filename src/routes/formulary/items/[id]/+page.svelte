@@ -3,7 +3,7 @@
       import RxCui from '#lib/components/RxCui.svelte';
       import BrandedName from '#lib/components/BrandedName.svelte';
       import {formatNdc} from "#lib/catalog/ndc.ts";
-      import PageHeader from '#lib/components/PageHeader.svelte';
+      import {DetailGrid, DetailHeader, DetailSection} from '#lib/components/detail/index.ts';
       import {enhance} from '$app/forms';
       import {packageLayout, type PackageLine, runSpans} from "#lib/formulary/item.ts";
       import {NOT_SPECIFIED} from "#lib/formulary/hierarchy.ts";
@@ -23,25 +23,6 @@
       let {data, form} = $props();
 
       let draft = $state('');
-      /** Once the page title scrolls out of view, the identity panel takes it over. */
-      let titleEl = $state<HTMLElement>();
-      let titleDocked = $state(false);
-      $effect(() => {
-            const el = titleEl;
-            if (!el) return;
-            // --sticky-top is the height of the fixed top bar, usually in rem.
-            const raw = getComputedStyle(el).getPropertyValue('--sticky-top').trim();
-            const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-            const top = (parseFloat(raw) || 0) * (raw.endsWith('rem') ? rem : 1);
-            const update = () => (titleDocked = el.getBoundingClientRect().bottom <= top);
-            update();
-            window.addEventListener('scroll', update, {passive: true});
-            window.addEventListener('resize', update, {passive: true});
-            return () => {
-                  window.removeEventListener('scroll', update);
-                  window.removeEventListener('resize', update);
-            };
-      });
       let editingBrands = $state(false);
       let editingRelease = $state(false);
       let editingName = $state(false);
@@ -138,19 +119,44 @@
 </svelte:head>
 
 <main>
-      <PageHeader compact>
-            {#snippet eyebrow()}
-                  {level}
-            {/snippet}
-            {#snippet title()}
-                  <h1 class="title-row" bind:this={titleEl}>{@render displayName(item)}
+      <DetailHeader eyebrow="Formulary item · {level}" title={item.displayName}>
+            {#snippet name()}
+                  <span class="title-row">{@render displayName(item)}
                         {@render editToggle(editingName, 'display name', () => {
                               editingName = !editingName;
                               nameDraft = item.nameOverride ?? item.sourceName;
                               styleDraft = item.strengthStyle;
                               orderDraft = [...item.ingredientOrder];
-                        })}</h1>
+                        })}</span>
             {/snippet}
+            {#snippet meta()}
+                  {#if item.target.kind === 'concept'}<span class="mono">RxCUI <RxCui rxcui={item.target.rxcui}/></span>{:else if item.target.kind === 'set'}<span>openFDA set</span>{:else}<span class="mono">NDC {formatNdc(item.target.ndc)}</span>{/if}
+                  <span>{plural(item.packages, 'package')}{#if item.excludedPackages} <span class="excluded"
+                        title="Linked by the load but excluded from the catalog (veterinary or ineligible), so not listed below"
+                  >+{item.excludedPackages} excluded</span>{/if}</span>
+                  <span>Loaded {new Date(item.loadedAt).toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'})}</span>
+                  <span>{data.scope.name}</span>
+                  {#if item.localConcept}<span><span class="level local" title={item.localConcept.name}>{badgeText(item.localConcept)}</span></span>{/if}
+            {/snippet}
+            {#snippet actions()}
+                  <form
+                        method="POST"
+                        action="?/refresh"
+                        use:enhance={() => {
+                              refreshing = true;
+                              return async ({update}) => {
+                                    try { await update(); } finally { refreshing = false; }
+                              };
+                        }}
+                  >
+                        <button class="ghost" disabled={refreshing}>
+                              <span aria-hidden="true" class:spin={refreshing}>↻</span>
+                              {refreshing ? 'Refreshing…' : 'Refresh'}
+                        </button>
+                  </form>
+            {/snippet}
+      </DetailHeader>
+      <div class="header-notes">
             {#if editingName}
                   <form
                         class="add name-form"
@@ -204,78 +210,23 @@
             {:else if item.nameOverride || item.strengthStyle || item.ingredientOrder.length || item.displayName !== item.sourceName}
                   <p class="none">Sourced as {item.sourceName}</p>
             {/if}
-            {#snippet actions()}
-                  <form
-                        method="POST"
-                        action="?/refresh"
-                        use:enhance={() => {
-                              refreshing = true;
-                              return async ({update}) => {
-                                    try { await update(); } finally { refreshing = false; }
-                              };
-                        }}
-                  >
-                        <button class="ghost" disabled={refreshing}>
-                              <span aria-hidden="true" class:spin={refreshing}>↻</span>
-                              {refreshing ? 'Refreshing…' : 'Refresh'}
-                        </button>
-                  </form>
-            {/snippet}
-      </PageHeader>
-
       {#if form?.refreshMessage}
             <p class="notice error" role="alert">{form.refreshMessage}</p>
       {:else if form?.refreshed}
             <p class="notice" role="status">Refreshed · {plural(form.refreshed.packagesLinked, 'package')} linked.</p>
       {/if}
+      </div>
 
-      <!-- The record's vital signs as a row of tiles, like the dashboard's other views. -->
-      <dl class="stats">
-                  <div>
-                        <dt>Level</dt>
-                        <dd>
-                              <span class="level">{level}</span>
-                              {#if item.localConcept}
-                                    <span class="level local" title={item.localConcept.name}>{badgeText(item.localConcept)}</span>
-                              {/if}
-                        </dd>
-                  </div>
-                  <div>
-                        <dt>{item.target.kind === 'concept' ? 'RxCUI' : item.target.kind === 'set' ? 'Source' : 'NDC'}</dt>
-                        <dd class="mono">{#if item.target.kind === 'concept'}<RxCui rxcui={item.target.rxcui}/>{:else if item.target.kind === 'set'}openFDA set{:else}{formatNdc(item.target.ndc)}{/if}</dd>
-                  </div>
-                  <div>
-                        <dt>Packages</dt>
-                        <dd class="big">{item.packages}{#if item.excludedPackages}<sup
-                              title="Linked by the load but excluded from the catalog (veterinary or ineligible), so not listed below"
-                        >+{item.excludedPackages} excl.</sup>{/if}</dd>
-                  </div>
-                  <div>
-                        <dt>Loaded</dt>
-                        <dd>{new Date(item.loadedAt).toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'})}</dd>
-                  </div>
-                  <div>
-                        <dt>Formulary</dt>
-                        <dd>{data.scope.name}</dd>
-                  </div>
-      </dl>
-
-      <div class="layout">
-      <aside class="identity">
-      <section aria-labelledby="brands-heading" class="field brands">
-            <div class="docked-title" class:shown={titleDocked} aria-hidden={!titleDocked}>
-                  <div>
-                        <span class="docked-level">{level}</span>
-                        <p class="docked-name">{@render displayName(item)}</p>
-                  </div>
-            </div>
-            <div class="field-head">
-                  <h2 id="brands-heading">Brand names</h2>
+      <DetailGrid>
+      <div class="detail-column">
+      <DetailSection title="Brand names">
+            {#snippet actions()}
                   {@render editToggle(editingBrands, 'brand names', () => {
                         editingBrands = !editingBrands;
                         draft = '';
                   }, 'finish')}
-            </div>
+            {/snippet}
+            <div class="brands">
             <ul class="brand-list">
                   {#each data.brands.active as brand (brand.nameKey)}
                         <li class="brand" class:manual={brand.source !== 'rxnorm'}>
@@ -330,14 +281,14 @@
                         </ul>
                   </details>
             {/if}
-      </section>
+            </div>
+      </DetailSection>
 
       {#if item.releasePeriod}
-            <section class="field" aria-labelledby="release-heading">
-                  <div class="field-head">
-                        <h2 id="release-heading">Release abbreviation</h2>
+            <DetailSection title="Release abbreviation">
+                  {#snippet actions()}
                         {@render editToggle(editingRelease, 'release abbreviation', () => (editingRelease = !editingRelease))}
-                  </div>
+                  {/snippet}
                   {#if editingRelease}
                         <form
                               class="add"
@@ -366,16 +317,12 @@
                   {:else}
                         <p class="none">None set for {item.releasePeriod}.</p>
                   {/if}
-            </section>
+            </DetailSection>
       {/if}
 
                   {#await data.related then relatedItems}{#if relatedItems}
-                  <nav class="related field" aria-label="Related formulary items">
-        <span class="related-label"
-        >{relatedItems.basis === 'ingredient+doseForm'
-              ? 'Same ingredient & dose form'
-              : 'Same ingredient'}</span
-        >
+                  <DetailSection title={relatedItems.basis === 'ingredient+doseForm' ? 'Same ingredient & dose form' : 'Same ingredient'}>
+                  <nav class="related" aria-label="Related formulary items">
                         <ul>
                               {#each relatedItems.items as related (related.id)}
                                     <li>
@@ -389,26 +336,26 @@
                               {/each}
                         </ul>
                   </nav>
+                  </DetailSection>
             {/if}{/await}
-      </aside>
-
-      <div class="content">
+      </div>
       {#if data.packages.length}
-            <div class="panel">
+            <div class="detail-section summary">
                   <ItemSummary summary={data.summary} title={item.nameOverride ?? item.sourceName} itemStyle={item.strengthStyle}/>
                   <IngredientScenarios summary={data.summary}/>
             </div>
       {/if}
 
       {#if data.vialPrep.status === "stated"}
-            <ItemVialPrep prep={data.vialPrep} total={data.packages.length} />
+            <div class="wide"><ItemVialPrep prep={data.vialPrep} total={data.packages.length} /></div>
       {/if}
 
       {#if !data.packages.length}
-            <p class="panel empty">This item has no packages linked.</p>
+            <p class="detail-section wide empty">This item has no packages linked.</p>
       {:else}
-            <section class="panel" aria-labelledby="packages-heading">
-            <div class="section-head"><h2 id="packages-heading">Packages</h2><span class="count">{plural(data.packages.length, 'package')}</span></div>
+            <DetailSection title="Packages" wide>
+            {#snippet actions()}<span class="count">{plural(data.packages.length, 'package')}</span>{/snippet}
+            <div class="scroll">
             <p class="shared">
                   {layout.shared.join(' · ')}
                   {#if layout.sharedRoutes.length}
@@ -541,13 +488,14 @@
                         </ul>
                   </details>
             {/if}
-            </section>
+            </div>
+            </DetailSection>
       {/if}
 
       {#if data.packages.length}
             {@const billed = data.packages.flatMap((pkg) => (data.cmsBilling[pkg.ndc] ?? []).map((bill) => ({pkg, bill})))}
-            <section aria-labelledby="cms-heading" class="cms panel">
-                  <h2 id="cms-heading">CMS billing (Medicare Part B)</h2>
+            <DetailSection title="CMS billing (Medicare Part B)" wide>
+                  <div class="cms">
                   {#if billed.length}
                         <table>
                               <thead>
@@ -580,13 +528,22 @@
                   {:else}
                         <p class="none">No package of this item is in the current CMS NDC–HCPCS crosswalk (Part B drugs only).</p>
                   {/if}
-            </section>
+                  </div>
+            </DetailSection>
       {/if}
-      </div>
-      </div>
+      </DetailGrid>
 </main>
 
 <style>
+      .header-notes:not(:empty) {display: grid;gap: var(--space-2);margin: calc(-1 * var(--space-2)) 0 var(--space-5);}
+      .header-notes p {margin: 0;}
+      .excluded {color: var(--color-warning-ink);cursor: help;}
+      .summary {min-width: 0;}
+      .summary > :global(*:first-child) {margin-top: 0;}
+      .scroll {overflow-x: auto;}
+      .brands .add {margin-top: var(--space-3);}
+      .brands .add input {width: 100%;box-sizing: border-box;}
+
       .ingredient-order {display: flex;flex-direction: column;gap: 0.25rem;margin: 0;padding-left: 1.25rem;}
       .ingredient-order li {display: flex;align-items: center;gap: 0.4rem;}
       .ingredient-order span {flex: 1;}
@@ -713,50 +670,11 @@
       }
 
       /* Stat tiles: one row of cards across the top, wrapping on narrow views. */
-      .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-            gap: 0.75rem;
-            margin: 0 0 1.5rem;
-      }
 
-      .stats > div {
-            border: 1px solid var(--line);
-            border-radius: 0.75rem;
-            background: white;
-            padding: 0.75rem 1rem;
-            min-width: 0;
-      }
 
-      .stats dt {
-            color: var(--muted);
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-      }
 
-      .stats dd {
-            margin: 0.35rem 0 0;
-            font-size: 0.95rem;
-            font-variant-numeric: tabular-nums;
-            overflow-wrap: anywhere;
-      }
 
-      .stats dd.big {
-            margin-top: 0.1rem;
-            font-size: 1.5rem;
-            font-weight: 300;
-            line-height: 1.2;
-      }
 
-      .stats sup {
-            margin-left: 0.3rem;
-            color: #b07a1f;
-            font-size: 0.65rem;
-            font-weight: 600;
-            cursor: help;
-      }
 
       button.ghost {
             border: 1px solid var(--line);
@@ -805,90 +723,21 @@
             color: #9a2a2a;
       }
 
-      .layout {
-            display: grid;
-            grid-template-columns: 18rem minmax(0, 1fr);
-            gap: 1.5rem;
-            align-items: start;
-      }
 
-      .identity {
-            position: sticky;
-            top: calc(var(--sticky-top, 0px) + 1rem);
-            overflow: hidden;
-            border: 1px solid var(--line);
-            border-radius: 0.75rem;
-            background: white;
-            box-shadow: 0 1px 2px rgb(27 36 48 / 4%), 0 8px 24px -12px rgb(27 36 48 / 10%);
-      }
 
-      .field {
-            padding: 0.9rem 1rem;
-            border-bottom: 1px solid #f0f3f6;
-      }
 
-      .field:last-child {
-            border-bottom: 0;
-      }
 
       .field .none,
-      .field p {
-            margin: 0;
-      }
 
-      .identity .add input {
-            width: 100%;
-            box-sizing: border-box;
-      }
 
-      .content {
-            display: grid;
-            gap: 1.5rem;
-      }
 
       /* Every content section is a card of the same weight as the identity panel. */
-      .panel {
-            margin: 0;
-            border: 1px solid var(--line);
-            border-radius: 0.75rem;
-            background: white;
-            padding: 1rem 1.25rem;
-            min-width: 0;
-      }
 
-      .panel > :global(*:first-child) {
-            margin-top: 0;
-      }
 
       /* Wide package tables scroll inside their card instead of pushing the page sideways. */
-      section.panel {
-            overflow-x: auto;
-      }
 
-      .section-head {
-            display: flex;
-            align-items: baseline;
-            gap: 0.25rem;
-            margin: 0;
-            padding-bottom: 0.4rem;
-            border-bottom: 1px solid var(--line);
-      }
 
-      .section-head h2 {
-            margin: 0;
-            color: var(--ink);
-      }
 
-      @media (max-width: 860px) {
-            .layout {
-                  grid-template-columns: minmax(0, 1fr);
-                  gap: 1.5rem;
-            }
-
-            .identity {
-                  position: static;
-            }
-      }
 
       .related {
             display: grid;
@@ -1058,17 +907,7 @@
             letter-spacing: 0.06em;
       }
 
-      .field-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            margin-bottom: 0.5rem;
-      }
 
-      .field-head h2 {
-            margin: 0;
-      }
 
       /* Inline after the title's last word, so it follows a wrapped title rather than the far edge. */
       .title-row .edit-toggle {
@@ -1129,76 +968,16 @@
       }
 
       /* Brand names: a dark band edge to edge across the panel, the names set large. */
-      .brands {
-            border-bottom: 0;
-            background:
-                  radial-gradient(120% 140% at 0% 0%, rgb(84 128 196 / 28%), transparent 60%),
-                  linear-gradient(160deg, #142033, #0b111b);
-            color: #f4f7fb;
-            padding: 1.1rem 1rem 1.25rem;
-      }
 
       /* The page title, folded into the band once it scrolls away. */
-      .docked-title {
-            display: grid;
-            grid-template-rows: 0fr;
-            opacity: 0;
-            transform: translateY(-0.4rem);
-            transition: grid-template-rows 280ms ease, opacity 220ms ease, transform 280ms ease, margin 280ms ease;
-      }
 
-      .docked-title > div {
-            overflow: hidden;
-            min-height: 0;
-      }
 
-      .docked-title.shown {
-            grid-template-rows: 1fr;
-            opacity: 1;
-            transform: none;
-            margin-bottom: 0.9rem;
-      }
 
-      .docked-level {
-            display: block;
-            color: #8ea3c0;
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-      }
 
-      .docked-name {
-            margin: 0.2rem 0 0;
-            padding-bottom: 0.9rem;
-            border-bottom: 1px solid rgb(255 255 255 / 12%);
-            font-size: 1.05rem;
-            font-weight: 700;
-            line-height: 1.3;
-            color: white;
-      }
 
-      @media (prefers-reduced-motion: reduce) {
-            .docked-title {
-                  transition: none;
-            }
-      }
 
-      .brands h2 {
-            color: #8ea3c0;
-            font-size: 0.68rem;
-            letter-spacing: 0.14em;
-      }
 
-      .brands .edit-toggle {
-            color: #b7c6da;
-      }
 
-      .brands .edit-toggle:hover,
-      .brands .edit-toggle[aria-pressed='true'] {
-            background: rgb(255 255 255 / 12%);
-            color: white;
-      }
 
       .brand-list {
             display: flex;
@@ -1221,7 +1000,7 @@
       }
 
       .brand.manual {
-            color: #f3d9a4;
+            color: var(--color-warning-ink);
       }
 
       .brand form {
@@ -1244,38 +1023,12 @@
             color: white;
       }
 
-      .brands .none {
-            color: #8ea3c0;
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0;
-      }
 
-      .brands .add {
-            margin-top: 0.85rem;
-      }
 
-      .brands .add input {
-            border-color: rgb(255 255 255 / 22%);
-            background: rgb(255 255 255 / 7%);
-            color: white;
-      }
 
-      .brands .add input::placeholder {
-            color: #8ea3c0;
-      }
 
-      .brands .error {
-            color: #ffb4b4;
-      }
 
-      .brands details {
-            color: #b7c6da;
-      }
 
-      .brands .dismissed {
-            margin-top: 0.4rem;
-      }
 
       .none {
             color: #5c6777;
