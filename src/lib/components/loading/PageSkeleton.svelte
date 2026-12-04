@@ -29,8 +29,7 @@ formulary name carried over from the page being left, and the clicked link's tex
 		package: '1440px',
 		compounds: '760px',
 		settings: '760px',
-		dosables: '760px',
-		dosable: '860px'
+		dosables: '760px'
 	};
 </script>
 
