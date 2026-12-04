@@ -31,7 +31,7 @@ Citation marks and edit pencils are the parent's snippets.
             rxnavMarketingStatus: string | null;
             ok: Snippet<[boolean | null | undefined]>;
             src: Snippet<[SourceId]>;
-            edit: Snippet<[string[], string, SourceId | null]>;
+            edit: Snippet<[string[], string, (SourceId | null)?]>;
             curatedNote: Snippet;
       } = $props();
       const d = $derived(item.details);
