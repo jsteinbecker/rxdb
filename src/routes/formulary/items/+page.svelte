@@ -98,7 +98,8 @@
 </svelte:head>
 
 <main>
-	<PageHeader title={data.scope.name}>
+	<PageHeader title="Loaded items">
+		{#snippet eyebrow()}{data.scope.name}{/snippet}
 		<p>
 			Each row is one load, at the level it was loaded. Removing a concept takes off every package
 			it brought in; removing an NDC takes off just that package.

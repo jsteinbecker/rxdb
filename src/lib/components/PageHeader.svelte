@@ -62,8 +62,8 @@ Usage:
 		display: flex;
 		flex-wrap: wrap;
 		align-items: flex-start;
-		gap: 0.8rem 1.5rem;
-		margin-bottom: 1.5rem;
+		gap: var(--space-3) var(--space-6);
+		margin-bottom: var(--space-6);
 	}
 
 	.text {
@@ -72,8 +72,8 @@ Usage:
 
 	.eyebrow {
 		margin: 0 0 0.5rem;
-		color: #3464a5;
-		font-size: 0.8rem;
+		color: var(--color-accent-ink);
+		font-size: var(--text-xs);
 		font-weight: 750;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
@@ -85,8 +85,8 @@ Usage:
 
 	.brand {
 		margin: 0 0 0.2rem;
-		color: #204f91;
-		font-size: 1.2rem;
+		color: var(--color-accent-strong);
+		font-size: var(--text-lg);
 		font-weight: 750;
 		letter-spacing: -0.01em;
 	}
@@ -97,13 +97,13 @@ Usage:
 
 	.text :global(h1) {
 		margin: 0;
-		font-size: clamp(2rem, 6vw, 3rem);
-		line-height: 1.15;
-		letter-spacing: -0.045em;
+		font-size: var(--text-2xl);
+		line-height: 1.2;
+		letter-spacing: -0.025em;
 	}
 
 	.compact :global(h1) {
-		font-size: 1.6rem;
+		font-size: var(--text-xl);
 		line-height: 1.25;
 		letter-spacing: -0.01em;
 	}
@@ -114,8 +114,8 @@ Usage:
 		justify-items: start;
 		gap: 0.4rem;
 		max-width: 46rem;
-		margin-top: 0.6rem;
-		color: #5c6777;
+		margin-top: var(--space-2);
+		color: var(--color-ink-muted);
 		line-height: 1.55;
 	}
 
@@ -126,7 +126,7 @@ Usage:
 	.actions {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--space-2);
 		margin-left: auto;
 	}
 </style>
