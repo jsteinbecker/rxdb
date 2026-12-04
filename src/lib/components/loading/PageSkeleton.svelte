@@ -25,12 +25,11 @@ formulary name carried over from the page being left, and the clicked link's tex
 
 	/** Each page's `--page-width`, so the skeleton takes the column the page will. */
 	const WIDTH: Partial<Record<SkeletonKind, string>> = {
-		item: '1680px',
+		item: '1440px',
 		package: '1440px',
 		compounds: '760px',
 		settings: '760px',
-		dosables: '760px',
-		dosable: '860px'
+		dosables: '760px'
 	};
 </script>
 

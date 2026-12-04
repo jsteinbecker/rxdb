@@ -74,9 +74,9 @@ marked approximate; labels' own withdrawal volumes live on the package view.
   </svg>
 {/snippet}
 
-<section class="panel vial-prep" aria-labelledby="vial-prep-heading">
-  <div class="section-head">
-    <h2 id="vial-prep-heading">Reconstitution</h2>
+<section class="detail-section vial-prep" aria-labelledby="vial-prep-heading">
+  <div class="detail-section-head">
+    <h2 id="vial-prep-heading" class="detail-section-title">Reconstitution</h2>
     {#if prep.status === 'stated'}
       <span class="tally">
         <span class="pill dry">{dryFills} dry fill{dryFills === 1 ? '' : 's'}</span>

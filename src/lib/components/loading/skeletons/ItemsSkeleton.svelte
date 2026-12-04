@@ -11,9 +11,9 @@ counts, and the sheet of load rows.
 	const widths = ['46%', '38%', '52%', '34%', '44%', '40%', '50%'];
 </script>
 
-{#snippet titleBone()}<h1><Bone w="40%" h="0.8em" /></h1>{/snippet}
 
-<PageHeader title={scopeName || titleBone}>
+<PageHeader title="Loaded items">
+	{#snippet eyebrow()}{#if scopeName}{scopeName}{:else}<Bone w="9rem" h="0.8em" />{/if}{/snippet}
 	<p>
 		Each row is one load, at the level it was loaded. Removing a concept takes off every package
 		it brought in; removing an NDC takes off just that package.

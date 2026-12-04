@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PageHeader from '#lib/components/PageHeader.svelte';
+	import {DetailGrid, DetailHeader, DetailSection, StatStrip} from '#lib/components/detail/index.ts';
 	import { Badge } from '#lib/components/ui/index.ts';
 	import BrandedName from '#lib/components/BrandedName.svelte';
 	import { resolve } from '$app/paths';
@@ -51,20 +51,28 @@
 </svelte:head>
 
 <main>
-	<p class="crumbs"><a href={resolve('/formulary/dosables')}>Dosable components</a> /</p>
-	<PageHeader title={dosable.label}>
-		<p>
-			{dosable.ingredients.join(' / ')} · route {dosable.route}
-			{#if dosable.source === 'manual'}
-				· added by hand{/if}
-			{#if dosable.retired}
-				· <strong>retired</strong>: no current formulary package carries it{/if}
-		</p>
-	</PageHeader>
+	<DetailHeader eyebrow="Dosable component" title={dosable.label}>
+		{#snippet meta()}
+			<span>{dosable.ingredients.join(' / ')}</span>
+			<span>Route {dosable.route}</span>
+			{#if dosable.source === 'manual'}<span>Added by hand</span>{/if}
+		{/snippet}
+		{#snippet notices()}
+			{#if dosable.retired}<p class="notice">Retired: no current formulary package carries it.</p>{/if}
+		{/snippet}
+	</DetailHeader>
 
+	<StatStrip
+		stats={[
+			{label: 'Formulary items', value: dosable.formularyItems.length},
+			{label: 'NDCs', value: ndcCount},
+			{label: 'Compounds', value: dosable.compoundList.length}
+		]}
+	/>
+
+	<DetailGrid>
 	{#if needsRecon}
-		<section aria-labelledby="conc-heading" class="conc">
-			<h2 id="conc-heading">Standard reconstituted concentration</h2>
+		<DetailSection title="Standard reconstituted concentration" wide>
 			<p class="conc-value">
 				<strong>{conc(dosable.concentration.mgPerMl)}</strong>
 				{#if dosable.concentration.status === 'agreed'}<Badge tone="success">All labels agree</Badge>
@@ -93,7 +101,7 @@
 						{#each cc.notes as note, i (i)}<li>{note}</li>{/each}
 					</ul>
 					{#if cc.items.length}
-						<table>
+						<table class="data-table">
 							<thead
 								><tr><th>Item</th><th>Diluent per gram</th><th>Displacement</th><th>Result</th></tr
 								></thead
@@ -116,15 +124,11 @@
 					{/if}
 				</div>
 			{/if}
-		</section>
+		</DetailSection>
 	{/if}
 
-	<section aria-labelledby="items-heading">
-		<h2 id="items-heading">
-			Formulary items <span class="count"
-				>{plural(dosable.formularyItems.length, 'item')} · {plural(ndcCount, 'NDC')}</span
-			>
-		</h2>
+	<DetailSection title="Formulary items">
+		{#snippet actions()}<span class="count">{plural(dosable.formularyItems.length, 'item')} · {plural(ndcCount, 'NDC')}</span>{/snippet}
 		{#if dosable.formularyItems.length}
 			<ul class="items">
 				{#each dosable.formularyItems as item (item.id)}
@@ -179,12 +183,10 @@
 		{:else}
 			<p class="hint">No formulary items are linked.</p>
 		{/if}
-	</section>
+	</DetailSection>
 
-	<section aria-labelledby="compounds-heading">
-		<h2 id="compounds-heading">
-			Used in compounds <span class="count">{dosable.compoundList.length}</span>
-		</h2>
+	<DetailSection title="Used in compounds">
+		{#snippet actions()}<span class="count">{dosable.compoundList.length}</span>{/snippet}
 		{#if dosable.compoundList.length}
 			<ul class="compounds">
 				{#each dosable.compoundList as compound (compound.id)}
@@ -202,27 +204,13 @@
 		{:else}
 			<p class="hint">No compound uses this yet.</p>
 		{/if}
-	</section>
+	</DetailSection>
+	</DetailGrid>
 </main>
 
 <style>
-	main {
-		--page-width: 860px;
-	}
-	.crumbs {
-		margin: 0 0 0.25rem;
-		font-size: 0.85rem;
-		color: #5c6777;
-	}
-	section {
-		margin-top: 1.75rem;
-	}
-	h2 {
-		font-size: 1rem;
-		margin: 0 0 0.6rem;
-	}
 	.count {
-		color: #5c6777;
+		color: var(--color-ink-muted);
 		font-weight: 400;
 		font-size: 0.85rem;
 	}
@@ -231,9 +219,10 @@
 		padding: 0;
 		list-style: none;
 	}
-	.items > li {
-		padding: 0.7rem 0;
-		border-top: 1px solid #e3e7ee;
+	.items > li + li {
+		padding-top: 0.7rem;
+		margin-top: 0.7rem;
+		border-top: 1px solid var(--color-border);
 	}
 	.items > li.retired {
 		opacity: 0.65;
@@ -258,19 +247,21 @@
 		font-family: ui-monospace, monospace;
 		white-space: nowrap;
 	}
+	.compounds li + li {
+		border-top: 1px solid var(--color-border);
+	}
 	.compounds li {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
 		gap: 0.5rem;
 		padding: 0.6rem 0;
-		border-top: 1px solid #e3e7ee;
 	}
 	.compounds a {
 		font-weight: 650;
 	}
 	.hint {
-		color: #5c6777;
+		color: var(--color-ink-muted);
 		font-size: 0.85rem;
 	}
 	.crosscheck {
@@ -279,15 +270,6 @@
 	.crosscheck h3 {
 		font-size: 1rem;
 		margin: 0 0 0.25rem;
-	}
-	.crosscheck table {
-		border-collapse: collapse;
-		font-size: 0.875rem;
-	}
-	.crosscheck th,
-	.crosscheck td {
-		text-align: left;
-		padding: 0.2rem 0.75rem 0.2rem 0;
 	}
 	.conc-value {
 		display: flex;
@@ -306,9 +288,20 @@
 	}
 	.notes {
 		flex-basis: 100%;
-		color: #8a5300;
+		color: var(--color-warning-ink);
 		font-size: 0.8rem;
 		list-style: disc;
 		padding-left: 1.1rem;
+	}
+	.crosscheck h3 {
+		font-size: var(--text-sm);
+	}
+	.notice {
+		margin: 0;
+		padding: var(--space-2) var(--space-3);
+		border-radius: var(--radius-md);
+		background: var(--color-warning-bg);
+		color: var(--color-warning-ink);
+		font-size: var(--text-sm);
 	}
 </style>

@@ -384,7 +384,8 @@
 			<button aria-label="Dismiss" onclick={() => (saveError = null)}>×</button>
 		</div>
 	{/if}
-	<PageHeader title={data.scope.name}>
+	<PageHeader title="Formulary overview">
+		{#snippet eyebrow()}{data.scope.name}{/snippet}
 		<p>
 			{plural(data.rows.length, 'package')} across {plural(
 				new Set(data.rows.map((row: FormularyRow) => row.formularyItemId)).size,

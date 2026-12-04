@@ -1,7 +1,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import PageHeader from '#lib/components/PageHeader.svelte';
-  import { Badge } from '#lib/components/ui/index.ts';
+  import {DetailHeader} from '#lib/components/detail/index.ts';
+  import { Badge, Button } from '#lib/components/ui/index.ts';
   import { invalidateAll } from '$app/navigation';
   import AddComponentPanel from '#lib/components/AddComponentPanel.svelte';
   import CompoundLineRow from '#lib/components/CompoundLineRow.svelte';
@@ -224,48 +224,45 @@
 />
 
 <main>
-  <PageHeader compact>
-    {#snippet title()}
-      <div class="titlebar">
-        <h1 title="Named automatically from its components">{compound.name}</h1>
-        <span class="count">{plural(compound.lines.length, 'component')}</span>
-        {#if locked}<Badge tone="success">Finalized</Badge>{/if}
-        {#if locked}
-          <span class="route">Route <strong>{compound.route ?? '—'}</strong></span>
-        {:else}
-          <form method="POST" action="?/setRoute" use:enhance class="route">
-            <label>
-              Route
-              <select
-                name="route"
-                required
-                class:unset={!compound.route}
-                value={compound.route ?? ''}
-                onchange={(event) => event.currentTarget.form?.requestSubmit()}
-              >
-                <option value="" disabled>Choose…</option>
-                {#each INJECTION_ROUTES as route}<option value={route}>{route}</option>{/each}
-              </select>
-            </label>
-          </form>
-        {/if}
-
-        <div class="actions">
+  <DetailHeader eyebrow="Compound" title={compound.name}>
+    {#snippet meta()}
+      <span>{plural(compound.lines.length, 'component')}</span>
+      {#if locked}<span><Badge tone="success">Finalized</Badge></span>{/if}
+      {#if locked}<span class="route">Route <strong>{compound.route ?? '—'}</strong></span>{/if}
+    {/snippet}
+    {#snippet actions()}
+          {#if !locked}
+        <form method="POST" action="?/setRoute" use:enhance class="route">
+          <label>
+            Route
+            <select
+            name="route"
+            required
+            class:unset={!compound.route}
+            value={compound.route ?? ''}
+            onchange={(event) => event.currentTarget.form?.requestSubmit()}
+            >
+            <option value="" disabled>Choose…</option>
+            {#each INJECTION_ROUTES as route}<option value={route}>{route}</option>{/each}
+            </select>
+          </label>
+        </form>
+          {/if}
           {#if locked}
             <form method="POST" action="?/setSaved" use:enhance>
               <input type="hidden" name="saved" value="false" />
-              <button title="Reopen this compound so it can be changed">Unlock to edit</button>
+              <Button title="Reopen this compound so it can be changed">Unlock to edit</Button>
             </form>
           {:else}
-            <button type="button" onclick={() => (pickerOpen = !pickerOpen)}>
+            <Button type="button" onclick={() => (pickerOpen = !pickerOpen)}>
               {pickerOpen ? '× Done adding' : '+ Component'}
-            </button>
+            </Button>
             <form method="POST" action="?/setSaved" use:enhance>
               <input type="hidden" name="saved" value="true" />
-              <button
-                class="primary"
+              <Button
+                variant="primary"
                 disabled={!compound.lines.length || !compound.route}
-                title={compound.route ? 'Lock this compound as finished; edits already save automatically' : 'Choose a route first'}>Finalize</button
+                title={compound.route ? 'Lock this compound as finished; edits already save automatically' : 'Choose a route first'}>Finalize</Button
               >
             </form>
             <div class="row-menu" class:open={menuFor === 'header'}>
@@ -292,11 +289,11 @@
               {/if}
             </div>
           {/if}
-        </div>
-      </div>
     {/snippet}
-    {#if form?.message}<p class="notice" role="alert">{form.message}</p>{/if}
-  </PageHeader>
+    {#snippet notices()}
+      {#if form?.message}<p class="notice" role="alert">{form.message}</p>{/if}
+    {/snippet}
+  </DetailHeader>
 
   {#if pickerOpen && !locked}
     <AddComponentPanel
@@ -442,40 +439,6 @@
 </main>
 
 <style>
-  .titlebar {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-  .count {
-    color: #5c6777;
-    font-size: 0.9rem;
-  }
-  .actions {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-    margin-left: auto;
-  }
-  .actions button:not(.menu-trigger) {
-    padding: 0.45rem 0.85rem;
-    border: 1px solid #c9d1dc;
-    border-radius: 8px;
-    background: #fff;
-    font: inherit;
-    cursor: pointer;
-  }
-  .actions button.primary {
-    border-color: #3464a5;
-    background: #3464a5;
-    color: #fff;
-    font-weight: 650;
-  }
-  .actions button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
   .notice {
     color: #a3282a;
   }

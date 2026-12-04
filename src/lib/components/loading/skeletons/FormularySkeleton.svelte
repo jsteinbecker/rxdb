@@ -11,9 +11,9 @@ toolbar and a few tree groups, at the page's own sizes.
 	let { scopeName = '' } = $props<{ scopeName?: string }>();
 </script>
 
-{#snippet titleBone()}<h1><Bone w="46%" h="0.8em" /></h1>{/snippet}
 
-<PageHeader title={scopeName || titleBone}>
+<PageHeader title="Formulary overview">
+	{#snippet eyebrow()}{#if scopeName}{scopeName}{:else}<Bone w="9rem" h="0.8em" />{/if}{/snippet}
 	<p><TextLine w="min(44rem, 100%)" /><TextLine w="12rem" /></p>
 </PageHeader>
 

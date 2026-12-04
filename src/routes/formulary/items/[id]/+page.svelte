@@ -404,6 +404,10 @@
             <ItemVialPrep prep={data.vialPrep} total={data.packages.length} />
       {/if}
 
+      </div>
+      </div>
+
+      <div class="records">
       {#if !data.packages.length}
             <p class="panel empty">This item has no packages linked.</p>
       {:else}
@@ -563,7 +567,7 @@
                               <tbody>
                               {#each billed as {pkg, bill} (pkg.ndc + bill.hcpcs)}
                                     <tr>
-                                          <td><a href="/formulary/ndc/{pkg.ndc}">{bill.ndc}</a></td>
+                                          <td class="mono"><a href="/formulary/ndc/{pkg.ndc}">{bill.ndc}</a></td>
                                           <td title={bill.descriptor ?? ''}><strong>{bill.hcpcs}</strong>
                                                 {#if bill.descriptor}<span class="muted">{bill.descriptor}</span>{/if}
                                                 {#if bill.file !== 'ASP'}<span class="muted">({bill.file})</span>{/if}</td>
@@ -582,7 +586,6 @@
                   {/if}
             </section>
       {/if}
-      </div>
       </div>
 </main>
 
@@ -704,11 +707,11 @@
       }
 
       main {
-            --page-width: 1680px;
-            --ink: #1b2430;
-            --muted: #7a8594;
-            --line: #e3e8ee;
-            --accent: #3464a5;
+            --page-width: var(--page-wide);
+            --ink: var(--color-ink);
+            --muted: var(--color-ink-muted);
+            --line: var(--color-border);
+            --accent: var(--color-accent-ink);
             color: var(--ink);
       }
 
@@ -730,10 +733,7 @@
 
       .stats dt {
             color: var(--muted);
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            font-size: var(--text-xs);
       }
 
       .stats dd {
@@ -745,8 +745,8 @@
 
       .stats dd.big {
             margin-top: 0.1rem;
-            font-size: 1.5rem;
-            font-weight: 300;
+            font-size: var(--text-xl);
+            font-weight: var(--weight-bold);
             line-height: 1.2;
       }
 
@@ -841,9 +841,16 @@
             box-sizing: border-box;
       }
 
-      .content {
+      .content,
+      .records {
             display: grid;
-            gap: 1.5rem;
+            gap: var(--space-6);
+            min-width: 0;
+      }
+
+      /* Packages and billing are wide tables: they run the page's full width under the overview. */
+      .records {
+            margin-top: var(--space-6);
       }
 
       /* Every content section is a card of the same weight as the identity panel. */
@@ -1029,13 +1036,15 @@
       }
 
       .cms table {
+            width: 100%;
             border-collapse: collapse;
             font-size: 0.85rem;
       }
 
       .cms th,
       .cms td {
-            padding: 0.25rem 0.6rem 0.25rem 0;
+            padding: var(--space-2) var(--space-4) var(--space-2) 0;
+            border-bottom: 1px solid var(--line);
             text-align: left;
             vertical-align: top;
       }
@@ -1050,12 +1059,12 @@
             margin: 0.4rem 0 0;
       }
 
+      /* Section titles match the detail template's (.detail-section-title). */
       h2 {
-            margin: 0 0 0.5rem;
-            font-size: 0.8rem;
-            color: #5c6777;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
+            margin: 0 0 var(--space-3);
+            font-size: var(--text-sm);
+            font-weight: var(--weight-bold);
+            color: var(--color-ink);
       }
 
       .field-head {
