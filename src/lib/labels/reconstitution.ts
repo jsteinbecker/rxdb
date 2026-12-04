@@ -207,6 +207,20 @@ const CONCENTRATION_HEADER = /concentration|strength|(?:mg|mcg|ug|gm|g)\s*(?:\/|
 type ColumnRole = 'diluent' | 'final' | 'concentration' | 'unknown';
 
 /**
+ * mg/mL from a concentration-column cell: stated outright ("250 mg/mL"), or a
+ * bare mass ("250 mg", "250") when the column's header supplies "/mL".
+ */
+function perMlCell(cell: string, header: string): number | null {
+	const stated = parseConcentrationMgPerMl(cell);
+	if (stated !== null) return stated;
+	const unit = /\b(mcg|ug|mg|gm|g)\s*(?:\/|per)\s*mL\b/i.exec(normalizeQuantity(header));
+	if (!unit) return null;
+	const bare = /^\s*([\d.]+)\s*(mcg|ug|mg|gm|g)?\s*$/i.exec(normalizeQuantity(cell));
+	if (!bare) return null;
+	return finite(Number(bare[1]) * mgPer(bare[2] ?? unit[1])!);
+}
+
+/**
  * Reconstitution rows from one SPL table, or `[]` when the table isn't one.
  *
  * Requires each row to pair a mass with a volume, which is what keeps the
@@ -366,6 +380,11 @@ export function parseReconstitutionTable(
 		// a header that names none.
 		let bodyConcentration: number | null = null;
 		for (let column = 0; column < row.length; column++) {
+			// A concentration column whose header carries the per-mL unit may
+			// write bare masses: ampicillin's "Concentration (in mg/mL)" over
+			// "250 mg". Never the vial-size cell itself.
+			if (roles[column] === 'concentration' && column !== massIndex)
+				bodyConcentration ??= perMlCell(row[column], headerText(column));
 			// The final volume may sit left of the vial size, as in the kit table.
 			if (roles[column] === 'final' && finalVolumeMl === null) {
 				finalVolumeMl = parseVolumeMl(row[column]);
@@ -595,7 +614,10 @@ export function bottleReconstitutionFromLabel(
 			];
 			for (const markup of found) {
 				for (const row of parseBottleTable(markup)) {
-					rows.set(`${row.bottleMl}|${row.waterMl}|${row.concentrationMgPerMl}|${row.diluents}`, row);
+					rows.set(
+						`${row.bottleMl}|${row.waterMl}|${row.concentrationMgPerMl}|${row.diluents}`,
+						row
+					);
 				}
 			}
 		}

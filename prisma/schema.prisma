@@ -1881,6 +1881,11 @@ model DosableComponent {
       standardMgPerMl   Decimal?  @map("standard_mg_per_ml") @db.Decimal
       standardNote      String?   @map("standard_note")
       standardSetAt     DateTime? @map("standard_set_at") @db.Timestamptz(6)
+      /// A second vial concentration a person allows beside the standard (e.g. a direct-IV
+      /// preparation). Null = none. Rebuilds leave it alone.
+      alternativeMgPerMl Decimal?  @map("alternative_mg_per_ml") @db.Decimal
+      alternativeNote    String?   @map("alternative_note")
+      alternativeSetAt   DateTime? @map("alternative_set_at") @db.Timestamptz(6)
       retiredAt     DateTime? @map("retired_at") @db.Timestamptz(6)
       createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
       updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)

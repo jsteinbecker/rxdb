@@ -42,13 +42,15 @@
 		dosable.formularyItems.find((item) => item.id === id)?.name ?? id;
 	/** The value in force: the assigned one, else the label vote. */
 	const inForce = $derived(dosable.assigned?.mgPerMl ?? dosable.concentration.mgPerMl);
-	let editing = $state(false);
+	/** Which value the form edits: the standard, the alternative, or neither. */
+	let editing = $state<'standard' | 'alternative' | null>(null);
 	let draft = $state('');
 	let note = $state('');
-	const startEdit = () => {
-		draft = inForce === null ? '' : String(Number(inForce.toPrecision(4)));
-		note = dosable.assigned?.note ?? '';
-		editing = true;
+	const startEdit = (which: 'standard' | 'alternative' = 'standard') => {
+		const current = which === 'standard' ? inForce : (dosable.alternative?.mgPerMl ?? null);
+		draft = current === null ? '' : String(Number(current.toPrecision(4)));
+		note = (which === 'standard' ? dosable.assigned?.note : dosable.alternative?.note) ?? '';
+		editing = which;
 	};
 	const same = (a: number, b: number) => Math.abs(a - b) / b < 0.01;
 	const needsRecon = $derived(
@@ -83,13 +85,16 @@
 	/>
 
 	<DetailGrid>
-	{#if needsRecon || dosable.assigned}
+	{#if needsRecon || dosable.assigned || dosable.alternative}
 		<DetailSection title="Standard vial concentration" wide>
 			{#snippet actions()}
 				{#if !editing}
-					<Button size="sm" variant="primary" onclick={startEdit}
+					<Button size="sm" variant="primary" onclick={() => startEdit('standard')}
 						>{dosable.assigned ? 'Change' : 'Assign standard'}</Button
 					>
+					{#if !dosable.alternative}
+						<Button size="sm" onclick={() => startEdit('alternative')}>Add alternative</Button>
+					{/if}
 				{/if}
 			{/snippet}
 			<p class="conc-value">
@@ -111,15 +116,33 @@
 					most labels state is used.
 				{/if}
 			</p>
+			{#if dosable.alternative}
+				<div class="alternative">
+					<p class="conc-value">
+						<span>Alternative vial dilution</span>
+						<strong>{conc(dosable.alternative.mgPerMl)}</strong>
+						{#if !editing}
+							<Button size="sm" variant="ghost" onclick={() => startEdit('alternative')}>Change</Button>
+						{/if}
+					</p>
+					<p class="hint">
+						A second strength {dosable.route} vials may be made up to instead of the standard.
+						{#if dosable.alternative.note}<br />Note: {dosable.alternative.note}{/if}
+					</p>
+				</div>
+			{/if}
 			{#if editing}
+				<h3 class="form-title">
+					{editing === 'standard' ? 'Standard concentration' : 'Alternative vial dilution'}
+				</h3>
 				<form
 					class="assign"
 					method="POST"
-					action="?/setStandard"
+					action={editing === 'standard' ? '?/setStandard' : '?/setAlternative'}
 					use:enhance={() =>
 						async ({ result, update }) => {
 							await update({ reset: false });
-							if (result.type === 'success') editing = false;
+							if (result.type === 'success') editing = null;
 						}}
 				>
 					{#if dosable.suggestions.length}
@@ -158,15 +181,23 @@
 						<span>Note (optional)</span>
 						<input name="note" type="text" maxlength="500" bind:value={note} placeholder="e.g. P&T decision, Dec 2026" />
 					</label>
-					{#if form?.standardError}<p class="error">{form.standardError}</p>{/if}
+					{#if form && 'standardError' in form && form.standardError}<p class="error">{form.standardError}</p>{/if}
+					{#if form && 'alternativeError' in form && form.alternativeError}<p class="error">{form.alternativeError}</p>{/if}
 					<div class="form-actions">
-						<Button type="submit" variant="primary" size="sm">Save standard</Button>
-						<Button type="button" size="sm" onclick={() => (editing = false)}>Cancel</Button>
+						<Button type="submit" variant="primary" size="sm"
+							>{editing === 'standard' ? 'Save standard' : 'Save alternative'}</Button
+						>
+						<Button type="button" size="sm" onclick={() => (editing = null)}>Cancel</Button>
 					</div>
 				</form>
-				{#if dosable.assigned}
-					<form method="POST" action="?/clearStandard" use:enhance={() => async ({ update }) => { await update(); editing = false; }}>
+				{#if editing === 'standard' && dosable.assigned}
+					<form method="POST" action="?/clearStandard" use:enhance={() => async ({ update }) => { await update(); editing = null; }}>
 						<Button type="submit" variant="ghost" size="sm">Clear and use the label value</Button>
+					</form>
+				{/if}
+				{#if editing === 'alternative' && dosable.alternative}
+					<form method="POST" action="?/clearAlternative" use:enhance={() => async ({ update }) => { await update(); editing = null; }}>
+						<Button type="submit" variant="ghost" size="sm">Remove alternative</Button>
 					</form>
 				{/if}
 			{/if}
@@ -443,5 +474,14 @@
 		background: var(--color-warning-bg);
 		color: var(--color-warning-ink);
 		font-size: var(--text-sm);
+	}
+	.alternative {
+		margin-top: 0.75rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--color-border);
+	}
+	.form-title {
+		margin: 1rem 0 0.25rem;
+		font-size: 0.95rem;
 	}
 </style>

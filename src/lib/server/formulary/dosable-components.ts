@@ -14,6 +14,7 @@ import { ingredientLabel } from '../../formulary/hierarchy';
 import { loadPackageSnapshots } from '../catalog/snapshot-store';
 import { standardConcentration, FLAG_TEXT } from '../../compounds/standard-concentration';
 import { dilutionCrossCheck } from '../../compounds/dilution-crosscheck';
+import type { ProseReconstitution } from '../../labels/dry-fill-volume';
 
 export interface DosableSummary {
 	id: string;
@@ -87,6 +88,9 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 			standardMgPerMl: true,
 			standardNote: true,
 			standardSetAt: true,
+			alternativeMgPerMl: true,
+			alternativeNote: true,
+			alternativeSetAt: true,
 			ingredients: {
 				orderBy: { ordinal: 'asc' },
 				select: { ingredient: { select: { name: true } } }
@@ -143,18 +147,18 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 		live.flatMap((item) => (packagesOf.get(item.formularyItemId) ?? []).map((pkg) => pkg.ndc))
 	);
 	const concentrationInputs = live.map((item) => ({
-			itemId: item.formularyItemId,
-			packages: (packagesOf.get(item.formularyItemId) ?? []).map((pkg) => {
-				const snapshot = snapshots.get(pkg.ndc)?.item;
-				return {
-					packageId: pkg.packageId,
-					ndc: pkg.ndc,
-					title: pkg.title,
-					isDryFill: snapshot ? snapshot.isDryFill : null,
-					reconstitution: snapshot?.reconstitution ?? []
-				};
-			})
-		}));
+		itemId: item.formularyItemId,
+		packages: (packagesOf.get(item.formularyItemId) ?? []).map((pkg) => {
+			const snapshot = snapshots.get(pkg.ndc)?.item;
+			return {
+				packageId: pkg.packageId,
+				ndc: pkg.ndc,
+				title: pkg.title,
+				isDryFill: snapshot ? snapshot.isDryFill : null,
+				reconstitution: snapshot?.reconstitution ?? []
+			};
+		})
+	}));
 	const combination = row.ingredients.length > 1;
 	const concentration = standardConcentration(row.route, concentrationInputs, combination);
 	// Do the vial sizes' diluent volumes point at one concentration at all?
@@ -175,8 +179,21 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 						note: row.standardNote,
 						setAt: row.standardSetAt?.toISOString() ?? null
 					},
+		/** A second concentration a person allows beside the standard, or null. */
+		alternative:
+			row.alternativeMgPerMl === null
+				? null
+				: {
+						mgPerMl: Number(row.alternativeMgPerMl),
+						note: row.alternativeNote,
+						setAt: row.alternativeSetAt?.toISOString() ?? null
+					},
 		/** Values worth offering as the standard: the vote, the cross-check, and each label value. */
-		suggestions: suggestedConcentrations(concentration, crossCheck),
+		suggestions: suggestedConcentrations(
+			concentration,
+			crossCheck,
+			otherRouteConcentrations(row.route, concentrationInputs)
+		),
 		route: row.route,
 		ingredients: row.ingredients.map((entry) => ingredientLabel(entry.ingredient.name)),
 		source: row.source,
@@ -207,9 +224,41 @@ interface Suggestion {
 }
 
 /** Candidate standards for the picker, one per value (within 1%), best evidence first. */
+/**
+ * Concentrations labels state for this drug's other routes, most NDCs first.
+ * A standard is often shared across routes: ampicillin's labels state 250
+ * mg/mL only for IM, and pharmacies make IV vials up to the same strength.
+ */
+function otherRouteConcentrations(
+	route: string,
+	inputs: readonly {
+		packages: readonly { ndc: string; reconstitution: readonly ProseReconstitution[] }[];
+	}[]
+): { mgPerMl: number; route: string; ndcs: number }[] {
+	const found = new Map<string, { mgPerMl: number; route: string; ndcs: Set<string> }>();
+	for (const input of inputs)
+		for (const pkg of input.packages)
+			for (const row of pkg.reconstitution) {
+				if (row.bottle) continue;
+				for (const other of row.routes ?? []) {
+					if (other === route) continue;
+					for (const c of row.concentrations) {
+						const key = `${other}|${c.mgPerMl}`;
+						const entry = found.get(key) ?? { mgPerMl: c.mgPerMl, route: other, ndcs: new Set() };
+						entry.ndcs.add(pkg.ndc);
+						found.set(key, entry);
+					}
+				}
+			}
+	return [...found.values()]
+		.map((entry) => ({ mgPerMl: entry.mgPerMl, route: entry.route, ndcs: entry.ndcs.size }))
+		.sort((a, b) => b.ndcs - a.ndcs);
+}
+
 function suggestedConcentrations(
 	vote: ReturnType<typeof standardConcentration>,
-	crossCheck: ReturnType<typeof dilutionCrossCheck>
+	crossCheck: ReturnType<typeof dilutionCrossCheck>,
+	otherRoutes: ReturnType<typeof otherRouteConcentrations> = []
 ): Suggestion[] {
 	const out: Suggestion[] = [];
 	const add = (mgPerMl: number | null | undefined, source: string) => {
@@ -229,7 +278,14 @@ function suggestedConcentrations(
 		}
 	[...stated.entries()]
 		.sort((a, b) => b[1].size - a[1].size)
-		.forEach(([mgPerMl, ndcs]) => add(mgPerMl, `Stated on ${ndcs.size} NDC${ndcs.size === 1 ? '' : 's'}`));
+		.forEach(([mgPerMl, ndcs]) =>
+			add(mgPerMl, `Stated on ${ndcs.size} NDC${ndcs.size === 1 ? '' : 's'}`)
+		);
+	for (const other of otherRoutes)
+		add(
+			other.mgPerMl,
+			`Stated for ${other.route} on ${other.ndcs} NDC${other.ndcs === 1 ? '' : 's'}`
+		);
 	return out;
 }
 
@@ -251,7 +307,38 @@ export async function setStandardConcentration(
 		data:
 			mgPerMl === null
 				? { standardMgPerMl: null, standardNote: null, standardSetAt: null }
-				: { standardMgPerMl: mgPerMl, standardNote: note?.trim() || null, standardSetAt: new Date() }
+				: {
+						standardMgPerMl: mgPerMl,
+						standardNote: note?.trim() || null,
+						standardSetAt: new Date()
+					}
+	});
+	return count > 0;
+}
+
+/**
+ * Assign (or with null, clear) the alternative vial concentration of a drug and route.
+ * Returns false when the component is not in the scope.
+ */
+export async function setAlternativeConcentration(
+	db: PrismaClient,
+	scopeId: string,
+	id: string,
+	mgPerMl: number | null,
+	note: string | null
+): Promise<boolean> {
+	if (mgPerMl !== null && !(Number.isFinite(mgPerMl) && mgPerMl > 0))
+		throw new RangeError('The concentration must be a positive number of mg/mL.');
+	const { count } = await db.dosableComponent.updateMany({
+		where: { id, scopeId },
+		data:
+			mgPerMl === null
+				? { alternativeMgPerMl: null, alternativeNote: null, alternativeSetAt: null }
+				: {
+						alternativeMgPerMl: mgPerMl,
+						alternativeNote: note?.trim() || null,
+						alternativeSetAt: new Date()
+					}
 	});
 	return count > 0;
 }
