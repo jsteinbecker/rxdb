@@ -55,6 +55,8 @@ export interface GoldLabel {
 	provenance: string;
 	/** Re-read cell by cell against the raw label text after annotation. */
 	spotChecked: boolean;
+	/** Who reviewed and approved the annotation, and when. */
+	reviewed?: string;
 	notes?: string;
 	instructions: GoldInstruction[];
 	standards: GoldStandard[];
@@ -156,7 +158,14 @@ export function scoreInstructions(
 		}
 
 		// Routes: absent is honest (unstated); a route the label doesn't give is not.
-		const pr = p.routes ?? [];
+		// The parser may split one step into a row per route; count them together.
+		const pr = [
+			...new Set(
+				pred
+					.filter((q) => q === p || (matches(q, g) && q.vialMassMg === p.vialMassMg))
+					.flatMap((q) => q.routes ?? [])
+			)
+		];
 		if (g.routes.length || pr.length) {
 			const extra = pr.filter((r) => !g.routes.includes(r));
 			const missing = g.routes.filter((r) => !pr.includes(r));

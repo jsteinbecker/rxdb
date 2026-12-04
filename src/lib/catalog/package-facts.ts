@@ -35,6 +35,7 @@ import {
 	statedReconstitutedConcentrations,
 	withLabelConcentrations,
 	tableContextFromProse,
+	withInlineTableContext,
 	withTableContext,
 	withRowIds
 } from '../labels/dry-fill-volume';
@@ -117,9 +118,12 @@ export function parsePackageFacts(
 		!oralSolid && (label || splXml)
 			? dedupeProseReconstitutions([
 					...parseReconstitutionProse(text),
-					...withTableContext(
-						fromReconstitutionRows(reconstitutionFromLabel(tables)),
-						tableContextFromProse(text)
+					...withInlineTableContext(
+						withTableContext(
+							fromReconstitutionRows(reconstitutionFromLabel(tables)),
+							tableContextFromProse(text)
+						),
+						text
 					),
 					...fromBottleRows([...bottleReconstitutionFromLabel(tables), ...parseBottleProse(text)])
 				])

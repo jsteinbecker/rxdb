@@ -9,11 +9,12 @@ import { scoreInstructions, scoreStandards } from './score';
  * without saying why in the PR. Run `npm run bench:labels` for the full report.
  */
 const FLOOR = {
-	instructionRecall: 0.8,
-	instructionPrecision: 0.95,
-	standard: 0.6,
+	instructionRecall: 0.95,
+	instructionPrecision: 0.99,
+	concentration: 0.9,
+	standard: 0.9,
 	/** Ceiling: confident-wrong findings may not grow. */
-	confidentWrong: 5
+	confidentWrong: 0
 };
 
 test('every gold label has a corpus label', () => {
@@ -26,6 +27,7 @@ test('label-parsing benchmark holds its floor', () => {
 	const msg = '\n' + report(summary);
 	assert.ok(summary.instructionRecall >= FLOOR.instructionRecall, msg);
 	assert.ok(summary.instructionPrecision >= FLOOR.instructionPrecision, msg);
+	assert.ok(summary.fieldAccuracy.concentration >= FLOOR.concentration, msg);
 	assert.ok(summary.fieldAccuracy.standard >= FLOOR.standard, msg);
 	assert.ok(summary.confidentWrong <= FLOOR.confidentWrong, msg);
 });
