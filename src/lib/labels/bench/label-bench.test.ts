@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadCorpus, loadGold, report, runBenchmark } from './run';
+import { loadCorpus, loadGold, loadHeldOut, report, runBenchmark } from './run';
 import { scoreInstructions, scoreStandards } from './score';
 
 /**
@@ -61,4 +61,10 @@ test('a missing concentration is a miss, a wrong one is confident-wrong', () => 
 		scoreInstructions('x', gold, [row([1000])]).find((f) => f.kind === 'concentration')?.outcome,
 		'confident-wrong'
 	);
+});
+
+test('the held-out set shows no confident-wrong values', () => {
+	const { corpus, gold } = loadHeldOut();
+	const { summary } = runBenchmark(corpus, gold);
+	assert.equal(summary.confidentWrong, 0, '\n' + report(summary));
 });
