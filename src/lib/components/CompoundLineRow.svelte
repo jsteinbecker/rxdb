@@ -23,7 +23,8 @@ quantity fields, and a row menu to remove it. Diluent lines show only a volume.
             chosen = 0,
             onchoose,
             vialCount = 0,
-            calculated = null
+            calculated = null,
+            dosableHref = null
       }: {
             /** The line to show and edit. */
             line: Line;
@@ -46,6 +47,8 @@ quantity fields, and a row menu to remove it. Diluent lines show only a volume.
             vialCount?: number;
             /** The field the builder worked out from the other two, shown apart from typed ones. */
             calculated?: Field | null;
+            /** Link to the line's dosable component (drug + route) page, when it names one. */
+            dosableHref?: string | null;
       } = $props();
 
       const show = (value: Rational | null) => (value ? formatRational(value) : '');
@@ -139,7 +142,7 @@ quantity fields, and a row menu to remove it. Diluent lines show only a volume.
       {@render entry('volume', 'Vol', line.volume, VOLUME_UNIT, volumeText, (next) => (volumeText = next))}
 
       <div class="cell menu-cell" role="cell">
-            {#if !locked}
+            {#if !locked || dosableHref}
                   <div class="row-menu" class:open={menuOpen}>
                         <button
                               type="button"
@@ -152,7 +155,12 @@ quantity fields, and a row menu to remove it. Diluent lines show only a volume.
                         >
                         {#if menuOpen}
                               <div class="menu" role="menu">
-                                    <button type="button" role="menuitem" onclick={onremove}>Remove component</button>
+                                    {#if dosableHref}
+                                          <a role="menuitem" href={dosableHref}>Open drug and route</a>
+                                    {/if}
+                                    {#if !locked}
+                                          <button type="button" role="menuitem" class="danger" onclick={onremove}>Remove component</button>
+                                    {/if}
                               </div>
                         {/if}
                   </div>
@@ -450,20 +458,31 @@ quantity fields, and a row menu to remove it. Diluent lines show only a volume.
             box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
       }
 
+      .menu a,
       .menu button {
             display: block;
+            box-sizing: border-box;
+            text-decoration: none;
             width: 100%;
             padding: 0.45rem 0.6rem;
             border: 0;
             background: transparent;
             text-align: left;
             font: inherit;
-            color: #a3282a;
+            color: var(--color-ink);
             cursor: pointer;
             border-radius: 6px;
       }
 
-      .menu button:hover {
+      .menu a:hover {
+            background: var(--color-accent-soft);
+      }
+
+      .menu .danger {
+            color: #a3282a;
+      }
+
+      .menu .danger:hover {
             background: #fbeeee;
       }
 </style>

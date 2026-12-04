@@ -1,11 +1,12 @@
 <script lang="ts">
 	import {DetailGrid, DetailHeader, DetailSection, StatStrip} from '#lib/components/detail/index.ts';
-	import { Badge } from '#lib/components/ui/index.ts';
+	import { Badge, Button } from '#lib/components/ui/index.ts';
+	import { enhance } from '$app/forms';
 	import BrandedName from '#lib/components/BrandedName.svelte';
 	import { resolve } from '$app/paths';
 	import { formatNdc } from '#lib/catalog/ndc.ts';
 
-	let { data } = $props();
+	let { data, form } = $props();
 	const dosable = $derived(data.dosable);
 	const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? '' : 's'}`;
 	const ndcCount = $derived(
@@ -39,6 +40,17 @@
 	};
 	const itemName = (id: string) =>
 		dosable.formularyItems.find((item) => item.id === id)?.name ?? id;
+	/** The value in force: the assigned one, else the label vote. */
+	const inForce = $derived(dosable.assigned?.mgPerMl ?? dosable.concentration.mgPerMl);
+	let editing = $state(false);
+	let draft = $state('');
+	let note = $state('');
+	const startEdit = () => {
+		draft = inForce === null ? '' : String(Number(inForce.toPrecision(4)));
+		note = dosable.assigned?.note ?? '';
+		editing = true;
+	};
+	const same = (a: number, b: number) => Math.abs(a - b) / b < 0.01;
 	const needsRecon = $derived(
 		dosable.formularyItems.some(
 			(item) => item.concentration && item.concentration.status !== 'not-needed'
@@ -71,18 +83,93 @@
 	/>
 
 	<DetailGrid>
-	{#if needsRecon}
-		<DetailSection title="Standard reconstituted concentration" wide>
+	{#if needsRecon || dosable.assigned}
+		<DetailSection title="Standard vial concentration" wide>
+			{#snippet actions()}
+				{#if !editing}
+					<Button size="sm" variant="primary" onclick={startEdit}
+						>{dosable.assigned ? 'Change' : 'Assign standard'}</Button
+					>
+				{/if}
+			{/snippet}
 			<p class="conc-value">
-				<strong>{conc(dosable.concentration.mgPerMl)}</strong>
-				{#if dosable.concentration.status === 'agreed'}<Badge tone="success">All labels agree</Badge>
-				{:else if dosable.concentration.status === 'majority'}<Badge>Most common</Badge>
-				{:else}<Badge tone="warning">Needs review</Badge>{/if}
+				<strong>{conc(inForce)}</strong>
+				{#if dosable.assigned}<Badge tone="success">Assigned</Badge>
+				{:else if dosable.concentration.status === 'agreed'}<Badge tone="info">From labels: all agree</Badge>
+				{:else if dosable.concentration.status === 'majority'}<Badge tone="info">From labels: most common</Badge>
+				{:else}<Badge tone="warning">Not assigned, labels need review</Badge>{/if}
 			</p>
 			<p class="hint">
-				The value most of this drug's vials are made up to, from their labels. Each item takes it
-				when any of its labels states it.
+				{#if dosable.assigned}
+					Every {dosable.route} vial of this drug is made up to this before it is diluted further.
+					{#if dosable.concentration.mgPerMl !== null && !same(dosable.assigned.mgPerMl, dosable.concentration.mgPerMl)}
+						Labels most often say {conc(dosable.concentration.mgPerMl)}.
+					{/if}
+					{#if dosable.assigned.note}<br />Note: {dosable.assigned.note}{/if}
+				{:else}
+					The concentration to make each {dosable.route} vial up to. Until one is assigned, the value
+					most labels state is used.
+				{/if}
 			</p>
+			{#if editing}
+				<form
+					class="assign"
+					method="POST"
+					action="?/setStandard"
+					use:enhance={() =>
+						async ({ result, update }) => {
+							await update({ reset: false });
+							if (result.type === 'success') editing = false;
+						}}
+				>
+					{#if dosable.suggestions.length}
+						<fieldset class="choices">
+							<legend>Pick a value</legend>
+							{#each dosable.suggestions as option (option.mgPerMl)}
+								<label class="choice">
+									<input
+										type="radio"
+										name="pick"
+										checked={draft !== '' && same(Number(draft), option.mgPerMl)}
+										onchange={() => (draft = String(Number(option.mgPerMl.toPrecision(4))))}
+									/>
+									<strong>{conc(option.mgPerMl)}</strong>
+									<span class="hint">{option.source}</span>
+								</label>
+							{/each}
+						</fieldset>
+					{/if}
+					<label class="field">
+						<span>Concentration</span>
+						<span class="unit-input">
+							<input
+								name="mgPerMl"
+								type="number"
+								inputmode="decimal"
+								step="any"
+								min="0"
+								required
+								bind:value={draft}
+							/>
+							<span>mg/mL</span>
+						</span>
+					</label>
+					<label class="field">
+						<span>Note (optional)</span>
+						<input name="note" type="text" maxlength="500" bind:value={note} placeholder="e.g. P&T decision, Dec 2026" />
+					</label>
+					{#if form?.standardError}<p class="error">{form.standardError}</p>{/if}
+					<div class="form-actions">
+						<Button type="submit" variant="primary" size="sm">Save standard</Button>
+						<Button type="button" size="sm" onclick={() => (editing = false)}>Cancel</Button>
+					</div>
+				</form>
+				{#if dosable.assigned}
+					<form method="POST" action="?/clearStandard" use:enhance={() => async ({ update }) => { await update(); editing = false; }}>
+						<Button type="submit" variant="ghost" size="sm">Clear and use the label value</Button>
+					</form>
+				{/if}
+			{/if}
 			{#if dosable.crossCheck}
 				{@const cc = dosable.crossCheck}
 				<div class="crosscheck">
@@ -294,6 +381,59 @@
 		padding-left: 1.1rem;
 	}
 	.crosscheck h3 {
+		font-size: var(--text-sm);
+	}
+	.assign {
+		display: grid;
+		gap: var(--space-3);
+		margin: var(--space-3) 0 var(--space-2);
+		padding: var(--space-3);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		max-width: 32rem;
+	}
+	.choices {
+		border: 0;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-1);
+	}
+	.choices legend,
+	.field > span:first-child {
+		font-size: var(--text-sm);
+		font-weight: 600;
+		margin-bottom: var(--space-1);
+	}
+	.choice {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-2);
+	}
+	.field {
+		display: grid;
+	}
+	.unit-input {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+	}
+	.field input[type='number'] {
+		width: 8rem;
+	}
+	.field input {
+		padding: 0.35rem 0.5rem;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius-md);
+		font: inherit;
+	}
+	.form-actions {
+		display: flex;
+		gap: var(--space-2);
+	}
+	.error {
+		margin: 0;
+		color: var(--color-danger-ink);
 		font-size: var(--text-sm);
 	}
 	.notice {

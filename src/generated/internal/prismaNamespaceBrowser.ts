@@ -1321,6 +1321,9 @@ export const DosableComponentScalarFieldEnum = {
   displayName: 'displayName',
   nameOverride: 'nameOverride',
   source: 'source',
+  standardMgPerMl: 'standardMgPerMl',
+  standardNote: 'standardNote',
+  standardSetAt: 'standardSetAt',
   retiredAt: 'retiredAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
