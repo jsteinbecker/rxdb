@@ -1,0 +1,135 @@
+<!--
+@component
+A package's coded pill appearances: one card per appearance (a mockup with the label's photo
+when one is known) and Drugs.com lookups for the NDC and each imprint. Non-solid dose forms
+show the appearance text only.
+-->
+<script lang="ts">
+      import PillMockup from '#lib/components/PillMockup.svelte';
+      import {appearanceText, isSolidDoseForm, type PillAppearance} from '#lib/labels/spl-characteristics.ts';
+      import {drugsComImprint, drugsComImprintUrl, drugsComNdcUrl} from '#lib/catalog/drugs-com.ts';
+      import {pillImageKey, type PillMedia, type PillPhotoRef, pillPhotoUrl} from '#lib/imprints/pill-image-layout.ts';
+
+      let {
+            appearances,
+            doseForm,
+            ndc,
+            pillMedia,
+            labelPhotoOf
+      }: {
+            appearances: PillAppearance[];
+            doseForm: string | null;
+            ndc: string;
+            pillMedia?: PillMedia | Promise<PillMedia>;
+            /** The photo the snapshot itself names, used before (or without) a lookup. */
+            labelPhotoOf: (appearance: PillAppearance) => PillPhotoRef | null;
+      } = $props();
+</script>
+
+<div class="appearance-grid">
+      {#if isSolidDoseForm(doseForm)}
+            {#await pillMedia}
+                  {#each appearances as appearance, i (appearance.productCode ?? i)}
+                        <figure class="appearance-card">
+                              <PillMockup {appearance} doseForm={doseForm}/>
+                              <figcaption>{appearanceText(appearance)}</figcaption>
+                        </figure>
+                  {/each}
+            {:then media}
+                  {#each appearances as appearance, i (appearance.productCode ?? i)}
+                        {@const photo = media?.photos[i] ?? labelPhotoOf(appearance)}
+                        <figure class="appearance-card">
+                              <PillMockup
+                                    {appearance}
+                                    doseForm={doseForm}
+                                    layout={photo
+                                          ? (media?.layouts[pillImageKey(photo.setId, photo.image)] ?? null)
+                                          : null}
+                                    photoUrl={photo ? pillPhotoUrl(photo) : null}
+                              />
+                              <figcaption>{appearanceText(appearance)}</figcaption>
+                        </figure>
+                  {/each}
+            {:catch}
+                  {#each appearances as appearance, i (appearance.productCode ?? i)}
+                        {@const photo = labelPhotoOf(appearance)}
+                        <figure class="appearance-card">
+                              <PillMockup
+                                    {appearance}
+                                    doseForm={doseForm}
+                                    photoUrl={photo ? pillPhotoUrl(photo) : null}
+                              />
+                              <figcaption>{appearanceText(appearance)}</figcaption>
+                        </figure>
+                  {/each}
+            {/await}
+      {:else}
+            {#each appearances as appearance, i (appearance.productCode ?? i)}
+                  <figure class="appearance-card text-only">
+                        <figcaption>{appearanceText(appearance)}</figcaption>
+                  </figure>
+            {/each}
+      {/if}
+</div>
+{#if drugsComNdcUrl(ndc)}
+      <p class="pill-links">
+            <span class="pill-links-label">Look up on Drugs.com</span>
+            <a href={drugsComNdcUrl(ndc)} target="_blank" rel="noopener noreferrer">This NDC</a>
+            {#each [...new Set(appearances
+                  .map((a) => drugsComImprint(a.imprint))
+                  .filter((x) => !!x))] as imprint (imprint)}
+                  <a href={drugsComImprintUrl(imprint)} target="_blank" rel="noopener noreferrer"
+                  >Imprint “{imprint}”</a>
+            {/each}
+      </p>
+{/if}
+
+<style>
+    .appearance-grid {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+          margin: 0;
+    }
+
+    .appearance-card {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.5rem;
+          margin: 0;
+          padding: 0.75rem;
+          max-width: 16rem;
+          border: 1px solid #e0e7f0;
+          border-radius: 8px;
+    }
+
+    .appearance-card.text-only {
+          align-items: flex-start;
+          max-width: none;
+    }
+
+    .appearance-card figcaption {
+          font-size: 0.85rem;
+          line-height: 1.35;
+          text-align: center;
+    }
+
+    .appearance-card.text-only figcaption {
+          text-align: left;
+    }
+
+    .pill-links {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          gap: 0.25rem 0.75rem;
+          font-size: 0.8rem;
+          color: var(--muted, #777);
+          margin: 0;
+    }
+
+    .pill-links-label {
+          font-weight: 600;
+    }
+</style>
