@@ -136,7 +136,7 @@ export const sentences = (text: string): string[] =>
  * their own they would swallow the stability paragraph's bag sizes.
  */
 const DILUENT =
-	/\b(?:with|and|or|by\s+(?:\w+ly\s+)?adding|add|inject|introduce|transfer)\s+(?:either\s+)?(?:room\s+temperature\s*\([^)]{0,30}\)\s*)?(?:exactly\s+|approximately\s+|about\s+)?([\d.]+)\s*mL\b/gi;
+	/\b(?:with|and|or|by\s+(?:\w+ly\s+)?(?:adding|injecting)|add|inject|introduce|transfer)\s+(?:either\s+)?(?:room\s+temperature\s*\([^)]{0,30}\)\s*)?(?:exactly\s+|approximately\s+|about\s+)?([\d.]+)\s*mL\b/gi;
 
 /**
  * A bare "add N mL" (or "inject"/"transfer N mL ... into the vial") names its own action, so it governs itself — bivalirudin's
@@ -339,7 +339,7 @@ const ALL_VIALS_RESULT =
 	/^all\s+(?:reconstituted\s+)?(?:vials?|solutions?)\b.*\b(?:have|contain|provide|yield)\b.*\d\s*(?:mcg|ug|mg|gm|grams?|g)\s*(?:\/|\s+per\s+)\s*mL\b/i;
 /** A pair's own resulting volume: "for 8 mL resulting solution", "to make 4 mL". */
 const OWN_FINAL_VOLUME =
-	/\b(?:for|to\s+(?:make|give|yield|obtain))\s+(?:approximately\s+)?([\d.]+)\s*mL\s+(?:of\s+)?(?:resulting|reconstituted|final|total)?\s*(?:solution|volume)\b/i;
+	/\b(?:(?:for|to\s+(?:make|give|yield|obtain))\s+(?:approximately\s+)?([\d.]+)\s*mL\s+(?:of\s+)?(?:resulting|reconstituted|final|total)?\s*(?:solution|volume)\b|(?:to\s+provide|that\s+delivers|delivers|providing)\s+(?:approximately\s+)?([\d.]+)\s*mL\b)/i;
 const DILUENT_ANYWHERE =
 	/\b(?:with|add|dissolve\w*|reconstitut\w*)\b[^.]*?\b[\d.]+\s*mL\b(?!\s*(?:\/|of\s+solution))/i;
 
@@ -373,7 +373,11 @@ const statedIn = (sentence: string): StatedConcentration[] => {
 	// Bare "25 mg/mL as follows": what CONCENTRATION's lookahead turns away.
 	return [...sentence.matchAll(STATED_CONCENTRATION)].flatMap((match) => {
 		const mgPerMl = toMg(match[1].replace(/,/g, ''), match[2]);
-		return mgPerMl === null || match[3] ? [] : [{ name: null, mgPerMl }];
+		// "0.85 mg/5 mL" is per 5 mL.
+		const perMl = match[3] ? Number(match[3]) : 1;
+		return mgPerMl === null || !(perMl > 0)
+			? []
+			: [{ name: null, mgPerMl: Math.round((mgPerMl / perMl) * 1e6) / 1e6 }];
 	});
 };
 
@@ -385,6 +389,9 @@ const statedIn = (sentence: string): StatedConcentration[] => {
  */
 const LOOSE_RESULT =
 	/\b(?:resulting|reconstituted|after reconstitution|upon reconstitution|to yield|yields?|will contain)\b/i;
+/** "The volume of the resulting reconstituted solution is approximately 10.6 mL", "has a total volume of 10.5 mL". */
+const RESULT_VOLUME =
+	/\b(?:(?:reconstituted|resulting)\b[^.;]*?\bvolume|volume\s+of\s+the\s+(?:resulting\s+)?(?:reconstituted\s+)?solution)\b[^.;]*?\b(?:is|of)\s+(?:approximately\s+|about\s+)?([\d.]+)\s*mL\b/i;
 const VIAL_NAMED = /([\d.]+)\s*(mcg|ug|mg|gm|grams?|g)\s+(?:single[- ]dose\s+)?vial\b/i;
 
 export function parseReconstitutionProse(text: string): ProseReconstitution[] {
@@ -405,6 +412,7 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 		)
 	);
 	let prior = '';
+	let pending: StatedConcentration[] = [];
 	for (const sentence of expandRespectively(rewritten)) {
 		const lastSentence = prior;
 		prior = sentence;
@@ -413,19 +421,42 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 			previous = [];
 			continue;
 		}
+		// Only what a sentence says before it turns to diluting counts as the
+		// vial's: ceftobiprole's "The reconstituted solution contains 66.7 mg/mL
+		// … and must be further diluted" states the vial, "dilute to a final
+		// concentration of 1 mg/mL" states the bag.
+		const undiluted = sentence.split(/\b(?:dilute[ds]?|diluting)\b/i)[0];
+		const resultVolume = RESULT_VOLUME.exec(undiluted);
+		if (
+			resultVolume &&
+			previous.length > 0 &&
+			![...sentence.matchAll(DILUENT)].length &&
+			!/\b(?:bags?|infusion|transfer\w*|syringe)\b/i.test(undiluted)
+		) {
+			const finalVolumeMl = finite(Number(resultVolume[1]));
+			for (const row of previous) row.finalVolumeMl ??= finalVolumeMl;
+			if (!statedIn(undiluted).length) continue;
+		}
 		const followOn =
 			(RESULT_SENTENCE.test(sentence) ||
 				ALL_VIALS_RESULT.test(sentence) ||
-				(previous.length > 0 &&
-					LOOSE_RESULT.test(sentence) &&
-					// "will require further dilution" is a note; "dilute to" is a bag step.
-					!/\b(?:dilute[ds]?|diluting)\b/i.test(sentence) &&
+				(LOOSE_RESULT.test(undiluted) &&
 					// Moving the solution on: what it makes there is the bag's.
-					!/\b(?:bags?|infusion|transfer\w*|withdraw\w*|syringe)\b/i.test(sentence) &&
-					statedIn(sentence).length > 0)) &&
+					!/\b(?:bags?|infusion|transfer\w*|withdraw\w*|syringe)\b/i.test(undiluted) &&
+					statedIn(undiluted).length > 0)) &&
 			!DILUENT_ANYWHERE.test(sentence);
+		if (followOn && !previous.length) {
+			// Stated ahead of its steps: belimumab's "The reconstituted solution
+			// will contain a concentration of 80 mg/mL" then "• Reconstitute the
+			// 120-mg vial with 1.5 mL …". Held for the steps that follow at once.
+			const stated = statedIn(undiluted);
+			// One value, about reconstitution: bendamustine's "the solution is
+			// 90 mg/mL and the reconstituted … powder is 5 mg/mL" compares products.
+			pending = stated.length === 1 && /reconstitut/i.test(undiluted) ? stated : [];
+			continue;
+		}
 		if (followOn) {
-			const stated = statedIn(sentence);
+			const stated = statedIn(undiluted);
 			// "Micafungin 50 mg vial: after reconstitution each mL contains 10 mg"
 			// gives the vial-less step its vial; a second such sentence copies it.
 			const vial = VIAL_NAMED.exec(sentence);
@@ -450,8 +481,15 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 			previous = [];
 			continue;
 		}
-		// Shaking or inspecting between the step and its result doesn't end the run.
-		if (previous.length && !/\d/.test(sentence)) continue;
+		// Shaking, inspecting or a note between the step and its result doesn't
+		// end the run; another volume step, a dilution or a bag does.
+		if (
+			previous.length &&
+			(!/\d\s*(?:mL|mg|mcg|g|grams?)\b/i.test(sentence) ||
+				(![...sentence.matchAll(DILUENT)].length &&
+					!/\b(?:dilut\w*|bags?|infusion)\b/i.test(sentence)))
+		)
+			continue;
 		const before = rows.length;
 		const carried = previous;
 		previous = [];
@@ -601,7 +639,7 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 				mass,
 				routes,
 				diluents: diluentsIn(diluentClause),
-				...(ownYield ? { finalVolumeMl: finite(Number(ownYield[1])) } : {})
+				...(ownYield ? { finalVolumeMl: finite(Number(ownYield[1] ?? ownYield[2])) } : {})
 			});
 		}
 
@@ -640,7 +678,17 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 				...(diluents ? { diluents } : {})
 			});
 		}
-		if (rows.length > before) previous = [...carried, ...rows.slice(before)];
+		if (rows.length > before) {
+			if (pending.length)
+				for (const row of rows.slice(before))
+					if (!row.concentrations.length) row.concentrations = [...pending];
+			previous = [...carried, ...rows.slice(before)];
+		} else {
+			// A restatement of a step already read ("must be reconstituted with
+			// 10 mL of 5% dextrose") keeps the run going.
+			pending = [];
+			previous = carried;
+		}
 	}
 
 	return dedupeProseReconstitutions(rows);
@@ -1301,7 +1349,7 @@ export const comparableVolumeMl = (
 
 /** A sentence pointing at a table for its volumes: "… listed in the table below". */
 const POINTS_AT_TABLE =
-	/\b(?:(?:in|from|per)\s+the\s+(?:table|chart)\s+(?:below|that follows|following)|(?:the\s+)?following\s+table|table\s+below)\b/i;
+	/\b(?:(?:in|from|per)\s+the\s+(?:table|chart)\s+(?:below|that follows|following)|(?:the\s+)?following\s+table|table\s+below|(?:described|listed|shown)\s+in\s+table\s+\d+)\b/i;
 const PREPARES = /\b(?:dissolv\w*|reconstitut\w*|add\w*|prepar\w*|dilut\w*)\b/i;
 
 /** Route and diluents the prose assigns to the reconstitution table it introduces. */
@@ -1344,7 +1392,7 @@ export function tableContextFromProse(text: string): TableContext {
 		// The pointer may sit just after the concentration, so read to the
 		// parenthetical's end.
 		if (/\breconstitut/i.test(intro) && !/\bdilut/i.test(intro)) {
-			const around = sentence.slice(0, pointer.index + pointer[0].length + 40);
+			const around = sentence.slice(0, pointer.index + pointer[0].length + 80);
 			for (const { mgPerMl } of statedIn(around)) concentrations.add(mgPerMl);
 		}
 	}

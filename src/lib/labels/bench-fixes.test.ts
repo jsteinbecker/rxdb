@@ -85,3 +85,40 @@ test('a range row is two steps (cefotetan)', () => {
 		]
 	);
 });
+
+test('a final volume stated in its own sentence completes the step (ceftobiprole)', () => {
+	assert.deepEqual(
+		steps(
+			'Reconstitute the lyophilized powder in the vial with 10 mL of sterile water for injection. After reconstitution, shake the vial vigorously until dissolution is completed, which in some cases may take up to 10 minutes. The volume of the resulting reconstituted solution is approximately 10.6 mL. The reconstituted solution contains 66.7 mg/mL of ceftobiprole medocaril sodium and must be further diluted prior to administration.'
+		),
+		[[null, 10, 10.6, [66.7]]]
+	);
+});
+
+test('"by injecting N mL into the vial" is a reconstitution step (ganciclovir)', () => {
+	assert.deepEqual(
+		steps(
+			'Reconstitute lyophilized Ganciclovir for Injection by injecting 10 mL of sterile water for injection, USP, into the vial.'
+		),
+		[[null, 10, null, []]]
+	);
+});
+
+test('a concentration stated just ahead of its bulleted steps applies to them (belimumab)', () => {
+	assert.deepEqual(
+		steps(
+			'The reconstituted solution will contain a concentration of 80 mg/mL belimumab. • Reconstitute the 120-mg vial with 1.5 mL Sterile Water for Injection, USP. • Reconstitute the 400-mg vial with 4.8 mL Sterile Water for Injection, USP.'
+		),
+		[
+			[120, 1.5, null, [80]],
+			[400, 4.8, null, [80]]
+		]
+	);
+});
+
+test('"0.85 mg/5 mL" is 0.17 mg/mL (terlipressin)', () => {
+	const rows = steps(
+		'Reconstitute each vial with 5 mL of 0.9% Sodium Chloride Injection to prepare a 0.85 mg/5 mL solution.'
+	);
+	assert.deepEqual(rows, [[null, 5, null, [0.17]]]);
+});

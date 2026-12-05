@@ -28,4 +28,6 @@ To add a label, append its excerpt to `corpus.json` and its annotation to `gold.
 
 ## Held-out set
 
-`heldout-corpus.json` and `heldout-gold.json` hold 17 more labels, fetched 2026-12-04 after the parser fixes in #41. They share no drug with the main set and were never used to change the parser. Score them with `npm run bench:labels -- --heldout`. Don't fix the parser against them: once you do, they stop being held out, so move them into the main set and pull a new held-out set. Claude Opus 5.5 wrote this gold, and no person has reviewed it yet.
+`heldout-corpus.json` and `heldout-gold.json` hold 13 labels fetched on 2026-12-05. They share no drug with the main set and have never been used to change the parser. Score them with `npm run bench:labels -- --heldout`. Their prose is trimmed harder than the main set's: only sentences that mention reconstitution and give a number are kept. Claude Opus 5.5 wrote this gold, and no person has reviewed it yet.
+
+The main set now also includes the 17 labels that were the first held-out set. Josh reviewed them on 2026-12-05, and one answer was corrected after review: andexanet's label states 10 mg/mL. Those labels moved into the main set once the parser had been tuned against them. Do the same whenever a fix targets the held-out set: move it into the main set and pull a new one.
