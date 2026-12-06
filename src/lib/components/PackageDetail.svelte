@@ -1114,7 +1114,7 @@ marks, and `editing` offers a pencil beside each overridable property.
                   {/if}
                   {#if hasConstituents}
                         <p class="muted constituent-legend">
-                              {#if nested.nodes.some((node) => node.constituents.length || wholeMoieties(node.ingredient, node.constituents).length)}Boxed lines are what the
+                              {#if nested.nodes.some((node) => node.constituents.length || wholeMoieties(node.ingredient, node.constituents).length)}Indented lines are what the
                                     ingredient above them is made of, each a separately measurable part: its active
                                     moiety, a counter-ion the label declares, or a racemate's two enantiomers (½ each).
                                     They are part of that ingredient, not more of it.{/if}
