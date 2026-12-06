@@ -1781,7 +1781,7 @@
     "mgPerMl": 10
    }
   ],
-  "notes": "Label states 10 mg/mL in a lead-in bullet ('The reconstituted solution contains \u2026 at a concentration of 10 mg/mL'). Corrected 2026-12-05 after review: the first annotation missed it because the review excerpt was cut off.",
+  "notes": "Label states 10 mg/mL in a lead-in bullet ('The reconstituted solution contains … at a concentration of 10 mg/mL'). Corrected 2026-12-05 after review: the first annotation missed it because the review excerpt was cut off.",
   "reviewed": "Josh, 2026-12-05"
  },
  {
@@ -2247,6 +2247,442 @@
     "mgPerMl": 38
    }
   ],
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "thiotepa",
+  "setId": "493410f3-0733-4f76-8050-6529d96f2a5b",
+  "generic": "thiotepa",
+  "tags": [
+   "prose",
+   "withdraw-distractor",
+   "dilution-distractor"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 100,
+    "diluentMl": 10,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 100,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "No vial concentration stated; 0.5-1 mg/mL is the bag. 'withdraw 10 ml of sterile water' repeats the diluent.",
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "trilaciclib",
+  "setId": "4b06922c-498d-4871-a037-84a44e6a6b6c",
+  "generic": "trilaciclib",
+  "tags": [
+   "prose"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 300,
+    "diluentMl": 19.5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 15,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 300,
+    "route": "IV",
+    "mgPerMl": 15
+   }
+  ],
+  "notes": "0.5-3 mg/mL is the bag; 20 mL flush is not a step.",
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "paclitaxel-albumin-bound",
+  "setId": "4df3fda6-0b29-420e-ab91-81441ce914ed",
+  "generic": "paclitaxel (albumin-bound)",
+  "tags": [
+   "prose",
+   "suspension",
+   "unnamed-vial",
+   "by-injecting"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 20,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 5,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 100,
+    "route": "IV",
+    "mgPerMl": 5
+   }
+  ],
+  "notes": "100 mg vial not named in the excerpt.",
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "remimazolam-besylate",
+  "setId": "4e1838f2-b999-41a7-a761-d94f09aa531f",
+  "generic": "remimazolam besylate",
+  "tags": [
+   "prose",
+   "vial-before-step"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 8.2,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 2.5,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 20,
+    "route": "IV",
+    "mgPerMl": 2.5
+   }
+  ],
+  "notes": "Vial size (20 mg) is in the sentence before the step.",
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "cisplatin",
+  "setId": "508496cb-3441-46b3-a4fe-e0d440e6adc6",
+  "generic": "cisplatin",
+  "tags": [
+   "prose",
+   "each-ml-contains"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 50,
+    "diluentMl": 50,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 1,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 50,
+    "route": "IV",
+    "mgPerMl": 1
+   }
+  ],
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "pivekimab-sunirine-pvzy",
+  "setId": "508b6ff8-601d-4901-a7a5-816141134054",
+  "generic": "pivekimab sunirine-pvzy",
+  "tags": [
+   "prose",
+   "two-dilutions",
+   "by-injecting",
+   "unnamed-vial"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 1.1,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 2,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 2,
+    "route": "IV",
+    "mgPerMl": 2
+   }
+  ],
+  "notes": "'Add 4.8 mL … to the reconstituted solution in the vial' is the first dilution, not reconstitution; 0.4 and 0.2 mg/mL are dilutions.",
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "omadacycline",
+  "setId": "51591524-4703-44c6-8bde-dce3e6a463d1",
+  "generic": "omadacycline",
+  "tags": [
+   "prose",
+   "table-distractor"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 100,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": null,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 100,
+    "route": "IV",
+    "mgPerMl": null
+   }
+  ],
+  "notes": "No vial concentration stated; the table's mg/mL are infusion concentrations and its mL are withdrawn volumes.",
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "telavancin-hydrochloride",
+  "setId": "5359b759-db7c-4672-9e8a-59c93869bd91",
+  "generic": "telavancin hydrochloride",
+  "tags": [
+   "prose",
+   "final-volume-parenthetical"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 750,
+    "diluentMl": 45,
+    "finalVolumeMl": 50,
+    "concentrationMgPerMl": 15,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 750,
+    "route": "IV",
+    "mgPerMl": 15
+   }
+  ],
+  "notes": "'total volume of approximately 50.0 mL' in parentheses.",
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "porfimer-sodium",
+  "setId": "5c4841b4-fbc0-4163-8ee1-cb28629cbfbf",
+  "generic": "porfimer sodium",
+  "tags": [
+   "prose",
+   "unnamed-vial"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 31.8,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 2.5,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 75,
+    "route": "IV",
+    "mgPerMl": 2.5
+   }
+  ],
+  "notes": "75 mg vial not named in the excerpt.",
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "oritavancin-diphosphate",
+  "setId": "5e755c40-6e73-4572-b474-4d8a131693d1",
+  "generic": "oritavancin diphosphate",
+  "tags": [
+   "prose",
+   "add-to-reconstitute",
+   "bag-distractor"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 1200,
+    "diluentMl": 40,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 30,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 1200,
+    "route": "IV",
+    "mgPerMl": 30
+   }
+  ],
+  "notes": "'Withdraw and discard 40 mL from a 250 mL bag' is a bag step with the same volume.",
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "doxorubicin-hydrochloride",
+  "setId": "5f71f79a-4f14-472d-b982-e28c3ce8f972",
+  "generic": "doxorubicin hydrochloride",
+  "tags": [
+   "prose",
+   "bulleted",
+   "volume-before-vial"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 10,
+    "diluentMl": 5,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 2,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 50,
+    "diluentMl": 25,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 2,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 10,
+    "route": "IV",
+    "mgPerMl": 2
+   },
+   {
+    "vialMassMg": 50,
+    "route": "IV",
+    "mgPerMl": 2
+   }
+  ],
+  "notes": "Each bullet states the volume before the vial ('5 mL … to reconstitute 10 mg … vial').",
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "dexrazoxane",
+  "setId": "68089182-d4a2-4053-8d0d-fc97a901515d",
+  "generic": "dexrazoxane",
+  "tags": [
+   "prose",
+   "two-vials-one-sentence"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": 250,
+    "diluentMl": 25,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 10,
+    "routes": [
+     "IV"
+    ]
+   },
+   {
+    "vialMassMg": 500,
+    "diluentMl": 50,
+    "finalVolumeMl": null,
+    "concentrationMgPerMl": 10,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 250,
+    "route": "IV",
+    "mgPerMl": 10
+   },
+   {
+    "vialMassMg": 500,
+    "route": "IV",
+    "mgPerMl": 10
+   }
+  ],
+  "reviewed": "Josh, 2026-12-05"
+ },
+ {
+  "id": "melphalan",
+  "setId": "69f55869-dc11-408e-8fc7-47634269a52c",
+  "generic": "melphalan",
+  "tags": [
+   "prose",
+   "mg-per-10ml",
+   "parenthetical-volume"
+  ],
+  "provenance": "claude-opus-5-5",
+  "spotChecked": true,
+  "instructions": [
+   {
+    "vialMassMg": null,
+    "diluentMl": 8.6,
+    "finalVolumeMl": 10,
+    "concentrationMgPerMl": 5,
+    "routes": [
+     "IV"
+    ]
+   }
+  ],
+  "standards": [
+   {
+    "vialMassMg": 50,
+    "route": "IV",
+    "mgPerMl": 5
+   }
+  ],
+  "notes": "'(8.6 mL as directed)' then '50 mg/10 mL (5 mg/mL)': 10 mL is the resulting volume.",
   "reviewed": "Josh, 2026-12-05"
  }
 ]

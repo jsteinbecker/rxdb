@@ -122,3 +122,54 @@ test('"0.85 mg/5 mL" is 0.17 mg/mL (terlipressin)', () => {
 	);
 	assert.deepEqual(rows, [[null, 5, null, [0.17]]]);
 });
+
+test('"N mL … for a X mg vial and M mL for a Y mg vial" pairs each volume with its own vial (dexrazoxane)', () => {
+	assert.deepEqual(
+		steps(
+			'Reconstitute with 25 mL for a dexrazoxane for injection 250 mg vial and 50 mL for a dexrazoxane for injection 500 mg vial to give a concentration of 10 mg/mL.'
+		),
+		[
+			[250, 25, null, [10]],
+			[500, 50, null, [10]]
+		]
+	);
+});
+
+test('volume-first bullets under an "as follows" lead-in (doxorubicin)', () => {
+	assert.deepEqual(
+		steps(
+			'Reconstitute doxorubicin with 0.9% Sodium Chloride Injection, USP to obtain a final concentration of 2 mg per mL as follows: • 5 mL 0.9% Sodium Chloride Injection, USP to reconstitute 10 mg doxorubicin hydrochloride, USP vial. • 25 mL 0.9% Sodium Chloride Injection, USP to reconstitute 50 mg doxorubicin hydrochloride, USP vial.'
+		),
+		[
+			[10, 5, null, [2]],
+			[50, 25, null, [2]]
+		]
+	);
+});
+
+test('"Use X (8.6 mL as directed) to reconstitute" is a step (melphalan)', () => {
+	assert.deepEqual(
+		steps(
+			'Use 0.9% Sodium Chloride Injection, USP (8.6 mL as directed) to reconstitute Evomela and make a 50 mg/10 mL (5 mg/ mL) nominal concentration of melphalan.'
+		),
+		[[null, 8.6, null, [5]]]
+	);
+});
+
+test('"The resultant solution has … (total volume of approximately 50.0 mL)" completes the step (telavancin)', () => {
+	assert.deepEqual(
+		steps(
+			'750 mg vial : Reconstitute the contents of a VIBATIV 750 mg vial with 45 mL of 5% Dextrose Injection, USP; The resultant solution has a concentration of 15 mg/mL (total volume of approximately 50.0 mL).'
+		),
+		[[750, 45, 50, [15]]]
+	);
+});
+
+test('"Each mL of the resulting solution will contain 1 mg" (cisplatin)', () => {
+	assert.deepEqual(
+		steps(
+			'Reconstitute 50 mg vials with 50 mL of Sterile Water for Injection, USP. Each mL of the resulting solution will contain 1 mg of cisplatin for injection.'
+		),
+		[[50, 50, null, [1]]]
+	);
+});
