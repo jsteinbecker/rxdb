@@ -166,7 +166,8 @@ function routesOf(members: readonly ProductFormInput[]): ProductFormRouteOut[] {
 			ndc: pkg.ndc,
 			title: pkg.ndc,
 			isDryFill: pkg.isDryFill,
-			reconstitution: pkg.reconstitution
+			reconstitution: pkg.reconstitution,
+			routes: pkg.routes
 		}))
 	);
 	return RECONSTITUTION_ROUTES.filter((route) => routes.has(route)).map((route) => {

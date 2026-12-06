@@ -31,6 +31,38 @@ export interface VialPrepPackage {
 	/** False for ready-to-use packages, null when the catalog has no facts for it. */
 	isDryFill: boolean | null;
 	reconstitution: readonly ProseReconstitution[];
+	/** Routes the package's listing states ("INTRAVENOUS"), when known. */
+	routes?: readonly string[];
+}
+
+const LISTED: Record<string, ReconstitutionRoute> = {
+	INTRAVENOUS: 'IV',
+	INTRAMUSCULAR: 'IM',
+	SUBCUTANEOUS: 'SC',
+	ORAL: 'PO'
+};
+
+/**
+ * A package's rows, with a route filled in where the label states none and the
+ * listing leaves only one. Pharmacy bulk packages say "Reconstitute the 10 g
+ * vial with 95 mL" under a preparation heading that names no route, while the
+ * listing says INTRAVENOUS; a vial row takes the one parenteral route listed,
+ * an oral bottle row takes PO when it is listed.
+ */
+export function rowsWithListedRoute(pkg: VialPrepPackage): ProseReconstitution[] {
+	const listed = new Set((pkg.routes ?? []).flatMap((r) => LISTED[r.trim().toUpperCase()] ?? []));
+	const parenteral = [...listed].filter((r) => r !== 'PO');
+	return pkg.reconstitution.map((row) => {
+		if (row.routes?.length) return row;
+		const route: ReconstitutionRoute | null = row.bottle
+			? listed.has('PO')
+				? 'PO'
+				: null
+			: parenteral.length === 1
+				? parenteral[0]
+				: null;
+		return route ? { ...row, routes: [route] } : row;
+	});
 }
 
 /** One instruction every voting package's label states. */
@@ -71,8 +103,7 @@ function sameStep(a: ProseReconstitution, b: ProseReconstitution): boolean {
 	// A concentration both state must match; one label stating none doesn't contradict.
 	const left = concentrationsOf(a);
 	const right = concentrationsOf(b);
-	if (left.length && right.length && !left.some((x) => right.some((y) => near(x, y))))
-		return false;
+	if (left.length && right.length && !left.some((x) => right.some((y) => near(x, y)))) return false;
 	// Both name diluents: they must share one. Both name routes: they must share one.
 	if (a.diluents?.length && b.diluents?.length && !a.diluents.some((d) => b.diluents!.includes(d)))
 		return false;
@@ -93,10 +124,12 @@ function mergeStep(rows: ProseReconstitution[]): ConsensusStep {
 		vialMassMg: rows.find((row) => row.vialMassMg !== null)?.vialMassMg ?? null,
 		diluentMl: rows[0].diluentMl,
 		concentrationMgPerMl:
-			stated.find((value) => rows.every((row) => {
-				const own = concentrationsOf(row);
-				return !own.length || own.some((x) => near(x, value));
-			})) ?? null,
+			stated.find((value) =>
+				rows.every((row) => {
+					const own = concentrationsOf(row);
+					return !own.length || own.some((x) => near(x, value));
+				})
+			) ?? null,
 		diluents: intersect(rows.map((row) => row.diluents)),
 		routes: intersect(rows.map((row) => row.routes)),
 		...(rows[0].bottle && rows[0].finalVolumeMl != null ? { bottleMl: rows[0].finalVolumeMl } : {})
@@ -106,7 +139,8 @@ function mergeStep(rows: ProseReconstitution[]): ConsensusStep {
 /** Both vial rows, or bottle rows of the same constituted volume. */
 const sameContainer = (a: ProseReconstitution, b: ProseReconstitution) =>
 	!!a.bottle === !!b.bottle &&
-	(!a.bottle || (a.finalVolumeMl != null && b.finalVolumeMl != null && near(a.finalVolumeMl, b.finalVolumeMl)));
+	(!a.bottle ||
+		(a.finalVolumeMl != null && b.finalVolumeMl != null && near(a.finalVolumeMl, b.finalVolumeMl)));
 
 /** Whether a label instruction applies to `route`; one naming no route applies to all. */
 const forRoute = (row: ProseReconstitution, route: ReconstitutionRoute | null) =>
@@ -141,9 +175,14 @@ export function vialPrepConsensus(
 		const matches = rest.map((pkg) => vialRows(pkg).find((other) => sameStep(row, other)));
 		if (matches.every(Boolean)) {
 			const step = mergeStep([row, ...(matches as ProseReconstitution[])]);
-			if (!steps.some((seen) => near(seen.diluentMl, step.diluentMl) &&
-				seen.concentrationMgPerMl === step.concentrationMgPerMl &&
-				seen.routes.join() === step.routes.join()))
+			if (
+				!steps.some(
+					(seen) =>
+						near(seen.diluentMl, step.diluentMl) &&
+						seen.concentrationMgPerMl === step.concentrationMgPerMl &&
+						seen.routes.join() === step.routes.join()
+				)
+			)
 				steps.push(step);
 		}
 	}
@@ -233,15 +272,20 @@ export type VialPrepVariants =
  */
 export function vialPrepVariants(packages: readonly VialPrepPackage[]): VialPrepVariants {
 	// Oral bottles are constituted too, and belong on the item's card (as PO).
-	const vialRows = (pkg: VialPrepPackage) => pkg.reconstitution;
+	const vialRows = (pkg: VialPrepPackage) => rowsWithListedRoute(pkg);
 	const readyToUse = packages.filter((pkg) => pkg.isDryFill === false).map((pkg) => pkg.ndc);
 	const relevant = packages.filter((pkg) => pkg.isDryFill !== false);
 	if (!relevant.length || relevant.every((pkg) => pkg.isDryFill === null && !vialRows(pkg).length))
 		return { status: 'not-needed', readyToUse };
 
-	const named = [...new Set(relevant.flatMap((pkg) => vialRows(pkg).flatMap((row) => row.routes ?? [])))];
+	const named = [
+		...new Set(relevant.flatMap((pkg) => vialRows(pkg).flatMap((row) => row.routes ?? [])))
+	];
 	const order = (r: ReconstitutionRoute) => ['IV', 'IM', 'SC', 'PO'].indexOf(r);
-	const routes: (ReconstitutionRoute | null)[] = [...named.sort((a, b) => order(a) - order(b)), null];
+	const routes: (ReconstitutionRoute | null)[] = [
+		...named.sort((a, b) => order(a) - order(b)),
+		null
+	];
 	const routeless = (pkg: VialPrepPackage) => vialRows(pkg).some((row) => !row.routes?.length);
 
 	const groups: VialPrepRouteGroup[] = [];
@@ -277,19 +321,15 @@ export function vialPrepVariants(packages: readonly VialPrepPackage[]): VialPrep
 					b.ndcs.length - a.ndcs.length ||
 					a.step.diluentMl - b.step.diluentMl
 			);
-		const topFor = (step: ConsensusStep) =>
-			variants.find((v) => size(v.step) === size(step))!.step;
+		const topFor = (step: ConsensusStep) => variants.find((v) => size(v.step) === size(step))!.step;
 		const voters = new Set(clusters.flatMap((c) => c.ndcs)).size;
 		// Agreement is judged among the labels stating a step for the same
 		// container: an 80 mL and a 150 mL bottle take different water and do
 		// not disagree, as two labels for one vial size would.
 		const size = (step: ConsensusStep) => step.bottleMl ?? 'vial';
 		const votersFor = (step: ConsensusStep) =>
-			new Set(
-				clusters
-					.filter((c) => size(mergeStep(c.rows)) === size(step))
-					.flatMap((c) => c.ndcs)
-			).size;
+			new Set(clusters.filter((c) => size(mergeStep(c.rows)) === size(step)).flatMap((c) => c.ndcs))
+				.size;
 		for (const variant of variants) variant.of = votersFor(variant.step);
 		const agreed = (v: VialPrepVariant) => v.ndcs.length === v.of;
 		groups.push({
