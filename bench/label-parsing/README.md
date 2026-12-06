@@ -33,3 +33,7 @@ To add a label, append its excerpt to `corpus.json` and its annotation to `gold.
 The main set now also includes the 17 labels that were the first held-out set. Josh reviewed them on 2026-12-05, and one answer was corrected after review: andexanet's label states 10 mg/mL. Those labels moved into the main set once the parser had been tuned against them. Do the same whenever a fix targets the held-out set: move it into the main set and pull a new one.
 
 The main set also includes the 13 labels of the second held-out set (thiotepa through melphalan). Josh reviewed them on 2026-12-05 with no corrections, and they moved into the main set after the parser was tuned against them.
+
+## After a parser fix
+
+Bump `LABEL_PARSER_REVISION` in `src/lib/labels/parser-revision.ts` in the same PR. Stored package snapshots carry their parse, and they're only re-parsed when the catalog version changes.
