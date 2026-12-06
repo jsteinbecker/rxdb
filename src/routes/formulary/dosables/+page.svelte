@@ -1,9 +1,17 @@
+<!--
+@component
+`/formulary/dosables`: the dosable components list.
+
+Lists each drug + route the formulary's items can be given by; compound lines are chosen
+from these.
+-->
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import { Badge } from '#lib/components/ui/index.ts';
 	import { resolve } from '$app/paths';
 
-	let { data } = $props();
+	let { data }: PageProps = $props();
 	let query = $state('');
 	let route = $state('');
 	let showRetired = $state(false);

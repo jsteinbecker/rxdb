@@ -1,3 +1,10 @@
+<!--
+@component
+`/pill-rendering`: the ILN playground.
+
+Type Imprint Layout Notation and see the `PillMockup` it draws; click an example to load
+it.
+-->
 <script lang="ts">
 	import PillMockup from '#lib/components/PillMockup.svelte';
 	import { ILN_DOC_EXAMPLES, type IlnDocExample } from '#lib/imprints/iln-doc-examples.ts';

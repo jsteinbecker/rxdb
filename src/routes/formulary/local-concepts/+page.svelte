@@ -1,10 +1,19 @@
+<!--
+@component
+`/formulary/local-concepts`: the formulary's local concepts.
+
+Lists each local concept that supersedes an RxNorm concept, with its diff, and stops,
+re-supersedes, supersedes or retires them (`?/localConceptStop`,
+`?/localConceptResupersede`, `?/localConceptSupersede`, `?/localConceptRetire`).
+-->
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import { editState, evidenceText, supersedeItem, supersedesText } from "#lib/curation/local-concept-list.ts";
 
-	let { data, form } = $props();
+	let { data, form }: PageProps = $props();
 
 	let menuFor = $state<string | null>(null);
 

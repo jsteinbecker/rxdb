@@ -1,10 +1,18 @@
+<!--
+@component
+`/formulary/quarantine`: packages missing facts needed to dispense them.
+
+They stay on the formulary; each links to its NDC page to fill the gap, accept it as is,
+or exclude it.
+-->
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import { formatNdc } from '#lib/catalog/ndc.ts';
 	import { QUARANTINE_LABELS } from '#lib/catalog/quarantine.ts';
 
-	let { data } = $props();
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>

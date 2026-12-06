@@ -1,3 +1,9 @@
+<!--
+@component
+`/dev/iln-examples`: a gallery of `PillMockup`s drawn from sample ILN strings.
+
+For checking pill rendering by eye; not linked from the app.
+-->
 <script lang="ts">
 	import { page } from '$app/state';
 	import PillMockup from '#lib/components/PillMockup.svelte';

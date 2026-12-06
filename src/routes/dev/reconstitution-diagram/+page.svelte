@@ -1,3 +1,9 @@
+<!--
+@component
+`/dev/reconstitution-diagram`: `ReconstitutionDiagram` drawn for sample vials and bottles.
+
+For checking the diagram's scale and labels by eye; not linked from the app.
+-->
 <script lang="ts">
 	import ReconstitutionDiagram, { SHAPES } from '#lib/components/ReconstitutionDiagram.svelte';
 	const cases = [

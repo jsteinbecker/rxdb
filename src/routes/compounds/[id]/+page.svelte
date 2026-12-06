@@ -1,4 +1,15 @@
+<!--
+@component
+`/compounds/[id]`: the compound builder.
+
+Edits one compound: its route, component lines (`CompoundLineRow`, `AddComponentPanel`),
+what each line may be filled from (`ConstituentPin`), vial combinations, vial preparation
+(`VialPreparation`) and the final concentrations. Posts to `?/add`, `?/pin`, `?/saveLines`,
+`?/remove`, `?/setSaved`, `?/setRoute`, `?/setVials`, `?/adoptVialPrep`, `?/clearVialPrep`
+and `?/delete`.
+-->
 <script lang="ts">
+  import type { PageProps } from './$types';
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
   import {DetailHeader} from '#lib/components/detail/index.ts';
@@ -27,7 +38,7 @@
   import { parseRational } from '#lib/medication/rational.ts';
   import { readable, vialCombinations, type Combination } from '#lib/compounds/generic-components.ts';
 
-  let { data, form } = $props();
+  let { data, form }: PageProps = $props();
 
   const compound = $derived(data.compound);
   const locked = $derived(compound.locked);

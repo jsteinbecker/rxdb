@@ -1,4 +1,14 @@
+<!--
+@component
+`/formulary/items/[id]`: one formulary item.
+
+Shows the item's stat tiles, identity, packages, `ItemSummary`, `IngredientScenarios`
+and `ItemVialPrep`. Refreshes the item (`?/refresh`) and edits its name, release
+abbreviation and brands (`?/setName`, `?/setReleaseAbbreviation`, `?/addBrand`,
+`?/removeBrand`, `?/restoreBrand`).
+-->
 <script lang="ts">
+      import type { PageProps } from './$types';
       import ItemVialPrep from "./ItemVialPrep.svelte";
       import RxCui from '#lib/components/RxCui.svelte';
       import BrandedName from '#lib/components/BrandedName.svelte';
@@ -20,7 +30,7 @@
       import {badgeText} from "#lib/curation/local-concept-list.ts";
       import MgPerMl from '#lib/components/helpers/MgPerMl.svelte';
 
-      let {data, form} = $props();
+      let { data, form }: PageProps = $props();
 
       let draft = $state('');
       /** Once the page title scrolls out of view, the identity panel takes it over. */

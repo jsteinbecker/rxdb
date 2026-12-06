@@ -1,4 +1,15 @@
+<!--
+@component
+`/formulary/ndc/[ndc]`: one package (NDC).
+
+Renders `PackageDetail` in the detail page template, with the override panel, ingredient
+correction, reinterpret, class rule and local concept dialogs. Posts overrides, exclusion
+and quarantine changes, dosing measures, class rules and local concepts to this page's
+actions (`?/override`, `?/exclude`, `?/releaseQuarantine`, `?/setDosingMeasure`,
+`?/pharmClassRule`, `?/localConceptSave`, `?/apply` and others).
+-->
 <script lang="ts">
+      import type { PageProps } from './$types';
       import {resolve} from '$app/paths';
       import {tick} from 'svelte';
       import {afterNavigate, replaceState} from '$app/navigation';
@@ -21,7 +32,7 @@
       import {QUARANTINE_LABELS, quarantineReason} from '#lib/catalog/quarantine.ts';
       import {nextAddedRowId} from '#lib/curation/property-override-fields.ts';
 
-      let {data, form} = $props();
+      let { data, form }: PageProps = $props();
 
       let fromFormulary = $state(false);
       let reinterpret: ReinterpretDialog;

@@ -1,4 +1,13 @@
+<!--
+@component
+The app shell around every page.
+
+Renders the sidebar (`AppNav`), the toolbar (`AppToolbar`), the navigation progress bar
+and a shape-matched `PageSkeleton` while a page loads, and the background `JobProgress`
+panel. The page renders as `children`.
+-->
 <script lang="ts">
+      import type { LayoutProps } from './$types';
       import '#lib/styles/tokens.css';
       import '#lib/styles/detail.css';
       import '#lib/styles/package-detail.css';
@@ -12,7 +21,7 @@
       import AppToolbar from '#lib/components/AppToolbar.svelte';
       import {afterNavigate} from '$app/navigation';
 
-      let { children } = $props();
+      let { children }: LayoutProps = $props();
 
 	/** The page dims right away; the destination's skeleton only takes over if the load drags on. */
 	const SKELETON_DELAY_MS = 220;

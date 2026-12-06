@@ -1,4 +1,12 @@
+<!--
+@component
+`/formulary/dosables/[id]`: one dosable component.
+
+Shows its ingredients, route and formulary items, and sets the standard and alternative
+items (`?/setStandard`, `?/clearStandard`, `?/setAlternative`, `?/clearAlternative`).
+-->
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import {DetailGrid, DetailHeader, DetailSection, StatStrip} from '#lib/components/detail/index.ts';
 	import { Badge, Button } from '#lib/components/ui/index.ts';
 	import { enhance } from '$app/forms';
@@ -6,7 +14,7 @@
 	import { resolve } from '$app/paths';
 	import { formatNdc } from '#lib/catalog/ndc.ts';
 
-	let { data, form } = $props();
+	let { data, form }: PageProps = $props();
 	const dosable = $derived(data.dosable);
 	const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? '' : 's'}`;
 	const ndcCount = $derived(

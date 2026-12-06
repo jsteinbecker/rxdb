@@ -1,4 +1,13 @@
+<!--
+@component
+`/formulary`: the formulary overview.
+
+Shows every package on the formulary as a tree grouped by the chosen view's hierarchy,
+with filters and a "View as" bar. Posts combination-dose display choices to
+`?/comboDose` and resolutions to `?/resolve`.
+-->
 <script lang="ts">
+      import type { PageProps } from './$types';
       import {page} from '$app/state';
       import BrandedName from '#lib/components/BrandedName.svelte';
       import {formatNdc} from "#lib/catalog/ndc.ts";
@@ -16,7 +25,7 @@
       import RouteBadge from '#lib/components/RouteBadge.svelte';
       import {strengthRules, styledName} from "#lib/client/strength-display.svelte.ts";
 
-      let { data } = $props();
+      let { data }: PageProps = $props();
 
 	// Restore the tree as it was when returning from an NDC's detail page.
 	export const snapshot = {
