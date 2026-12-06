@@ -30,6 +30,35 @@ export const componentLabel = (component: {
 	route: string;
 }) => `${component.nameOverride ?? component.displayName} ${component.route}`;
 
+const numberOrNull = (value: { toString(): string } | null) => (value == null ? null : Number(value));
+
+/** The hand-set standard and alternative vial concentrations (mg/mL) of these components, by id. */
+export async function componentStandards(db: Db, scopeId: string, ids: string[]) {
+	const found = ids.length
+		? await db.dosableComponent.findMany({
+				where: { id: { in: ids }, scopeId },
+				select: {
+					id: true,
+					standardMgPerMl: true,
+					standardNote: true,
+					alternativeMgPerMl: true,
+					alternativeNote: true
+				}
+			})
+		: [];
+	return new Map(
+		found.map((entry) => [
+			entry.id,
+			{
+				standardMgPerMl: numberOrNull(entry.standardMgPerMl),
+				standardNote: entry.standardNote,
+				alternativeMgPerMl: numberOrNull(entry.alternativeMgPerMl),
+				alternativeNote: entry.alternativeNote
+			}
+		])
+	);
+}
+
 /** The live dosable components of a scope given by `route`, keyed by each of their formulary items. */
 export async function componentsByItem(db: Db, scopeId: string, route: string | null) {
 	const links = route
@@ -38,7 +67,14 @@ export async function componentsByItem(db: Db, scopeId: string, route: string | 
 				select: {
 					formularyItemId: true,
 					dosableComponent: {
-						select: { id: true, displayName: true, nameOverride: true, route: true }
+						select: {
+							id: true,
+							displayName: true,
+							nameOverride: true,
+							route: true,
+							standardMgPerMl: true,
+							alternativeMgPerMl: true
+						}
 					}
 				}
 			})
@@ -46,7 +82,12 @@ export async function componentsByItem(db: Db, scopeId: string, route: string | 
 	return new Map(
 		links.map((link) => [
 			link.formularyItemId,
-			{ id: link.dosableComponent.id, name: componentLabel(link.dosableComponent) }
+			{
+				id: link.dosableComponent.id,
+				name: componentLabel(link.dosableComponent),
+				standardMgPerMl: numberOrNull(link.dosableComponent.standardMgPerMl),
+				alternativeMgPerMl: numberOrNull(link.dosableComponent.alternativeMgPerMl)
+			}
 		])
 	);
 }

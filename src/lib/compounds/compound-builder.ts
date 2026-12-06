@@ -237,3 +237,95 @@ export function parseCompoundName(value: unknown): { name: string } | { error: s
 	if (name.length > MAX_NAME) return { error: `Names are at most ${MAX_NAME} characters.` };
 	return { name };
 }
+
+// ── Keeping the lines and the total consistent ─────────────────────────────
+
+const minus = (a: Rational, b: Rational) => add(a, { n: -b.n, d: b.d });
+
+/**
+ * With an explicit total and exactly one diluent, the diluent is "q.s. to the
+ * total": its volume is the total less every other line's volume. Returns the
+ * lines unchanged when there is no single diluent, no total, or the other lines
+ * already fill (or overfill) it.
+ */
+export function balanceDiluent(lines: Line[], total: Rational | null): Line[] {
+	const diluents = lines.filter((line) => line.role === 'diluent');
+	if (!positive(total) || diluents.length !== 1) return lines;
+	let rest: Rational | null = total;
+	for (const line of lines)
+		if (line.role !== 'diluent' && line.volume) rest = rest && minus(rest, line.volume);
+	if (!positive(rest) || !isSafeRational(rest)) return lines;
+	const diluent = diluents[0];
+	if (diluent.volume && diluent.volume.n * rest.d === rest.n * diluent.volume.d) return lines;
+	return lines.map((line) => (line === diluent ? { ...line, volume: rest } : line));
+}
+
+/**
+ * The total after the user typed a diluent's volume: an explicit total follows
+ * the lines (so the diluent edit is kept, not undone by `balanceDiluent`); no
+ * explicit total stays none.
+ */
+export function totalFollowingLines(lines: Line[], total: Rational | null): Rational | null {
+	return positive(total) ? effectiveTotalVolume(lines, null) : total;
+}
+
+// ── Standard values from the formulary ──────────────────────────────────────
+
+/** A value the formulary already holds for a line, offered so it need not be typed. */
+export interface Standard {
+	field: Field;
+	value: Rational;
+	/** "Standard", "Alternative", "Label", "Bag". */
+	source: string;
+	/** Why it was set, when a person said. */
+	note: string | null;
+}
+
+/**
+ * The standards for an active line, best first: the drug + route's hand-set
+ * standard and alternative vial concentrations (mg/mL; offered only to mg
+ * lines), then the preferred package's labeled concentration when it differs.
+ */
+export function concentrationStandards(input: {
+	doseUnit: string;
+	standardMgPerMl: number | null;
+	standardNote?: string | null;
+	alternativeMgPerMl: number | null;
+	alternativeNote?: string | null;
+	labelConc: Rational | null;
+}): Standard[] {
+	const out: Standard[] = [];
+	const push = (value: Rational | null, source: string, note: string | null) => {
+		if (!positive(value) || !isSafeRational(value)) return;
+		if (out.some((entry) => entry.value.n * value.d === value.n * entry.value.d)) return;
+		out.push({ field: 'conc', value, source, note });
+	};
+	if (input.doseUnit === 'mg') {
+		push(input.standardMgPerMl ? fromDecimal(input.standardMgPerMl) : null, 'Standard', input.standardNote ?? null);
+		push(input.alternativeMgPerMl ? fromDecimal(input.alternativeMgPerMl) : null, 'Alternative', input.alternativeNote ?? null);
+	}
+	push(input.labelConc, 'Label', null);
+	return out;
+}
+
+/** A diluent's standard volume: the mL its pinned or preferred bag holds. */
+export function diluentStandards(bagMl: Rational | null): Standard[] {
+	return positive(bagMl) ? [{ field: 'volume', value: bagMl, source: 'Bag', note: null }] : [];
+}
+
+/**
+ * A container's volume in mL from its package description: the innermost
+ * "N mL" ("500 mL in 1 BAG", "1 BAG in 1 CARTON > 250 mL in 1 BAG" gives 250).
+ */
+export function containerVolume(description: string | null | undefined): Rational | null {
+	const found = [...(description ?? '').matchAll(/(\d+(?:\.\d+)?)\s*mL\b/gi)];
+	const last = found.at(-1);
+	return last ? fromDecimal(Number(last[1])) : null;
+}
+
+function fromDecimal(value: number): Rational | null {
+	const text = String(value);
+	const [whole, frac = ''] = text.split('.');
+	if (!/^\d+$/.test(whole) || !/^\d*$/.test(frac)) return null;
+	return rational(Number(whole + frac), 10 ** frac.length);
+}
