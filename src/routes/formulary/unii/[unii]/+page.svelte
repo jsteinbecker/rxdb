@@ -1,4 +1,12 @@
+<!--
+@component
+`/formulary/unii/[unii]`: one ingredient, by UNII.
+
+Shows the ingredient's names, counts of products and packages using it (as active,
+excipient or moiety), and those products, with a link to FDA GSRS.
+-->
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import { isIonName } from "#lib/medication/ions.ts";
 	import {formatNdc, productCode} from "#lib/catalog/ndc.ts";
 	import {productTitle} from "#lib/catalog/package-title.ts";
@@ -6,7 +14,7 @@
 	import {resolve} from '$app/paths';
 	import {styledName, styledStrength} from "#lib/client/strength-display.svelte.ts";
 
-let { data } = $props();
+let { data }: PageProps = $props();
 	type Usage = (typeof data.usages)[number];
 
 	/** An active ingredient's strength as the display rules show it; other roles stay as stored. */

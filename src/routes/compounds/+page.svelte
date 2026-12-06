@@ -1,11 +1,18 @@
+<!--
+@component
+`/compounds`: the formulary's compounds.
+
+Lists the compounds and creates new ones (`?/create`).
+-->
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import { enhance } from '$app/forms';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import { Badge } from '#lib/components/ui/index.ts';
 	import { resolve } from '$app/paths';
 	import { INJECTION_ROUTES } from '#lib/labels/reconstitution-terms.ts';
 
-	let { data, form } = $props();
+	let { data, form }: PageProps = $props();
 	const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? '' : 's'}`;
 </script>
 

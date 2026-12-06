@@ -1,4 +1,11 @@
+<!--
+@component
+`/formulary/labeler/[code]`: one labeler.
+
+Shows the labeler's names and a table of its products, with a link to openFDA.
+-->
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
 	import { formatNdc } from "#lib/catalog/ndc.ts";
 	import {DetailHeader} from '#lib/components/detail/index.ts';
@@ -7,7 +14,7 @@
 	import { applyStrengthStyles } from "#lib/medication/strength-style.ts";
 	import { strengthRules, styledName } from "#lib/client/strength-display.svelte.ts";
 
-	let { data } = $props();
+	let { data }: PageProps = $props();
 
 	const titleCase = (value: string) =>
 		value.toLowerCase().replace(/(^|[\s,/(-])([a-z])/g, (_, lead, char) => lead + char.toUpperCase());

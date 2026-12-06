@@ -1,4 +1,13 @@
+<!--
+@component
+`/formulary/items`: the loaded items ledger.
+
+Each row is one load at the level it was loaded. Reloads all or selected items
+(`?/reloadAll`, `?/reloadSelected`), adds curated sets (`?/addSet`), and updates or
+removes loads (`?/update`, `?/remove`).
+-->
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import RxCui from '#lib/components/RxCui.svelte';
 	import BrandedName from '#lib/components/BrandedName.svelte';
 	import {formatNdc} from "#lib/catalog/ndc.ts";
@@ -9,7 +18,7 @@
       import type {LoadedItem} from "#lib/server/formulary/membership.ts";
       import {targetValue} from "#lib/catalog/load-target.ts";
 
-      let { data, form } = $props();
+      let { data, form }: PageProps = $props();
 
 	let filter = $state('');
 	let level = $state<'all' | 'concept' | 'package' | 'set'>('all');

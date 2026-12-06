@@ -1,3 +1,10 @@
+<!--
+@component
+`/dev/item-vial-prep`: `ItemVialPrep` run on hand-made label facts.
+
+Each case runs sample packages through the real grouping, for checking the recipe cards
+by eye; not linked from the app.
+-->
 <script lang="ts">
 	import ItemVialPrep from '../../formulary/items/[id]/ItemVialPrep.svelte';
 	import { vialPrepVariants, type VialPrepPackage } from '#lib/compounds/vial-prep-consensus.ts';

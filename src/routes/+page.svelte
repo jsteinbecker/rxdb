@@ -1,3 +1,11 @@
+<!--
+@component
+`/`: search and import medications.
+
+Searches the local catalog first, then RxNav, openFDA and DailyMed live, with filters and
+expandable package rows. Results are for review until a drug or package is added to the
+formulary. The search and expanded rows survive a trip to a detail page and back.
+-->
 <script lang="ts">
 	import { watchJobs } from "#lib/client/jobs-watch.ts";
 	import RxCui from '#lib/components/RxCui.svelte';

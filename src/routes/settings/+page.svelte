@@ -1,4 +1,15 @@
+<!--
+@component
+`/settings`: the formulary's settings.
+
+Edits the formulary's views and hierarchy (`HierarchyBuilder`), equivalence groups
+(`EquivalenceGroups`), strength display rules (`StrengthStyleRules`) and naming, shows
+`DatabaseSize`, and clears data. Posts to `?/save`, `?/saveView`, `?/deleteView`,
+`?/defaultView`, `?/saveGroup`, `?/saveGroups`, `?/deleteGroup`, `?/saveStrengthStyle`,
+`?/deleteStrengthStyle`, `?/saveNaming` and `?/clear`.
+-->
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import { enhance } from '$app/forms';
 	import Bone from '#lib/components/loading/Bone.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
@@ -12,7 +23,7 @@
 	import StrengthStyleRules from '#lib/components/StrengthStyleRules.svelte';
 	import { buildCompoundName, NAME_CASES, type CompoundNaming } from '#lib/compounds/compound-naming.ts';
 
-	let { data, form } = $props();
+	let { data, form }: PageProps = $props();
 
 	// Editable copies, re-synced from the server after each save.
 	const initial = untrack(() => data);
