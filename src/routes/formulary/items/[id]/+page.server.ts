@@ -152,7 +152,8 @@ export const load: PageServerLoad = async ({ params }) => {
 				ndc: row.ndc,
 				title: row.ndc,
 				isDryFill: snapshot ? snapshot.isDryFill : null,
-				reconstitution: snapshot?.reconstitution ?? []
+				reconstitution: snapshot?.reconstitution ?? [],
+				routes: snapshot?.details?.product?.routes ?? []
 			};
 		})
 	);
