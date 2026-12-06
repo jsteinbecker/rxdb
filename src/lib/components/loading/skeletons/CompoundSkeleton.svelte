@@ -7,7 +7,11 @@ actions on the right) and the components card.
 	import Bone from '../Bone.svelte';
 	import PageHeader from '../../PageHeader.svelte';
 
-	let { name = '' } = $props<{ name?: string }>();
+	interface Props {
+		/** The compound's name from the clicked link; '' shows a bone. @default '' */
+		name?: string;
+	}
+	let { name = '' }: Props = $props();
 </script>
 
 <PageHeader compact>

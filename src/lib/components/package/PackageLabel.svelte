@@ -1,7 +1,14 @@
 <!--
 @component
-PackageDetail's "Label" section: the DailyMed SPL and openFDA label this package's facts
-come from, and the label's sections.
+PackageDetail's "Label" section.
+
+Shows the DailyMed SPL and openFDA label this package's facts come from, and the label's
+sections (via `SplLabelSections`).
+
+Usage:
+```svelte
+<PackageLabel {item} {cards} {active} {inactive} {src} />
+```
 -->
 <script lang="ts">
       import type { Snippet } from 'svelte';
@@ -10,19 +17,25 @@ come from, and the label's sections.
       import type { LabelIngredient } from '../../catalog/types';
       import SplLabelSections from '#lib/components/SplLabelSections.svelte';
 
+      interface Props {
+            /** The package whose label is shown. */
+            item: StagedPackage;
+            /** Lay the section out as a detail-page card (the NDC page's grid). */
+            cards: boolean;
+            /** The label's active ingredients. */
+            active: LabelIngredient[];
+            /** The label's inactive ingredients. */
+            inactive: LabelIngredient[];
+            /** Renders the numbered citation mark for a source (`spl`, `rxnav`…). */
+            src: Snippet<[SourceId]>;
+      }
       let {
             item,
             cards,
             active,
             inactive,
             src
-      }: {
-            item: StagedPackage;
-            cards: boolean;
-            active: LabelIngredient[];
-            inactive: LabelIngredient[];
-            src: Snippet<[SourceId]>;
-      } = $props();
+      }: Props = $props();
       const d = $derived(item.details);
 </script>
 

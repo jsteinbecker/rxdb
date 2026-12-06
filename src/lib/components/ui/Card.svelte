@@ -1,9 +1,12 @@
 <!--
 @component
-A bordered white panel for one section of a page. Pass `title` for a standard `<h2>` (it
-labels the section for screen readers), `actions` for controls beside it, and `tone="danger"`
-for a danger zone.
+A bordered white panel for one section of a page.
 
+Renders a `<section>`. Pass `title` for a standard `<h2>` (it labels the section for
+screen readers), `actions` for controls beside it, and `tone="danger"` for a danger
+zone. Other attributes pass through to the section.
+
+Usage:
 ```svelte
 <Card title="Database size">…</Card>
 ```
@@ -12,6 +15,16 @@ for a danger zone.
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
+	interface Props extends HTMLAttributes<HTMLElement> {
+		/** Heading text; also the section's accessible name. */
+		title?: string;
+		/** Controls on the heading's row, right-aligned. */
+		actions?: Snippet;
+		/** `danger` draws a red border, for destructive settings. */
+		tone?: 'danger';
+		/** The card's body. */
+		children: Snippet;
+	}
 	let {
 		title,
 		actions,
@@ -19,12 +32,7 @@ for a danger zone.
 		children,
 		class: className = '',
 		...rest
-	}: {
-		title?: string;
-		actions?: Snippet;
-		tone?: 'danger';
-		children: Snippet;
-	} & HTMLAttributes<HTMLElement> = $props();
+	}: Props = $props();
 	const id = $props.id();
 </script>
 

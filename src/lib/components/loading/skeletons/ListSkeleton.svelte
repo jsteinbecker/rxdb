@@ -9,21 +9,17 @@ ruled list rows or a table, whichever the page uses.
 	import TextLine from '../TextLine.svelte';
 	import PageHeader from '../../PageHeader.svelte';
 
-	let {
-		title,
-		crumb = '',
-		lines = ['min(40rem, 100%)'],
-		table = true
-	} = $props<{
+	interface Props {
 		/** The page's title, or '' when only the load knows it. */
 		title: string;
-		/** A crumb line over the title ("Dosable components /"). */
+		/** A crumb line over the title ("Dosable components /"). @default '' */
 		crumb?: string;
-		/** Widths of the description's lines. */
+		/** CSS widths of the description's lines. @default ['min(40rem, 100%)'] */
 		lines?: string[];
-		/** A table of rows; otherwise a ruled list. */
+		/** A table of rows; otherwise a ruled list. @default true */
 		table?: boolean;
-	}>();
+	}
+	let { title, crumb = '', lines = ['min(40rem, 100%)'], table = true }: Props = $props();
 	const widths = ['58%', '44%', '66%', '50%', '62%', '40%'];
 </script>
 

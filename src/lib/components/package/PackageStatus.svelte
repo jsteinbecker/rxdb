@@ -1,7 +1,9 @@
 <!--
 @component
-PackageDetail's "Status and regulatory" section: directory and label presence, catalog
-eligibility, formulary membership, RxNav status and the product's regulatory facts.
+PackageDetail's "Status and regulatory" section.
+
+Shows directory and label presence, catalog eligibility, formulary membership, RxNav
+status and the product's regulatory facts.
 Citation marks and edit pencils are the parent's snippets.
 -->
 <script lang="ts">
@@ -11,6 +13,28 @@ Citation marks and edit pencils are the parent's snippets.
       import { resolve } from '$app/paths';
       import RxCui from '#lib/components/RxCui.svelte';
 
+      interface Props {
+            /** The package being shown. */
+            item: StagedPackage;
+            /** Lay the section out as a detail-page card (the NDC page's grid). */
+            cards: boolean;
+            /** The formulary items this package belongs to, linked. */
+            formularyItems?: { id: string; displayName: string }[];
+            /** The curated set expected to hold this package, if any; inactive statuses get a note. */
+            curatedSet: { key: string; name: string } | null;
+            /** The upcoming discontinuation (date and days left), if any. */
+            discontinuing: { date: string | null; days: number } | null;
+            /** RxNav's marketing status for the NDC ("ACTIVE"…). */
+            rxnavMarketingStatus: string | null;
+            /** Renders a ✓ when the argument is true. */
+            ok: Snippet<[boolean | null | undefined]>;
+            /** Renders the numbered citation mark for a source (`spl`, `rxnav`…). */
+            src: Snippet<[SourceId]>;
+            /** Renders a value's citation and edit pencil: receives the override keys, the field's label and the fallback source. */
+            edit: Snippet<[string[], string, (SourceId | null)?]>;
+            /** Renders the "expected: curated in …" note. */
+            curatedNote: Snippet;
+      }
       let {
             item,
             cards,
@@ -22,18 +46,7 @@ Citation marks and edit pencils are the parent's snippets.
             src,
             edit,
             curatedNote
-      }: {
-            item: StagedPackage;
-            cards: boolean;
-            formularyItems?: { id: string; displayName: string }[];
-            curatedSet: { key: string; name: string } | null;
-            discontinuing: { date: string | null; days: number } | null;
-            rxnavMarketingStatus: string | null;
-            ok: Snippet<[boolean | null | undefined]>;
-            src: Snippet<[SourceId]>;
-            edit: Snippet<[string[], string, (SourceId | null)?]>;
-            curatedNote: Snippet;
-      } = $props();
+      }: Props = $props();
       const d = $derived(item.details);
 </script>
 

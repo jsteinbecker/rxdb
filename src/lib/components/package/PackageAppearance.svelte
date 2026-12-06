@@ -1,8 +1,15 @@
 <!--
 @component
-A package's coded pill appearances: one card per appearance (a mockup with the label's photo
-when one is known) and Drugs.com lookups for the NDC and each imprint. Non-solid dose forms
-show the appearance text only.
+A package's coded pill appearances, for PackageDetail.
+
+One card per appearance (a `PillMockup` with the label's photo when one is known), plus
+Drugs.com lookups for the NDC and each imprint. Non-solid dose forms show the appearance
+text only.
+
+Usage:
+```svelte
+<PackageAppearance {appearances} doseForm={item.doseForm} ndc={item.ndc} {pillMedia} {labelPhotoOf} />
+```
 -->
 <script lang="ts">
       import PillMockup from '#lib/components/PillMockup.svelte';
@@ -10,20 +17,25 @@ show the appearance text only.
       import {drugsComImprint, drugsComImprintUrl, drugsComNdcUrl} from '#lib/catalog/drugs-com.ts';
       import {pillImageKey, type PillMedia, type PillPhotoRef, pillPhotoUrl} from '#lib/imprints/pill-image-layout.ts';
 
+      interface Props {
+            /** The pill appearances coded on the label, one card each. */
+            appearances: PillAppearance[];
+            /** The package's dose form ("TABLET, FILM COATED"); non-solid forms show text only. */
+            doseForm: string | null;
+            /** The package's NDC, for the Drugs.com lookup links. */
+            ndc: string;
+            /** Looked-up pill photos keyed by appearance; a promise renders when it resolves. */
+            pillMedia?: PillMedia | Promise<PillMedia>;
+            /** The photo the snapshot itself names, used before (or without) a lookup. */
+            labelPhotoOf: (appearance: PillAppearance) => PillPhotoRef | null;
+      }
       let {
             appearances,
             doseForm,
             ndc,
             pillMedia,
             labelPhotoOf
-      }: {
-            appearances: PillAppearance[];
-            doseForm: string | null;
-            ndc: string;
-            pillMedia?: PillMedia | Promise<PillMedia>;
-            /** The photo the snapshot itself names, used before (or without) a lookup. */
-            labelPhotoOf: (appearance: PillAppearance) => PillPhotoRef | null;
-      } = $props();
+      }: Props = $props();
 </script>
 
 <div class="appearance-grid">

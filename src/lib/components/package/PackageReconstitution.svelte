@@ -1,7 +1,8 @@
 <!--
 @component
-PackageDetail's reconstitution (or, for a dual-chamber pack, activation) section: the
-diagram, each label row's diluent, volume and concentration, and its edit menu. Citation
+PackageDetail's reconstitution (or, for a dual-chamber pack, activation) section.
+
+Renders the diagram, each label row's diluent, volume and concentration, and its edit menu. Citation
 marks, pencils and number formatting are the parent's snippets; the open row menu is shared
 with the parent so one menu is open at a time.
 -->
@@ -17,6 +18,40 @@ with the parent so one menu is open at a time.
       import DualChamberDiagram from '#lib/components/DualChamberDiagram.svelte';
 
       type Step = StagedPackage['reconstitution'][number];
+      interface Props {
+            /** The package being shown. */
+            item: StagedPackage;
+            /** Lay the section out as a detail-page card (the NDC page's grid). */
+            cards: boolean;
+            /** Whether override editing is on (shows row menus and the add row). */
+            editing: boolean;
+            /** The dual-chamber container, when the pack is one; switches to "activation". */
+            chambers: ReturnType<typeof dualChamber>;
+            /** The package's resolved volume. */
+            volume: StagedPackage['resolvedVolume'];
+            /** The concentration of a ready-to-use liquid, when the package is one. */
+            liquid: ReturnType<typeof liquidConcentration> | null;
+            /** Inputs for `ReconstitutionDiagram` (diluent, drug content in mg, vial capacity in mL); null hides it. */
+            diagram: { diluentName: string | null; contentMg: number | null; capacityMl: number | null } | null;
+            /** A step's final volume (mL) and concentration (mg/mL), calculated when the label leaves them out. */
+            calculated: (step: Step) => { finalVolumeMl: number | null; mgPerMl: number | null };
+            /** A substance's display name. */
+            substance: (name: string) => string;
+            /** Id of the open row menu, shared with the parent so one menu is open at a time. Bindable. */
+            rowMenu: string | null;
+            /** Closes the menu and starts editing these override keys. */
+            openFromMenu: (keys: string[]) => void;
+            /** Called with the override keys to edit. */
+            onedit?: (keys: string[]) => void;
+            /** Renders a value's citation and edit pencil: receives the override keys, the field's label and the fallback source. */
+            edit: Snippet<[string[], string, (SourceId | null)?]>;
+            /** Renders the numbered citation mark for a source (`spl`, `rxnav`…). */
+            src: Snippet<[SourceId]>;
+            /** Renders a quantity: receives the value and its unit. */
+            qty: Snippet<[number, string]>;
+            /** Renders a calculated value's chip: receives the value, its unit and the formula shown on hover. */
+            calcChip: Snippet<[number, string, string]>;
+      }
       let {
             item,
             cards,
@@ -34,24 +69,7 @@ with the parent so one menu is open at a time.
             src,
             qty,
             calcChip
-      }: {
-            item: StagedPackage;
-            cards: boolean;
-            editing: boolean;
-            chambers: ReturnType<typeof dualChamber>;
-            volume: StagedPackage['resolvedVolume'];
-            liquid: ReturnType<typeof liquidConcentration> | null;
-            diagram: { diluentName: string | null; contentMg: number | null; capacityMl: number | null } | null;
-            calculated: (step: Step) => { finalVolumeMl: number | null; mgPerMl: number | null };
-            substance: (name: string) => string;
-            rowMenu: string | null;
-            openFromMenu: (keys: string[]) => void;
-            onedit?: (keys: string[]) => void;
-            edit: Snippet<[string[], string, (SourceId | null)?]>;
-            src: Snippet<[SourceId]>;
-            qty: Snippet<[number, string]>;
-            calcChip: Snippet<[number, string, string]>;
-      } = $props();
+      }: Props = $props();
 </script>
 
 <section class:detail-section={cards} class="wide">

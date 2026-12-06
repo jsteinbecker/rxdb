@@ -8,7 +8,11 @@ toolbar and a few tree groups, at the page's own sizes.
 	import TextLine from '../TextLine.svelte';
 	import PageHeader from '../../PageHeader.svelte';
 
-	let { scopeName = '' } = $props<{ scopeName?: string }>();
+	interface Props {
+		/** The formulary's name, carried over from the page being left; '' shows a bone. @default '' */
+		scopeName?: string;
+	}
+	let { scopeName = '' }: Props = $props();
 </script>
 
 

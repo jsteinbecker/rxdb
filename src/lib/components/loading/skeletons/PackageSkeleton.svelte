@@ -8,7 +8,13 @@ full-width sections under them.
 <script lang="ts">
 	import Bone from '../Bone.svelte';
 
-	let { ndc, title = '' } = $props<{ ndc: string; title?: string }>();
+	interface Props {
+		/** The NDC from the URL, shown as the eyebrow code. */
+		ndc: string;
+		/** The product's name from the clicked link; '' shows a bone. @default '' */
+		title?: string;
+	}
+	let { ndc, title = '' }: Props = $props();
 	const widths = ['60%', '45%', '70%', '38%', '55%', '50%', '64%'];
 </script>
 

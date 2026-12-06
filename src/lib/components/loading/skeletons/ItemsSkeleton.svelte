@@ -7,7 +7,11 @@ counts, and the sheet of load rows.
 	import Bone from '../Bone.svelte';
 	import PageHeader from '../../PageHeader.svelte';
 
-	let { scopeName = '' } = $props<{ scopeName?: string }>();
+	interface Props {
+		/** The formulary's name, carried over from the page being left; '' shows a bone. @default '' */
+		scopeName?: string;
+	}
+	let { scopeName = '' }: Props = $props();
 	const widths = ['46%', '38%', '52%', '34%', '44%', '40%', '50%'];
 </script>
 
