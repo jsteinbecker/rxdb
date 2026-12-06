@@ -1,10 +1,18 @@
 <!--
 @component
-"Correct ingredient" wizard, in steps: what is wrong (the label names the wrong
+"Correct ingredient" wizard for one of a package's label ingredients.
+
+It runs in steps: what is wrong (the label names the wrong
 substance, states the strength as a different substance, or measures it as one it
 never lists), identify the substance (looked up in GSRS by name or UNII), convert the
 strength by molecular weight when its basis changes, cite the evidence, and review.
 The correction is footnoted beside the value, keeping the original.
+
+Usage:
+```svelte
+<IngredientCorrectionDialog bind:this={correction} {item} equivalents={data.equivalents} />
+<!-- later: correction.open(index) -->
+```
 -->
 <script lang="ts">
       import {untrack} from 'svelte';
@@ -42,12 +50,13 @@ The correction is footnoted beside the value, keeping the original.
       type Kind = 'substance' | 'basis' | 'unlisted';
       type Step = 'kind' | 'identify' | 'convert' | 'cite' | 'review';
 
-      let {item, equivalents = []}: {
+      interface Props {
             /** The package whose ingredient is being corrected. */
             item: StagedPackage;
-            /** Packages whose matching corrections can be cited instead. */
+            /** Packages whose matching corrections can be cited instead. @default [] */
             equivalents?: EquivalentPackage[];
-      } = $props();
+      }
+      let {item, equivalents = []}: Props = $props();
 
       const KINDS: { id: Kind; title: string; hint: string }[] = [
             {id: 'substance', title: 'The label names the wrong substance', hint: 'The strength number is right; the substance is not.'},

@@ -35,6 +35,52 @@ Usage:
             type QuantityKind
       } from "#lib/medication/quantity.ts";
 
+      interface Props {
+            /** The text as typed. Bindable. @default '' */
+            value?: string;
+            /** What the text says, in `unit` when one is set; null while unusable. */
+            quantity?: Quantity | null;
+            /** Produce the value in this unit label ("mL", "mg/mL", "%", "unit/vial"). @default null */
+            unit?: string | null;
+            /** Which kinds a unit-free field takes. Ignored for the kind once `unit` is set. @default 'any' */
+            accept?: 'any' | QuantityKind | QuantityKind[];
+            /** Accept whole numbers only. @default false */
+            integer?: boolean;
+            /** Smallest value allowed, in the box's unit; null for no limit. @default null */
+            min?: number | null;
+            /** `min` itself is out of range ("greater than" rather than "at least"). @default false */
+            exclusiveMin?: boolean;
+            /** Largest value allowed, in the box's unit; null for no limit. @default null */
+            max?: number | null;
+            /** Read a percent against mass/volume as w/v (0.9% = 9 mg/mL). @default true */
+            weightInVolume?: boolean;
+            /** `form`: a bordered input. `field`: a bare, right-aligned table cell. @default 'form' */
+            variant?: 'form' | 'field';
+            /** False where the caller renders the unit itself, beside the box. @default true */
+            showUnit?: boolean;
+            /** Placeholder text for the empty box. */
+            placeholder?: string;
+            /** The input's `id`, for an outside `<label for>`. */
+            id?: string;
+            /** Also submit the value, as a decimal in `unit`, under this form name. */
+            name?: string;
+            /** Accessible name when there is no visible label. */
+            ariaLabel?: string;
+            /** Tooltip, replaced by the problem while the entry is invalid. */
+            title?: string;
+            /** Show the value without allowing edits. @default false */
+            readonly?: boolean;
+            /** Mark the input required for form validation. @default false */
+            required?: boolean;
+            /** Each new reading, including the one the initial value gives. */
+            onchange?: (quantity: Quantity | null) => void;
+            /** Called when Enter is pressed in the box. */
+            onenter?: () => void;
+            /** The caret entered the field — the value is being typed. */
+            onedit?: () => void;
+            /** Called on blur or Enter with the parsed quantity, or null when the box is empty or invalid. */
+            oncommit?: (quantity: Quantity | null) => void;
+      }
       let {
             value = $bindable(''),
             // Written for the parent through the binding, never read here.
@@ -60,41 +106,7 @@ Usage:
             onenter,
             onedit,
             oncommit
-      }: {
-            /** The text as typed. */
-            value?: string;
-            /** What the text says, in `unit` when one is set; null while unusable. */
-            quantity?: Quantity | null;
-            /** Produce the value in this unit label ("mL", "mg/mL", "%", "unit/vial"). */
-            unit?: string | null;
-            /** Which kinds a unit-free field takes. Ignored for the kind once `unit` is set. */
-            accept?: 'any' | QuantityKind | QuantityKind[];
-            integer?: boolean;
-            min?: number | null;
-            /** `min` itself is out of range ("greater than" rather than "at least"). */
-            exclusiveMin?: boolean;
-            max?: number | null;
-            /** Read a percent against mass/volume as w/v (0.9% = 9 mg/mL). */
-            weightInVolume?: boolean;
-            /** `form`: a bordered input. `field`: a bare, right-aligned table cell. */
-            variant?: 'form' | 'field';
-            /** False where the caller renders the unit itself, beside the box. */
-            showUnit?: boolean;
-            placeholder?: string;
-            id?: string;
-            /** Also submit the value, as a decimal in `unit`, under this form name. */
-            name?: string;
-            ariaLabel?: string;
-            title?: string;
-            readonly?: boolean;
-            required?: boolean;
-            /** Each new reading, including the one the initial value gives. */
-            onchange?: (quantity: Quantity | null) => void;
-            onenter?: () => void;
-            /** The caret entered the field — the value is being typed. */
-            onedit?: () => void;
-            oncommit?: (quantity: Quantity | null) => void;
-      } = $props();
+      }: Props = $props();
 
       const lockedUnit = $derived(canonicalUnitLabel(unit));
       const kinds = $derived(accept === 'any' ? null : Array.isArray(accept) ? accept : [accept]);

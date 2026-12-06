@@ -1,8 +1,14 @@
 <!--
 @component
-A drawn mockup of a solid oral dose form from its SPL appearance (shape, colors,
-score, imprint laid out as ILN), front and back side by side, or the label's photo
+A drawn mockup of a solid oral dose form from its SPL appearance.
+
+Draws the shape, colors, score and imprint (laid out as ILN), front and back side by side, or the label's photo
 when there is one; clicking switches between them. `compact` drops the caption.
+
+Usage:
+```svelte
+<PillMockup appearance={pill} doseForm={item.doseForm} size={96} />
+```
 -->
 <script lang="ts">
 import type {PillAppearance} from "#lib/labels/spl-characteristics.ts";
@@ -14,6 +20,20 @@ import {page} from '$app/state';
 
 type SymbolMark = Extract<ReturnType<typeof drawPill>['views'][number]['marks'][number], {kind: 'symbol'}>;
 
+interface Props {
+      /** The SPL appearance to draw. */
+      appearance: PillAppearance;
+      /** Dose form text, which decides tablet, capsule or softgel. */
+      doseForm: string | null;
+      /** A round tablet's width in px; a capsule is drawn larger. @default 72 */
+      size?: number;
+      /** Hide the caption under the drawing. @default false */
+      compact?: boolean;
+      /** Imprint layout measured from a photo, used in place of the SPL-derived one. @default null */
+      layout?: PillImageLayout | null;
+      /** The label's photo of the product, offered as an alternative to the drawing. @default null */
+      photoUrl?: string | null;
+}
 let {
       appearance,
       doseForm,
@@ -21,20 +41,7 @@ let {
       compact = false,
       layout = null,
       photoUrl = null
-}: {
-      /** The SPL appearance to draw. */
-      appearance: PillAppearance;
-      /** Dose form text, which decides tablet, capsule or softgel. */
-      doseForm: string | null;
-      /** A round tablet's width in px; a capsule is drawn larger. */
-      size?: number;
-      /** Hide the caption under the drawing. */
-      compact?: boolean;
-      /** Imprint layout measured from a photo, used in place of the SPL-derived one. */
-      layout?: PillImageLayout | null;
-      /** The label's photo of the product, offered as an alternative to the drawing. */
-      photoUrl?: string | null;
-} = $props();
+}: Props = $props();
 
 let showPhoto = $state(false);
 let photoFailed = $state(false);

@@ -1,8 +1,17 @@
 <!--
 @component
-One component line of the compound builder: its concentration, amount and volume as
+One component line of the compound builder.
+
+Shows its concentration, amount and volume as
 quantity fields, and a row menu to remove it. Diluent lines show only a volume.
 `locked` shows the values read-only.
+
+Usage:
+```svelte
+<CompoundLineRow {line} {locked} menuOpen={menuFor === line.slotId}
+	oncommit={(field, value) => commit(line, field, value)}
+	ontoggleMenu={() => toggleMenu(line.slotId)} onremove={() => remove(line)} />
+```
 -->
 <script lang="ts">
       import QuantityField from './QuantityField.svelte';
@@ -12,6 +21,32 @@ quantity fields, and a row menu to remove it. Diluent lines show only a volume.
       import {type Field, type Line, VOLUME_UNIT} from "#lib/compounds/compound-builder.ts";
       import {readable, type Combination} from "#lib/compounds/generic-components.ts";
 
+      interface Props {
+            /** The line to show and edit. */
+            line: Line;
+            /** Show values read-only, without the row menu. @default false */
+            locked?: boolean;
+            /** Whether this row's menu is the one open. @default false */
+            menuOpen?: boolean;
+            /** A field was committed; false means it was refused and the box should show the old value. */
+            oncommit: (field: Field, value: Rational | null) => boolean;
+            /** Open or close this row's menu. */
+            ontoggleMenu: () => void;
+            /** Remove the line from the compound. */
+            onremove: () => void;
+            /** Ways to pull the dose from the line's vials, best first. @default [] */
+            proposals?: Combination[];
+            /** Index of the proposal in use. @default 0 */
+            chosen?: number;
+            /** Called with the index of the proposal the user picks. */
+            onchoose?: (index: number) => void;
+            /** How many dry-fill vial strengths the line can draw on. @default 0 */
+            vialCount?: number;
+            /** The field the builder worked out from the other two, shown apart from typed ones. @default null */
+            calculated?: Field | null;
+            /** Link to the line's dosable component (drug + route) page, when it names one. @default null */
+            dosableHref?: string | null;
+      }
       let {
             line,
             locked = false,
@@ -25,31 +60,7 @@ quantity fields, and a row menu to remove it. Diluent lines show only a volume.
             vialCount = 0,
             calculated = null,
             dosableHref = null
-      }: {
-            /** The line to show and edit. */
-            line: Line;
-            /** Show values read-only, without the row menu. */
-            locked?: boolean;
-            /** Whether this row's menu is the one open. */
-            menuOpen?: boolean;
-            /** A field was committed; false means it was refused and the box should show the old value. */
-            oncommit: (field: Field, value: Rational | null) => boolean;
-            /** Open or close this row's menu. */
-            ontoggleMenu: () => void;
-            /** Remove the line from the compound. */
-            onremove: () => void;
-            /** Ways to pull the dose from the line's vials, best first. */
-            proposals?: Combination[];
-            /** Index of the proposal in use. */
-            chosen?: number;
-            onchoose?: (index: number) => void;
-            /** How many dry-fill vial strengths the line can draw on. */
-            vialCount?: number;
-            /** The field the builder worked out from the other two, shown apart from typed ones. */
-            calculated?: Field | null;
-            /** Link to the line's dosable component (drug + route) page, when it names one. */
-            dosableHref?: string | null;
-      } = $props();
+      }: Props = $props();
 
       const show = (value: Rational | null) => (value ? formatRational(value) : '');
 

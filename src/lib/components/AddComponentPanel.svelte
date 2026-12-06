@@ -1,6 +1,8 @@
 <!--
 @component
-The compound builder's "add a component" panel. Search finds dosable
+The compound builder's "add a component" panel: search, then add a line.
+
+Search finds dosable
 components: a drug given by the compound's route ("Ampicillin IV"), stored in
 the database. Picking one adds a line that may be filled from any of its
 formulary items' packages; the builder then proposes vial combinations for the
@@ -11,6 +13,12 @@ which pins the line to its item and that NDC.
 The role is guessed per generic (base solutions are diluents) and can be
 flipped before adding. After each add the search clears and keeps focus.
 Keyboard: ↑/↓ move, Enter adds, → / ← open and close a generic's packages, Esc closes.
+
+Usage:
+```svelte
+<AddComponentPanel candidates={data.candidates} used={usedPackageIds} route={compound.route}
+	unplaced={data.unplaced} onclose={() => (adding = false)} />
+```
 -->
 <script lang="ts">
       import {enhance} from '$app/forms';
@@ -55,16 +63,19 @@ Keyboard: ↑/↓ move, Enter adds, → / ← open and close a generic's package
             role: Role;
       };
 
-      let {candidates, used = [], route = null, unplaced = 0, onclose}: {
+      interface Props {
+            /** Every formulary package that can be added, already limited to the compound's route. */
             candidates: Candidate[];
-            /** Package ids already in the compound. */
+            /** Package ids already in the compound. @default [] */
             used?: string[];
-            /** The compound's route; candidates are already limited to it. */
+            /** The compound's route; candidates are already limited to it. @default null */
             route?: string | null;
-            /** Formulary packages left out because no dosable component covers them for the route. */
+            /** Formulary packages left out because no dosable component covers them for the route. @default 0 */
             unplaced?: number;
+            /** Called when the panel is dismissed (Esc, or Close). */
             onclose?: () => void;
-      } = $props();
+      }
+      let {candidates, used = [], route = null, unplaced = 0, onclose}: Props = $props();
 
       let query = $state('');
       let cursor = $state(0);

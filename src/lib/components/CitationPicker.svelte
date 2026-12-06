@@ -1,8 +1,15 @@
 <!--
 @component
-Chooses the source for a manual override before it is saved: a URL with an excerpt,
+Chooses the source for a manual override before it is saved.
+
+Offers a URL with an excerpt,
 passages picked from the package's SPL label, an equivalent NDC whose value already
 matches, or no source. Binds the choice as a `CitationDraft`.
+
+Usage:
+```svelte
+<CitationPicker {item} bind:draft={citation} {candidates} describe={(equivalent) => equivalent.values[key] ?? ''} />
+```
 -->
 <script lang="ts">
       import SplPassagePicker from './SplPassagePicker.svelte';
@@ -11,21 +18,22 @@ matches, or no source. Binds the choice as a `CitationDraft`.
       import type {EquivalentPackage} from "#lib/curation/property-override-fields.ts";
       import type { StagedPackage } from '../catalog/types';
 
+      interface Props {
+            /** The package being overridden; its label supplies the SPL passages. */
+            item: StagedPackage;
+            /** The citation being built, bound back to the parent. Bindable. */
+            draft: CitationDraft;
+            /** Equivalent NDCs whose value already matches what is being saved. @default [] */
+            candidates?: EquivalentPackage[];
+            /** How to word an equivalent's value. */
+            describe: (equivalent: EquivalentPackage) => string;
+      }
       let {
             item,
             draft = $bindable(),
             candidates = [],
             describe
-      }: {
-            /** The package being overridden; its label supplies the SPL passages. */
-            item: StagedPackage;
-            /** The citation being built, bound back to the parent. */
-            draft: CitationDraft;
-            /** Equivalent NDCs whose value already matches what is being saved. */
-            candidates?: EquivalentPackage[];
-            /** How to word an equivalent's value. */
-            describe: (equivalent: EquivalentPackage) => string;
-      } = $props();
+      }: Props = $props();
 
       const sections = $derived(item.details?.label?.sections ?? []);
       const hasSpl = $derived(!!item.splSetId && sections.length > 0);

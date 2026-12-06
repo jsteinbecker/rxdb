@@ -1,6 +1,8 @@
 <!--
 @component
-Every page's header: an optional eyebrow (a record's kind and code), the title,
+Every page's header.
+
+Shows an optional eyebrow (a record's kind and code), the title,
 and the description lines under it, muted and stacked. A title ending in `[Brand]`
 (RxNorm's form) shows the brand as a superheading over the rest. `compact` sizes the
 title for a record page (a package, an ingredient, a compound); `actions` sit to the
@@ -19,19 +21,12 @@ Usage:
 	import type { Snippet } from 'svelte';
 	import { splitBrand } from "#lib/medication/brand-name.ts";
 
-	let {
-		eyebrow,
-		title,
-		compact = false,
-		actions,
-		name: renderName,
-		children
-	}: {
+	interface Props {
 		/** The line above the title: a record's kind and code. The toolbar carries the breadcrumbs. */
 		eyebrow?: Snippet;
 		/** A string becomes the `<h1>`; a snippet renders its own (an editable name, a placeholder). */
 		title: string | Snippet;
-		/** Sizes the title for a record page rather than a list page. */
+		/** Sizes the title for a record page rather than a list page. @default false */
 		compact?: boolean;
 		/** Buttons or links to the right of the title; they wrap below on narrow screens. */
 		actions?: Snippet;
@@ -39,7 +34,15 @@ Usage:
 		name?: Snippet<[string]>;
 		/** Description lines under the title, muted and stacked. */
 		children?: Snippet;
-	} = $props();
+	}
+	let {
+		eyebrow,
+		title,
+		compact = false,
+		actions,
+		name: renderName,
+		children
+	}: Props = $props();
 </script>
 
 <header class:compact>

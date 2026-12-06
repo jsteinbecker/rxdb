@@ -1,17 +1,30 @@
 <!--
 @component
-The app's permanent sidebar: brand, the sections (Search, Formulary and its pages, Compounds,
-Settings), and a collapse control. Collapsed, it is an icon rail; under 900px it becomes a
+The app's permanent sidebar.
+
+Shows the brand, the sections (Search, Formulary and its pages, Compounds, Settings), and a
+collapse control. Collapsed, it is an icon rail; under 900px it becomes a
 drawer the toolbar opens (`open`). The current page is marked with `aria-current`.
+
+Usage:
+```svelte
+<AppNav bind:collapsed bind:open={drawerOpen} />
+```
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 
+	interface Props {
+		/** Icon-rail mode on wide screens. Bindable; the collapse control toggles it. @default false */
+		collapsed?: boolean;
+		/** Drawer open, under 900px. Bindable; the toolbar's menu button sets it. @default false */
+		open?: boolean;
+	}
 	let {
 		collapsed = $bindable(false),
 		open = $bindable(false)
-	}: { collapsed?: boolean; open?: boolean } = $props();
+	}: Props = $props();
 
 	type Link = { href: string; label: string; icon: string };
 

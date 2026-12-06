@@ -1,19 +1,32 @@
 <!--
 @component
-The item's reconstitution, drawn as recipes: powder vial + diluent → solution, one
+The item's reconstitution, drawn as recipes.
+
+Powder vial + diluent → solution, one
 card per step the labels state, grouped by route. Each card carries how many of the
 route's labels state it, and the fields where a minority step differs from the
 most-stated one are flagged on the card.
 
 The total volume on the solution is derived (vial content ÷ concentration), so it is
 marked approximate; labels' own withdrawal volumes live on the package view.
+
+Usage:
+```svelte
+<ItemVialPrep prep={data.vialPrep} total={data.packages.length} />
+```
 -->
 <script lang="ts">
   import { formatNdc } from '#lib/catalog/ndc.ts';
   import type { ConsensusStep, VialPrepRouteGroup, VialPrepVariants } from '#lib/compounds/vial-prep-consensus.ts';
 
   /** Every vial preparation the item's packages' labels state, by route, with where they differ. */
-  let { prep, total }: { prep: VialPrepVariants; total: number } = $props();
+  interface Props {
+    /** Every vial preparation the item's packages' labels state, by route. */
+    prep: VialPrepVariants;
+    /** How many packages the item has, to count the dry fills among them. */
+    total: number;
+  }
+  let { prep, total }: Props = $props();
 
   const fmt = (value: number) => String(Number(value.toFixed(3)));
   const mass = (mg: number) => (mg >= 1000 ? `${fmt(mg / 1000)} g` : `${fmt(mg)} mg`);

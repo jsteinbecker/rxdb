@@ -1,21 +1,29 @@
 <!--
 @component
-An RxCUI in monospace with its RxNorm name in a hover/focus tooltip. The name is looked
+An RxCUI in monospace with its RxNorm name in a hover/focus tooltip.
+
+The name is looked
 up lazily (and shared across instances) unless the caller already knows it. Renders
 an em dash when there is no RxCUI.
+
+Usage:
+```svelte
+<RxCui rxcui={item.rxcui} name={item.rxnormName} />
+```
 -->
 <script lang="ts">
 	import { rxcuiNames } from "#lib/client/rxcui-names.ts";
 
+	interface Props {
+		/** The concept to show; nullish renders "—". */
+		rxcui: string | null | undefined;
+		/** The concept's name when the caller has it, which skips the lookup. @default null */
+		name?: string | null;
+	}
 	let {
 		rxcui,
 		name: known = null
-	}: {
-		/** The concept to show; nullish renders "—". */
-		rxcui: string | null | undefined;
-		/** The concept's name when the caller has it, which skips the lookup. */
-		name?: string | null;
-	} = $props();
+	}: Props = $props();
 	const names = $derived(rxcuiNames(rxcui));
 	const entry = $derived(rxcui ? $names[rxcui] : undefined);
 	const name = $derived(known ?? entry?.name ?? null);

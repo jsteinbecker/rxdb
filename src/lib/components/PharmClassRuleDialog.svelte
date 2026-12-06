@@ -1,8 +1,16 @@
 <!--
 @component
-Dialog for pharmacologic class rules: assign a class at a chosen scope (replace the
+Dialog for pharmacologic class rules.
+
+Assign a class at a chosen scope (replace the
 source's classes, add to them, or suppress one), and edit or delete existing rules.
 Posts to the page's `pharmClassRule` and `pharmClassRuleDelete` actions.
+
+Usage:
+```svelte
+<PharmClassRuleDialog bind:this={dialog} known={data.known} confirmRemove={data.settings.confirmRemove} />
+<!-- later: dialog.edit(rule) to edit an existing rule -->
+```
 -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
@@ -21,21 +29,22 @@ Posts to the page's `pharmClassRule` and `pharmClassRuleDelete` actions.
 		degraded?: boolean;
 	};
 
+	interface Props {
+		/** The scope choices for assigning a class; omit when only editing existing rules. @default null */
+		rules?: Promise<Rules> | Rules | null;
+		/** Type-ahead names when there are no `rules`. @default [] */
+		known?: Promise<string[]> | string[];
+		/** A failure from the pharmClassRule / pharmClassRuleDelete actions only; callers filter the page-wide form. @default null */
+		message?: string | null;
+		/** Ask before deleting a rule (the repo's `confirmRemove` setting). @default true */
+		confirmRemove?: boolean;
+	}
 	let {
 		rules = null,
 		known = [],
 		message = null,
 		confirmRemove = true
-	}: {
-		/** The scope choices for assigning a class; omit when only editing existing rules. */
-		rules?: Promise<Rules> | Rules | null;
-		/** Type-ahead names when there are no `rules`. */
-		known?: Promise<string[]> | string[];
-		/** A failure from the pharmClassRule / pharmClassRuleDelete actions only; callers filter the page-wide form. */
-		message?: string | null;
-		/** Ask before deleting a rule (the repo's `confirmRemove` setting). */
-		confirmRemove?: boolean;
-	} = $props();
+	}: Props = $props();
 
 	let dialog: HTMLDialogElement;
 	let mode = $state<'replace' | 'add' | 'suppress'>('add');

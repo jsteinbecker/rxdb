@@ -1,8 +1,15 @@
 <!--
 @component
-Settings editor for strength display rules: define, edit and remove them. While a
+Settings editor for strength display rules.
+
+Define, edit and remove them. While a
 rule is drafted, a preview shows how it would restyle the formulary's own products,
 only where the draft is the rule that wins.
+
+Usage:
+```svelte
+<StrengthStyleRules rules={data.settings.strengthStyles} {ingredients} {doseForms} />
+```
 -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
@@ -20,14 +27,7 @@ only where the draft is the rule that wins.
 	/** A product the formulary holds: its stored strengths and the dose form text rules match. */
 	export type StrengthSample = { ingredients: { name: string; strength: string | null }[]; form: string };
 
-	let {
-		rules,
-		ingredients,
-		doseForms,
-		samples,
-		equivalenceGroups,
-		message = null
-	}: {
+	interface Props {
 		/** The saved rules. */
 		rules: StrengthStyleRule[];
 		/** Ingredient names across the formulary, offered as suggestions. */
@@ -38,9 +38,17 @@ only where the draft is the rule that wins.
 		samples: StrengthSample[];
 		/** The formulary's equivalence groups, which widen a draft rule's dose form. */
 		equivalenceGroups: EquivalenceGroup[];
-		/** An error from the last save or delete. */
+		/** An error from the last save or delete. @default null */
 		message?: string | null;
-	} = $props();
+	}
+	let {
+		rules,
+		ingredients,
+		doseForms,
+		samples,
+		equivalenceGroups,
+		message = null
+	}: Props = $props();
 
 	const styleLabel = (style: StrengthStyle) =>
 		STRENGTH_STYLES.find((option) => option.value === style)?.label ?? style;

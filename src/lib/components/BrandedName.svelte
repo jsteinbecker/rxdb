@@ -1,7 +1,8 @@
 <!--
 @component
-A record's name where another view lists or links it, matching its page header: a
-trailing `[Brand]` reads as a label before the name.
+A record's name where another view lists or links it, matching its page header.
+
+A trailing `[Brand]` reads as a label before the name.
 
 Usage:
 ```svelte
@@ -13,15 +14,16 @@ Usage:
 	import type { Snippet } from 'svelte';
 	import { splitBrand } from "#lib/medication/brand-name.ts";
 
+	interface Props {
+		/** The full name, possibly ending in a `[Brand]` tag. */
+		text: string;
+		/** Renders the name after the brand is split off, when a view restyles it; receives that name. */
+		name?: Snippet<[string]>;
+	}
 	let {
 		text,
 		name
-	}: {
-		/** The full name, possibly ending in a `[Brand]` tag. */
-		text: string;
-		/** Renders the name after the brand is split off, when a view restyles it. */
-		name?: Snippet<[string]>;
-	} = $props();
+	}: Props = $props();
 
 	const parts = $derived(splitBrand(text));
 </script>

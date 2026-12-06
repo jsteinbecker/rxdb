@@ -1,10 +1,18 @@
 <!--
 @component
-Everything known about one package (NDC): its identity, RxNorm concept (or the local
+Everything known about one package (NDC).
+
+Shows its identity, RxNorm concept (or the local
 concept superseding it), ingredients as a tree of salts, moieties and ions, strengths,
 packaging and reconstitution, appearance, classes and label. Each value cites the
 provider it came from; corrections and manual overrides are footnoted with their own
 marks, and `editing` offers a pencil beside each overridable property.
+
+Usage:
+```svelte
+<PackageDetail {item} siblings={stagedFacts} {equivalenceGroups} />
+<PackageDetail {item} cards headerFacts editing {editKeys} onedit={(keys) => (editKeys = keys)} />
+```
 -->
 <script lang="ts">
 	import { racemicDisplayName } from "#lib/medication/ingredient-group.ts";
@@ -61,6 +69,50 @@ marks, and `editing` offers a pencil beside each overridable property.
       import {scopeOptions} from "#lib/formulary/pharm-class-scope-options.ts";
       import LocalConceptBlock from './LocalConceptBlock.svelte';
 
+      interface Props {
+            /** The package to show. */
+            item: StagedPackage;
+            /** The same product's other packages, which fill a dose type this one's label leaves out. @default [] */
+            siblings?: (PackagingFacts & { ndc: string })[];
+            /** The formulary's equivalence groups, so the dose form reads as the hierarchy shows it. @default [] */
+            equivalenceGroups?: EquivalenceGroup[];
+            /**
+             * Every formulary item that lists this package, however it was loaded. Without it the
+             * row can only say whether the NDC was loaded as an item of its own.
+             */
+            formularyItems?: { id: string; displayName: string; strengthStyle?: string | null }[];
+            /**
+             * The curated product set this package was loaded through. Its members are
+             * hand-picked because RxNorm misses or mislinks them, so RxNav gaps are expected
+             * and not shown as warnings.
+             * @default null
+             */
+            curatedSet?: { key: string; name: string } | null;
+            /** Fetches the package again; offered where a provider did not answer. */
+            onretry?: () => void;
+            /** Opens the "Assign class…" dialog from the pharmacologic class menu. */
+            onassignclass?: () => void;
+            /** Offer a pencil (revealed on hover) beside each overridable property. @default false */
+            editing?: boolean;
+            /** Keys open in the override panel, to mark their pencil. @default [] */
+            editKeys?: string[];
+            /** Opens the override panel on these property keys. */
+            onedit?: (keys: string[]) => void;
+            /** Opens the ingredient correction wizard on the ingredient at this index. */
+            oncorrect?: (index: number) => void;
+            /** The RxNorm SCD a local concept for this NDC supersedes (an SBD's counterpart). @default null */
+            localConceptScd?: string | null;
+            /** Opens the local concept editor from the RxNorm block's menu. */
+            onlocalconcept?: (mode: 'define' | 'edit') => void;
+            /** Asks to stop the local concept superseding RxNorm's. */
+            onstoplocalconcept?: () => void;
+            /** Each appearance's photo and measured layout; may still be on its way. */
+            pillMedia?: PillMedia | Promise<PillMedia>;
+            /** Lays sections out as matching cards on the detail page grid (the NDC page). @default false */
+            cards?: boolean;
+            /** The page header already shows the NDC, brand, generic and labeler; don't repeat them. @default false */
+            headerFacts?: boolean;
+      }
       let {
             item,
             editing = false,
@@ -79,49 +131,7 @@ marks, and `editing` offers a pencil beside each overridable property.
             onstoplocalconcept = undefined,
             siblings = [],
             equivalenceGroups = []
-      }: {
-            /** The package to show. */
-            item: StagedPackage;
-            /** The same product's other packages, which fill a dose type this one's label leaves out. */
-            siblings?: (PackagingFacts & { ndc: string })[];
-            /** The formulary's equivalence groups, so the dose form reads as the hierarchy shows it. */
-            equivalenceGroups?: EquivalenceGroup[];
-            /**
-             * Every formulary item that lists this package, however it was loaded. Without it the
-             * row can only say whether the NDC was loaded as an item of its own.
-             */
-            formularyItems?: { id: string; displayName: string; strengthStyle?: string | null }[];
-            /**
-             * The curated product set this package was loaded through. Its members are
-             * hand-picked because RxNorm misses or mislinks them, so RxNav gaps are expected
-             * and not shown as warnings.
-             */
-            curatedSet?: { key: string; name: string } | null;
-            /** Fetches the package again; offered where a provider did not answer. */
-            onretry?: () => void;
-            /** Opens the "Assign class…" dialog from the pharmacologic class menu. */
-            onassignclass?: () => void;
-            /** Offer a pencil (revealed on hover) beside each overridable property. */
-            editing?: boolean;
-            /** Keys open in the override panel, to mark their pencil. */
-            editKeys?: string[];
-            /** Opens the override panel on these property keys. */
-            onedit?: (keys: string[]) => void;
-            /** Opens the ingredient correction wizard on the ingredient at this index. */
-            oncorrect?: (index: number) => void;
-            /** The RxNorm SCD a local concept for this NDC supersedes (an SBD's counterpart). */
-            localConceptScd?: string | null;
-            /** Opens the local concept editor from the RxNorm block's menu. */
-            onlocalconcept?: (mode: 'define' | 'edit') => void;
-            /** Asks to stop the local concept superseding RxNorm's. */
-            onstoplocalconcept?: () => void;
-            /** Each appearance's photo and measured layout; may still be on its way. */
-            pillMedia?: PillMedia | Promise<PillMedia>;
-            /** Lays sections out as matching cards on the detail page grid (the NDC page). */
-            cards?: boolean;
-            /** The page header already shows the NDC, brand, generic and labeler; don't repeat them. */
-            headerFacts?: boolean;
-      } = $props();
+      }: Props = $props();
 
       const d = $derived(item.details);
       /** The coded appearances, refined by the label's own prose in How Supplied or DF&S. */

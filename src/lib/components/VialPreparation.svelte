@@ -1,3 +1,19 @@
+<!--
+@component
+The compound's "Vial preparation" card: how each dry-fill component is reconstituted.
+
+For each formulary item the compound draws on, shows whether the allowed packages'
+labels agree on a reconstitution step (consensus, partial, or conflict), lets the user
+adopt the agreed step into the compound, and shows the adopted step with a Clear
+button, flagged when the labels no longer agree. Posts to the page's `?/adoptVialPrep` and
+`?/clearVialPrep` actions. Renders nothing when no component needs reconstituting; without a route it
+asks for one first, since labels may give different steps per route.
+
+Usage:
+```svelte
+<VialPreparation items={data.vialPrep} {locked} route={compound.route} />
+```
+-->
 <script lang="ts">
   import { enhance } from '$app/forms';
   import {
@@ -7,23 +23,19 @@
     type VialPrepConsensus
   } from '#lib/compounds/vial-prep-consensus.ts';
 
+  interface Props {
+    /** One entry per formulary item the compound draws on: its slots, the labels' consensus step and the step adopted, if any. */
+    items: { itemId: string; item: string; slotIds: string[]; consensus: VialPrepConsensus; adopted: AdoptedVialPrep | null; adoptedCurrent: boolean | null; }[];
+    /** The compound is locked: hide the adopt and clear buttons. */
+    locked: boolean;
+    /** The compound's route; label steps for other routes are already set aside. */
+    route: string | null;
+  }
   let {
     items,
     locked,
     route
-  }: {
-    items: {
-      itemId: string;
-      item: string;
-      slotIds: string[];
-      consensus: VialPrepConsensus;
-      adopted: AdoptedVialPrep | null;
-      adoptedCurrent: boolean | null;
-    }[];
-    locked: boolean;
-    /** The compound's route; label steps for other routes are already set aside. */
-    route: string | null;
-  } = $props();
+  }: Props = $props();
 
   // Only components that involve a dry fill, or that kept an adopted step, have anything to say.
   const shown = $derived(

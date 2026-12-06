@@ -1,18 +1,26 @@
 <!--
 @component
-The source cited for a manual property override: a URL with its excerpt, an SPL
+The source cited for a manual property override.
+
+Shows a URL with its excerpt, an SPL
 passage (or several) linked to DailyMed, an NDC the value was copied from, or a note
 that no source was cited.
+
+Usage:
+```svelte
+<OverrideCitation {override} />
+```
 -->
 <script lang="ts">
       import {resolve} from '$app/paths';
       import {formatNdc} from "#lib/catalog/ndc.ts";
       import type {PropertyOverride} from "#lib/curation/property-override-fields.ts";
 
-      let {override}: {
+      interface Props {
             /** The override whose citation to show. */
-            override: PropertyOverride
-      } = $props();
+            override: PropertyOverride;
+      }
+      let {override}: Props = $props();
 
 </script>
 

@@ -1,8 +1,15 @@
 <!--
 @component
-"Summary across" a formulary item's packages: composition (ingredients, strengths,
+"Summary across" a formulary item's packages.
+
+Shows composition (ingredients, strengths,
 excipients), packaging, regulatory facts and sources, each value counted over the
 packages that carry it. Strengths follow the item's display style.
+
+Usage:
+```svelte
+<ItemSummary summary={data.summary} title={item.sourceName} itemStyle={item.strengthStyle} />
+```
 -->
 <script lang="ts">
 	import { racemicDisplayName } from "#lib/medication/ingredient-group.ts";
@@ -16,14 +23,15 @@ packages that carry it. Strengths follow the item's display style.
       import {formContext} from "#lib/medication/strength-style.ts";
       import {styledStrength} from "#lib/client/strength-display.svelte.ts";
 
-      let {summary, title = null, itemStyle = null}: {
+      interface Props {
             /** Facts aggregated over the item's packages. */
             summary: ItemSummary;
-            /** The item's unstyled name; its dose form is what strength display rules match. */
+            /** The item's unstyled name; its dose form is what strength display rules match. @default null */
             title?: string | null;
-            /** The item's own strength style, which replaces the formulary's rules. */
+            /** The item's own strength style, which replaces the formulary's rules. @default null */
             itemStyle?: string | null;
-      } = $props();
+      }
+      let {summary, title = null, itemStyle = null}: Props = $props();
 
       const strengthForm = $derived(formContext(title, summary.doseForms.map((entry) => entry.value).join(' · '), summary.routes.map((entry) => entry.value)));
       /** An active ingredient's strengths as the display rules show them; the stored value is the hover. */

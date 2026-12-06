@@ -1,8 +1,15 @@
 <!--
 @component
-A package's SPL label as collapsible sections. Given a `scope`, a label shared with
+A package's SPL label as collapsible sections.
+
+Given a `scope`, a label shared with
 other forms or strengths shows only this NDC's passages, with a note saying what was
 left out.
+
+Usage:
+```svelte
+<SplLabelSections sections={d?.label?.sections ?? []} scope={d?.label?.scope ?? null} />
+```
 -->
 <script lang="ts">
       import {fade, fly, slide} from 'svelte/transition';
@@ -12,12 +19,13 @@ left out.
       import {filterLabelSection, type LabelScope, omissionNote} from "#lib/labels/label-relevance.ts";
 
       type Label = NonNullable<PackageDetails['label']>;
-      let {sections, scope = null}: {
+      interface Props {
             /** The label's sections, in document order. */
             sections: Label['sections'];
-            /** This NDC's form and strength, to filter a shared label by; null shows everything. */
+            /** This NDC's form and strength, to filter a shared label by; null shows everything. @default null */
             scope?: LabelScope | null;
-      } = $props();
+      }
+      let {sections, scope = null}: Props = $props();
 
       /**
        * Only this NDC's passages, when the label is shared with other forms or

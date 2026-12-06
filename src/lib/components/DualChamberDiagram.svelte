@@ -1,30 +1,37 @@
 <!--
 @component
-	Schematic of a dual-chamber container (DUPLEX® bag, Act-O-Vial, dual-chamber
-	syringe), before and after activation.
+Schematic of a dual-chamber container (DUPLEX® bag, Act-O-Vial, dual-chamber
+syringe), before and after activation.
 
-	Nothing is drawn up or added: the diluent is sealed in its own chamber
-	beside the drug, and breaking the seal mixes them in place. So the left
-	shape shows the two sealed chambers, an arrow says "activate", and the right
-	shape shows the mixed contents at the resulting concentration. Unlike
-	ReconstitutionDiagram it is not drawn to scale; the chambers are the point.
+Nothing is drawn up or added: the diluent is sealed in its own chamber
+beside the drug, and breaking the seal mixes them in place. So the left
+shape shows the two sealed chambers, an arrow says "activate", and the right
+shape shows the mixed contents at the resulting concentration. Unlike
+ReconstitutionDiagram it is not drawn to scale; the chambers are the point.
+
+Usage:
+```svelte
+<DualChamberDiagram system={chambers.system} container={chambers.container}
+	contentMg={500} diluentMl={50} concentrationMgPerMl={10} />
+```
 -->
 <script lang="ts">
 	import type { DualChamberContainer } from '#lib/labels/dual-chamber.ts';
 
 	interface Props {
-		/** The labeler's name for the system ("DUPLEX"). */
+		/** The labeler's name for the system ("DUPLEX"). @default null */
 		system?: string | null;
+		/** The container kind and its chambers, from `dualChamber`. */
 		container: DualChamberContainer;
-		/** Drug content, mg. */
+		/** Drug content, mg. @default null */
 		contentMg?: number | null;
-		/** Diluent identity ("3.74% dextrose injection"), when known. */
+		/** Diluent identity ("3.74% dextrose injection"), when known. @default null */
 		diluentName?: string | null;
-		/** Diluent chamber volume, mL. */
+		/** Diluent chamber volume, mL. @default null */
 		diluentMl?: number | null;
-		/** Volume after activation, mL; the diluent's when not stated. */
+		/** Volume after activation, mL; the diluent's when not stated. @default null */
 		finalVolumeMl?: number | null;
-		/** Stated concentration after activation, mg/mL. */
+		/** Stated concentration after activation, mg/mL. @default null */
 		concentrationMgPerMl?: number | null;
 	}
 	let {

@@ -1,27 +1,35 @@
 <!--
 @component
-A "⋯" popover for choosing a combination product's dosing measure — the sum of its
+A "⋯" popover for choosing a combination product's dosing measure.
+
+The measure is the sum of its
 ingredients (or a chosen subset), or one ingredient. The choice is saved for the whole
 SCD concept through the page's `?/setDosingMeasure` and `?/clearDosingMeasure`
 actions.
+
+Usage:
+```svelte
+<DosingMeasureForm {item} measure={data.dosingMeasure} message={form?.message ?? null} />
+```
 -->
 <script lang="ts">
       import {enhance} from '$app/forms';
       import type { StagedPackage } from '../catalog/types';
       import {type DosingMeasure, dosingMeasureText, ingredientGroups, isCombo} from "#lib/medication/dosing-measure.ts";
 
-      let {
-            item,
-            measure,
-            message = null
-      }: {
+      interface Props {
             /** The package whose concept the measure is saved for. */
             item: StagedPackage;
             /** The saved measure, or null for the default. */
             measure: DosingMeasure | null;
-            /** An error from the last submission, shown in the popover. */
+            /** An error from the last submission, shown in the popover. @default null */
             message?: string | null;
-      } = $props();
+      }
+      let {
+            item,
+            measure,
+            message = null
+      }: Props = $props();
 
       const groups = $derived(ingredientGroups(item));
       const current = $derived(measure ? dosingMeasureText(item, measure) : null);

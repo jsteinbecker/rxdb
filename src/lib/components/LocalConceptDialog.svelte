@@ -1,9 +1,17 @@
 <!--
 @component
-Editor for a local concept that supersedes RxNorm's for an NDC: its ingredients and
+Editor for a local concept that supersedes RxNorm's for an NDC.
+
+Edits its ingredients and
 strengths, the label's ionic content, and a live diff against RxNorm's concept. Also
 asks to stop superseding. Posts to the page's `localConceptSave` and
 `localConceptStop` actions.
+
+Usage:
+```svelte
+<LocalConceptDialog bind:this={localConcept} editor={localConceptEditor} localConcept={item.localConcept} />
+<!-- later: localConcept.open('define' | 'edit'), or localConcept.confirmStop() -->
+```
 -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
@@ -30,20 +38,22 @@ asks to stop superseding. Posts to the page's `localConceptSave` and
 		substances: { unii: string; name: string }[];
 	};
 
+	interface Props {
+		/** What the page loads for the editor: the existing concept and the choices it offers. */
+		editor: Editor;
+		/** The concept currently in effect, when there is one. */
+		localConcept?: LocalConceptView;
+		/** RxNorm's name for this NDC's own concept, the diff's fallback baseline. @default null */
+		rxnormName?: string | null;
+		/** A failure from the localConceptSave / localConceptStop actions only. @default null */
+		message?: string | null;
+	}
 	let {
 		editor,
 		localConcept = undefined,
 		rxnormName = null,
 		message = null
-	}: {
-		editor: Editor;
-		/** The concept currently in effect, when there is one. */
-		localConcept?: LocalConceptView;
-		/** RxNorm's name for this NDC's own concept, the diff's fallback baseline. */
-		rxnormName?: string | null;
-		/** A failure from the localConceptSave / localConceptStop actions only. */
-		message?: string | null;
-	} = $props();
+	}: Props = $props();
 
 	const UNII = /^[A-Z0-9]{10}$/;
 	const MASS_UNITS = ['MG', 'MCG', 'G', 'MEQ'];

@@ -1,15 +1,25 @@
 <!--
 @component
-The toolbar above the view: a menu button (narrow screens), a breadcrumb built from the path,
-and a quick search that lands on the Search page. It sits outside the page shell, so it stays
+The toolbar above the view.
+
+Holds a menu button (narrow screens), a breadcrumb built from the path, and a quick search that lands on the Search page. It sits outside the page shell, so it stays
 usable while a navigation dims the page.
+
+Usage:
+```svelte
+<AppToolbar onmenu={() => (drawerOpen = true)} />
+```
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
-	let { onmenu }: { onmenu: () => void } = $props();
+	interface Props {
+		/** Called when the menu button (narrow screens) is pressed, to open the nav drawer. */
+		onmenu: () => void;
+	}
+	let { onmenu }: Props = $props();
 
 	const NAMES: Record<string, string> = {
 		formulary: 'Formulary',

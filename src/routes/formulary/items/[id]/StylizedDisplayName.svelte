@@ -1,8 +1,24 @@
+<!--
+@component
+A formulary item's display name with each concentration unit set as a stacked fraction.
+
+Splits the name into runs ending in a "<unit>/<volumeUnit>" pair, so "Alanine 2 mg/mL"
+renders "mg" over "mL". Text without such a pair renders unchanged.
+
+Usage:
+```svelte
+<StylizedDisplayName name={item.displayName} />
+```
+-->
 <script lang="ts">
       // Splits a display name into "mixed" runs: the text leading up to each
       // "<unit>/<volumeUnit>" plus that unit as a numerator/denominator pair, e.g.
       // "Alanine 2 mg/mL" -> <span class="mixed">Alanine 2 <span class="numerator">mg</span><span class="denominator">mL</span></span>
-      let {name}: {name: string} = $props();
+      interface Props {
+            /** The display name, e.g. "Alanine 2 mg/mL". */
+            name: string;
+      }
+      let {name}: Props = $props();
 
       type Run = {text: string; numerator?: string; denominator?: string};
 

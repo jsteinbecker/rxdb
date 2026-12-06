@@ -1,18 +1,26 @@
 <!--
 @component
-A local concept's ingredients against RxNorm's: one row per ingredient with RxNorm's
+A local concept's ingredients against RxNorm's.
+
+One row per ingredient with RxNorm's
 strength and the local one, tagged removed, changed or added, and a caption counting
 each kind of change.
+
+Usage:
+```svelte
+<LocalConceptDiff diff={diffIngredients(rxnorm, local)} />
+```
 -->
 <script lang="ts">
 	import type { ConceptIngredient, IngredientDiff } from "#lib/curation/local-concept.ts";
 
-	let {
-		diff
-	}: {
+	interface Props {
 		/** Ingredient-by-ingredient comparison, from `diffIngredients`. */
 		diff: IngredientDiff;
-	} = $props();
+	}
+	let {
+		diff
+	}: Props = $props();
 
 	const strength = (c: ConceptIngredient | null) => (c ? `${c.value} ${c.unit}` : '—');
 	const counts = $derived({
