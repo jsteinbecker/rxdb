@@ -4,11 +4,14 @@ One component line of the compound builder.
 
 Shows its concentration, amount and volume as
 quantity fields, and a row menu to remove it. Diluent lines show only a volume.
-`locked` shows the values read-only.
+`standards` puts one-click chips under the field they fill (the drug + route's
+standard and alternative concentration, the label's, a diluent's bag volume);
+clicking one commits it like a typed value. `locked` shows the values read-only.
 
 Usage:
 ```svelte
 <CompoundLineRow {line} {locked} menuOpen={menuFor === line.slotId}
+	standards={line.standards}
 	oncommit={(field, value) => commit(line, field, value)}
 	ontoggleMenu={() => toggleMenu(line.slotId)} onremove={() => remove(line)} />
 ```
@@ -18,7 +21,7 @@ Usage:
       import BrandedName from '#lib/components/BrandedName.svelte';
       import MixedFraction from './MixedFraction.svelte';
       import {formatRational, type Rational} from "#lib/medication/rational.ts";
-      import {type Field, type Line, VOLUME_UNIT} from "#lib/compounds/compound-builder.ts";
+      import {type Field, type Line, type Standard, VOLUME_UNIT} from "#lib/compounds/compound-builder.ts";
       import {readable, type Combination} from "#lib/compounds/generic-components.ts";
 
       interface Props {
@@ -44,6 +47,8 @@ Usage:
             vialCount?: number;
             /** The field the builder worked out from the other two, shown apart from typed ones. @default null */
             calculated?: Field | null;
+            /** Values the formulary already holds for this line, best first; each shows as a chip under its field. @default [] */
+            standards?: Standard[];
             /** Link to the line's dosable component (drug + route) page, when it names one. @default null */
             dosableHref?: string | null;
       }
@@ -59,6 +64,7 @@ Usage:
             onchoose,
             vialCount = 0,
             calculated = null,
+            standards = [],
             dosableHref = null
       }: Props = $props();
 
@@ -139,6 +145,19 @@ Usage:
                         <span class="unit" aria-hidden="true">{unit}</span>
                         </span>
                         {#if calculated === field && value}<span class="calc-tag">calculated</span>{/if}
+                        {@const offered = standards.filter((entry) => entry.field === field && !(value && entry.value.n * value.d === value.n * entry.value.d))}
+                        {#if offered.length}
+                              <span class="standards">
+                                    {#each offered as entry}
+                                          <button
+                                                type="button"
+                                                class="standard"
+                                                title={entry.note ?? `Use the ${entry.source.toLowerCase()} value`}
+                                                onclick={() => oncommit(field, entry.value)}
+                                          >{entry.source} {formatRational(entry.value)}</button>
+                                    {/each}
+                              </span>
+                        {/if}
                   {/if}
             </div>
       {/snippet}
@@ -211,6 +230,25 @@ Usage:
             color: #6b7585;
             font-style: italic;
             background: #f7f8fb;
+      }
+      .standards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-top: 0.2rem;
+      }
+      .standard {
+            padding: 0.05rem 0.4rem;
+            border: 1px solid #c9d3e3;
+            border-radius: 999px;
+            background: #f4f7fc;
+            color: #3464a5;
+            font: inherit;
+            font-size: 0.7rem;
+            cursor: pointer;
+      }
+      .standard:hover {
+            background: #e6eefa;
       }
       .calc-tag {
             display: block;

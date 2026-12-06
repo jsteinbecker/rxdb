@@ -4,7 +4,11 @@
 
 Edits one compound: its route, component lines (`CompoundLineRow`, `AddComponentPanel`),
 what each line may be filled from (`ConstituentPin`), vial combinations, vial preparation
-(`VialPreparation`) and the final concentrations. Posts to `?/add`, `?/pin`, `?/saveLines`,
+(`VialPreparation`) and the final concentrations. Each line keeps dose = concentration ×
+volume; with an explicit total and one diluent, the diluent is made up to the total and
+typing the diluent's volume moves the total instead. Lines offer the formulary's standard
+values (drug + route standard/alternative concentration, label concentration, bag volume)
+as chips. Posts to `?/add`, `?/pin`, `?/saveLines`,
 `?/remove`, `?/setSaved`, `?/setRoute`, `?/setVials`, `?/adoptVialPrep`, `?/clearVialPrep`
 and `?/delete`.
 -->
@@ -23,9 +27,11 @@ and `?/delete`.
   import VialPreparation from '#lib/components/VialPreparation.svelte';
   import {
     applyEdit,
+    balanceDiluent,
     effectiveTotalVolume,
     finalConcentrations,
     isSafeRational,
+    totalFollowingLines,
     VOLUME_UNIT,
     type Field,
     type Line
@@ -195,14 +201,33 @@ and `?/delete`.
     );
     if (solved) calculated = { ...calculated, [slotId]: solved };
     else if (calculatedFor(prev) === field) calculated = { ...calculated, [slotId]: null };
-    lines = lines.map((line, index) => (index === at ? next : line));
+    const edited = lines.map((line, index) => (index === at ? next : line));
+    if (prev.role === 'diluent') {
+      // The diluent was typed: an explicit total follows it instead of undoing it.
+      setTotal(totalFollowingLines(edited, total));
+      lines = edited;
+    } else lines = rebalance(edited);
     save();
     return true;
+  }
+
+  /** The single diluent made up to the total ("q.s."), flagged as calculated when it moves. */
+  function rebalance(next: Line[]): Line[] {
+    const balanced = balanceDiluent(next, total);
+    const moved = balanced.find((line, index) => line !== next[index]);
+    if (moved) calculated = { ...calculated, [moved.slotId]: 'volume' };
+    return balanced;
+  }
+
+  function setTotal(value: Rational | null) {
+    total = value;
+    totalText = value ? formatRational(value) : '';
   }
 
   function commitTotal(value: Rational | null): boolean {
     if (locked || (value && !isSafeRational(value))) return false;
     total = value;
+    lines = rebalance(lines);
     save();
     return true;
   }
@@ -377,6 +402,10 @@ and `?/delete`.
             chosen={chosenIndex(line.slotId)}
             calculated={calculatedFor(line)}
             onchoose={(index) => choose(line.slotId, index)}
+            standards={locked ? [] : (stored?.standards ?? []).flatMap((entry) => {
+              const value = parseRational(entry.value);
+              return value ? [{ ...entry, value }] : [];
+            })}
             dosableHref={stored?.component ? resolve('/formulary/dosables/[id]', { id: stored.component.id }) : null}
           />
           {#if stored?.component && stored.pinOptions.length}

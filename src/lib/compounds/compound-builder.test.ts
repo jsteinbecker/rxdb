@@ -206,3 +206,58 @@ test('lines payload rejects numbers past int8 and non-string values', () => {
 	])
 		assert.ok('error' in (parseLinesPayload(bad) as object), bad);
 });
+
+import {
+	balanceDiluent,
+	concentrationStandards,
+	containerVolume,
+	totalFollowingLines
+} from './compound-builder';
+
+const diluent = (over: Partial<Line> = {}): Line => line({ slotId: 'd', role: 'diluent', label: 'NS', ...over });
+
+test('the single diluent is made up to an explicit total', () => {
+	const out = balanceDiluent([line({ volume: r(15) }), diluent({ volume: r(50) })], r(100));
+	assert.deepEqual(out[1].volume, r(85));
+});
+
+test('no total, two diluents, or an overfilled total leave the lines alone', () => {
+	const lines = [line({ volume: r(15) }), diluent({ volume: r(50) })];
+	assert.equal(balanceDiluent(lines, null), lines);
+	assert.equal(balanceDiluent(lines, r(10)), lines);
+	const two = [...lines, diluent({ slotId: 'd2' })];
+	assert.equal(balanceDiluent(two, r(100)), two);
+});
+
+test('typing the diluent moves an explicit total, and keeps no total as none', () => {
+	const lines = [line({ volume: r(15) }), diluent({ volume: r(35) })];
+	assert.deepEqual(totalFollowingLines(lines, r(100)), r(50));
+	assert.equal(totalFollowingLines(lines, null), null);
+});
+
+test('standards: hand-set standard, then alternative, then a differing label', () => {
+	const out = concentrationStandards({
+		doseUnit: 'mg',
+		standardMgPerMl: 250,
+		alternativeMgPerMl: 125.5,
+		labelConc: r(250)
+	});
+	assert.deepEqual(
+		out.map((entry) => [entry.source, entry.value]),
+		[
+			['Standard', r(250)],
+			['Alternative', r(251, 2)]
+		]
+	);
+	assert.deepEqual(
+		concentrationStandards({ doseUnit: 'unit', standardMgPerMl: 250, alternativeMgPerMl: null, labelConc: r(5) }).map(
+			(entry) => entry.source
+		),
+		['Label']
+	);
+});
+
+test('a bag volume reads from the innermost mL of the package description', () => {
+	assert.deepEqual(containerVolume('1 BAG in 1 CARTON > 250 mL in 1 BAG'), r(250));
+	assert.equal(containerVolume('10 VIAL in 1 CARTON'), null);
+});

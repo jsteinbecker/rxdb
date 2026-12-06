@@ -20,13 +20,16 @@ import {
 } from '#lib/server/compounds/store.ts';
 import { refreshCompoundName } from '#lib/server/compounds/naming.ts';
 import {
+	concentrationStandards,
+	containerVolume,
+	diluentStandards,
 	packageConcentration,
 	parseLinesPayload,
 	type Role
 } from '#lib/compounds/compound-builder.ts';
 import { parseRational, serializeRational } from '#lib/medication/rational.ts';
 import { vialContent } from '#lib/compounds/generic-components.ts';
-import { componentsByItem } from '#lib/server/compounds/constituents.ts';
+import { componentStandards, componentsByItem } from '#lib/server/compounds/constituents.ts';
 import { loadPackageSnapshots } from '#lib/server/catalog/snapshot-store.ts';
 import { sameConsensusStep, vialPrepConsensus } from '#lib/compounds/vial-prep-consensus.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -160,6 +163,30 @@ export const load: PageServerLoad = async ({ params }) => {
 					]
 				: [];
 		});
+	const standardsById = await componentStandards(
+		prisma,
+		scope.id,
+		[...new Set(compound.lines.flatMap((line) => (line.component ? [line.component.id] : [])))]
+	);
+	/**
+	 * Values the formulary already holds for a line: an active line's standard,
+	 * alternative and labeled concentrations; a diluent's bag volume (its
+	 * preferred package's).
+	 */
+	const standardsOf = (line: (typeof compound.lines)[number]) => {
+		const row = byPackage.get(line.packageIds[0] ?? '');
+		if (line.role === 'diluent') return diluentStandards(containerVolume(row?.description));
+		const set = line.component ? standardsById.get(line.component.id) : undefined;
+		const label = row ? packageConcentration(row.ingredients) : null;
+		return concentrationStandards({
+			doseUnit: line.doseUnit,
+			standardMgPerMl: set?.standardMgPerMl ?? null,
+			standardNote: set?.standardNote ?? null,
+			alternativeMgPerMl: set?.alternativeMgPerMl ?? null,
+			alternativeNote: set?.alternativeNote ?? null,
+			labelConc: label && label.doseUnit === line.doseUnit ? label.conc : null
+		});
+	};
 	return {
 		vialPrep,
 		scope: { id: scope.id, name: scope.name },
@@ -169,6 +196,7 @@ export const load: PageServerLoad = async ({ params }) => {
 				...line,
 				label: lineLabel(line),
 				vials: vialsOf(line.packageIds),
+				standards: standardsOf(line).map((entry) => ({ ...entry, value: serializeRational(entry.value) })),
 				pinOptions: pinOptions(line.component?.id)
 			}))
 		},
@@ -176,7 +204,17 @@ export const load: PageServerLoad = async ({ params }) => {
 		candidates: rows.flatMap((row) => {
 			const component = components.get(row.formularyItemId);
 			if (!component) return [];
-			const found = packageConcentration(row.ingredients);
+			const label = packageConcentration(row.ingredients);
+			// A new line starts at the drug + route's standard concentration when one is set.
+			const standard = (label?.doseUnit ?? 'mg') === 'mg'
+				? concentrationStandards({
+						doseUnit: 'mg',
+						standardMgPerMl: component.standardMgPerMl,
+						alternativeMgPerMl: null,
+						labelConc: null
+					})[0]
+				: undefined;
+			const found = standard ? { conc: standard.value, doseUnit: 'mg' } : label;
 			const content = vialContent(row.ingredients);
 			return {
 				componentId: component.id,
