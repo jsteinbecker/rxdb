@@ -83,7 +83,7 @@ const normalizeQuantity = (text: string) =>
 
 /** A trailing "vial" is allowed: ceftazidime's stub reads "1 gram vial". */
 const MASS =
-	/^\s*([\d.]+)\s*(mcg|ug|mg|gm|g)(?:\s+(?:per\s+)?(?:single[- ]dose\s+)?vials?\s*\**)?\s*$/i;
+	/^\s*([\d.]+)\s*(mcg|ug|mg|gm|g)(?:\s*(?:\/|per\s+)\s*(?:single[- ]dose\s+)?vials?\s*\**|\s+(?:single[- ]dose\s+)?vials?\s*\**)?\s*$/i;
 const VOLUME = /^\s*([\d.]+)\s*(m[Ll]|milliliters?)\s*$/;
 /** A header like "250 mg/mL" naming the concentration this column produces. */
 const CONCENTRATION = /([\d.]+)\s*(mcg|ug|mg|gm|g)\s*(?:\/|per)\s*(?:([\d.]+)\s*)?mL\b/i;
