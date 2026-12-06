@@ -1,6 +1,7 @@
 <!--
 @component
-Editor for a local concept that supersedes RxNorm's for an NDC.
+Editor for a local concept that supersedes RxNorm's for an NDC, or stands in for an NDC
+RxNorm has no concept for (saved without superseding).
 
 Edits its ingredients and
 strengths, the label's ionic content, and a live diff against RxNorm's concept. Also
@@ -89,7 +90,7 @@ Usage:
 	);
 	/** What the concept replaces: the SCD's own name when known, else this NDC's concept. */
 	const baseline = $derived(
-		(mode === 'edit' ? localConcept?.supersedes.name : target.scd?.name) ?? rxnormName
+		(mode === 'edit' ? localConcept?.supersedes?.name : target.scd?.name) ?? rxnormName
 	);
 	const diff = $derived(
 		diffIngredients(

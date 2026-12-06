@@ -15,10 +15,15 @@ export function fdaUrl(base: string, search: string, apiKey?: string): string {
 	return `${base}?${params}`;
 }
 
-/** Every openFDA NDC-directory product matching a search, paged past the 100-row limit. */
-export async function searchFdaProducts(search: string, apiKey?: string): Promise<FdaProduct[]> {
+/** Every openFDA NDC-directory product matching a search, paged past the 100-row limit
+ * up to `max` rows. */
+export async function searchFdaProducts(
+	search: string,
+	apiKey?: string,
+	max = 5_000
+): Promise<FdaProduct[]> {
 	const products: FdaProduct[] = [];
-	for (let skip = 0; skip < 5_000; skip += 100) {
+	for (let skip = 0; skip < max; skip += 100) {
 		const params = new URLSearchParams({ search, limit: '100', skip: String(skip) });
 		if (apiKey) params.set('api_key', apiKey);
 		const page = (await getJson(`${OPENFDA_NDC}?${params}`, true)) as {

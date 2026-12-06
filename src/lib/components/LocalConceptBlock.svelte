@@ -2,7 +2,8 @@
 @component
 The local superseding concept shown on a package.
 
-Shows the RxCUI it supersedes, its own
+Shows the RxCUI it supersedes (or "not in RxNorm" for a product RxNorm has no concept
+for, matched by the NDC it was defined from), its own
 name and code, what RxNorm says instead, an ingredient diff against RxNorm when they
 differ, and any ionic content the label states.
 
@@ -33,7 +34,9 @@ Usage:
 	}: Props = $props();
 
 	const supersededRxcui = $derived(
-		localConcept.derived ? (scdRxcui ?? localConcept.supersedes.rxcui) : localConcept.supersedes.rxcui
+		localConcept.derived
+			? (scdRxcui ?? localConcept.supersedes?.rxcui ?? null)
+			: (localConcept.supersedes?.rxcui ?? null)
 	);
 	const diff = $derived(
 		diffIngredients(
@@ -48,7 +51,7 @@ Usage:
 
 <div class="local-concept">
 	<p class="badge">
-		Local concept · supersedes RxCUI <RxCui rxcui={supersededRxcui} />
+		{#if supersededRxcui}Local concept · supersedes RxCUI <RxCui rxcui={supersededRxcui} />{:else}Local concept · not in RxNorm{/if}
 		{#if localConcept.derived}· derived from <span class="mono">{localConcept.code}</span> SCD{/if}
 	</p>
 	<p class="name">

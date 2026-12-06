@@ -55,7 +55,7 @@ describe('resolveLocal', () => {
 		assert.equal(v.tty, 'SBD');
 		assert.equal(v.derived, true);
 		assert.equal(v.brandName, 'TrophAmine');
-		assert.equal(v.supersedes.rxcui, '1189640');
+		assert.equal(v.supersedes?.rxcui, '1189640');
 		assert.ok(v.name.endsWith(' [TrophAmine]'));
 		assert.deepEqual(v.ingredients, scd.ingredients);
 		assert.equal(v.code, scd.code);
@@ -136,5 +136,46 @@ describe('editActionLabel', () => {
 	it('names the SCD for a derived SBD view and the concept otherwise', () => {
 		assert.equal(editActionLabel({ derived: true }), 'Edit local SCD…');
 		assert.equal(editActionLabel({ derived: false }), 'Edit local concept…');
+	});
+});
+
+describe('applyLocalConcepts for NDCs RxNorm lacks', () => {
+	const kitView = { ...scd, supersedes: null, derived: false } as LocalConceptView;
+
+	it('matches an rxcui-less package to its product local concept', async () => {
+		const asked: string[][] = [];
+		const out = await applyLocalConcepts(
+			[
+				{ ndc: '65628008005', details: { rxnav: { rxcui: null } } },
+				{ ndc: '65628008010', details: null },
+				{ ndc: '11111111111', details: null }
+			],
+			async () => {
+				throw new Error('no rxcuis to load');
+			},
+			async (keys) => {
+				asked.push(keys);
+				return new Map([['656280080', kitView]]);
+			}
+		);
+		console.log('product keys asked', asked);
+		assert.deepEqual(asked, [['656280080', '111111111']]);
+		assert.equal(out[0].localConcept, kitView);
+		assert.equal(out[1].localConcept, kitView);
+		assert.equal(out[2].localConcept, undefined);
+	});
+
+	it('never matches by product when the package has an rxcui', async () => {
+		let productCalls = 0;
+		const out = await applyLocalConcepts(
+			[{ ndc: '65628008005', details: { rxnav: { rxcui: '9' } } }],
+			async () => new Map(),
+			async () => {
+				productCalls++;
+				return new Map([['656280080', kitView]]);
+			}
+		);
+		assert.equal(productCalls, 0);
+		assert.equal(out[0].localConcept, undefined);
 	});
 });

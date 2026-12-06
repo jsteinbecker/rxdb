@@ -189,6 +189,7 @@ export async function searchResponse(url: URL) {
 						facets: null,
 						suggestion: null,
 						approximate: false,
+						unmapped: 0,
 						warning: error instanceof Error ? error.message : 'External catalog sync failed.'
 					},
 					staged: { scope: null, concepts: [], packages: [] }

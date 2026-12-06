@@ -16,6 +16,8 @@ import { exclusionReason } from '../../catalog/package-facts';
 import { persistCollection } from '../catalog/entity-store';
 import { seedBrands } from './brand-tag-store';
 import { localConceptsByRxcui } from '../curation/local-concept-view';
+import { localConceptsByProduct } from '../curation/local-concept-store';
+import { productKeyOf } from '../../catalog/unmapped-products';
 
 export const DEFAULT_FORMULARY = 'Default formulary';
 const ORIGIN = 'formulary_origin';
@@ -215,7 +217,8 @@ export type LoadedItem = {
 	localConcept: {
 		code: string;
 		name: string;
-		supersedes: { rxcui: string; name: string | null };
+		/** null for a package load whose product RxNorm lacks (matched by evidence NDC). */
+		supersedes: { rxcui: string; name: string | null } | null;
 	} | null;
 	/** RxNorm term type of a concept load (SCD, SBD, GPCK…), when the catalog knows it. */
 	tty: string | null;
@@ -296,6 +299,16 @@ export async function loadedItems(db: PrismaClient, scopeId: string): Promise<Lo
 				return new Map<string, LocalConceptView>();
 			})
 		: new Map<string, LocalConceptView>();
+	// A package load's own product may have a local concept RxNorm has nothing to map to.
+	const productKeys = items.flatMap(({ target }) =>
+		target.kind === 'package' ? [productKeyOf(target.ndc)] : []
+	);
+	const productLocals = productKeys.length
+		? await localConceptsByProduct(db, productKeys).catch((cause) => {
+				console.error('local concept lookup by product failed', cause);
+				return new Map<string, LocalConceptView>();
+			})
+		: new Map<string, LocalConceptView>();
 	const tty = new Map(concepts.map((row) => [row.normalizedValue, row.entity.clinicalDrug?.tty]));
 	const excluded = await db.formularyItemPackage.groupBy({
 		by: ['formularyItemId'],
@@ -309,7 +322,12 @@ export async function loadedItems(db: PrismaClient, scopeId: string): Promise<Lo
 	const excludedBy = new Map(excluded.map((row) => [row.formularyItemId, row._count]));
 	const styles = await scopeStrengthStyles(db, scopeId);
 	return items.map(({ target, item, loadedAt }) => {
-		const local = target.kind === 'concept' ? locals.get(target.rxcui) : undefined;
+		const local =
+			target.kind === 'concept'
+				? locals.get(target.rxcui)
+				: target.kind === 'package'
+					? productLocals.get(productKeyOf(target.ndc))
+					: undefined;
 		// The local name replaces RxNorm's; the user's nameOverride still wins (itemName).
 		const baseName = local?.name ?? item.displayName;
 		return {

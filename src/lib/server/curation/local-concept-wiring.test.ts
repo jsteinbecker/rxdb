@@ -67,7 +67,7 @@ describe('withLocalConcepts', () => {
 		);
 		assert.equal(out.localConcept?.derived, true);
 		assert.equal(out.localConcept?.tty, 'SBD');
-		assert.equal(out.localConcept?.supersedes.rxcui, '1189640');
+		assert.equal(out.localConcept?.supersedes?.rxcui, '1189640');
 		assert.deepEqual(snapshots.calls, [['1189639']]);
 	});
 

@@ -66,6 +66,8 @@ export function supersedeItem(row: {
 }
 
 /** The badge text on a formulary item. */
-export function badgeText(local: { code: string; supersedes: { rxcui: string } }): string {
-	return `Local concept ${local.code} · supersedes RxCUI ${local.supersedes.rxcui}`;
+export function badgeText(local: { code: string; supersedes: { rxcui: string } | null }): string {
+	return local.supersedes
+		? `Local concept ${local.code} · supersedes RxCUI ${local.supersedes.rxcui}`
+		: `Local concept ${local.code} · not in RxNorm`;
 }

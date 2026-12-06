@@ -3,7 +3,8 @@
 Everything known about one package (NDC).
 
 Shows its identity, RxNorm concept (or the local
-concept superseding it), ingredients as a tree of salts, moieties and ions, strengths,
+concept superseding it; for an NDC RxNorm lacks, the local concept defined from its
+product, with a define/edit button when `onlocalconcept` is given), ingredients as a tree of salts, moieties and ions, strengths,
 packaging and reconstitution, appearance, classes and label. Each value cites the
 provider it came from; corrections and manual overrides are footnoted with their own
 marks, and `editing` offers a pencil beside each overridable property.
@@ -102,7 +103,7 @@ Usage:
             oncorrect?: (index: number) => void;
             /** The RxNorm SCD a local concept for this NDC supersedes (an SBD's counterpart). @default null */
             localConceptScd?: string | null;
-            /** Opens the local concept editor from the RxNorm block's menu. */
+            /** Opens the local concept editor from the RxNorm block's menu, or from its own button when RxNorm lacks the NDC. */
             onlocalconcept?: (mode: 'define' | 'edit') => void;
             /** Asks to stop the local concept superseding RxNorm's. */
             onstoplocalconcept?: () => void;
@@ -1151,6 +1152,20 @@ Usage:
 
       <PackageLabel {item} {cards} {active} {inactive} {src}/>
 
+      {#if !d?.rxnav && onlocalconcept}
+            <!-- RxNav returned nothing for this NDC (a compounding kit, say): a local concept is the only concept it can have. -->
+            <section class:detail-section={cards} class="wide">
+                  <div class="pharm-head"><h4>RxNorm</h4></div>
+                  {#if item.localConcept}
+                        <LocalConceptBlock localConcept={item.localConcept} rxnormName={null} />
+                        <button type="button" onclick={() => onlocalconcept('edit')}>{editActionLabel(item.localConcept)}</button>
+                  {:else}
+                        <p class="muted">Not in RxNorm.</p>
+                        <button type="button" onclick={() => onlocalconcept('define')}>Define local concept…</button>
+                  {/if}
+            </section>
+      {/if}
+
       {#if d?.rxnav}
             <section class:detail-section={cards} class="wide">
                   <div class="pharm-head">
@@ -1176,9 +1191,11 @@ Usage:
                                                       <button type="button" role="menuitem" onclick={() => { rowMenu = null; onlocalconcept('edit'); }}>
                                                             {editActionLabel(item.localConcept)}
                                                       </button>
-                                                      <button type="button" role="menuitem" onclick={() => { rowMenu = null; onstoplocalconcept?.(); }}>
-                                                            Stop superseding…
-                                                      </button>
+                                                      {#if item.localConcept.supersedes}
+                                                            <button type="button" role="menuitem" onclick={() => { rowMenu = null; onstoplocalconcept?.(); }}>
+                                                                  Stop superseding…
+                                                            </button>
+                                                      {/if}
                                                 {/if}
                                           </div>
                                     {/if}
