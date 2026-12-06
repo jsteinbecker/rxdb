@@ -7,7 +7,15 @@ small count tiles with their real labels, and the product table.
 	import Bone from '../Bone.svelte';
 	import RecordHeader from './RecordHeader.svelte';
 
-	let { unii = '', code = '', title = '' } = $props<{ unii?: string; code?: string; title?: string }>();
+	interface Props {
+		/** The ingredient's UNII, for an ingredient page. Set this or `code`. @default '' */
+		unii?: string;
+		/** The labeler code, for a labeler page. @default '' */
+		code?: string;
+		/** The record's name from the clicked link; '' shows a bone. @default '' */
+		title?: string;
+	}
+	let { unii = '', code = '', title = '' }: Props = $props();
 
 	const labels = $derived(
 		unii

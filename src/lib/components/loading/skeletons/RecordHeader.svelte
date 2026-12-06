@@ -10,24 +10,19 @@ the title (the clicked link's text, else a bone) and bone lines for its descript
 	import TextLine from '../TextLine.svelte';
 	import PageHeader from '../../PageHeader.svelte';
 
-	let {
-		eyebrow,
-		title = '',
-		bone = '50%',
-		lines = [],
-		actions = false
-	} = $props<{
+	interface Props {
 		/** The record's kind and code, known from the URL. */
 		eyebrow: Snippet;
-		/** The clicked link's text, when it names the record. */
+		/** The clicked link's text, when it names the record. @default '' */
 		title?: string;
-		/** Width of the title's bone when there is no title. */
+		/** CSS width of the title's bone when there is no title. @default '50%' */
 		bone?: string;
-		/** Widths of the description lines under the title. */
+		/** CSS widths of the description lines under the title. @default [] */
 		lines?: string[];
-		/** Whether the page has a ⋯ actions menu beside the title. */
+		/** Whether the page has a ⋯ actions menu beside the title. @default false */
 		actions?: boolean;
-	}>();
+	}
+	let { eyebrow, title = '', bone = '50%', lines = [], actions = false }: Props = $props();
 </script>
 
 {#snippet titleBone()}<h1><Bone w={bone} h="0.85em" /></h1>{/snippet}

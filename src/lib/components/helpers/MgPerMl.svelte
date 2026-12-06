@@ -4,10 +4,11 @@ A concentration in mg/mL, with the unit typeset as a stacked fraction and read a
 as "milligrams per milliliter".
 -->
 <script lang="ts">
-      let { value }: {
+      interface Props {
             /** The number of milligrams per milliliter, already formatted or raw. */
-            value: string | number
-      } = $props();
+            value: string | number;
+      }
+      let { value }: Props = $props();
 </script>
 
 <span class="concentration">

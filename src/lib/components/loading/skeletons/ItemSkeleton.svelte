@@ -8,7 +8,11 @@ action, the row of stat tiles, then the identity band beside the content panels.
 	import TextLine from '../TextLine.svelte';
 	import PageHeader from '../../PageHeader.svelte';
 
-	let { title = '' } = $props<{ title?: string }>();
+	interface Props {
+		/** The item's name from the clicked link; '' shows a bone. @default '' */
+		title?: string;
+	}
+	let { title = '' }: Props = $props();
 </script>
 
 {#snippet heading()}<h1>{#if title}{title}{:else}<Bone w="52%" h="0.85em" />{/if}</h1>{/snippet}

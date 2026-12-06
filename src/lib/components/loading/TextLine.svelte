@@ -1,7 +1,9 @@
 <!--
 @component
-One line of placeholder text: a bone inside a box as tall as a line of the surrounding type,
-so a stack of these takes exactly the height the real text will.
+One line of placeholder text.
+
+A `Bone` inside a box as tall as a line of the surrounding type, so a stack of these
+takes exactly the height the real text will.
 
 Usage:
 ```svelte
@@ -11,12 +13,13 @@ Usage:
 <script lang="ts">
 	import Bone from './Bone.svelte';
 
-	let { w = '100%', inline = false } = $props<{
-		/** CSS width of the bone. */
+	interface Props {
+		/** CSS width of the bone. @default '100%' */
 		w?: string;
-		/** Sit in a run of text (an inline-flex box) rather than take a line of its own. */
+		/** Sit in a run of text (an inline-flex box) rather than take a line of its own. @default false */
 		inline?: boolean;
-	}>();
+	}
+	let { w = '100%', inline = false }: Props = $props();
 </script>
 
 <span class="line" class:inline style:width={inline ? w : undefined}><Bone w={inline ? '100%' : w} h="0.72em" /></span>

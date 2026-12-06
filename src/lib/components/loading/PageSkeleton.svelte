@@ -1,11 +1,17 @@
 <!--
 @component
 Placeholder page shown while a navigation loads, shaped like the destination `kind`.
+
 Each kind is its own component under `skeletons/` that mirrors its page's layout: the
 same `PageHeader` variant (compact or not, eyebrow, actions), the same column width and
 the same blocks below, so nothing jumps when the page arrives. The header is the real
 thing wherever the destination is already known: static copy, the URL's own params, the
 formulary name carried over from the page being left, and the clicked link's text.
+
+Usage:
+```svelte
+<PageSkeleton kind="package" params={{ ndc }} tempTitle={linkText} />
+```
 -->
 <script module lang="ts">
 	export type SkeletonKind =
@@ -45,21 +51,17 @@ formulary name carried over from the page being left, and the clicked link's tex
 	import SettingsSkeleton from './skeletons/SettingsSkeleton.svelte';
 	import ListSkeleton from './skeletons/ListSkeleton.svelte';
 
-	let {
-		kind,
-		params = {},
-		scopeName = '',
-		tempTitle = ''
-	} = $props<{
+	interface Props {
 		/** Which page is loading. */
 		kind: SkeletonKind;
-		/** The destination route's params (e.g. `ndc`). */
+		/** The destination route's params (e.g. `ndc`). @default {} */
 		params?: Record<string, string>;
-		/** The formulary name carried over from the page being left. */
+		/** The formulary name carried over from the page being left. @default '' */
 		scopeName?: string;
-		/** The clicked link's text, standing in for a title only the load can supply. */
+		/** The clicked link's text, standing in for a title only the load can supply. @default '' */
 		tempTitle?: string;
-	}>();
+	}
+	let { kind, params = {}, scopeName = '', tempTitle = '' }: Props = $props();
 </script>
 
 <main class="skeleton" style:--page-width={WIDTH[kind as SkeletonKind]} aria-busy="true" aria-label="Loading content">

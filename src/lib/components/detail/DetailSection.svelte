@@ -1,8 +1,11 @@
 <!--
 @component
-One section of a detail page: a card with a small heading and optional actions. Sections
-sit in a `DetailGrid`; `wide` spans every column. Put label/value facts in a `Fields`.
+One section of a detail page: a card with a small heading and optional actions.
 
+Sections sit in a `DetailGrid`; `wide` spans every column. Put label/value facts in a
+`Fields`.
+
+Usage:
 ```svelte
 <DetailSection title="Package"><Fields>…</Fields></DetailSection>
 ```
@@ -10,12 +13,17 @@ sit in a `DetailGrid`; `wide` spans every column. Put label/value facts in a `Fi
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	let {
-		title,
-		wide = false,
-		actions,
-		children
-	}: { title: string; wide?: boolean; actions?: Snippet; children: Snippet } = $props();
+	interface Props {
+		/** The section's heading, and its accessible name. */
+		title: string;
+		/** Span every column of the `DetailGrid`. @default false */
+		wide?: boolean;
+		/** Controls on the heading's row, right-aligned. */
+		actions?: Snippet;
+		/** The section's body, usually a `Fields`. */
+		children: Snippet;
+	}
+	let { title, wide = false, actions, children }: Props = $props();
 	const id = $props.id();
 </script>
 

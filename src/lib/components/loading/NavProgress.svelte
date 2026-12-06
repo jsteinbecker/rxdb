@@ -1,13 +1,20 @@
 <!--
 @component
-Slim top bar that creeps toward the end while a navigation is pending, plus a corner
-spinner.
+Slim top bar that creeps toward the end while a navigation is pending.
+
+Also shows a corner spinner. Mount it once in the root layout.
+
+Usage:
+```svelte
+<NavProgress active={pending} />
+```
 -->
 <script lang="ts">
-	let { active } = $props<{
+	interface Props {
 		/** Whether a navigation is pending. */
 		active: boolean;
-	}>();
+	}
+	let { active }: Props = $props();
 </script>
 
 <div class="bar" class:active role="progressbar" aria-hidden={!active} aria-label="Loading page">

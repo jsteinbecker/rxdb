@@ -1,10 +1,12 @@
 <!--
 @component
-The header of a record (detail) page, in one pattern for every kind of record:
-a small muted eyebrow (the record's kind and code), the title, one muted meta line
+The header of a record (detail) page, in one pattern for every kind of record.
+
+Renders a small muted eyebrow (the record's kind and code), the title, one muted meta line
 (facts joined by dots), and the page's actions right-aligned on the title's row.
 `notices` render under the header, full width, for status banners.
 
+Usage:
 ```svelte
 <DetailHeader title={item.name} eyebrow="NDC" code={formatNdc(item.ndc)}>
 	{#snippet meta()}<span>{item.brand}</span><a href={labelerUrl}>{item.labeler}</a>{/snippet}
@@ -15,22 +17,14 @@ a small muted eyebrow (the record's kind and code), the title, one muted meta li
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	let {
-		eyebrow,
-		code,
-		title,
-		name,
-		meta,
-		actions,
-		notices
-	}: {
+	interface Props {
 		/** The record's kind, e.g. "NDC" or "Formulary item". */
 		eyebrow: string;
 		/** The record's code beside the kind, in monospace. */
 		code?: string;
 		/** The `<h1>` text. */
 		title: string;
-		/** Renders the title text when a page restyles it (units, strengths). */
+		/** Renders the title when a page restyles it (units, strengths); receives `title`. */
 		name?: Snippet<[string]>;
 		/** One muted line of facts; each direct child is separated by a dot. */
 		meta?: Snippet;
@@ -38,7 +32,8 @@ a small muted eyebrow (the record's kind and code), the title, one muted meta li
 		actions?: Snippet;
 		/** Status banners under the header (quarantine, exclusion). */
 		notices?: Snippet;
-	} = $props();
+	}
+	let { eyebrow, code, title, name, meta, actions, notices }: Props = $props();
 </script>
 
 <header class="detail-header">

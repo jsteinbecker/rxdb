@@ -1,9 +1,17 @@
 <!--
 @component
-Floating panel listing background jobs (refreshes, batch loads) with progress, a
-time-left estimate and a hint about slow steps. Polls `/api/v1/jobs` quickly while a
+Floating panel listing background jobs (refreshes, batch loads).
+
+Shows each job's progress, a time-left estimate and a hint about slow steps. Polls `/api/v1/jobs` quickly while a
 job runs or a form was just submitted, slowly otherwise, and stops while the tab is
-hidden and nothing is running. Finished jobs can be dismissed.
+hidden and nothing is running. Any form submit, or a `jobs:watch` window event, makes it
+poll fast for a few seconds. Finished jobs can be dismissed. Takes no props; mount it
+once in the root layout.
+
+Usage:
+```svelte
+<JobProgress />
+```
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';

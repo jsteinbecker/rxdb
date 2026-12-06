@@ -1,9 +1,13 @@
 <!--
 @component
-The app's button. `variant`: `primary` (the one main action), `secondary` (default),
-`danger` (outlined destructive), `danger-solid` (the final confirm). Renders an `<a>` when
-given `href`. Other attributes (`type`, `disabled`, `onclick`, `formaction`…) pass through.
+The app's button.
 
+`variant`: `primary` (the one main action), `secondary` (default), `danger` (outlined
+destructive), `danger-solid` (the final confirm), `ghost` (no border). Renders an `<a>`
+when given `href`. Other attributes (`type`, `disabled`, `onclick`, `formaction`…) pass
+through.
+
+Usage:
 ```svelte
 <Button variant="primary" disabled={saving}>Save</Button>
 ```
@@ -13,6 +17,16 @@ given `href`. Other attributes (`type`, `disabled`, `onclick`, `formaction`…) 
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
 	type Variant = 'primary' | 'secondary' | 'danger' | 'danger-solid' | 'ghost';
+	interface Props extends HTMLButtonAttributes {
+		/** Visual weight; see the component description. @default 'secondary' */
+		variant?: Variant;
+		/** `sm` for dense rows and toolbars. @default 'md' */
+		size?: 'sm' | 'md';
+		/** Render as a link to this URL instead of a `<button>`. */
+		href?: string;
+		/** The button's label. */
+		children: Snippet;
+	}
 	let {
 		variant = 'secondary',
 		size = 'md',
@@ -20,12 +34,7 @@ given `href`. Other attributes (`type`, `disabled`, `onclick`, `formaction`…) 
 		children,
 		class: className = '',
 		...rest
-	}: {
-		variant?: Variant;
-		size?: 'sm' | 'md';
-		href?: string;
-		children: Snippet;
-	} & HTMLButtonAttributes = $props();
+	}: Props = $props();
 </script>
 
 {#if href}

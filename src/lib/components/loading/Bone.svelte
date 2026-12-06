@@ -1,7 +1,8 @@
 <!--
 @component
-One shimmering placeholder block for skeleton screens. Size it with `w`/`h`;
-`round` makes a pill or circle.
+One shimmering placeholder block for skeleton screens.
+
+Size it with `w`/`h`; `round` makes a pill or circle.
 
 Usage:
 ```svelte
@@ -10,16 +11,17 @@ Usage:
 ```
 -->
 <script lang="ts">
-	let { w = '100%', h = '1rem', round = false, class: className = '' } = $props<{
-		/** CSS width. */
+	interface Props {
+		/** CSS width. @default '100%' */
 		w?: string;
-		/** CSS height. */
+		/** CSS height. @default '1rem' */
 		h?: string;
-		/** Fully rounded ends: a pill, or a circle when `w` equals `h`. */
+		/** Fully rounded ends: a pill, or a circle when `w` equals `h`. @default false */
 		round?: boolean;
-		/** Extra classes on the block. */
+		/** Extra classes on the block. @default '' */
 		class?: string;
-	}>();
+	}
+	let { w = '100%', h = '1rem', round = false, class: className = '' }: Props = $props();
 </script>
 
 <span class="bone {className}" class:round style:width={w} style:height={h}></span>

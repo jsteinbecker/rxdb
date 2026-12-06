@@ -1,7 +1,16 @@
 <!--
 @component
-PackageDetail's footnotes: ingredient corrections, the numbered sources every citation mark
-points to, and the hand-entered overrides with their citations.
+PackageDetail's footnotes.
+
+Renders the ingredient corrections, the numbered sources every citation mark points to,
+and the hand-entered overrides with their citations, plus the toggle that shows every
+mark at once. Buttons and value formatting are the parent's snippets.
+
+Usage:
+```svelte
+<PackageCitations {uid} {corrections} {sources} {overrides} {overrideFields} {deleteMessage}
+	bind:showSources {overrideValue} {editButton} {deleteButton} />
+```
 -->
 <script lang="ts">
       import type { Snippet } from 'svelte';
@@ -9,6 +18,28 @@ points to, and the hand-entered overrides with their citations.
       import { AMBIGUITY_KINDS } from '#lib/catalog/labeler-ambiguity.ts';
       import type { PropertyOverride } from '#lib/curation/property-override-fields.ts';
 
+      interface Props {
+            /** PackageDetail's `$props.id()`, prefixing the footnote anchors the marks link to. */
+            uid: string;
+            /** Ingredient corrections, each with its footnote mark and the evidence for it. */
+            corrections: { id: string; mark: string; text: string; evidence: { kind: string; source: string; excerpt: string }[] }[];
+            /** The numbered sources, in the order their `[n]` marks were assigned. */
+            sources: { id: string; name: string; url?: string | null; detail: (string | null | undefined)[] }[];
+            /** Hand-entered overrides as `[field key, override]` pairs, lettered in this order. */
+            overrides: [string, PropertyOverride][];
+            /** The fields that can be overridden, for their labels. */
+            overrideFields: { key: string; label: string }[];
+            /** The result of the last delete ('' when none), announced under the list. */
+            deleteMessage: string;
+            /** Whether every citation mark shows, not only on hover. Bindable. */
+            showSources: boolean;
+            /** Renders an override's value: receives the key, the stored value and the field's label. */
+            overrideValue: Snippet<[string, string, string]>;
+            /** Renders the edit pencil: receives the override keys and the field's label. */
+            editButton: Snippet<[string[], string]>;
+            /** Renders the delete button: receives the override key and the field's label. */
+            deleteButton: Snippet<[string, string]>;
+      }
       let {
             uid,
             corrections,
@@ -20,18 +51,7 @@ points to, and the hand-entered overrides with their citations.
             overrideValue,
             editButton,
             deleteButton
-      }: {
-            uid: string;
-            corrections: { id: string; mark: string; text: string; evidence: { kind: string; source: string; excerpt: string }[] }[];
-            sources: { id: string; name: string; url?: string | null; detail: (string | null | undefined)[] }[];
-            overrides: [string, PropertyOverride][];
-            overrideFields: { key: string; label: string }[];
-            deleteMessage: string;
-            showSources: boolean;
-            overrideValue: Snippet<[string, string, string]>;
-            editButton: Snippet<[string[], string]>;
-            deleteButton: Snippet<[string, string]>;
-      } = $props();
+      }: Props = $props();
 </script>
 
 {#if corrections.length}

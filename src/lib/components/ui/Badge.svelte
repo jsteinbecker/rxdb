@@ -1,7 +1,11 @@
 <!--
 @component
-A small pill label: a status, a source, a count. `tone` picks the colour from the tokens.
+A small pill label: a status, a source, a count.
 
+Renders a `<span>` coloured from the design tokens by `tone`. Other attributes pass
+through to the span.
+
+Usage:
 ```svelte
 <Badge tone="success">Finalized</Badge>
 ```
@@ -11,12 +15,13 @@ A small pill label: a status, a source, a count. `tone` picks the colour from th
 	import type { HTMLAttributes } from 'svelte/elements';
 
 	type Tone = 'info' | 'success' | 'warning' | 'danger' | 'neutral' | 'accent';
-	let {
-		tone = 'info',
-		children,
-		class: className = '',
-		...rest
-	}: { tone?: Tone; children: Snippet } & HTMLAttributes<HTMLSpanElement> = $props();
+	interface Props extends HTMLAttributes<HTMLSpanElement> {
+		/** Colour, from the design tokens. @default 'info' */
+		tone?: Tone;
+		/** The label text. */
+		children: Snippet;
+	}
+	let { tone = 'info', children, class: className = '', ...rest }: Props = $props();
 </script>
 
 <span class="badge {tone} {className}" {...rest}>{@render children()}</span>
