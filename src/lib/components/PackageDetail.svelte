@@ -21,6 +21,7 @@ marks, and `editing` offers a pencil beside each overridable property.
       import PackageReconstitution from '#lib/components/package/PackageReconstitution.svelte';
       import {date, flag, type SourceId} from '#lib/components/package/format.ts';
       import RouteBadges from './RouteBadges.svelte';
+      import {Badge} from '#lib/components/ui/index.ts';
       import {type PillMedia, type PillPhotoRef} from "#lib/imprints/pill-image-layout.ts";
       import {resolve} from '$app/paths';
       import {constituentName, ionDisplayName} from "#lib/medication/ions.ts";
@@ -241,7 +242,24 @@ marks, and `editing` offers a pencil beside each overridable property.
       const isItself = (ingredient: LabelIngredient, moiety: LabelIngredient['moieties'][number]) =>
             (!!moiety.unii && moiety.unii === ingredient.unii) ||
             moiety.name.trim().toLowerCase() === ingredient.name.trim().toLowerCase();
-      const hasConstituents = $derived(nested.totals.length > 0 || nested.nodes.some((node) => node.constituents.length));
+      /**
+       * The moieties a salt delivers as a whole (not itself, not a racemate's
+       * halves). They become the salt's first child lines, so a moiety-basis
+       * strength sits beside the thing it measures.
+       */
+      const wholeMoieties = (ingredient: LabelIngredient, constituents: Constituent[]) =>
+            ingredient.kind !== 'active' || constituents.some((piece) => piece.kind !== 'ion')
+                  ? []
+                  : ingredient.moieties.filter((moiety) => !isItself(ingredient, moiety));
+      /** The strength is the moiety's, so it moves down onto the moiety line. */
+      const strengthOnMoiety = (ingredient: LabelIngredient, constituents: Constituent[]) =>
+            ingredient.basis === 'moiety' && wholeMoieties(ingredient, constituents).length > 0;
+      const PIECE_TAG: Record<Constituent['kind'], string> = {
+            moiety: 'active moiety',
+            enantiomer: 'enantiomer',
+            ion: 'counter-ion'
+      };
+      const hasConstituents = $derived(nested.totals.length > 0 || nested.nodes.some((node) => node.constituents.length || wholeMoieties(node.ingredient, node.constituents).length));
       const rxnavMarketingStatus = $derived(
             d?.rxnav?.properties.find((property) => property.name === 'MARKETING_STATUS')?.value ?? null
       );
@@ -609,10 +627,12 @@ marks, and `editing` offers a pencil beside each overridable property.
       >{/if}
 {/snippet}
 {#snippet ingredientRow(ingredient: LabelIngredient, constituents: Constituent[], branch: Branch = null)}
+      {@const moieties = wholeMoieties(ingredient, constituents)}
+      {@const movedDown = strengthOnMoiety(ingredient, constituents)}
       <tr
             class:muted={ingredient.kind !== 'active'}
             class:ion-row={ingredient.kind === 'ionic'}
-            class:has-constituents={constituents.length > 0}
+            class:has-constituents={constituents.length > 0 || moieties.length > 0}
       >
             <td>{ingredient.kind === 'ionic' ? 'ion' : ingredient.kind}</td>
             <td>
@@ -629,37 +649,55 @@ marks, and `editing` offers a pencil beside each overridable property.
                         <div class="muted">in {ingredient.part.replace(/^[^(]+/, (name) => name.toLowerCase())}</div>
                   {/if}
             </td>
-            <td class={branch ? `feed ${branch}` : undefined}>{@render strengthValue(ingredient, active)}{@render strengthCell(ingredient)}</td>
-            <td>{ingredient.basis ?? '—'}</td>
+            {#if movedDown}
+                  <td class="moved-down" title="The label states this amount as the moiety; it sits on the moiety line below">
+                        <span class="muted">as moiety ↓</span>
+                  </td>
+            {:else}
+                  <td class={branch ? `feed ${branch}` : undefined}>{@render strengthValue(ingredient, active)}{@render strengthCell(ingredient)}</td>
+            {/if}
             <td class="row-end">
-                  {#if ingredient.kind === 'ionic' || constituents.some((piece) => piece.kind === 'enantiomer')}—
-                  {:else}
-                        {@const moieties = ingredient.moieties.filter((moiety) => !isItself(ingredient, moiety))}
-                        {#each moieties as moiety, m (m)}{m ? ', ' : ''}
-                              {#if moiety.unii}<a href={resolve('/formulary/unii/[unii]', { unii: moiety.unii })}
-                              >{constituentName(moiety.name)}</a
-                              >{:else}{constituentName(moiety.name)}{/if}
-                        {:else}{#if !ingredient.moieties.length}—{/if}
-                        {/each}
-                  {/if}
-                  {#if editing && ingredient.kind === 'active'}<button
-                        class="edit correct"
-                        type="button"
-                        title={`Correct ${ingredient.name}…`}
-                        aria-label={`Correct ${ingredient.name}`}
-                        onclick={() => oncorrect?.(splIndex(ingredient))}
-                  ><svg viewBox="0 0 16 16" aria-hidden="true"
-                  ><path d="M3 5.5h8.5M9.5 3 12 5.5 9.5 8M13 10.5H4.5M6.5 8 4 10.5 6.5 13"
-                         fill="none" stroke="currentColor" stroke-width="1.3"
-                         stroke-linecap="round" stroke-linejoin="round"/></svg
-                  ></button
-                  >{/if}
+                  {movedDown ? '' : (ingredient.basis ?? '—')}
+                  {@render correctButton(ingredient)}
             </td>
       </tr>
+      {#each moieties as moiety, m (m)}
+            {@const last = m === moieties.length - 1 && constituents.length === 0}
+            <tr class="constituent part" class:last>
+                  <td></td>
+                  <td>
+                        <span class="branch" aria-hidden="true">{last ? '└' : '├'}</span>{#if moiety.unii}<a
+                              href={resolve('/formulary/unii/[unii]', { unii: moiety.unii })}
+                              title={`UNII ${moiety.unii}`}
+                        >{constituentName(moiety.name).toLowerCase()}</a>{:else}{constituentName(moiety.name).toLowerCase()}{/if}
+                        <Badge tone="accent" class="part-tag">{PIECE_TAG.moiety}</Badge>
+                  </td>
+                  {#if movedDown && m === 0}
+                        <td class={branch ? `feed ${branch}` : undefined}>{@render strengthValue(ingredient, active)}{@render strengthCell(ingredient)}</td>
+                  {:else}
+                        <td><span class="muted" title="The label states no separate amount for the moiety">—</span></td>
+                  {/if}
+                  <td class="row-end">{movedDown && m === 0 ? 'moiety' : ''}</td>
+            </tr>
+      {/each}
+{/snippet}
+{#snippet correctButton(ingredient: LabelIngredient)}
+      {#if editing && ingredient.kind === 'active'}<button
+            class="edit correct"
+            type="button"
+            title={`Correct ${ingredient.name}…`}
+            aria-label={`Correct ${ingredient.name}`}
+            onclick={() => oncorrect?.(splIndex(ingredient))}
+      ><svg viewBox="0 0 16 16" aria-hidden="true"
+      ><path d="M3 5.5h8.5M9.5 3 12 5.5 9.5 8M13 10.5H4.5M6.5 8 4 10.5 6.5 13"
+             fill="none" stroke="currentColor" stroke-width="1.3"
+             stroke-linecap="round" stroke-linejoin="round"/></svg
+      ></button
+      >{/if}
 {/snippet}
 {#snippet constituentRow(piece: Constituent, last: boolean, branch: Branch = null)}
-      <tr class="constituent" class:last>
-            <td>{piece.kind}</td>
+      <tr class="constituent part" class:last>
+            <td></td>
             <td>
                   <span class="branch" aria-hidden="true">{last ? '└' : '├'}</span>{#if piece.share !== 1}<span
                         class="share"
@@ -668,13 +706,13 @@ marks, and `editing` offers a pencil beside each overridable property.
                         href={resolve('/formulary/unii/[unii]', { unii: piece.unii })}
                         title={`UNII ${piece.unii}`}
                   >{pieceName(piece)}</a>{:else}{pieceName(piece)}{/if}
+                  <Badge tone={piece.kind === 'ion' ? 'neutral' : 'accent'} class="part-tag">{PIECE_TAG[piece.kind]}</Badge>
                   {#if piece.sources}<div class="muted">
                         from {piece.sources.map((name) => substance(name)).join(' + ')} together
                   </div>{/if}
             </td>
             <td class={branch ? `feed ${branch}` : undefined}>{piece.strength ? strengthText(piece.strength) : '—'}{#if piece.row}{@render strengthCell(piece.row)}{/if}</td>
-            <td>{piece.kind === 'ion' ? 'label-declared' : piece.saltMass ? 'salt mass' : 'moiety'}</td>
-            <td class="row-end"></td>
+            <td class="row-end">{piece.kind === 'ion' ? 'label-declared' : piece.saltMass ? 'salt mass' : 'moiety'}</td>
       </tr>
 {/snippet}
 {#snippet deleteButton(key: string, label: string)}
@@ -1029,7 +1067,6 @@ marks, and `editing` offers a pencil beside each overridable property.
                                     <th>Substance</th>
                                     <th>Strength</th>
                                     <th>Basis</th>
-                                    <th>Moieties</th>
                               </tr>
                               </thead>
                               {#each nested.groups as group, g (g)}
@@ -1047,8 +1084,7 @@ marks, and `editing` offers a pencil beside each overridable property.
                                                 <td class:root={t === group.totals.length - 1}>{total.strength ?? (total.unsummed === 'basis'
                                                       ? 'not added — mixes salt and moiety mass'
                                                       : 'not added — units differ')}</td>
-                                                <td>sum</td>
-                                                <td class="row-end">{total.parts.length} sources</td>
+                                                <td class="row-end">sum of {total.parts.length}</td>
                                           </tr>
                                     {/each}
                                     {#each clustered ? groupBranches(group) : group.nodes.map((node) => ({ node, branch: null, pieces: node.constituents.map(() => null) })) as { node, branch, pieces }, i (i)}
@@ -1078,9 +1114,10 @@ marks, and `editing` offers a pencil beside each overridable property.
                   {/if}
                   {#if hasConstituents}
                         <p class="muted constituent-legend">
-                              {#if nested.nodes.some((node) => node.constituents.length)}Indented rows are what the
-                                    ingredient above them is made of — a racemate's two enantiomers (½ each) or an ion
-                                    the label declares. They are part of that ingredient, not more of it.{/if}
+                              {#if nested.nodes.some((node) => node.constituents.length || wholeMoieties(node.ingredient, node.constituents).length)}Boxed lines are what the
+                                    ingredient above them is made of, each a separately measurable part: its active
+                                    moiety, a counter-ion the label declares, or a racemate's two enantiomers (½ each).
+                                    They are part of that ingredient, not more of it.{/if}
                               {#if nested.totals.length}A <b>Σ</b> label adds up one piece across the ingredients
                                     nested beneath it{nested.totals.some((t) => t.saltMass)
                                     ? '; where the label states salt mass, so does the total'
