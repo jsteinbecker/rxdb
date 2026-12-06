@@ -6,6 +6,7 @@
  */
 
 import { localConceptName, type LocalIngredient } from './local-concept.ts';
+import { productKeyOf } from '../catalog/unmapped-products.ts';
 
 export type LocalConceptRecord = {
 	id: string;
@@ -20,7 +21,9 @@ export type LocalConceptRecord = {
 };
 
 export type LocalConceptView = Omit<LocalConceptRecord, 'supersedes'> & {
-	supersedes: { rxcui: string; name: string | null };
+	/** The RxNorm concept it replaces; null for a product RxNorm has no concept for,
+	 * found by its evidence NDC's product instead. */
+	supersedes: { rxcui: string; name: string | null } | null;
 	/** True when this SBD was derived from its SCD counterpart, not mapped itself. */
 	derived: boolean;
 };
@@ -71,27 +74,46 @@ export function resolveLocal(
 	return out;
 }
 
-type Resolvable = { details: { rxnav: { rxcui: string | null } | null } | null };
+type Resolvable = {
+	ndc?: string;
+	details: { rxnav: { rxcui: string | null } | null } | null;
+};
 
 /**
  * Read-side only: copies of `items` with `localConcept` set where the item's
- * RxNav rxcui is superseded locally. `details.rxnav` is left as RxNav gave it.
- * Makes one `load` call, and none when no item has an rxcui.
+ * RxNav rxcui is superseded locally, or, for an item with no rxcui, where a
+ * local concept was defined from a package of the same product (`byProduct`,
+ * keyed by `productKeyOf`). `details.rxnav` is left as RxNav gave it.
+ * Makes at most one call to each loader, and none when nothing could match.
  */
 export async function applyLocalConcepts<T extends Resolvable>(
 	items: T[],
-	load: (rxcuis: string[]) => Promise<Map<string, LocalConceptView>>
+	load: (rxcuis: string[]) => Promise<Map<string, LocalConceptView>>,
+	byProduct?: (productKeys: string[]) => Promise<Map<string, LocalConceptView>>
 ): Promise<(T & { localConcept?: LocalConceptView })[]> {
 	const rxcuis = [
 		...new Set(
 			items.flatMap((item) => (item.details?.rxnav?.rxcui ? [item.details.rxnav.rxcui] : []))
 		)
 	];
-	if (!rxcuis.length) return items.map((item) => ({ ...item }));
-	const views = await load(rxcuis);
+	const products = [
+		...new Set(
+			items.flatMap((item) =>
+				!item.details?.rxnav?.rxcui && item.ndc ? [productKeyOf(item.ndc)] : []
+			)
+		)
+	];
+	const [views, productViews] = await Promise.all([
+		rxcuis.length ? load(rxcuis) : new Map<string, LocalConceptView>(),
+		products.length && byProduct ? byProduct(products) : new Map<string, LocalConceptView>()
+	]);
 	return items.map((item) => {
 		const rxcui = item.details?.rxnav?.rxcui;
-		const localConcept = rxcui ? views.get(rxcui) : undefined;
+		const localConcept = rxcui
+			? views.get(rxcui)
+			: item.ndc
+				? productViews.get(productKeyOf(item.ndc))
+				: undefined;
 		return localConcept ? { ...item, localConcept } : { ...item };
 	});
 }

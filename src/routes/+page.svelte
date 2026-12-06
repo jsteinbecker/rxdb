@@ -5,6 +5,8 @@
 Searches the local catalog first, then RxNav, openFDA and DailyMed live, with filters and
 expandable package rows. Results are for review until a drug or package is added to the
 formulary. The search and expanded rows survive a trip to a detail page and back.
+Products RxNorm lacks (compounding kits such as FIRST-Lansoprazole) come from an openFDA
+name search, are marked "Not in RxNorm", and link to their NDC page for a local concept.
 -->
 <script lang="ts">
 	import { watchJobs } from "#lib/client/jobs-watch.ts";
@@ -56,6 +58,8 @@ formulary. The search and expanded rows survive a trip to a detail page and back
 		warning: string | null;
 		facets: SearchFacets | null;
 		suggestion: string | null;
+		/** Packages from openFDA listings RxNorm has no concept for. */
+		unmapped?: number;
 	};
 
 	type Staged = {
@@ -897,6 +901,13 @@ formulary. The search and expanded rows survive a trip to a detail page and back
 						.join(' · ')}
 					{#if item.exclusionReason}<span class="warning-text">· {item.exclusionReason}</span>{/if}
 				</p>
+				{#if !item.details?.rxnav?.rxcui}<p class="meta unmapped">
+						<span class="badge" title="openFDA lists this NDC but RxNorm has no concept for it, such as a compounding kit"
+							>Not in RxNorm</span
+						>
+						Add it, then define a
+						<a href={resolve('/formulary/ndc/[ndc]', { ndc: item.ndc })}>local concept</a> on its NDC page.
+					</p>{/if}
 			</div>
 			{#if item.loaded}{@render onFormulary(item.formularyItemId)}{/if}
 			<button

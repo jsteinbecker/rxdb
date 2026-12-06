@@ -13,7 +13,7 @@ import {
 } from '../../curation/local-concept-view';
 import { loadConceptSnapshots, sbdIndex } from '../catalog/snapshot-store';
 import type { ExternalPackage, RxConcept } from '../../catalog/types';
-import { activeLocalConcepts } from './local-concept-store';
+import { activeLocalConcepts, localConceptsByProduct } from './local-concept-store';
 
 type LoadActive = (db: PrismaClient, scopeId: string) => Promise<Map<string, LocalConceptRecord>>;
 type LoadSnapshots = (db: PrismaClient, rxcuis: string[]) => Promise<Map<string, RxConcept>>;
@@ -55,16 +55,24 @@ export async function localConceptsByRxcui(
  * Display-time local concepts: items whose RxCUI is superseded in the scope get
  * `localConcept`. Falls back to the items unchanged if the lookup throws.
  */
-export async function withLocalConcepts<T extends Pick<ExternalPackage, 'details'>>(
+export async function withLocalConcepts<
+	T extends Pick<ExternalPackage, 'details'> & { ndc?: string }
+>(
 	db: PrismaClient,
 	scopeId: string,
 	items: T[],
 	loadActive: LoadActive = activeLocalConcepts,
-	loadSnapshots: LoadSnapshots = loadConceptSnapshots
+	loadSnapshots: LoadSnapshots = loadConceptSnapshots,
+	loadByProduct: (
+		db: PrismaClient,
+		keys: string[]
+	) => Promise<Map<string, LocalConceptView>> = localConceptsByProduct
 ): Promise<(T & { localConcept?: LocalConceptView })[]> {
 	try {
-		return await applyLocalConcepts(items, (rxcuis) =>
-			localConceptsByRxcui(db, scopeId, rxcuis, loadActive, loadSnapshots)
+		return await applyLocalConcepts(
+			items,
+			(rxcuis) => localConceptsByRxcui(db, scopeId, rxcuis, loadActive, loadSnapshots),
+			(keys) => loadByProduct(db, keys)
 		);
 	} catch (error) {
 		console.error('local concept lookup failed; serving un-augmented data', error);

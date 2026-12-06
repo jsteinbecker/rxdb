@@ -12,7 +12,8 @@ import {
 import { classifyDrift } from '../../curation/local-concept-drift.ts';
 import { localConceptName, type LocalIngredient } from '../../curation/local-concept.ts';
 import type { ExternalPackage, RxConcept } from '../../catalog/types';
-import type { LocalConceptRecord } from '../../curation/local-concept-view.ts';
+import type { LocalConceptRecord, LocalConceptView } from '../../curation/local-concept-view.ts';
+import { productKeyOf } from '../../catalog/unmapped-products.ts';
 
 export { LocalConceptInputError } from '../../curation/local-concept-input.ts';
 
@@ -339,6 +340,62 @@ export async function localConceptsForRxcuis(
 	if (!keys.length) return new Map();
 	const found = await activeMappings(db, scopeId, keys);
 	return new Map(found.map(({ rxcui, record }) => [rxcui, record]));
+}
+
+/**
+ * Local concepts defined from a package of each product (`productKeyOf`), for
+ * products RxNorm has no concept for, so nothing maps them by RxCUI. The
+ * newest live concept wins when one product has several. One query.
+ */
+export async function localConceptsByProduct(
+	db: Db,
+	productKeys: string[]
+): Promise<Map<string, LocalConceptView>> {
+	const keys = [...new Set(productKeys.filter((key) => /^\d{9}$/.test(key)))];
+	if (!keys.length) return new Map();
+	const rows = await db.localConcept.findMany({
+		where: {
+			OR: keys.map((key) => ({ evidenceNdc: { startsWith: key } })),
+			clinicalDrug: { entity: { retiredAt: null } }
+		},
+		orderBy: { createdAt: 'desc' },
+		include: {
+			ingredients: { orderBy: { ordinal: 'asc' } },
+			clinicalDrug: {
+				select: {
+					name: true,
+					tty: true,
+					entity: {
+						select: {
+							externalIdentifiers: {
+								where: { namespace: NAMESPACE, validTo: null },
+								select: { value: true }
+							}
+						}
+					}
+				}
+			}
+		}
+	});
+	const out = new Map<string, LocalConceptView>();
+	for (const row of rows) {
+		const key = row.evidenceNdc ? productKeyOf(row.evidenceNdc) : null;
+		const code = row.clinicalDrug.entity.externalIdentifiers[0]?.value;
+		if (!key || !code || out.has(key)) continue;
+		out.set(key, {
+			id: row.id,
+			code,
+			tty: row.clinicalDrug.tty === 'SBD' ? 'SBD' : 'SCD',
+			name: row.clinicalDrug.name,
+			doseForm: row.doseForm,
+			brandName: row.brandName,
+			ingredients: row.ingredients.map(rowFor),
+			ionicContent: row.ionicContent,
+			supersedes: null,
+			derived: false
+		});
+	}
+	return out;
 }
 
 /** Every active supersede mapping in the scope, keyed by the superseded rxcui; one query. */

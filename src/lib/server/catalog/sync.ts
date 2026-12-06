@@ -8,6 +8,7 @@
 import { logger } from '../infrastructure/log';
 import {
 	filtersQuery,
+	parseQuery,
 	type ConceptMatch,
 	type SearchFacets,
 	type SearchFilters
@@ -33,6 +34,11 @@ import type { PackageHints } from './enrich-packages';
 import { collectPackages } from './collection';
 import { productSet, setPackageNdcs, withSetReconstitution } from './product-sets';
 import { exclusionReason } from '../../catalog/package-facts';
+import {
+	pickUnmappedPackages,
+	unmappedSearch,
+	unmappedSearchTerms
+} from '../../catalog/unmapped-products';
 import {
 	loadConceptSnapshots,
 	latestPropertyOverrides,
@@ -70,6 +76,8 @@ export type SyncSummary = {
 	/** RxNav's spelling of a query it could only match approximately. */
 	suggestion: string | null;
 	approximate: boolean;
+	/** Packages staged from openFDA listings RxNorm has no concept for (kits, unapproved drugs). */
+	unmapped: number;
 	staged: { concepts: RxConcept[]; packages: ExternalPackage[] };
 };
 
@@ -145,7 +153,16 @@ async function runExternalSearchSync(
 	// Concept packages are the slow part (several providers per NDC), so the
 	// search returns without them; they are warmed in rank order meanwhile.
 	warmConceptPackages(concepts);
-	const packages = includeDirect ? await syncExternalPackages([directNdc]) : [];
+	const direct = includeDirect ? await syncExternalPackages([directNdc]) : [];
+	// RxNav can't list what RxNorm lacks, so page one also asks openFDA by name.
+	const unmapped =
+		directNdc || offset > 0 || isBeyondUseDateQuery
+			? { packages: [] as ExternalPackage[], failed: false }
+			: await unmappedPackages(query, suggestion, concepts);
+	const packages = [
+		...direct,
+		...unmapped.packages.filter((item) => !direct.some((d) => d.ndc === item.ndc))
+	];
 	const excluded = packages.filter((item) => exclusionReason(item) !== null).length;
 	return {
 		concepts: concepts.filter((concept) => !concept.vetOnly).length,
@@ -156,16 +173,44 @@ async function runExternalSearchSync(
 				(item.listed || item.splPresent || item.rxcuiStatus?.toUpperCase() === 'ACTIVE')
 		).length,
 		excluded,
-		partial: discoveryFailed || packages.some((item) => !item.complete),
+		partial: discoveryFailed || unmapped.failed || packages.some((item) => !item.complete),
 		total,
 		offset,
 		matches,
 		facets,
 		suggestion,
 		approximate,
+		unmapped: unmapped.packages.length,
 		// Direct packages stay unclaimed: no concept on this page has fetched them.
 		staged: { concepts, packages }
 	};
+}
+
+/**
+ * Packages of openFDA listings named like the query that have no RxCUI, staged
+ * beside RxNav's concepts so a product RxNorm lacks can still be found and loaded.
+ * A failed lookup only marks the search partial.
+ */
+async function unmappedPackages(
+	query: string,
+	suggestion: string | null,
+	concepts: RxConcept[]
+): Promise<{ packages: ExternalPackage[]; failed: boolean }> {
+	const parsed = parseQuery(query);
+	const ingredients = concepts
+		.slice(0, 3)
+		.flatMap((concept) => concept.details?.ingredients.map((item) => item.name) ?? []);
+	const terms = unmappedSearchTerms(parsed, suggestion, ingredients);
+	const search = unmappedSearch(terms);
+	if (!search) return { packages: [], failed: false };
+	try {
+		const products = await searchFdaProducts(search, env.OPENFDA_API_KEY2, 100);
+		const ndcs = pickUnmappedPackages(products, terms, parsed.words, new Date(), ingredients);
+		return { packages: ndcs.length ? await syncExternalPackages(ndcs) : [], failed: false };
+	} catch (error) {
+		logger('unmapped-search').warn('openFDA unmapped product search failed', { query, error });
+		return { packages: [], failed: true };
+	}
 }
 
 const inflightPackages = new Map<string, Promise<ExternalPackage[]>>();
