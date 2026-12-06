@@ -176,7 +176,7 @@ const TRAILING_VIAL_MASS = /^\s*\(\s*(?:for\s+)?(?:the\s+)?([\d.]+)\s*(mcg|ug|mg
  * it cannot reach into a later clause.
  */
 const DESTINATION_VIAL_MASS =
-	/^[^,;]*?\b(?:to|into)\s+(?:the|each|a)\s+([\d.]+)\s*(mcg|ug|mg|gm|grams?|g)\s+(?:[\w-]+\s+){0,3}?(?:vial|bottle|package)\b/i;
+	/^[^,;]*?\b(?:to|into|for)\s+(?:the|each|a)\s+(?:[\w-]+\s+){0,4}?([\d.]+)\s*(mcg|ug|mg|gm|grams?|g)\s+(?:[\w-]+\s+){0,3}?(?:vial|bottle|package)\b/i;
 
 /**
  * Several destination vials sharing one volume — "Add 5 mL Sterile Water for
@@ -333,7 +333,7 @@ export function expandRespectively(list: string[]): string[] {
  * is never an instruction itself; it completes the one just read.
  */
 const RESULT_SENTENCE =
-	/^(?:the|this|each|such)\s+(?:resulting|reconstituted|final)?\s*solutions?\b.*\b(?:provides?|yields?|gives?|contains?|results?\s+in|will\s+(?:provide|yield|give|contain|have|be))\b.*\d\s*(?:mcg|ug|mg|gm|grams?|g)\s*(?:\/|\s+per\s+)\s*mL\b/i;
+	/^(?:the|this|each|such)\s+(?:resulting|resultant|reconstituted|final)?\s*solutions?\b.*\b(?:provides?|yields?|gives?|contains?|has|results?\s+in|will\s+(?:provide|yield|give|contain|have|be))\b.*\d\s*(?:mcg|ug|mg|gm|grams?|g)\s*(?:\/|\s+per\s+)\s*mL\b/i;
 /** "All reconstituted vials have a concentration of 250 mg per mL" (nafcillin). */
 const ALL_VIALS_RESULT =
 	/^all\s+(?:reconstituted\s+)?(?:vials?|solutions?)\b.*\b(?:have|contain|provide|yield)\b.*\d\s*(?:mcg|ug|mg|gm|grams?|g)\s*(?:\/|\s+per\s+)\s*mL\b/i;
@@ -352,11 +352,16 @@ const DILUENT_ANYWHERE =
 const NAMED_PER_ML =
 	/(\d[\d,]*(?:\.\d+)?)\s*(mcg|ug|mg|gm|milligrams?|micrograms?|grams?|g)\s+(?:of\s+)?(?:[A-Za-z-]+\s*){1,3}?(?:\/|\bper\s+)\s*mL\b/gi;
 const EACH_ML_CONTAINS =
-	/\beach\s+(?:1\s*)?mL\b[^.;]{0,30}?\bcontains?\s+(?:approximately\s+|about\s+)?([\d.]+)\s*(mcg|ug|mg|gm|grams?|g)\b/gi;
+	/\beach\s+(?:1\s*)?mL\b[^.;]{0,40}?\bcontains?\s+(?:approximately\s+|about\s+)?([\d.]+)\s*(mcg|ug|mg|gm|grams?|g)\b/gi;
 const unitOf = (unit: string) =>
 	unit.replace(/^milligrams?$/i, 'mg').replace(/^micrograms?$/i, 'mcg');
 
-const statedIn = (sentence: string): StatedConcentration[] => {
+// "50 mg/10 mL (5 mg/ mL)" states one value twice.
+const statedIn = (sentence: string): StatedConcentration[] =>
+	statedInRaw(sentence).filter(
+		(c, i, all) => all.findIndex((o) => o.name === c.name && o.mgPerMl === c.mgPerMl) === i
+	);
+const statedInRaw = (sentence: string): StatedConcentration[] => {
 	const plain = [...sentence.matchAll(CONCENTRATION)].flatMap((match) => {
 		const mgPerMl = toMg(match[1], match[2]);
 		return mgPerMl === null ? [] : [{ name: match[3] ? normalizeName(match[3]) : null, mgPerMl }];
@@ -389,9 +394,9 @@ const statedIn = (sentence: string): StatedConcentration[] => {
  */
 const LOOSE_RESULT =
 	/\b(?:resulting|reconstituted|after reconstitution|upon reconstitution|to yield|yields?|will contain)\b/i;
-/** "The volume of the resulting reconstituted solution is approximately 10.6 mL", "has a total volume of 10.5 mL". */
+/** "The volume of the resulting reconstituted solution is approximately 10.6 mL", "has a total volume of 10.5 mL", "(total volume of approximately 50.0 mL)". */
 const RESULT_VOLUME =
-	/\b(?:(?:reconstituted|resulting)\b[^.;]*?\bvolume|volume\s+of\s+the\s+(?:resulting\s+)?(?:reconstituted\s+)?solution)\b[^.;]*?\b(?:is|of)\s+(?:approximately\s+|about\s+)?([\d.]+)\s*mL\b/i;
+	/\b(?:(?:reconstituted|resulting)\b[^.;]*?\bvolume|volume\s+of\s+the\s+(?:resulting\s+)?(?:reconstituted\s+)?solution|total\s+volume)\b[^.;]*?\b(?:is|of)\s+(?:approximately\s+|about\s+)?([\d.]+)\s*mL\b/i;
 const VIAL_NAMED = /([\d.]+)\s*(mcg|ug|mg|gm|grams?|g)\s+(?:single[- ]dose\s+)?vial\b/i;
 
 export function parseReconstitutionProse(text: string): ProseReconstitution[] {
@@ -405,11 +410,25 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 	// completes. Any other sentence in between ends the run.
 	let previous: ProseReconstitution[] = [];
 
-	const rewritten = sentences(text).map((sentence) =>
-		sentence.replace(
-			/\bwithdraw\s+([\d.]+)\s*mL\s+of\s+([^.;]*?)\s+and\s+inject\s+(?:it\s+)?into\s+the\s+(vial\b[^.;]*)/i,
-			'add $1 mL of $2 to the $3'
-		)
+	const rewritten = sentences(text.replace(/\s*•\s*/g, '\n')).map((sentence) =>
+		sentence
+			.replace(
+				/\bwithdraw\s+([\d.]+)\s*mL\s+of\s+([^.;]*?)\s+and\s+inject\s+(?:it\s+)?into\s+the\s+(vial\b[^.;]*)/i,
+				'add $1 mL of $2 to the $3'
+			)
+			// Doxorubicin's bullets name the volume first: "5 mL 0.9% Sodium
+			// Chloride Injection, USP to reconstitute 10 mg doxorubicin … vial".
+			.replace(
+				/^([\d.]+)\s*mL\s+(?:of\s+)?(.+?)\s+to\s+reconstitute\s+(?:the\s+|each\s+|a\s+)?([\d.]+\s*(?:mcg|mg|g))\b.*?\bvial\b(.*)$/i,
+				'Reconstitute the $3 vial with $1 mL of $2$4'
+			)
+			// Melphalan: "Use 0.9% Sodium Chloride … (8.6 mL as directed) to
+			// reconstitute Evomela and make a … (5 mg/mL) concentration".
+			.replace(
+				/\buse\s+([^()]+?)\s*\(\s*([\d.]+)\s*mL\b[^)]*\)\s+to\s+reconstitute\s+(.+?)(?:\s+and\s+(make|give|obtain)\b|$)/i,
+				(_, diluent, ml, what, verb) =>
+					`Reconstitute ${what} with ${ml} mL of ${diluent}${verb ? ` to ${verb}` : ''}`
+			)
 	);
 	let prior = '';
 	let pending: StatedConcentration[] = [];
@@ -426,6 +445,18 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 		// … and must be further diluted" states the vial, "dilute to a final
 		// concentration of 1 mg/mL" states the bag.
 		const undiluted = sentence.split(/\b(?:dilute[ds]?|diluting)\b/i)[0];
+		// A lead-in that states the result for the list below it: doxorubicin's
+		// "Reconstitute … to obtain a final concentration of 2 mg per mL as follows:".
+		if (
+			/\breconstitut/i.test(undiluted) &&
+			/\bas follows:?$/i.test(sentence) &&
+			![...sentence.matchAll(DILUENT)].length
+		) {
+			const stated = statedIn(undiluted);
+			pending = stated.length === 1 ? stated : [];
+			previous = [];
+			continue;
+		}
 		const resultVolume = RESULT_VOLUME.exec(undiluted);
 		if (
 			resultVolume &&

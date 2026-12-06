@@ -9,10 +9,10 @@ import { scoreInstructions, scoreStandards } from './score';
  * without saying why in the PR. Run `npm run bench:labels` for the full report.
  */
 const FLOOR = {
-	instructionRecall: 0.96,
+	instructionRecall: 0.97,
 	instructionPrecision: 0.99,
-	concentration: 0.93,
-	standard: 0.93,
+	concentration: 0.94,
+	standard: 0.94,
 	/** Ceiling: confident-wrong findings may not grow. */
 	confidentWrong: 0
 };
