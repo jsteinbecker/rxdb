@@ -136,7 +136,7 @@ export const sentences = (text: string): string[] =>
  * their own they would swallow the stability paragraph's bag sizes.
  */
 const DILUENT =
-	/\b(?:with|and|or|by adding|add|inject|introduce|transfer)\s+(?:exactly\s+|approximately\s+|about\s+)?([\d.]+)\s*mL\b/gi;
+	/\b(?:with|and|or|by\s+(?:\w+ly\s+)?adding|add|inject|introduce|transfer)\s+(?:either\s+)?(?:room\s+temperature\s*\([^)]{0,30}\)\s*)?(?:exactly\s+|approximately\s+|about\s+)?([\d.]+)\s*mL\b/gi;
 
 /**
  * A bare "add N mL" (or "inject"/"transfer N mL ... into the vial") names its own action, so it governs itself — bivalirudin's
@@ -334,14 +334,58 @@ export function expandRespectively(list: string[]): string[] {
  */
 const RESULT_SENTENCE =
 	/^(?:the|this|each|such)\s+(?:resulting|reconstituted|final)?\s*solutions?\b.*\b(?:provides?|yields?|gives?|contains?|results?\s+in|will\s+(?:provide|yield|give|contain|have|be))\b.*\d\s*(?:mcg|ug|mg|gm|grams?|g)\s*(?:\/|\s+per\s+)\s*mL\b/i;
+/** "All reconstituted vials have a concentration of 250 mg per mL" (nafcillin). */
+const ALL_VIALS_RESULT =
+	/^all\s+(?:reconstituted\s+)?(?:vials?|solutions?)\b.*\b(?:have|contain|provide|yield)\b.*\d\s*(?:mcg|ug|mg|gm|grams?|g)\s*(?:\/|\s+per\s+)\s*mL\b/i;
+/** A pair's own resulting volume: "for 8 mL resulting solution", "to make 4 mL". */
+const OWN_FINAL_VOLUME =
+	/\b(?:for|to\s+(?:make|give|yield|obtain))\s+(?:approximately\s+)?([\d.]+)\s*mL\s+(?:of\s+)?(?:resulting|reconstituted|final|total)?\s*(?:solution|volume)\b/i;
 const DILUENT_ANYWHERE =
 	/\b(?:with|add|dissolve\w*|reconstitut\w*)\b[^.]*?\b[\d.]+\s*mL\b(?!\s*(?:\/|of\s+solution))/i;
 
-const statedIn = (sentence: string): StatedConcentration[] =>
-	[...sentence.matchAll(CONCENTRATION)].flatMap((match) => {
+/**
+ * Concentrations worded around the drug's name: "4 mg amphotericin B/mL",
+ * "100 milligrams ampicillin activity per mL", "1 mg of glucagon per mL",
+ * "each mL contains 10 mg of micafungin", "each 1 mL of solution contains
+ * approximately 100 mg". Only after `CONCENTRATION` finds nothing.
+ */
+const NAMED_PER_ML =
+	/(\d[\d,]*(?:\.\d+)?)\s*(mcg|ug|mg|gm|milligrams?|micrograms?|grams?|g)\s+(?:of\s+)?(?:[A-Za-z-]+\s*){1,3}?(?:\/|\bper\s+)\s*mL\b/gi;
+const EACH_ML_CONTAINS =
+	/\beach\s+(?:1\s*)?mL\b[^.;]{0,30}?\bcontains?\s+(?:approximately\s+|about\s+)?([\d.]+)\s*(mcg|ug|mg|gm|grams?|g)\b/gi;
+const unitOf = (unit: string) =>
+	unit.replace(/^milligrams?$/i, 'mg').replace(/^micrograms?$/i, 'mcg');
+
+const statedIn = (sentence: string): StatedConcentration[] => {
+	const plain = [...sentence.matchAll(CONCENTRATION)].flatMap((match) => {
 		const mgPerMl = toMg(match[1], match[2]);
 		return mgPerMl === null ? [] : [{ name: match[3] ? normalizeName(match[3]) : null, mgPerMl }];
 	});
+	if (plain.length) return plain;
+	const named = [
+		...sentence.matchAll(NAMED_PER_ML),
+		...sentence.matchAll(EACH_ML_CONTAINS)
+	].flatMap((match) => {
+		const mgPerMl = toMg(match[1].replace(/,/g, ''), unitOf(match[2]));
+		return mgPerMl === null ? [] : [{ name: null, mgPerMl }];
+	});
+	if (named.length) return named;
+	// Bare "25 mg/mL as follows": what CONCENTRATION's lookahead turns away.
+	return [...sentence.matchAll(STATED_CONCENTRATION)].flatMap((match) => {
+		const mgPerMl = toMg(match[1].replace(/,/g, ''), match[2]);
+		return mgPerMl === null || match[3] ? [] : [{ name: null, mgPerMl }];
+	});
+};
+
+/**
+ * A sentence that reports what reconstitution made without naming a volume:
+ * "Upon reconstitution, the final concentration … is 5 mg per mL", "Shake
+ * well to yield a … solution with a … concentration of 5 mg/mL", "50 mg
+ * vial: after reconstitution each mL contains 10 mg". Never a dilution.
+ */
+const LOOSE_RESULT =
+	/\b(?:resulting|reconstituted|after reconstitution|upon reconstitution|to yield|yields?|will contain)\b/i;
+const VIAL_NAMED = /([\d.]+)\s*(mcg|ug|mg|gm|grams?|g)\s+(?:single[- ]dose\s+)?vial\b/i;
 
 export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 	const rows: ProseReconstitution[] = [];
@@ -354,20 +398,60 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 	// completes. Any other sentence in between ends the run.
 	let previous: ProseReconstitution[] = [];
 
-	for (const sentence of expandRespectively(sentences(text))) {
+	const rewritten = sentences(text).map((sentence) =>
+		sentence.replace(
+			/\bwithdraw\s+([\d.]+)\s*mL\s+of\s+([^.;]*?)\s+and\s+inject\s+(?:it\s+)?into\s+the\s+(vial\b[^.;]*)/i,
+			'add $1 mL of $2 to the $3'
+		)
+	);
+	let prior = '';
+	for (const sentence of expandRespectively(rewritten)) {
+		const lastSentence = prior;
+		prior = sentence;
 		if (isHeading(sentence)) {
 			headingRoutes = routesIn(sentence);
 			previous = [];
 			continue;
 		}
-		const followOn = RESULT_SENTENCE.test(sentence) && !DILUENT_ANYWHERE.test(sentence);
+		const followOn =
+			(RESULT_SENTENCE.test(sentence) ||
+				ALL_VIALS_RESULT.test(sentence) ||
+				(previous.length > 0 &&
+					LOOSE_RESULT.test(sentence) &&
+					// "will require further dilution" is a note; "dilute to" is a bag step.
+					!/\b(?:dilute[ds]?|diluting)\b/i.test(sentence) &&
+					// Moving the solution on: what it makes there is the bag's.
+					!/\b(?:bags?|infusion|transfer\w*|withdraw\w*|syringe)\b/i.test(sentence) &&
+					statedIn(sentence).length > 0)) &&
+			!DILUENT_ANYWHERE.test(sentence);
 		if (followOn) {
 			const stated = statedIn(sentence);
+			// "Micafungin 50 mg vial: after reconstitution each mL contains 10 mg"
+			// gives the vial-less step its vial; a second such sentence copies it.
+			const vial = VIAL_NAMED.exec(sentence);
+			const vialMg = vial ? toMg(vial[1], vial[2]) : null;
+			if (vialMg !== null && previous.length === 1 && previous[0].concentrations.length === 0) {
+				previous[0].vialMassMg = vialMg;
+				previous[0].concentrations.push(...stated);
+				continue; // a sibling vial may follow
+			}
+			if (
+				vialMg !== null &&
+				previous.length === 1 &&
+				previous[0].vialMassMg !== null &&
+				previous[0].vialMassMg !== vialMg
+			) {
+				const copy = { ...previous[0], vialMassMg: vialMg, concentrations: stated };
+				rows.push(copy);
+				continue;
+			}
 			for (const row of previous)
 				if (!row.concentrations.length) row.concentrations.push(...stated);
 			previous = [];
 			continue;
 		}
+		// Shaking or inspecting between the step and its result doesn't end the run.
+		if (previous.length && !/\d/.test(sentence)) continue;
 		const before = rows.length;
 		const carried = previous;
 		previous = [];
@@ -404,7 +488,16 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 		// reconstituted solution into transfusion bags" has a reconstitute verb
 		// ahead of it and is still a bag step.
 		if (/^(?:add|inject|introduce|transfer)\b/i.test(diluents[0][0])) {
-			if (!ADD_TO_VIAL(sentence, head)) continue;
+			// Pharmacy bulk inserts write "This … bottle contains 10 grams" and
+			// then a bare "Add 93 mL Sterile Water for Injection".
+			const bareAdd =
+				/^(?:[a-z]\)\s*)?add\s+[\d.]+\s*mL\b/i.test(sentence) &&
+				/\b(?:pharmacy bulk|bulk package|vial|bottle|pharmacy)\b/i.test(lastSentence) &&
+				// "Add 50 mL of solution, shake" is one aliquot of a split step.
+				!/\b(?:bags?|infusion container|reconstituted|dilut\w*|further|additional|of solution)\b/i.test(
+					sentence
+				);
+			if (!bareAdd && !ADD_TO_VIAL(sentence, head)) continue;
 		} else if (!governing || !/^reconstitut/i.test(governing[1])) continue;
 
 		// The shared tail: "to a concentration of 200 mg/mL of piperacillin and
@@ -413,12 +506,13 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 		// the same concentration.
 		const last = diluents[diluents.length - 1];
 		const tail = YIELD.exec(sentence.slice(last.index + last[0].length))?.[0] ?? '';
-		const concentrations: StatedConcentration[] = [];
-		for (const match of tail.matchAll(CONCENTRATION)) {
-			const mgPerMl = toMg(match[1], match[2]);
-			if (mgPerMl === null) continue;
-			concentrations.push({ name: match[3] ? normalizeName(match[3]) : null, mgPerMl });
-		}
+		const concentrations: StatedConcentration[] = statedIn(tail);
+		const ahead =
+			/\breconstitut\w*\b[^]*?\bto\s+(?:achieve|obtain|make|give|get)\s+a\s+(?:final\s+)?concentration\s+of\s+[^]*$/i.exec(
+				head
+			);
+		if (!concentrations.length && ahead && !/\bdilut/i.test(ahead[0]))
+			concentrations.push(...statedIn(ahead[0]));
 
 		// Collected before they are converted, because a trailing parenthetical
 		// may omit its unit and borrow the one a sibling in the same sentence
@@ -428,6 +522,7 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 			mass: [string, string | undefined] | null;
 			routes: ReconstitutionRoute[];
 			diluents: string[];
+			finalVolumeMl?: number | null;
 		}[] = [];
 		let from = 0;
 		for (const [index, match] of diluents.entries()) {
@@ -461,14 +556,19 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 			// `and` so "to a concentration of 200 mg" downstream can never be
 			// read as one — or, failing that, the parenthetical right after it.
 			let mass: [string, string | undefined] | null = null;
-			for (const found of before.matchAll(VIAL_MASS)) mass = [found[1], found[2]];
+			// A vial named as this volume's destination is its own, even when an
+			// earlier pair's destination sits in `before`: nafcillin's "add 3.4 mL
+			// to the 1 g vial … and 6.6 mL to the 2 g vial" pairs 6.6 mL with 2 g.
+			const ownDestination = DESTINATION_VIAL_MASS.exec(own);
+			if (ownDestination) mass = [ownDestination[1], ownDestination[2]];
+			if (!mass) for (const found of before.matchAll(VIAL_MASS)) mass = [found[1], found[2]];
 			if (!mass) {
 				// The last one before the volume: a carton panel states its own
 				// vial ("equivalent to 2 grams per vial … Add 14.8 mL"), and a
 				// shared label runs several panels together.
 				const leading = [
 					...before.matchAll(
-						/([\d.]+)\s*(mcg|ug|mg|gm|grams?|g)\s*(?:single[- ]dose\s+|per\s+)?(?:vial|bottle)/gi
+						/([\d.]+)\s*-?\s*(mcg|ug|mg|gm|grams?|g)\s*(?:single[- ]dose\s+|per\s+)?(?:vial|bottle)/gi
 					)
 				].pop();
 				if (leading) mass = [leading[1], leading[2]];
@@ -494,7 +594,15 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 					});
 				continue;
 			}
-			pairs.push({ diluentMl, mass, routes, diluents: diluentsIn(diluentClause) });
+			// "6.6 mL to the 2 g vial for 8 mL resulting solution": this pair's own yield.
+			const ownYield = OWN_FINAL_VOLUME.exec(own);
+			pairs.push({
+				diluentMl,
+				mass,
+				routes,
+				diluents: diluentsIn(diluentClause),
+				...(ownYield ? { finalVolumeMl: finite(Number(ownYield[1])) } : {})
+			});
 		}
 
 		const statedUnit = pairs.find((pair) => pair.mass?.[1])?.mass?.[1];
@@ -503,7 +611,7 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 		// 4 mL of Sterile Water for Injection".
 		const sharedDiluents = pairs[pairs.length - 1]?.diluents ?? [];
 		let inheritedRoutes = headingRoutes;
-		for (const { diluentMl, mass, ...pair } of pairs) {
+		for (const { diluentMl, mass, finalVolumeMl: ownFinal, ...pair } of pairs) {
 			const unit = mass?.[1] ?? statedUnit;
 			const vialMassMg = mass && unit ? toMg(mass[0], unit) : null;
 			if (pair.routes.length) inheritedRoutes = pair.routes;
@@ -523,7 +631,11 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 				vialMassMg,
 				diluentMl,
 				concentrations,
-				...(finalVolume ? { finalVolumeMl: finite(Number(finalVolume[1] ?? finalVolume[2])) } : {}),
+				...(finalVolume
+					? { finalVolumeMl: finite(Number(finalVolume[1] ?? finalVolume[2])) }
+					: ownFinal
+						? { finalVolumeMl: ownFinal }
+						: {}),
 				...(routes ? { routes } : {}),
 				...(diluents ? { diluents } : {})
 			});
@@ -1196,6 +1308,8 @@ const PREPARES = /\b(?:dissolv\w*|reconstitut\w*|add\w*|prepar\w*|dilut\w*)\b/i;
 export interface TableContext {
 	routes: ReconstitutionRoute[] | null;
 	diluents: string[] | null;
+	/** The one concentration the prose says the table's steps make, if it says one. */
+	concentrationMgPerMl?: number | null;
 }
 
 /**
@@ -1209,30 +1323,102 @@ export interface TableContext {
 export function tableContextFromProse(text: string): TableContext {
 	const routeSets = new Map<string, ReconstitutionRoute[]>();
 	const diluentSets = new Map<string, string[]>();
+	const concentrations = new Set<number>();
 	for (const sentence of sentences(text)) {
-		if (!POINTS_AT_TABLE.test(sentence) || !PREPARES.test(sentence)) continue;
-		const routes = administrationRoutesIn(sentence) ?? routesIn(sentence);
+		const pointer = POINTS_AT_TABLE.exec(sentence);
+		if (!pointer || !PREPARES.test(sentence)) continue;
+		// Only what leads up to "the table below" introduces it. openFDA often
+		// inlines the table's text after it, so the same "sentence" runs on into
+		// the next paragraph — ampicillin's "… primarily for intravenous use"
+		// would otherwise make its IM table IV.
+		const intro = sentence.slice(0, pointer.index + pointer[0].length);
+		// Every route the introducing sentence names: cefazolin's "For I.M.
+		// injection, I.V. direct (bolus) injection or I.V. infusion, reconstitute
+		// … according to the following table" is one table for both.
+		const routes = routesIn(intro);
 		if (routes.length) routeSets.set(`${routes}`, routes);
-		const diluents = diluentList(diluentsIn(sentence));
+		const diluents = diluentList(diluentsIn(intro));
 		if (diluents) diluentSets.set(`${diluents}`, diluents);
+		// "reconstitute … to a concentration of 50 mg of vancomycin/mL (see
+		// following table for volume of diluent)": the table's rows' result.
+		// The pointer may sit just after the concentration, so read to the
+		// parenthetical's end.
+		if (/\breconstitut/i.test(intro) && !/\bdilut/i.test(intro)) {
+			const around = sentence.slice(0, pointer.index + pointer[0].length + 40);
+			for (const { mgPerMl } of statedIn(around)) concentrations.add(mgPerMl);
+		}
 	}
 	return {
 		routes: routeSets.size === 1 ? [...routeSets.values()][0] : null,
-		diluents: diluentSets.size === 1 ? [...diluentSets.values()][0] : null
+		diluents: diluentSets.size === 1 ? [...diluentSets.values()][0] : null,
+		...(concentrations.size === 1 ? { concentrationMgPerMl: [...concentrations][0] } : {})
 	};
 }
 
 /** Table rows that leave route or diluent unnamed take what the prose gives the table. */
 export const withTableContext = (
 	rows: readonly ProseReconstitution[],
-	{ routes, diluents }: TableContext
+	{ routes, diluents, concentrationMgPerMl = null }: TableContext
 ): ProseReconstitution[] =>
 	rows.map((row) =>
 		row.bottle
 			? row
 			: {
 					...row,
+					...(!row.concentrations.length && concentrationMgPerMl !== null
+						? { concentrations: [{ name: null, mgPerMl: concentrationMgPerMl }] }
+						: {}),
 					...(!row.routes?.length && routes ? { routes: [...routes] } : {}),
 					...(!row.diluents?.length && diluents ? { diluents: [...diluents] } : {})
 				}
 	);
+
+/**
+ * openFDA repeats each table's text inline in the section prose, keeping what
+ * the `_table` array loses: the heading above it and the sentence after it.
+ * Ceftriaxone's IV table is followed by "After reconstitution, each 1 mL of
+ * solution contains approximately 100 mg" and sits under "Intravenous
+ * Administration". A table row that states neither takes them from where its
+ * own "1 g 9.6 mL" appears in the prose. Only text between the row and the
+ * next step-like sentence is read for the result.
+ */
+export function withInlineTableContext(
+	rows: readonly ProseReconstitution[],
+	text: string
+): ProseReconstitution[] {
+	const flat = text.replace(/\s+/g, ' ');
+	const number = (value: number) => `${value}`.replace('.', '\\.');
+	return rows.map((row) => {
+		if (row.bottle || row.vialMassMg === null) return row;
+		const needsConcentration = !row.concentrations.length;
+		const needsRoutes = !row.routes?.length;
+		if (!needsConcentration && !needsRoutes) return row;
+		const mass =
+			row.vialMassMg >= 1000
+				? `(?:${number(row.vialMassMg / 1000)}\\s*(?:g|gm|grams?)|${number(row.vialMassMg)}\\s*mg)`
+				: `${number(row.vialMassMg)}\\s*mg`;
+		const at = new RegExp(
+			`(?<![\\d.])${mass}\\b[^.;]{0,40}?(?<![\\d.])${number(row.diluentMl)}(?:\\s*mL)?(?![\\d.])`,
+			'i'
+		).exec(flat);
+		if (!at) return row;
+		const out = { ...row };
+		if (needsRoutes) {
+			const routes = administrationRoutesIn(flat.slice(Math.max(0, at.index - 1500), at.index));
+			if (routes) out.routes = [...routes];
+		}
+		if (needsConcentration) {
+			// The rest of the table, then its first sentence.
+			const after = flat.slice(at.index + at[0].length, at.index + at[0].length + 400);
+			const tableTail = /^(?:\s*[–-]?\s*(?:[\d.]+\s*(?:mL|mg|g|gm|grams?)?\b\s*))*/i.exec(
+				after
+			)![0];
+			const sentence = after.slice(tableTail.length).split(/(?<=[.;])\s/)[0];
+			if (LOOSE_RESULT.test(sentence) && !/\bdilut/i.test(sentence)) {
+				const stated = statedIn(sentence);
+				if (stated.length) out.concentrations = stated;
+			}
+		}
+		return out;
+	});
+}

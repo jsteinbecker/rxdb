@@ -82,7 +82,8 @@ const normalizeQuantity = (text: string) =>
 		.replace(/\s*[*†‡§¶]+\s*$/, '');
 
 /** A trailing "vial" is allowed: ceftazidime's stub reads "1 gram vial". */
-const MASS = /^\s*([\d.]+)\s*(mcg|ug|mg|gm|g)(?:\s+(?:single[- ]dose\s+)?vials?)?\s*$/i;
+const MASS =
+	/^\s*([\d.]+)\s*(mcg|ug|mg|gm|g)(?:\s+(?:per\s+)?(?:single[- ]dose\s+)?vials?\s*\**)?\s*$/i;
 const VOLUME = /^\s*([\d.]+)\s*(m[Ll]|milliliters?)\s*$/;
 /** A header like "250 mg/mL" naming the concentration this column produces. */
 const CONCENTRATION = /([\d.]+)\s*(mcg|ug|mg|gm|g)\s*(?:\/|per)\s*(?:([\d.]+)\s*)?mL\b/i;
@@ -265,6 +266,21 @@ export function parseReconstitutionTable(
 		});
 	}
 	if (grid.length < 2) return [];
+	// A range cell is two steps: cefotetan's 2 g row adds "10 to 20" mL for
+	// "11 to 21" mL at "182 to 95" mg/mL — the low ends together, the high ends
+	// together. Only rows naming a vial are split.
+	const RANGE = /^\s*([\d.]+)\s*(?:to|-|–)\s*([\d.]+)\s*$/i;
+	for (let r = grid.length - 1; r >= 0; r--) {
+		const row = grid[r];
+		if (!row.some((cell) => parseMassCell(cell) !== null)) continue;
+		if (!row.some((cell) => RANGE.test(normalizeQuantity(cell)))) continue;
+		const end = (i: 1 | 2) =>
+			row.map((cell, c) => {
+				const range = RANGE.exec(normalizeQuantity(cell));
+				return range ? `${range[i]}${units[c] ? ` ${units[c]}` : ''}` : cell;
+			});
+		grid.splice(r, 1, end(1), end(2));
+	}
 
 	// Header rows are the leading rows holding no mass value; the vial sizes
 	// start at the first row that does.
@@ -369,7 +385,15 @@ export function parseReconstitutionTable(
 			section = divider;
 			continue;
 		}
-		const massIndex = row.findIndex((cell) => parseMassCell(cell) !== null);
+		// A "Dose" column holds masses too, but not the vial's: olanzapine
+		// pamoate tabulates Dose | Vial Strength | Diluent, and its 150 mg dose
+		// comes from the 210 mg vial. Prefer a column the header calls the vial.
+		const isMass = (c: number) => parseMassCell(row[c] ?? '') !== null;
+		const vialColumn = row.findIndex((_, c) => VIAL_HEADER.test(headerText(c)) && isMass(c));
+		const massIndex =
+			vialColumn >= 0
+				? vialColumn
+				: row.findIndex((_, c) => isMass(c) && !DOSE_HEADER.test(headerText(c)));
 		if (massIndex < 0) continue;
 		const rowText = textCells(row);
 		const { mg: vialMassMg, routes: massRoutes } = parseMassCell(row[massIndex])!;
@@ -422,6 +446,10 @@ export function parseReconstitutionTable(
 	}
 	return rows;
 }
+
+/** Headers naming the vial's own content, and ones naming a dose drawn from it. */
+const VIAL_HEADER = /\b(?:vial|bottle)\s*(?:strength|size|content)|\bstrength\b|\blabel claim\b/i;
+const DOSE_HEADER = /^\s*(?:(?:prescribed|recommended|desired)\s+)?dose\b/i;
 
 /** The openFDA fields carrying tabular content worth mining, richest first. */
 export const TABLE_SECTIONS = [
