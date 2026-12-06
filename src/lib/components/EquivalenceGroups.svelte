@@ -1,8 +1,16 @@
 <!--
 @component
-Settings editor for equivalence groups: sets of a dimension's values (e.g. dose form
+Settings editor for equivalence groups.
+
+An equivalence group is a set of a dimension's values (e.g. dose form
 spellings) merged and shown under one name. Suggests likely groups from the
 formulary's values, and edits, saves and deletes groups.
+
+Usage:
+```svelte
+<EquivalenceGroups groups={data.settings.equivalenceGroups} values={facets.dimensionValues}
+	message={form?.message ?? null} savedGroup={form?.savedGroup ?? null} />
+```
 -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
@@ -23,21 +31,22 @@ formulary's values, and edits, saves and deletes groups.
 	} from "#lib/formulary/equivalence.ts";
 
 	/** Settings editor for equivalence groups: sibling values the hierarchy shows as one node. */
+	interface Props {
+		/** The saved groups. */
+		groups: EquivalenceGroup[];
+		/** Each dimension's current values across the formulary. */
+		values: Record<string, ValueCount[]>;
+		/** An error from the last save or delete. @default null */
+		message?: string | null;
+		/** The name of the group just saved, for a confirmation notice. @default null */
+		savedGroup?: string | null;
+	}
 	let {
 		groups,
 		values,
 		message = null,
 		savedGroup = null
-	}: {
-		/** The saved groups. */
-		groups: EquivalenceGroup[];
-		/** Each dimension's current values across the formulary. */
-		values: Record<string, ValueCount[]>;
-		/** An error from the last save or delete. */
-		message?: string | null;
-		/** The name of the group just saved, for a confirmation notice. */
-		savedGroup?: string | null;
-	} = $props();
+	}: Props = $props();
 
 	const DIMENSION_ORDER = [
 		'doseForm',

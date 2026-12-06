@@ -1,8 +1,15 @@
 <!--
 @component
-An open-book icon for a package's formulary status: a check when it is on the
+An open-book icon for a package's formulary status.
+
+A check when it is on the
 formulary, an exclamation mark when it is linked but excluded, a question mark when it
 is not on it. The label doubles as the accessible name and tooltip.
+
+Usage:
+```svelte
+<FormularyIcon status="flagged" />
+```
 -->
 <script lang="ts" module>
 	/** `on`: on the formulary; `flagged`: linked but kept off; `unknown`: not on it. */
@@ -16,14 +23,16 @@ is not on it. The label doubles as the accessible name and tooltip.
 </script>
 
 <script lang="ts">
+	interface Props {
+		/** The package's formulary status; picks the glyph and the default label. */
+		status: FormularyStatus;
+		/** Replaces the default label (the accessible name and tooltip) for the status. */
+		title?: string;
+	}
 	let {
 		status,
 		title
-	}: {
-		status: FormularyStatus;
-		/** Replaces the default label for the status. */
-		title?: string;
-	} = $props();
+	}: Props = $props();
 	const label = $derived(title ?? LABELS[status]);
 </script>
 

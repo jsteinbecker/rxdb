@@ -1,19 +1,26 @@
 <!--
 @component
+SPL label content: headings, styled paragraphs, nested lists and tables.
 
 Renders SPL label content (headings, styled paragraphs, nested lists and tables) as
 parsed by `labels/spl-sections.ts`. While a citation is being captured, each table row
 gets a checkbox so it can be cited as its cells' text.
+
+Usage:
+```svelte
+<LabelBlocks blocks={section.blocks} />
+```
 -->
 <script lang="ts">
       import type {LabelBlock, LabelCell, LabelRun} from "#lib/labels/spl-sections.ts";
       import LabelBlocks from './LabelBlocks.svelte';
       import {citationCapture} from "#lib/client/citation-capture.svelte.ts";
 
-      let {blocks}: {
+      interface Props {
             /** Parsed label blocks, in document order. */
-            blocks: LabelBlock[]
-      } = $props();
+            blocks: LabelBlock[];
+      }
+      let {blocks}: Props = $props();
 
       /** A row is cited as its cells' text, the way the server reads a table. */
       const rowText = (cells: LabelCell[]) =>

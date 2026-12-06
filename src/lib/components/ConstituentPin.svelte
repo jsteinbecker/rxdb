@@ -1,9 +1,17 @@
 <!--
 @component
-How rigid one compound constituent is. By default a line may be filled from any
+How rigid one compound constituent is, with the form to change it.
+
+By default a line may be filled from any
 formulary item of its drug + route ("Ampicillin IV"). It can be pinned to one item
 ("NS 500 mL" for the diluent bag), and then to a hand-picked subset of that item's
 NDCs with a reason ("non-DEHP confirmed"). Posts to the page's `pin` action.
+
+Usage:
+```svelte
+<ConstituentPin slotId={slot.id} label={slot.name} options={items}
+	formularyItemId={slot.formularyItemId} restriction={slot.restriction} />
+```
 -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
@@ -11,6 +19,20 @@ NDCs with a reason ("non-DEHP confirmed"). Posts to the page's `pin` action.
 
 	type Item = { id: string; name: string; packages: { id: string; ndc: string; title: string }[] };
 
+	interface Props {
+		/** The compound line (slot) being pinned, posted as `slotId`. */
+		slotId: string;
+		/** The line's name, for labels. */
+		label: string;
+		/** The items of the line's drug + route, each with its live packages. */
+		options: Item[];
+		/** The item the line is pinned to; null when any item may fill it. */
+		formularyItemId: string | null;
+		/** The NDC subset the pin is narrowed to, with its reason; null when every package counts. */
+		restriction: { reason: string | null; packageIds: string[] } | null;
+		/** The compound is locked: show the pin read-only, with a hint to unlock. @default false */
+		locked?: boolean;
+	}
 	let {
 		slotId,
 		label,
@@ -18,16 +40,7 @@ NDCs with a reason ("non-DEHP confirmed"). Posts to the page's `pin` action.
 		formularyItemId,
 		restriction,
 		locked = false
-	}: {
-		slotId: string;
-		/** The line's name, for labels. */
-		label: string;
-		/** The items of the line's drug + route, each with its live packages. */
-		options: Item[];
-		formularyItemId: string | null;
-		restriction: { reason: string | null; packageIds: string[] } | null;
-		locked?: boolean;
-	} = $props();
+	}: Props = $props();
 
 	let itemId = $state('');
 	let picked = $state<string[]>([]);

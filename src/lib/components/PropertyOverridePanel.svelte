@@ -1,8 +1,15 @@
 <!--
 @component
-Panel for overriding one or more of a package's properties by hand: enter the correct
+Panel for overriding one or more of a package's properties by hand.
+
+Enter the correct
 value (with shape-, pill- and ingredient-aware editors), cite where it comes from, and
 see which override it supersedes.
+
+Usage:
+```svelte
+<PropertyOverridePanel {item} keys={editKeys} equivalents={data.equivalents} />
+```
 -->
 <script lang="ts">
       import {untrack} from 'svelte';
@@ -41,6 +48,20 @@ see which override it supersedes.
             splitMulti
       } from "#lib/curation/property-override-fields.ts";
 
+      interface Props {
+            /** Opens the ingredient correction wizard on the ingredient at this index. */
+            oncorrect?: (index: number) => void;
+            /** The photos' measured layouts, offered as a starting point for a pill's ILN. @default null */
+            pillMedia?: Promise<PillMedia> | PillMedia | null;
+            /** The package being corrected. */
+            item: StagedPackage;
+            /** The property keys being overridden; fixed for the panel's lifetime. */
+            keys: string[];
+            /** Packages whose values may stand in for this one's. @default [] */
+            equivalents?: EquivalentPackage[];
+            /** Close the panel. */
+            onclose: () => void;
+      }
       let {
             item,
             keys,
@@ -48,20 +69,7 @@ see which override it supersedes.
             pillMedia = null,
             oncorrect,
             onclose
-      }: {
-            /** Opens the ingredient correction wizard on the ingredient at this index. */
-            oncorrect?: (index: number) => void;
-            /** The photos' measured layouts, offered as a starting point for a pill's ILN. */
-            pillMedia?: Promise<PillMedia> | PillMedia | null;
-            /** The package being corrected. */
-            item: StagedPackage;
-            /** The property keys being overridden; fixed for the panel's lifetime. */
-            keys: string[];
-            /** Packages whose values may stand in for this one's. */
-            equivalents?: EquivalentPackage[];
-            /** Close the panel. */
-            onclose: () => void;
-      } = $props();
+      }: Props = $props();
 
       // svelte-ignore state_referenced_locally
       const editingRevision = item.editRevision;

@@ -1,3 +1,16 @@
+<!--
+@component
+The database's size on disk, kept live while the page is open.
+
+Polls `/api/v1/database-size` every 5 seconds (and when the tab becomes visible again),
+and renders a `Card` with the total, the change since the last poll, and each table's
+size. A failed poll keeps the last reading and says so. Takes no props.
+
+Usage:
+```svelte
+<DatabaseSize />
+```
+-->
 <script lang="ts">
 	import { Card } from '#lib/components/ui/index.ts';
 	type Size = { bytes: number; tables: { name: string; bytes: number }[]; at: string };

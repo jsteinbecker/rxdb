@@ -1,25 +1,30 @@
 <!--
 @component
-	Schematic of a dry-fill container after reconstitution, drawn to scale.
+Schematic of a dry-fill container after reconstitution, drawn to scale.
 
-	One linear mL → px scale covers every band, so a 0.4 mL powder displacement
-	under 9.6 mL of diluent looks as thin as it is. From the top:
+One linear mL → px scale covers every band, so a 0.4 mL powder displacement
+under 9.6 mL of diluent looks as thin as it is. From the top:
 
-	  capacity             top of the body — only when the capacity is known
-	  inaccessible volume  hold-up that cannot be withdrawn (alteplase 2 mg:
-	                       2.2 mL added, 2 mL withdrawable → 0.2 mL)
-	  final volume         what can be drawn up, at the stated concentration
-	  diluent              what was added, and which diluent
-	  powder displacement  how much the powder raised the level
+  capacity             top of the body — only when the capacity is known
+  inaccessible volume  hold-up that cannot be withdrawn (alteplase 2 mg:
+                       2.2 mL added, 2 mL withdrawable → 0.2 mL)
+  final volume         what can be drawn up, at the stated concentration
+  diluent              what was added, and which diluent
+  powder displacement  how much the powder raised the level
 
-	Every label but the concentration sits outside the container on a leader
-	line to the height it describes; the concentration is printed on the
-	solution.
+Every label but the concentration sits outside the container on a leader
+line to the height it describes; the concentration is printed on the
+solution.
 
-	The outline comes from `SHAPES`: crimp-capped vials for injectables and
-	screw-capped bottles for oral powders, each family graded by size. The
-	smallest shape that holds the volume is used unless `shape` names one, and
-	the SVG is sized in real pixels so a 2 mL vial draws smaller than a bulk one.
+The outline comes from `SHAPES`: crimp-capped vials for injectables and
+screw-capped bottles for oral powders, each family graded by size. The
+smallest shape that holds the volume is used unless `shape` names one, and
+the SVG is sized in real pixels so a 2 mL vial draws smaller than a bulk one.
+
+Usage:
+```svelte
+<ReconstitutionDiagram finalVolumeMl={10.4} diluentMl={10} contentMg={1000} concentrationMgPerMl={100} />
+```
 -->
 <script lang="ts" module>
 	export type ContainerKind = 'vial' | 'bottle';
@@ -67,24 +72,25 @@
 		finalVolumeMl: number | null;
 		/** Diluent added, mL. */
 		diluentMl: number | null;
-		/** Diluent identity ("SWFI", "lidocaine 1%"), when known. */
+		/** Diluent identity ("SWFI", "lidocaine 1%"), when known. @default null */
 		diluentName?: string | null;
-		/** Volume the powder adds, mL. Derived from final − diluent when absent. */
+		/** Volume the powder adds, mL. Derived from final − diluent when absent. @default null */
 		powderDisplacementMl?: number | null;
 		/**
 		 * Reconstituted volume that cannot be withdrawn mL. Presumed zero unless
 		 * the diluent and displacement add up to more than the final volume.
+		 * @default null
 		 */
 		inaccessibleMl?: number | null;
-		/** Absolute capacity of the container, mL. Not drawn when absent. */
+		/** Absolute capacity of the container, mL. Not drawn when absent. @default null */
 		capacityMl?: number | null;
-		/** Stated concentration of the solution, mg/mL. */
+		/** Stated concentration of the solution, mg/mL. @default null */
 		concentrationMgPerMl?: number | null;
-		/** Drug content of the container, mg. */
+		/** Drug content of the container, mg. @default null */
 		contentMg?: number | null;
-		/** Injectable vial or oral bottle. */
+		/** Injectable vial or oral bottle. @default 'vial' */
 		container?: ContainerKind;
-		/** A `SHAPES` id, overriding the size-based pick. */
+		/** A `SHAPES` id, overriding the size-based pick. @default null */
 		shape?: string | null;
 	}
 

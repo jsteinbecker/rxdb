@@ -1,26 +1,34 @@
 <!--
 @component
-Lets a person cite passages of the SPL label by selecting text on the page's own label
+Lets a person cite passages of the SPL label.
+
+Works by selecting text on the page's own label
 sections (or ticking table rows). Picked passages stay highlighted, survive a section
 being collapsed and expanded, and are bound back as `passages`.
+
+Usage:
+```svelte
+<SplPassagePicker bind:passages={draft.passages} {sections} splSetId={item.splSetId} />
+```
 -->
 <script lang="ts">
       import {MAX_SPL_PASSAGES, type SplPassageDraft} from "#lib/curation/citation-form.ts";
       import type { PackageDetails } from '../catalog/types';
       import {citationCapture} from "#lib/client/citation-capture.svelte.ts";
 
-      let {
-            passages = $bindable(),
-            sections,
-            splSetId
-      }: {
-            /** The passages picked so far, bound back to the parent. */
+      interface Props {
+            /** The passages picked so far, bound back to the parent. Bindable. */
             passages: SplPassageDraft[];
             /** The label's sections, for titling each passage. */
             sections: NonNullable<PackageDetails['label']>['sections'];
             /** The label's SPL set id, recorded with each passage. */
             splSetId: string | null;
-      } = $props();
+      }
+      let {
+            passages = $bindable(),
+            sections,
+            splSetId
+      }: Props = $props();
 
       const HIGHLIGHT = 'spl-citation';
       let notice = $state('');

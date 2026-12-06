@@ -1,8 +1,15 @@
 <!--
 @component
-The local superseding concept shown on a package: the RxCUI it supersedes, its own
+The local superseding concept shown on a package.
+
+Shows the RxCUI it supersedes, its own
 name and code, what RxNorm says instead, an ingredient diff against RxNorm when they
 differ, and any ionic content the label states.
+
+Usage:
+```svelte
+<LocalConceptBlock localConcept={item.localConcept} rxnormName={d.rxnav.conceptName} scdRxcui={localConceptScd} />
+```
 -->
 <script lang="ts">
 	import type { LocalConceptView } from "#lib/curation/local-concept-view.ts";
@@ -11,18 +18,19 @@ differ, and any ionic content the label states.
 	import RxCui from './RxCui.svelte';
 	import LocalConceptDiff from './LocalConceptDiff.svelte';
 
-	let {
-		localConcept,
-		rxnormName,
-		scdRxcui = null
-	}: {
+	interface Props {
 		/** The resolved local concept for this package. */
 		localConcept: LocalConceptView;
 		/** RxNorm's name for this NDC's own concept ("RxNorm says"). */
 		rxnormName: string | null;
-		/** The superseded SCD, for a derived SBD whose own RxCUI is not the one mapped. */
+		/** The superseded SCD, for a derived SBD whose own RxCUI is not the one mapped. @default null */
 		scdRxcui?: string | null;
-	} = $props();
+	}
+	let {
+		localConcept,
+		rxnormName,
+		scdRxcui = null
+	}: Props = $props();
 
 	const supersededRxcui = $derived(
 		localConcept.derived ? (scdRxcui ?? localConcept.supersedes.rxcui) : localConcept.supersedes.rxcui

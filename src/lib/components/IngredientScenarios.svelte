@@ -1,21 +1,28 @@
 <!--
 @component
-"Ingredient scenarios" for a formulary item: which ingredient profiles (active
-ingredients and excipients) its packages fall into, as a matrix of ingredients (rows)
+"Ingredient scenarios" for a formulary item: which ingredient profiles its packages fall into.
+
+Profiles are active ingredients plus excipients, shown as a matrix of ingredients (rows)
 against profiles (columns). Ticking ingredients to avoid shows which NDCs remain. Rows merge salts
 into their moiety unless listed separately.
+
+Usage:
+```svelte
+<IngredientScenarios summary={data.summary} />
+```
 -->
 <script lang="ts">
   import type { ItemSummary } from "#lib/formulary/item-summary.ts";
   import { formatNdc } from "#lib/catalog/ndc.ts";
   import { ingredientScenarios, profileNames, remainingNdcs } from "#lib/medication/ingredient-scenarios.ts";
 
-  let {
-    summary
-  }: {
+  interface Props {
     /** The item summary whose packages to profile. */
     summary: ItemSummary;
-  } = $props();
+  }
+  let {
+    summary
+  }: Props = $props();
 
   /** Moiety rows by default; listing them splits VANCOMYCIN from VANCOMYCIN HCL. */
   let listed = $state(false);

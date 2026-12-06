@@ -1,15 +1,22 @@
 <!--
 @component
-A route of administration as its short code (e.g. "IV" for "INTRAVENOUS"), with the
-full route as the tooltip.
+A route of administration as its short code (e.g. "IV" for "INTRAVENOUS").
+
+Renders an `<abbr>` in a circle, with the full route as the tooltip.
+
+Usage:
+```svelte
+<RouteBadge route="INTRAVENOUS" />
+```
 -->
 <script lang="ts">
       import {routeCode} from "#lib/labels/route-code.ts";
 
-      let {route}: {
+      interface Props {
             /** The route as a source names it, e.g. "INTRAVENOUS". */
-            route: string
-      } = $props();
+            route: string;
+      }
+      let {route}: Props = $props();
 </script>
 
 <abbr class="route" title={route}>

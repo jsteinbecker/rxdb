@@ -1,17 +1,24 @@
 <!--
 @component
-The "Final concentrations" table of the compound builder: one row per ingredient
-slot with its resulting amount as a mixed fraction, or a dash while there isn't
+The "Final concentrations" table of the compound builder.
+
+One row per ingredient slot, with its resulting amount as a mixed fraction, or a dash while there isn't
 enough information to work it out.
+
+Usage:
+```svelte
+<FinalConcentrations {rows} />
+```
 -->
 <script lang="ts">
       import MixedFraction from './MixedFraction.svelte';
       import type {FinalRow} from "#lib/compounds/compound-builder.ts";
 
-      let {rows}: {
+      interface Props {
             /** One row per ingredient slot, from the compound builder. */
-            rows: FinalRow[]
-      } = $props();
+            rows: FinalRow[];
+      }
+      let {rows}: Props = $props();
 </script>
 
 <section aria-labelledby="final-heading" class="final">

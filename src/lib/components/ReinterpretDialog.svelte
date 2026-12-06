@@ -1,9 +1,17 @@
 <!--
 @component
-"Reload & reinterpret" dialog for a package: mark each interpreted value correct,
+"Reload & reinterpret" dialog for a package.
+
+Mark each interpreted value correct,
 incorrect, incomplete or too broad (saying what is wrong), and direct the scrape — a
 preferred DailyMed SPL set id, the rows that apply to this package — before its
 sources are fetched again and read anew.
+
+Usage:
+```svelte
+<ReinterpretDialog bind:this={reinterpret} {item} />
+<!-- later: reinterpret.open() -->
+```
 -->
 <script lang="ts">
       import {deserialize} from '$app/forms';
@@ -22,10 +30,11 @@ sources are fetched again and read anew.
             summarize
       } from "#lib/curation/reinterpret.ts";
 
-      let {item}: {
+      interface Props {
             /** The package to reload. */
-            item: StagedPackage
-      } = $props();
+            item: StagedPackage;
+      }
+      let {item}: Props = $props();
 
       type Preview = {
             token: string;

@@ -1,15 +1,23 @@
 <!--
 @component
-Routes of administration as short-code badges, joined in text by " · " so they read,
+Routes of administration as short-code badges.
+
+Joined in text by " · " so they read,
 copy and title as "IM · IV", never "IMIV". The separator is drawn as the badges' gap.
+
+Usage:
+```svelte
+<RouteBadges routes={['INTRAMUSCULAR', 'INTRAVENOUS']} />
+```
 -->
 <script lang="ts">
       import RouteBadge from "./RouteBadge.svelte";
 
-      let {routes}: {
+      interface Props {
             /** The routes as a source names them, e.g. "INTRAVENOUS". */
-            routes: string[]
-      } = $props();
+            routes: string[];
+      }
+      let {routes}: Props = $props();
 </script>
 
 {#each routes as route, i (route)}{#if i}<span class="separator">{' · '}</span>{/if}<RouteBadge {route}/>{/each}

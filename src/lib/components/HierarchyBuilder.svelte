@@ -1,9 +1,16 @@
 <!--
 @component
-Editor for a formulary hierarchy, drawn as the outline it produces: each level is indented
+Editor for a formulary hierarchy, drawn as the outline it produces.
+
+Each level is indented
 under the one before it and the packages sit at the bottom. Levels are added from a list of
 attributes, reordered with the arrows (or by dragging), switched to a variant (e.g.
 separated ↔ combined ingredients), or set to absorb an only child.
+
+Usage:
+```svelte
+<HierarchyBuilder bind:levels />
+```
 -->
 <script lang="ts">
 	import {
@@ -14,12 +21,13 @@ separated ↔ combined ingredients), or set to absorb an only child.
 		withMerge
 	} from '#lib/formulary/hierarchy.ts';
 
+	interface Props {
+		/** Level keys, outermost first; bound back as the hierarchy is edited. Bindable. */
+		levels: string[];
+	}
 	let {
 		levels = $bindable()
-	}: {
-		/** Level keys, outermost first; bound back as the hierarchy is edited. */
-		levels: string[];
-	} = $props();
+	}: Props = $props();
 
 	/** Levels by dimension key; a level's key may carry a merge mark. */
 	const inUse = $derived(new Set(levels.map(levelDimension)));
