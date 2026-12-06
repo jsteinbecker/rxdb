@@ -7,9 +7,11 @@
 import { resolveEffectivePackage } from '../../catalog/effective-package';
 import type { ExternalPackage } from '../../catalog/types';
 
+import { LABEL_PARSER_REVISION } from '../../labels/parser-revision';
 import { withoutUnspecified } from '../../labels/spl-ingredients';
 
-export const CATALOG_VERSION = 'catalog-sync-v35';
+/** Bump the sync part for catalog shape changes; parser changes bump LABEL_PARSER_REVISION. */
+export const CATALOG_VERSION = `catalog-sync-v36-parser-${LABEL_PARSER_REVISION}`;
 export const CACHE_SOURCE = 'catalog-enrichment';
 const HOUR = 60 * 60 * 1000;
 export type PackageSnapshot = {
