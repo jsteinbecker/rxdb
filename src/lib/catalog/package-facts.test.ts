@@ -383,3 +383,25 @@ test('a w/v percent is worked into a mass over the container volume', async () =
 	assert.equal(ingredientMassMg('1 %', null), null);
 	assert.equal(ingredientMassMg('100 [iU]', 10), null);
 });
+
+test('preparation steps in Clinical Studies are read, its dosing prose is not', () => {
+	const aztreonam = (label: Record<string, unknown>) =>
+		parsePackageFacts(
+			'00000000001',
+			'1 VIAL in 1 CARTON / 1 g in 1 VIAL, SINGLE-DOSE',
+			'INJECTION, POWDER, FOR SOLUTION',
+			[{ name: 'Aztreonam', strength: '1 g/1' }],
+			label
+		).reconstitution;
+	const prep =
+		'Reconstitute the 1 g vial with 10 mL of Sterile Water for Injection to a concentration of 100 mg per mL of aztreonam.';
+	assert.ok(aztreonam({ clinical_studies: [prep] }).length > 0);
+	assert.deepEqual(
+		aztreonam({
+			clinical_studies: [
+				'Patients received 1 g every 8 hours, infused in 100 mL over 30 minutes; 10 mL samples were drawn.'
+			]
+		}),
+		[]
+	);
+});

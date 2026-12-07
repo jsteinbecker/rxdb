@@ -50,6 +50,12 @@ import { mgPer, mlPer, toMg } from '../medication/units';
 
 import type { PackageFacts, UnitOfUseCorrection } from './types';
 
+/**
+ * Sections read for preparation text only, paragraph by paragraph, because
+ * the rest of them is not about the vial.
+ */
+const PREP_ONLY_SECTIONS = ['clinical_studies'];
+
 export function parsePackageFacts(
 	ndc: string,
 	description: string | null,
@@ -107,9 +113,26 @@ export function parsePackageFacts(
 					: []
 		);
 	const splSections = splXml ? labelSectionBlocks(splXml) : {};
+	// Some labels put preparation steps only in a section otherwise about
+	// trials (an aztreonam label's Clinical Studies). Those sections are full of
+	// doses and regimens, so only their paragraphs that talk about constituting
+	// or diluting are read.
+	const recon = /\b(?:re)?constitut|\bdilut/i;
+	const prepOnly = (paragraphs: string[]): string[] =>
+		paragraphs
+			.flatMap((paragraph) => paragraph.split(/\n+/))
+			.filter((paragraph) => recon.test(paragraph));
 	const text = sections
 		.flatMap((key) => (Array.isArray(label?.[key]) ? (label[key] as string[]) : []))
 		.concat(sections.flatMap((key) => prose(splSections[key] ?? [])))
+		.concat(
+			PREP_ONLY_SECTIONS.flatMap((key) =>
+				prepOnly([
+					...(Array.isArray(label?.[key]) ? (label[key] as string[]) : []),
+					...prose(splSections[key] ?? [])
+				])
+			)
+		)
 		.join('\n');
 	const tables = { ...label, spl_tables_table: splXml ? [splXml] : [] };
 	// An oral solid is taken as it is: no diluent, no constituted volume.
