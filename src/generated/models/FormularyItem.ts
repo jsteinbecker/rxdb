@@ -28,6 +28,7 @@ export type FormularyItemMinAggregateOutputType = {
   id: string | null
   type: $Enums.EntityType | null
   scopeId: string | null
+  slug: string | null
   kind: string | null
   displayName: string | null
   releaseAbbreviation: string | null
@@ -39,6 +40,7 @@ export type FormularyItemMaxAggregateOutputType = {
   id: string | null
   type: $Enums.EntityType | null
   scopeId: string | null
+  slug: string | null
   kind: string | null
   displayName: string | null
   releaseAbbreviation: string | null
@@ -50,6 +52,7 @@ export type FormularyItemCountAggregateOutputType = {
   id: number
   type: number
   scopeId: number
+  slug: number
   kind: number
   displayName: number
   releaseAbbreviation: number
@@ -64,6 +67,7 @@ export type FormularyItemMinAggregateInputType = {
   id?: true
   type?: true
   scopeId?: true
+  slug?: true
   kind?: true
   displayName?: true
   releaseAbbreviation?: true
@@ -75,6 +79,7 @@ export type FormularyItemMaxAggregateInputType = {
   id?: true
   type?: true
   scopeId?: true
+  slug?: true
   kind?: true
   displayName?: true
   releaseAbbreviation?: true
@@ -86,6 +91,7 @@ export type FormularyItemCountAggregateInputType = {
   id?: true
   type?: true
   scopeId?: true
+  slug?: true
   kind?: true
   displayName?: true
   releaseAbbreviation?: true
@@ -171,6 +177,7 @@ export type FormularyItemGroupByOutputType = {
   id: string
   type: $Enums.EntityType
   scopeId: string
+  slug: string
   kind: string
   displayName: string
   releaseAbbreviation: string | null
@@ -204,6 +211,7 @@ export type FormularyItemWhereInput = {
   id?: Prisma.UuidFilter<"FormularyItem"> | string
   type?: Prisma.EnumEntityTypeFilter<"FormularyItem"> | $Enums.EntityType
   scopeId?: Prisma.UuidFilter<"FormularyItem"> | string
+  slug?: Prisma.StringFilter<"FormularyItem"> | string
   kind?: Prisma.StringFilter<"FormularyItem"> | string
   displayName?: Prisma.StringFilter<"FormularyItem"> | string
   releaseAbbreviation?: Prisma.StringNullableFilter<"FormularyItem"> | string | null
@@ -223,6 +231,7 @@ export type FormularyItemOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   releaseAbbreviation?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -241,11 +250,13 @@ export type FormularyItemOrderByWithRelationInput = {
 export type FormularyItemWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   id_type?: Prisma.FormularyItemIdTypeCompoundUniqueInput
+  scopeId_slug?: Prisma.FormularyItemScopeIdSlugCompoundUniqueInput
   AND?: Prisma.FormularyItemWhereInput | Prisma.FormularyItemWhereInput[]
   OR?: Prisma.FormularyItemWhereInput[]
   NOT?: Prisma.FormularyItemWhereInput | Prisma.FormularyItemWhereInput[]
   type?: Prisma.EnumEntityTypeFilter<"FormularyItem"> | $Enums.EntityType
   scopeId?: Prisma.UuidFilter<"FormularyItem"> | string
+  slug?: Prisma.StringFilter<"FormularyItem"> | string
   kind?: Prisma.StringFilter<"FormularyItem"> | string
   displayName?: Prisma.StringFilter<"FormularyItem"> | string
   releaseAbbreviation?: Prisma.StringNullableFilter<"FormularyItem"> | string | null
@@ -259,12 +270,13 @@ export type FormularyItemWhereUniqueInput = Prisma.AtLeast<{
   brands?: Prisma.FormularyItemBrandListRelationFilter
   dosableComponents?: Prisma.DosableComponentItemListRelationFilter
   requiredBySlots?: Prisma.FormulaSlotListRelationFilter
-}, "id" | "id_type">
+}, "id" | "id_type" | "scopeId_slug">
 
 export type FormularyItemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   releaseAbbreviation?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -283,6 +295,7 @@ export type FormularyItemScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"FormularyItem"> | string
   type?: Prisma.EnumEntityTypeWithAggregatesFilter<"FormularyItem"> | $Enums.EntityType
   scopeId?: Prisma.UuidWithAggregatesFilter<"FormularyItem"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"FormularyItem"> | string
   kind?: Prisma.StringWithAggregatesFilter<"FormularyItem"> | string
   displayName?: Prisma.StringWithAggregatesFilter<"FormularyItem"> | string
   releaseAbbreviation?: Prisma.StringNullableWithAggregatesFilter<"FormularyItem"> | string | null
@@ -292,6 +305,7 @@ export type FormularyItemScalarWhereWithAggregatesInput = {
 }
 
 export type FormularyItemCreateInput = {
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -311,6 +325,7 @@ export type FormularyItemUncheckedCreateInput = {
   id: string
   type?: $Enums.EntityType
   scopeId: string
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -325,6 +340,7 @@ export type FormularyItemUncheckedCreateInput = {
 }
 
 export type FormularyItemUpdateInput = {
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -344,6 +360,7 @@ export type FormularyItemUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -361,6 +378,7 @@ export type FormularyItemCreateManyInput = {
   id: string
   type?: $Enums.EntityType
   scopeId: string
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -370,6 +388,7 @@ export type FormularyItemCreateManyInput = {
 }
 
 export type FormularyItemUpdateManyMutationInput = {
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -382,6 +401,7 @@ export type FormularyItemUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -418,10 +438,16 @@ export type FormularyItemIdTypeCompoundUniqueInput = {
   type: $Enums.EntityType
 }
 
+export type FormularyItemScopeIdSlugCompoundUniqueInput = {
+  scopeId: string
+  slug: string
+}
+
 export type FormularyItemCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   releaseAbbreviation?: Prisma.SortOrder
@@ -434,6 +460,7 @@ export type FormularyItemMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   releaseAbbreviation?: Prisma.SortOrder
@@ -445,6 +472,7 @@ export type FormularyItemMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   releaseAbbreviation?: Prisma.SortOrder
@@ -615,6 +643,7 @@ export type FormularyItemUpdateOneRequiredWithoutDosableComponentsNestedInput = 
 }
 
 export type FormularyItemCreateWithoutScopeInput = {
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -632,6 +661,7 @@ export type FormularyItemCreateWithoutScopeInput = {
 export type FormularyItemUncheckedCreateWithoutScopeInput = {
   id: string
   type?: $Enums.EntityType
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -678,6 +708,7 @@ export type FormularyItemScalarWhereInput = {
   id?: Prisma.UuidFilter<"FormularyItem"> | string
   type?: Prisma.EnumEntityTypeFilter<"FormularyItem"> | $Enums.EntityType
   scopeId?: Prisma.UuidFilter<"FormularyItem"> | string
+  slug?: Prisma.StringFilter<"FormularyItem"> | string
   kind?: Prisma.StringFilter<"FormularyItem"> | string
   displayName?: Prisma.StringFilter<"FormularyItem"> | string
   releaseAbbreviation?: Prisma.StringNullableFilter<"FormularyItem"> | string | null
@@ -687,6 +718,7 @@ export type FormularyItemScalarWhereInput = {
 }
 
 export type FormularyItemCreateWithoutEntityInput = {
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -703,6 +735,7 @@ export type FormularyItemCreateWithoutEntityInput = {
 
 export type FormularyItemUncheckedCreateWithoutEntityInput = {
   scopeId: string
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -733,6 +766,7 @@ export type FormularyItemUpdateToOneWithWhereWithoutEntityInput = {
 }
 
 export type FormularyItemUpdateWithoutEntityInput = {
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -749,6 +783,7 @@ export type FormularyItemUpdateWithoutEntityInput = {
 
 export type FormularyItemUncheckedUpdateWithoutEntityInput = {
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -763,6 +798,7 @@ export type FormularyItemUncheckedUpdateWithoutEntityInput = {
 }
 
 export type FormularyItemCreateWithoutBrandsInput = {
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -781,6 +817,7 @@ export type FormularyItemUncheckedCreateWithoutBrandsInput = {
   id: string
   type?: $Enums.EntityType
   scopeId: string
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -810,6 +847,7 @@ export type FormularyItemUpdateToOneWithWhereWithoutBrandsInput = {
 }
 
 export type FormularyItemUpdateWithoutBrandsInput = {
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -828,6 +866,7 @@ export type FormularyItemUncheckedUpdateWithoutBrandsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -841,6 +880,7 @@ export type FormularyItemUncheckedUpdateWithoutBrandsInput = {
 }
 
 export type FormularyItemCreateWithoutFormularyItemPackagesInput = {
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -859,6 +899,7 @@ export type FormularyItemUncheckedCreateWithoutFormularyItemPackagesInput = {
   id: string
   type?: $Enums.EntityType
   scopeId: string
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -888,6 +929,7 @@ export type FormularyItemUpdateToOneWithWhereWithoutFormularyItemPackagesInput =
 }
 
 export type FormularyItemUpdateWithoutFormularyItemPackagesInput = {
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -906,6 +948,7 @@ export type FormularyItemUncheckedUpdateWithoutFormularyItemPackagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -919,6 +962,7 @@ export type FormularyItemUncheckedUpdateWithoutFormularyItemPackagesInput = {
 }
 
 export type FormularyItemCreateWithoutCompoundFormulasInput = {
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -937,6 +981,7 @@ export type FormularyItemUncheckedCreateWithoutCompoundFormulasInput = {
   id: string
   type?: $Enums.EntityType
   scopeId: string
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -966,6 +1011,7 @@ export type FormularyItemUpdateToOneWithWhereWithoutCompoundFormulasInput = {
 }
 
 export type FormularyItemUpdateWithoutCompoundFormulasInput = {
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -984,6 +1030,7 @@ export type FormularyItemUncheckedUpdateWithoutCompoundFormulasInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -997,6 +1044,7 @@ export type FormularyItemUncheckedUpdateWithoutCompoundFormulasInput = {
 }
 
 export type FormularyItemCreateWithoutRequiredBySlotsInput = {
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -1015,6 +1063,7 @@ export type FormularyItemUncheckedCreateWithoutRequiredBySlotsInput = {
   id: string
   type?: $Enums.EntityType
   scopeId: string
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -1044,6 +1093,7 @@ export type FormularyItemUpdateToOneWithWhereWithoutRequiredBySlotsInput = {
 }
 
 export type FormularyItemUpdateWithoutRequiredBySlotsInput = {
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1062,6 +1112,7 @@ export type FormularyItemUncheckedUpdateWithoutRequiredBySlotsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1075,6 +1126,7 @@ export type FormularyItemUncheckedUpdateWithoutRequiredBySlotsInput = {
 }
 
 export type FormularyItemCreateWithoutDosableComponentsInput = {
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -1093,6 +1145,7 @@ export type FormularyItemUncheckedCreateWithoutDosableComponentsInput = {
   id: string
   type?: $Enums.EntityType
   scopeId: string
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -1122,6 +1175,7 @@ export type FormularyItemUpdateToOneWithWhereWithoutDosableComponentsInput = {
 }
 
 export type FormularyItemUpdateWithoutDosableComponentsInput = {
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1140,6 +1194,7 @@ export type FormularyItemUncheckedUpdateWithoutDosableComponentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1155,6 +1210,7 @@ export type FormularyItemUncheckedUpdateWithoutDosableComponentsInput = {
 export type FormularyItemCreateManyScopeInput = {
   id: string
   type?: $Enums.EntityType
+  slug?: string
   kind: string
   displayName: string
   releaseAbbreviation?: string | null
@@ -1164,6 +1220,7 @@ export type FormularyItemCreateManyScopeInput = {
 }
 
 export type FormularyItemUpdateWithoutScopeInput = {
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1181,6 +1238,7 @@ export type FormularyItemUpdateWithoutScopeInput = {
 export type FormularyItemUncheckedUpdateWithoutScopeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1197,6 +1255,7 @@ export type FormularyItemUncheckedUpdateWithoutScopeInput = {
 export type FormularyItemUncheckedUpdateManyWithoutScopeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   releaseAbbreviation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1276,6 +1335,7 @@ export type FormularyItemSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   type?: boolean
   scopeId?: boolean
+  slug?: boolean
   kind?: boolean
   displayName?: boolean
   releaseAbbreviation?: boolean
@@ -1296,6 +1356,7 @@ export type FormularyItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   type?: boolean
   scopeId?: boolean
+  slug?: boolean
   kind?: boolean
   displayName?: boolean
   releaseAbbreviation?: boolean
@@ -1310,6 +1371,7 @@ export type FormularyItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   type?: boolean
   scopeId?: boolean
+  slug?: boolean
   kind?: boolean
   displayName?: boolean
   releaseAbbreviation?: boolean
@@ -1324,6 +1386,7 @@ export type FormularyItemSelectScalar = {
   id?: boolean
   type?: boolean
   scopeId?: boolean
+  slug?: boolean
   kind?: boolean
   displayName?: boolean
   releaseAbbreviation?: boolean
@@ -1332,7 +1395,7 @@ export type FormularyItemSelectScalar = {
   ingredientOrder?: boolean
 }
 
-export type FormularyItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "scopeId" | "kind" | "displayName" | "releaseAbbreviation" | "nameOverride" | "strengthStyle" | "ingredientOrder", ExtArgs["result"]["formularyItem"]>
+export type FormularyItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "scopeId" | "slug" | "kind" | "displayName" | "releaseAbbreviation" | "nameOverride" | "strengthStyle" | "ingredientOrder", ExtArgs["result"]["formularyItem"]>
 export type FormularyItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   entity?: boolean | Prisma.EntityDefaultArgs<ExtArgs>
   scope?: boolean | Prisma.ScopeDefaultArgs<ExtArgs>
@@ -1367,6 +1430,10 @@ export type $FormularyItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: string
     type: $Enums.EntityType
     scopeId: string
+    /**
+     * Readable URL key from the load origin: "rxcui-308182", "ndc-00409-4888-01", "set-…"; retired items get "-retired-<id>". Filled by trigger.
+     */
+    slug: string
     kind: string
     displayName: string
     /**
@@ -1818,6 +1885,7 @@ export interface FormularyItemFieldRefs {
   readonly id: Prisma.FieldRef<"FormularyItem", 'String'>
   readonly type: Prisma.FieldRef<"FormularyItem", 'EntityType'>
   readonly scopeId: Prisma.FieldRef<"FormularyItem", 'String'>
+  readonly slug: Prisma.FieldRef<"FormularyItem", 'String'>
   readonly kind: Prisma.FieldRef<"FormularyItem", 'String'>
   readonly displayName: Prisma.FieldRef<"FormularyItem", 'String'>
   readonly releaseAbbreviation: Prisma.FieldRef<"FormularyItem", 'String'>

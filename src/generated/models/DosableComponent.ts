@@ -41,6 +41,7 @@ export type DosableComponentSumAggregateOutputType = {
 export type DosableComponentMinAggregateOutputType = {
   id: string | null
   scopeId: string | null
+  slug: string | null
   ingredientKey: string | null
   route: string | null
   displayName: string | null
@@ -60,6 +61,7 @@ export type DosableComponentMinAggregateOutputType = {
 export type DosableComponentMaxAggregateOutputType = {
   id: string | null
   scopeId: string | null
+  slug: string | null
   ingredientKey: string | null
   route: string | null
   displayName: string | null
@@ -79,6 +81,7 @@ export type DosableComponentMaxAggregateOutputType = {
 export type DosableComponentCountAggregateOutputType = {
   id: number
   scopeId: number
+  slug: number
   ingredientKey: number
   route: number
   displayName: number
@@ -110,6 +113,7 @@ export type DosableComponentSumAggregateInputType = {
 export type DosableComponentMinAggregateInputType = {
   id?: true
   scopeId?: true
+  slug?: true
   ingredientKey?: true
   route?: true
   displayName?: true
@@ -129,6 +133,7 @@ export type DosableComponentMinAggregateInputType = {
 export type DosableComponentMaxAggregateInputType = {
   id?: true
   scopeId?: true
+  slug?: true
   ingredientKey?: true
   route?: true
   displayName?: true
@@ -148,6 +153,7 @@ export type DosableComponentMaxAggregateInputType = {
 export type DosableComponentCountAggregateInputType = {
   id?: true
   scopeId?: true
+  slug?: true
   ingredientKey?: true
   route?: true
   displayName?: true
@@ -254,6 +260,7 @@ export type DosableComponentGroupByArgs<ExtArgs extends runtime.Types.Extensions
 export type DosableComponentGroupByOutputType = {
   id: string
   scopeId: string
+  slug: string
   ingredientKey: string
   route: string
   displayName: string
@@ -296,6 +303,7 @@ export type DosableComponentWhereInput = {
   NOT?: Prisma.DosableComponentWhereInput | Prisma.DosableComponentWhereInput[]
   id?: Prisma.UuidFilter<"DosableComponent"> | string
   scopeId?: Prisma.UuidFilter<"DosableComponent"> | string
+  slug?: Prisma.StringFilter<"DosableComponent"> | string
   ingredientKey?: Prisma.StringFilter<"DosableComponent"> | string
   route?: Prisma.StringFilter<"DosableComponent"> | string
   displayName?: Prisma.StringFilter<"DosableComponent"> | string
@@ -319,6 +327,7 @@ export type DosableComponentWhereInput = {
 export type DosableComponentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   ingredientKey?: Prisma.SortOrder
   route?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
@@ -342,10 +351,12 @@ export type DosableComponentOrderByWithRelationInput = {
 export type DosableComponentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   scopeId_ingredientKey_route?: Prisma.DosableComponentScopeIdIngredientKeyRouteCompoundUniqueInput
+  scopeId_slug?: Prisma.DosableComponentScopeIdSlugCompoundUniqueInput
   AND?: Prisma.DosableComponentWhereInput | Prisma.DosableComponentWhereInput[]
   OR?: Prisma.DosableComponentWhereInput[]
   NOT?: Prisma.DosableComponentWhereInput | Prisma.DosableComponentWhereInput[]
   scopeId?: Prisma.UuidFilter<"DosableComponent"> | string
+  slug?: Prisma.StringFilter<"DosableComponent"> | string
   ingredientKey?: Prisma.StringFilter<"DosableComponent"> | string
   route?: Prisma.StringFilter<"DosableComponent"> | string
   displayName?: Prisma.StringFilter<"DosableComponent"> | string
@@ -364,11 +375,12 @@ export type DosableComponentWhereUniqueInput = Prisma.AtLeast<{
   ingredients?: Prisma.DosableComponentIngredientListRelationFilter
   items?: Prisma.DosableComponentItemListRelationFilter
   formulaSlots?: Prisma.FormulaSlotListRelationFilter
-}, "id" | "scopeId_ingredientKey_route">
+}, "id" | "scopeId_ingredientKey_route" | "scopeId_slug">
 
 export type DosableComponentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   ingredientKey?: Prisma.SortOrder
   route?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
@@ -396,6 +408,7 @@ export type DosableComponentScalarWhereWithAggregatesInput = {
   NOT?: Prisma.DosableComponentScalarWhereWithAggregatesInput | Prisma.DosableComponentScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"DosableComponent"> | string
   scopeId?: Prisma.UuidWithAggregatesFilter<"DosableComponent"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"DosableComponent"> | string
   ingredientKey?: Prisma.StringWithAggregatesFilter<"DosableComponent"> | string
   route?: Prisma.StringWithAggregatesFilter<"DosableComponent"> | string
   displayName?: Prisma.StringWithAggregatesFilter<"DosableComponent"> | string
@@ -414,6 +427,7 @@ export type DosableComponentScalarWhereWithAggregatesInput = {
 
 export type DosableComponentCreateInput = {
   id?: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -437,6 +451,7 @@ export type DosableComponentCreateInput = {
 export type DosableComponentUncheckedCreateInput = {
   id?: string
   scopeId: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -458,6 +473,7 @@ export type DosableComponentUncheckedCreateInput = {
 
 export type DosableComponentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -481,6 +497,7 @@ export type DosableComponentUpdateInput = {
 export type DosableComponentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -503,6 +520,7 @@ export type DosableComponentUncheckedUpdateInput = {
 export type DosableComponentCreateManyInput = {
   id?: string
   scopeId: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -521,6 +539,7 @@ export type DosableComponentCreateManyInput = {
 
 export type DosableComponentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -540,6 +559,7 @@ export type DosableComponentUpdateManyMutationInput = {
 export type DosableComponentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -577,9 +597,15 @@ export type DosableComponentScopeIdIngredientKeyRouteCompoundUniqueInput = {
   route: string
 }
 
+export type DosableComponentScopeIdSlugCompoundUniqueInput = {
+  scopeId: string
+  slug: string
+}
+
 export type DosableComponentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   ingredientKey?: Prisma.SortOrder
   route?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
@@ -604,6 +630,7 @@ export type DosableComponentAvgOrderByAggregateInput = {
 export type DosableComponentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   ingredientKey?: Prisma.SortOrder
   route?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
@@ -623,6 +650,7 @@ export type DosableComponentMaxOrderByAggregateInput = {
 export type DosableComponentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   ingredientKey?: Prisma.SortOrder
   route?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
@@ -737,6 +765,7 @@ export type DosableComponentUpdateOneRequiredWithoutItemsNestedInput = {
 
 export type DosableComponentCreateWithoutScopeInput = {
   id?: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -758,6 +787,7 @@ export type DosableComponentCreateWithoutScopeInput = {
 
 export type DosableComponentUncheckedCreateWithoutScopeInput = {
   id?: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -809,6 +839,7 @@ export type DosableComponentScalarWhereInput = {
   NOT?: Prisma.DosableComponentScalarWhereInput | Prisma.DosableComponentScalarWhereInput[]
   id?: Prisma.UuidFilter<"DosableComponent"> | string
   scopeId?: Prisma.UuidFilter<"DosableComponent"> | string
+  slug?: Prisma.StringFilter<"DosableComponent"> | string
   ingredientKey?: Prisma.StringFilter<"DosableComponent"> | string
   route?: Prisma.StringFilter<"DosableComponent"> | string
   displayName?: Prisma.StringFilter<"DosableComponent"> | string
@@ -827,6 +858,7 @@ export type DosableComponentScalarWhereInput = {
 
 export type DosableComponentCreateWithoutFormulaSlotsInput = {
   id?: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -849,6 +881,7 @@ export type DosableComponentCreateWithoutFormulaSlotsInput = {
 export type DosableComponentUncheckedCreateWithoutFormulaSlotsInput = {
   id?: string
   scopeId: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -885,6 +918,7 @@ export type DosableComponentUpdateToOneWithWhereWithoutFormulaSlotsInput = {
 
 export type DosableComponentUpdateWithoutFormulaSlotsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -907,6 +941,7 @@ export type DosableComponentUpdateWithoutFormulaSlotsInput = {
 export type DosableComponentUncheckedUpdateWithoutFormulaSlotsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -927,6 +962,7 @@ export type DosableComponentUncheckedUpdateWithoutFormulaSlotsInput = {
 
 export type DosableComponentCreateWithoutIngredientsInput = {
   id?: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -949,6 +985,7 @@ export type DosableComponentCreateWithoutIngredientsInput = {
 export type DosableComponentUncheckedCreateWithoutIngredientsInput = {
   id?: string
   scopeId: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -985,6 +1022,7 @@ export type DosableComponentUpdateToOneWithWhereWithoutIngredientsInput = {
 
 export type DosableComponentUpdateWithoutIngredientsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1007,6 +1045,7 @@ export type DosableComponentUpdateWithoutIngredientsInput = {
 export type DosableComponentUncheckedUpdateWithoutIngredientsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1027,6 +1066,7 @@ export type DosableComponentUncheckedUpdateWithoutIngredientsInput = {
 
 export type DosableComponentCreateWithoutItemsInput = {
   id?: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -1049,6 +1089,7 @@ export type DosableComponentCreateWithoutItemsInput = {
 export type DosableComponentUncheckedCreateWithoutItemsInput = {
   id?: string
   scopeId: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -1085,6 +1126,7 @@ export type DosableComponentUpdateToOneWithWhereWithoutItemsInput = {
 
 export type DosableComponentUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1107,6 +1149,7 @@ export type DosableComponentUpdateWithoutItemsInput = {
 export type DosableComponentUncheckedUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1127,6 +1170,7 @@ export type DosableComponentUncheckedUpdateWithoutItemsInput = {
 
 export type DosableComponentCreateManyScopeInput = {
   id?: string
+  slug?: string
   ingredientKey: string
   route: string
   displayName: string
@@ -1145,6 +1189,7 @@ export type DosableComponentCreateManyScopeInput = {
 
 export type DosableComponentUpdateWithoutScopeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1166,6 +1211,7 @@ export type DosableComponentUpdateWithoutScopeInput = {
 
 export type DosableComponentUncheckedUpdateWithoutScopeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1187,6 +1233,7 @@ export type DosableComponentUncheckedUpdateWithoutScopeInput = {
 
 export type DosableComponentUncheckedUpdateManyWithoutScopeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   ingredientKey?: Prisma.StringFieldUpdateOperationsInput | string
   route?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1255,6 +1302,7 @@ export type DosableComponentCountOutputTypeCountFormulaSlotsArgs<ExtArgs extends
 export type DosableComponentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   scopeId?: boolean
+  slug?: boolean
   ingredientKey?: boolean
   route?: boolean
   displayName?: boolean
@@ -1279,6 +1327,7 @@ export type DosableComponentSelect<ExtArgs extends runtime.Types.Extensions.Inte
 export type DosableComponentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   scopeId?: boolean
+  slug?: boolean
   ingredientKey?: boolean
   route?: boolean
   displayName?: boolean
@@ -1299,6 +1348,7 @@ export type DosableComponentSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
 export type DosableComponentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   scopeId?: boolean
+  slug?: boolean
   ingredientKey?: boolean
   route?: boolean
   displayName?: boolean
@@ -1319,6 +1369,7 @@ export type DosableComponentSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
 export type DosableComponentSelectScalar = {
   id?: boolean
   scopeId?: boolean
+  slug?: boolean
   ingredientKey?: boolean
   route?: boolean
   displayName?: boolean
@@ -1335,7 +1386,7 @@ export type DosableComponentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type DosableComponentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "scopeId" | "ingredientKey" | "route" | "displayName" | "nameOverride" | "source" | "standardMgPerMl" | "standardNote" | "standardSetAt" | "alternativeMgPerMl" | "alternativeNote" | "alternativeSetAt" | "retiredAt" | "createdAt" | "updatedAt", ExtArgs["result"]["dosableComponent"]>
+export type DosableComponentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "scopeId" | "slug" | "ingredientKey" | "route" | "displayName" | "nameOverride" | "source" | "standardMgPerMl" | "standardNote" | "standardSetAt" | "alternativeMgPerMl" | "alternativeNote" | "alternativeSetAt" | "retiredAt" | "createdAt" | "updatedAt", ExtArgs["result"]["dosableComponent"]>
 export type DosableComponentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   scope?: boolean | Prisma.ScopeDefaultArgs<ExtArgs>
   ingredients?: boolean | Prisma.DosableComponent$ingredientsArgs<ExtArgs>
@@ -1361,6 +1412,10 @@ export type $DosableComponentPayload<ExtArgs extends runtime.Types.Extensions.In
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     scopeId: string
+    /**
+     * Readable URL key, "Ampicillin-IV"; set once at creation by trigger.
+     */
+    slug: string
     /**
      * Sorted base-ingredient ids joined with ","; same key as `product_form.ingredient_key`.
      */
@@ -1821,6 +1876,7 @@ export interface Prisma__DosableComponentClient<T, Null = never, ExtArgs extends
 export interface DosableComponentFieldRefs {
   readonly id: Prisma.FieldRef<"DosableComponent", 'String'>
   readonly scopeId: Prisma.FieldRef<"DosableComponent", 'String'>
+  readonly slug: Prisma.FieldRef<"DosableComponent", 'String'>
   readonly ingredientKey: Prisma.FieldRef<"DosableComponent", 'String'>
   readonly route: Prisma.FieldRef<"DosableComponent", 'String'>
   readonly displayName: Prisma.FieldRef<"DosableComponent", 'String'>

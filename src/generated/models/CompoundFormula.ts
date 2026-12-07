@@ -43,6 +43,7 @@ export type CompoundFormulaSumAggregateOutputType = {
 export type CompoundFormulaMinAggregateOutputType = {
   id: string | null
   scopeId: string | null
+  slug: string | null
   formularyItemId: string | null
   kind: $Enums.CompoundingKind | null
   name: string | null
@@ -62,6 +63,7 @@ export type CompoundFormulaMinAggregateOutputType = {
 export type CompoundFormulaMaxAggregateOutputType = {
   id: string | null
   scopeId: string | null
+  slug: string | null
   formularyItemId: string | null
   kind: $Enums.CompoundingKind | null
   name: string | null
@@ -81,6 +83,7 @@ export type CompoundFormulaMaxAggregateOutputType = {
 export type CompoundFormulaCountAggregateOutputType = {
   id: number
   scopeId: number
+  slug: number
   formularyItemId: number
   kind: number
   name: number
@@ -116,6 +119,7 @@ export type CompoundFormulaSumAggregateInputType = {
 export type CompoundFormulaMinAggregateInputType = {
   id?: true
   scopeId?: true
+  slug?: true
   formularyItemId?: true
   kind?: true
   name?: true
@@ -135,6 +139,7 @@ export type CompoundFormulaMinAggregateInputType = {
 export type CompoundFormulaMaxAggregateInputType = {
   id?: true
   scopeId?: true
+  slug?: true
   formularyItemId?: true
   kind?: true
   name?: true
@@ -154,6 +159,7 @@ export type CompoundFormulaMaxAggregateInputType = {
 export type CompoundFormulaCountAggregateInputType = {
   id?: true
   scopeId?: true
+  slug?: true
   formularyItemId?: true
   kind?: true
   name?: true
@@ -260,6 +266,7 @@ export type CompoundFormulaGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 export type CompoundFormulaGroupByOutputType = {
   id: string
   scopeId: string
+  slug: string
   formularyItemId: string | null
   kind: $Enums.CompoundingKind
   name: string
@@ -302,6 +309,7 @@ export type CompoundFormulaWhereInput = {
   NOT?: Prisma.CompoundFormulaWhereInput | Prisma.CompoundFormulaWhereInput[]
   id?: Prisma.UuidFilter<"CompoundFormula"> | string
   scopeId?: Prisma.UuidFilter<"CompoundFormula"> | string
+  slug?: Prisma.StringFilter<"CompoundFormula"> | string
   formularyItemId?: Prisma.UuidNullableFilter<"CompoundFormula"> | string | null
   kind?: Prisma.EnumCompoundingKindFilter<"CompoundFormula"> | $Enums.CompoundingKind
   name?: Prisma.StringFilter<"CompoundFormula"> | string
@@ -325,6 +333,7 @@ export type CompoundFormulaWhereInput = {
 export type CompoundFormulaOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   formularyItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   kind?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -348,10 +357,12 @@ export type CompoundFormulaOrderByWithRelationInput = {
 export type CompoundFormulaWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   scopeId_name_version?: Prisma.CompoundFormulaScopeIdNameVersionCompoundUniqueInput
+  scopeId_slug?: Prisma.CompoundFormulaScopeIdSlugCompoundUniqueInput
   AND?: Prisma.CompoundFormulaWhereInput | Prisma.CompoundFormulaWhereInput[]
   OR?: Prisma.CompoundFormulaWhereInput[]
   NOT?: Prisma.CompoundFormulaWhereInput | Prisma.CompoundFormulaWhereInput[]
   scopeId?: Prisma.UuidFilter<"CompoundFormula"> | string
+  slug?: Prisma.StringFilter<"CompoundFormula"> | string
   formularyItemId?: Prisma.UuidNullableFilter<"CompoundFormula"> | string | null
   kind?: Prisma.EnumCompoundingKindFilter<"CompoundFormula"> | $Enums.CompoundingKind
   name?: Prisma.StringFilter<"CompoundFormula"> | string
@@ -370,11 +381,12 @@ export type CompoundFormulaWhereUniqueInput = Prisma.AtLeast<{
   formularyItem?: Prisma.XOR<Prisma.FormularyItemNullableScalarRelationFilter, Prisma.FormularyItemWhereInput> | null
   formulaSlots?: Prisma.FormulaSlotListRelationFilter
   buildPlans?: Prisma.BuildPlanListRelationFilter
-}, "id" | "scopeId_name_version">
+}, "id" | "scopeId_name_version" | "scopeId_slug">
 
 export type CompoundFormulaOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   formularyItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   kind?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -402,6 +414,7 @@ export type CompoundFormulaScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CompoundFormulaScalarWhereWithAggregatesInput | Prisma.CompoundFormulaScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"CompoundFormula"> | string
   scopeId?: Prisma.UuidWithAggregatesFilter<"CompoundFormula"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"CompoundFormula"> | string
   formularyItemId?: Prisma.UuidNullableWithAggregatesFilter<"CompoundFormula"> | string | null
   kind?: Prisma.EnumCompoundingKindWithAggregatesFilter<"CompoundFormula"> | $Enums.CompoundingKind
   name?: Prisma.StringWithAggregatesFilter<"CompoundFormula"> | string
@@ -420,6 +433,7 @@ export type CompoundFormulaScalarWhereWithAggregatesInput = {
 
 export type CompoundFormulaCreateInput = {
   id?: string
+  slug?: string
   kind: $Enums.CompoundingKind
   name: string
   budCategory: string
@@ -442,6 +456,7 @@ export type CompoundFormulaCreateInput = {
 export type CompoundFormulaUncheckedCreateInput = {
   id?: string
   scopeId: string
+  slug?: string
   formularyItemId?: string | null
   kind: $Enums.CompoundingKind
   name: string
@@ -462,6 +477,7 @@ export type CompoundFormulaUncheckedCreateInput = {
 
 export type CompoundFormulaUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
   budCategory?: Prisma.StringFieldUpdateOperationsInput | string
@@ -484,6 +500,7 @@ export type CompoundFormulaUpdateInput = {
 export type CompoundFormulaUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   formularyItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -505,6 +522,7 @@ export type CompoundFormulaUncheckedUpdateInput = {
 export type CompoundFormulaCreateManyInput = {
   id?: string
   scopeId: string
+  slug?: string
   formularyItemId?: string | null
   kind: $Enums.CompoundingKind
   name: string
@@ -523,6 +541,7 @@ export type CompoundFormulaCreateManyInput = {
 
 export type CompoundFormulaUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
   budCategory?: Prisma.StringFieldUpdateOperationsInput | string
@@ -541,6 +560,7 @@ export type CompoundFormulaUpdateManyMutationInput = {
 export type CompoundFormulaUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   formularyItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -573,9 +593,15 @@ export type CompoundFormulaScopeIdNameVersionCompoundUniqueInput = {
   version: number
 }
 
+export type CompoundFormulaScopeIdSlugCompoundUniqueInput = {
+  scopeId: string
+  slug: string
+}
+
 export type CompoundFormulaCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   formularyItemId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -602,6 +628,7 @@ export type CompoundFormulaAvgOrderByAggregateInput = {
 export type CompoundFormulaMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   formularyItemId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -621,6 +648,7 @@ export type CompoundFormulaMaxOrderByAggregateInput = {
 export type CompoundFormulaMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   scopeId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   formularyItemId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -763,6 +791,7 @@ export type CompoundFormulaUpdateOneRequiredWithoutBuildPlansNestedInput = {
 
 export type CompoundFormulaCreateWithoutScopeInput = {
   id?: string
+  slug?: string
   kind: $Enums.CompoundingKind
   name: string
   budCategory: string
@@ -783,6 +812,7 @@ export type CompoundFormulaCreateWithoutScopeInput = {
 
 export type CompoundFormulaUncheckedCreateWithoutScopeInput = {
   id?: string
+  slug?: string
   formularyItemId?: string | null
   kind: $Enums.CompoundingKind
   name: string
@@ -833,6 +863,7 @@ export type CompoundFormulaScalarWhereInput = {
   NOT?: Prisma.CompoundFormulaScalarWhereInput | Prisma.CompoundFormulaScalarWhereInput[]
   id?: Prisma.UuidFilter<"CompoundFormula"> | string
   scopeId?: Prisma.UuidFilter<"CompoundFormula"> | string
+  slug?: Prisma.StringFilter<"CompoundFormula"> | string
   formularyItemId?: Prisma.UuidNullableFilter<"CompoundFormula"> | string | null
   kind?: Prisma.EnumCompoundingKindFilter<"CompoundFormula"> | $Enums.CompoundingKind
   name?: Prisma.StringFilter<"CompoundFormula"> | string
@@ -851,6 +882,7 @@ export type CompoundFormulaScalarWhereInput = {
 
 export type CompoundFormulaCreateWithoutFormularyItemInput = {
   id?: string
+  slug?: string
   kind: $Enums.CompoundingKind
   name: string
   budCategory: string
@@ -872,6 +904,7 @@ export type CompoundFormulaCreateWithoutFormularyItemInput = {
 export type CompoundFormulaUncheckedCreateWithoutFormularyItemInput = {
   id?: string
   scopeId: string
+  slug?: string
   kind: $Enums.CompoundingKind
   name: string
   budCategory: string
@@ -917,6 +950,7 @@ export type CompoundFormulaUpdateManyWithWhereWithoutFormularyItemInput = {
 
 export type CompoundFormulaCreateWithoutFormulaSlotsInput = {
   id?: string
+  slug?: string
   kind: $Enums.CompoundingKind
   name: string
   budCategory: string
@@ -938,6 +972,7 @@ export type CompoundFormulaCreateWithoutFormulaSlotsInput = {
 export type CompoundFormulaUncheckedCreateWithoutFormulaSlotsInput = {
   id?: string
   scopeId: string
+  slug?: string
   formularyItemId?: string | null
   kind: $Enums.CompoundingKind
   name: string
@@ -973,6 +1008,7 @@ export type CompoundFormulaUpdateToOneWithWhereWithoutFormulaSlotsInput = {
 
 export type CompoundFormulaUpdateWithoutFormulaSlotsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
   budCategory?: Prisma.StringFieldUpdateOperationsInput | string
@@ -994,6 +1030,7 @@ export type CompoundFormulaUpdateWithoutFormulaSlotsInput = {
 export type CompoundFormulaUncheckedUpdateWithoutFormulaSlotsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   formularyItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1013,6 +1050,7 @@ export type CompoundFormulaUncheckedUpdateWithoutFormulaSlotsInput = {
 
 export type CompoundFormulaCreateWithoutBuildPlansInput = {
   id?: string
+  slug?: string
   kind: $Enums.CompoundingKind
   name: string
   budCategory: string
@@ -1034,6 +1072,7 @@ export type CompoundFormulaCreateWithoutBuildPlansInput = {
 export type CompoundFormulaUncheckedCreateWithoutBuildPlansInput = {
   id?: string
   scopeId: string
+  slug?: string
   formularyItemId?: string | null
   kind: $Enums.CompoundingKind
   name: string
@@ -1069,6 +1108,7 @@ export type CompoundFormulaUpdateToOneWithWhereWithoutBuildPlansInput = {
 
 export type CompoundFormulaUpdateWithoutBuildPlansInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
   budCategory?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1090,6 +1130,7 @@ export type CompoundFormulaUpdateWithoutBuildPlansInput = {
 export type CompoundFormulaUncheckedUpdateWithoutBuildPlansInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   formularyItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1109,6 +1150,7 @@ export type CompoundFormulaUncheckedUpdateWithoutBuildPlansInput = {
 
 export type CompoundFormulaCreateManyScopeInput = {
   id?: string
+  slug?: string
   formularyItemId?: string | null
   kind: $Enums.CompoundingKind
   name: string
@@ -1127,6 +1169,7 @@ export type CompoundFormulaCreateManyScopeInput = {
 
 export type CompoundFormulaUpdateWithoutScopeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
   budCategory?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1147,6 +1190,7 @@ export type CompoundFormulaUpdateWithoutScopeInput = {
 
 export type CompoundFormulaUncheckedUpdateWithoutScopeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   formularyItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1167,6 +1211,7 @@ export type CompoundFormulaUncheckedUpdateWithoutScopeInput = {
 
 export type CompoundFormulaUncheckedUpdateManyWithoutScopeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   formularyItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1186,6 +1231,7 @@ export type CompoundFormulaUncheckedUpdateManyWithoutScopeInput = {
 export type CompoundFormulaCreateManyFormularyItemInput = {
   id?: string
   scopeId: string
+  slug?: string
   kind: $Enums.CompoundingKind
   name: string
   budCategory: string
@@ -1203,6 +1249,7 @@ export type CompoundFormulaCreateManyFormularyItemInput = {
 
 export type CompoundFormulaUpdateWithoutFormularyItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
   budCategory?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1224,6 +1271,7 @@ export type CompoundFormulaUpdateWithoutFormularyItemInput = {
 export type CompoundFormulaUncheckedUpdateWithoutFormularyItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
   budCategory?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1244,6 +1292,7 @@ export type CompoundFormulaUncheckedUpdateWithoutFormularyItemInput = {
 export type CompoundFormulaUncheckedUpdateManyWithoutFormularyItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumCompoundingKindFieldUpdateOperationsInput | $Enums.CompoundingKind
   name?: Prisma.StringFieldUpdateOperationsInput | string
   budCategory?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1302,6 +1351,7 @@ export type CompoundFormulaCountOutputTypeCountBuildPlansArgs<ExtArgs extends ru
 export type CompoundFormulaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   scopeId?: boolean
+  slug?: boolean
   formularyItemId?: boolean
   kind?: boolean
   name?: boolean
@@ -1326,6 +1376,7 @@ export type CompoundFormulaSelect<ExtArgs extends runtime.Types.Extensions.Inter
 export type CompoundFormulaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   scopeId?: boolean
+  slug?: boolean
   formularyItemId?: boolean
   kind?: boolean
   name?: boolean
@@ -1347,6 +1398,7 @@ export type CompoundFormulaSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
 export type CompoundFormulaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   scopeId?: boolean
+  slug?: boolean
   formularyItemId?: boolean
   kind?: boolean
   name?: boolean
@@ -1368,6 +1420,7 @@ export type CompoundFormulaSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
 export type CompoundFormulaSelectScalar = {
   id?: boolean
   scopeId?: boolean
+  slug?: boolean
   formularyItemId?: boolean
   kind?: boolean
   name?: boolean
@@ -1384,7 +1437,7 @@ export type CompoundFormulaSelectScalar = {
   route?: boolean
 }
 
-export type CompoundFormulaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "scopeId" | "formularyItemId" | "kind" | "name" | "budCategory" | "defaultStorage" | "version" | "status" | "approvedBy" | "approvedAt" | "totalVolumeWhole" | "totalVolumeNum" | "totalVolumeDen" | "totalVolumeUom" | "route", ExtArgs["result"]["compoundFormula"]>
+export type CompoundFormulaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "scopeId" | "slug" | "formularyItemId" | "kind" | "name" | "budCategory" | "defaultStorage" | "version" | "status" | "approvedBy" | "approvedAt" | "totalVolumeWhole" | "totalVolumeNum" | "totalVolumeDen" | "totalVolumeUom" | "route", ExtArgs["result"]["compoundFormula"]>
 export type CompoundFormulaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   scope?: boolean | Prisma.ScopeDefaultArgs<ExtArgs>
   formularyItem?: boolean | Prisma.CompoundFormula$formularyItemArgs<ExtArgs>
@@ -1412,6 +1465,10 @@ export type $CompoundFormulaPayload<ExtArgs extends runtime.Types.Extensions.Int
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     scopeId: string
+    /**
+     * Readable URL key, kebab of the name ("-v2" on later versions); set once at creation by trigger.
+     */
+    slug: string
     formularyItemId: string | null
     kind: $Enums.CompoundingKind
     name: string
@@ -1862,6 +1919,7 @@ export interface Prisma__CompoundFormulaClient<T, Null = never, ExtArgs extends 
 export interface CompoundFormulaFieldRefs {
   readonly id: Prisma.FieldRef<"CompoundFormula", 'String'>
   readonly scopeId: Prisma.FieldRef<"CompoundFormula", 'String'>
+  readonly slug: Prisma.FieldRef<"CompoundFormula", 'String'>
   readonly formularyItemId: Prisma.FieldRef<"CompoundFormula", 'String'>
   readonly kind: Prisma.FieldRef<"CompoundFormula", 'CompoundingKind'>
   readonly name: Prisma.FieldRef<"CompoundFormula", 'String'>

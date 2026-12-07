@@ -2,6 +2,9 @@
 @component
 `/formulary/dosables/[id]`: one dosable component.
 
+`[id]` is the drug + route slug (`Ampicillin-IV`); a legacy UUID or another casing
+redirects to it.
+
 Shows its ingredients, route and formulary items, and sets the standard and alternative
 items (`?/setStandard`, `?/clearStandard`, `?/setAlternative`, `?/clearAlternative`).
 -->
@@ -260,7 +263,7 @@ items (`?/setStandard`, `?/clearStandard`, `?/setAlternative`, `?/clearAlternati
 				{#each dosable.formularyItems as item (item.id)}
 					<li class:retired={item.retired}>
 						<div class="item-head">
-							<a href={resolve('/formulary/items/[id]', { id: item.id })}
+							<a href={resolve('/formulary/items/[id]', { id: item.slug })}
 								><BrandedName text={item.name} /></a
 							>
 							{#if item.source === 'manual'}<Badge>Manual</Badge>{/if}
@@ -317,7 +320,7 @@ items (`?/setStandard`, `?/clearStandard`, `?/setAlternative`, `?/clearAlternati
 			<ul class="compounds">
 				{#each dosable.compoundList as compound (compound.id)}
 					<li>
-						<a href={resolve('/compounds/[id]', { id: compound.id })}>{compound.name}</a>
+						<a href={resolve('/compounds/[id]', { id: compound.slug })}>{compound.name}</a>
 						{#if compound.status !== 'draft'}<Badge tone="success">Finalized</Badge>{/if}
 						<span class="hint">
 							{#each compound.lines as line, index}{index ? '; ' : ''}{line.role}: {pinText(

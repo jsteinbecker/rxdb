@@ -266,6 +266,7 @@ export const FormularyItemScalarFieldEnum = {
   id: 'id',
   type: 'type',
   scopeId: 'scopeId',
+  slug: 'slug',
   kind: 'kind',
   displayName: 'displayName',
   releaseAbbreviation: 'releaseAbbreviation',
@@ -887,6 +888,7 @@ export type PreparationIngredientScalarFieldEnum = (typeof PreparationIngredient
 export const CompoundFormulaScalarFieldEnum = {
   id: 'id',
   scopeId: 'scopeId',
+  slug: 'slug',
   formularyItemId: 'formularyItemId',
   kind: 'kind',
   name: 'name',
@@ -1316,6 +1318,7 @@ export type SplLabelSectionScalarFieldEnum = (typeof SplLabelSectionScalarFieldE
 export const DosableComponentScalarFieldEnum = {
   id: 'id',
   scopeId: 'scopeId',
+  slug: 'slug',
   ingredientKey: 'ingredientKey',
   route: 'route',
   displayName: 'displayName',

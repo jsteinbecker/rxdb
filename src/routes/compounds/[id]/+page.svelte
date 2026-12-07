@@ -2,6 +2,9 @@
 @component
 `/compounds/[id]`: the compound builder.
 
+`[id]` is the compound's slug (`cefazolin-2-g-in-50-ml`); a legacy UUID redirects to it, and an
+action that renames the compound redirects to the new slug.
+
 Edits one compound: its route, component lines (`CompoundLineRow`, `AddComponentPanel`),
 what each line may be filled from (`ConstituentPin`), vial combinations, vial preparation
 (`VialPreparation`) and the final concentrations. Each line keeps dose = concentration ×
@@ -406,7 +409,7 @@ and `?/delete`.
               const value = parseRational(entry.value);
               return value ? [{ ...entry, value }] : [];
             })}
-            dosableHref={stored?.component ? resolve('/formulary/dosables/[id]', { id: stored.component.id }) : null}
+            dosableHref={stored?.component ? resolve('/formulary/dosables/[id]', { id: stored.component.slug }) : null}
           />
           {#if stored?.component && stored.pinOptions.length}
             <ConstituentPin

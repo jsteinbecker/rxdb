@@ -3,7 +3,7 @@
 `/formulary/dosables`: the dosable components list.
 
 Lists each drug + route the formulary's items can be given by; compound lines are chosen
-from these.
+from these. Each links to its page by slug (`/formulary/dosables/Ampicillin-IV`).
 -->
 <script lang="ts">
 	import type { PageProps } from './$types';
@@ -64,7 +64,7 @@ from these.
 		<ul class="list">
 			{#each shown as dosable (dosable.id)}
 				<li class:retired={dosable.retired}>
-					<a href={resolve('/formulary/dosables/[id]', { id: dosable.id })}>{dosable.label}</a>
+					<a href={resolve('/formulary/dosables/[id]', { id: dosable.slug })}>{dosable.label}</a>
 					<span class="count">{plural(dosable.items, 'formulary item')}</span>
 					{#if dosable.compounds}<span class="count">· {plural(dosable.compounds, 'compound')}</span
 						>{/if}

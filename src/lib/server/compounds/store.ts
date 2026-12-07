@@ -39,7 +39,7 @@ export type StoredLine = Omit<Line, 'label'> & {
 	vialCounts: { packageId: string; count: number }[];
 	vialPrep: AdoptedVialPrep | null;
 	/** The drug + route the line draws from ("Ampicillin IV"); null for lines made before components. */
-	component: { id: string; label: string } | null;
+	component: { id: string; slug: string; label: string } | null;
 	/** The formulary item the line is pinned to; null admits every item of the component. */
 	formularyItemId: string | null;
 	/** The hand-picked NDC subset of `formularyItemId`, and why; null when not narrowed. */
@@ -92,10 +92,11 @@ export async function listCompounds(db: PrismaClient, scopeId: string) {
 	const rows = await db.compoundFormula.findMany({
 		where: { scopeId },
 		orderBy: { name: 'asc' },
-		select: { id: true, name: true, status: true, _count: { select: { formulaSlots: true } } }
+		select: { id: true, slug: true, name: true, status: true, _count: { select: { formulaSlots: true } } }
 	});
 	return rows.map((row) => ({
 		id: row.id,
+		slug: row.slug,
 		name: row.name,
 		status: row.status,
 		components: row._count.formulaSlots
@@ -133,7 +134,7 @@ export async function loadCompound(
 					vialPrep: true,
 					formularyItemId: true,
 					dosableComponent: {
-						select: { id: true, displayName: true, nameOverride: true, route: true }
+						select: { id: true, slug: true, displayName: true, nameOverride: true, route: true }
 					},
 					packageRestriction: {
 						select: { reason: true, packages: { select: { packageId: true } } }
@@ -177,7 +178,11 @@ export async function loadCompound(
 			volume,
 			vialPrep: parseAdoptedVialPrep(slot.vialPrep),
 			component: slot.dosableComponent
-				? { id: slot.dosableComponent.id, label: componentLabel(slot.dosableComponent) }
+				? {
+						id: slot.dosableComponent.id,
+						slug: slot.dosableComponent.slug,
+						label: componentLabel(slot.dosableComponent)
+					}
 				: null,
 			formularyItemId: slot.formularyItemId,
 			restriction: slot.packageRestriction

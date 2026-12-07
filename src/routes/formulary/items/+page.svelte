@@ -2,7 +2,7 @@
 @component
 `/formulary/items`: the loaded items ledger.
 
-Each row is one load at the level it was loaded. Reloads all or selected items
+Each row is one load at the level it was loaded, linked by its slug (`/formulary/items/rxcui-308182`). Reloads all or selected items
 (`?/reloadAll`, `?/reloadSelected`), adds curated sets (`?/addSet`), and updates or
 removes loads (`?/update`, `?/remove`). Shows a removal notice when an item page's
 Remove redirects here with `?removed=<name>&unlinked=<count>`.
@@ -258,7 +258,7 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 							disabled={busy}
 						/>
 						<span class="desc">
-							<a href="/formulary/items/{item.formularyItemId}" data-nav-title={item.displayName}
+							<a href="/formulary/items/{item.slug}" data-nav-title={item.displayName}
 								><BrandedName text={item.displayName} /></a
 							>
 							<span class="meta">

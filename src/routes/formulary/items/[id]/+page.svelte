@@ -2,6 +2,9 @@
 @component
 `/formulary/items/[id]`: one formulary item.
 
+`[id]` is the item's readable slug from its load origin (`rxcui-308182`, `ndc-00409488801`);
+a legacy UUID redirects to it.
+
 Shows the item's stat tiles, identity, packages, `ItemSummary`, `IngredientScenarios`
 and `ItemVialPrep`. Refreshes the item (`?/refresh`), removes it from the formulary after a confirm that
 names any compounds using it (`?/remove`, which returns to `/formulary/items`), and edits its name, release

@@ -47,18 +47,25 @@ import {
 	type PillImageTarget
 } from '#lib/server/media/pill-image-store.ts';
 import { vialPrepVariants } from '#lib/compounds/vial-prep-consensus.ts';
+import { resolveFormularyItem } from '#lib/server/readable-keys.ts';
 import type { Actions, PageServerLoad } from './$types';
 
-async function itemInScope(id: string) {
+/** The item a URL key (slug, or a legacy UUID) names, if it is live on the default formulary. */
+async function itemInScope(key: string) {
 	const scope = await defaultScope(prisma);
+	const resolved = await resolveFormularyItem(prisma, scope.id, key);
 	const all = await loadedItems(prisma, scope.id);
-	const item = all.find((candidate) => candidate.formularyItemId === id);
-	return { scope, item, localNames: localNamesOf(all) };
+	const item = resolved
+		? all.find((candidate) => candidate.formularyItemId === resolved.id)
+		: undefined;
+	return { scope, item, slug: resolved?.slug ?? null, localNames: localNamesOf(all) };
 }
 
 export const load: PageServerLoad = async ({ params }) => {
-	const { scope, item, localNames } = await itemInScope(params.id);
+	const { scope, item, slug, localNames } = await itemInScope(params.id);
 	if (!item) error(404, 'That item is not on this formulary.');
+	// Old UUID links land on the readable URL.
+	if (slug && params.id !== slug) redirect(308, `/formulary/items/${encodeURIComponent(slug)}`);
 	const settings = parseSettings(scope.settings);
 	// Projected once over the whole formulary, as the tree reads them, so every view agrees.
 	// Only this item's product family: the whole formulary is thousands of rows
@@ -226,7 +233,7 @@ export const actions: Actions = {
 		const order = parseIngredientOrder(form.getAll('ingredientOrder'));
 		const sourced = nameIngredients(nameOverride ?? item.sourceName).map(ingredientOrderKey);
 		await prisma.formularyItem.update({
-			where: { id: params.id },
+			where: { id: item.formularyItemId },
 			data: {
 				// Saving the sourced name unchanged keeps the item following its source.
 				nameOverride,
@@ -244,28 +251,31 @@ export const actions: Actions = {
 		if (!item.releasePeriod)
 			return fail(400, { releaseMessage: 'This item has no release period.' });
 		await prisma.formularyItem.update({
-			where: { id: params.id },
+			where: { id: item.formularyItemId },
 			data: { releaseAbbreviation: parsed.abbreviation }
 		});
 	},
 	addBrand: async ({ params, request }) => {
 		const parsed = parseBrandName((await request.formData()).get('name'));
 		if ('error' in parsed) return fail(400, { brandMessage: parsed.error });
-		if (!(await itemInScope(params.id)).item) error(404, 'That item is not on this formulary.');
-		await addBrandTag(prisma, params.id, parsed.name);
+		const { item } = await itemInScope(params.id);
+		if (!item) error(404, 'That item is not on this formulary.');
+		await addBrandTag(prisma, item.formularyItemId, parsed.name);
 	},
 	removeBrand: async ({ params, request }) => {
 		const key = (await request.formData()).get('key');
 		if (typeof key !== 'string' || !key)
 			return fail(400, { brandMessage: 'Choose a brand to remove.' });
-		if (!(await itemInScope(params.id)).item) error(404, 'That item is not on this formulary.');
-		await removeBrandTag(prisma, params.id, key);
+		const { item } = await itemInScope(params.id);
+		if (!item) error(404, 'That item is not on this formulary.');
+		await removeBrandTag(prisma, item.formularyItemId, key);
 	},
 	restoreBrand: async ({ params, request }) => {
 		const key = (await request.formData()).get('key');
 		if (typeof key !== 'string' || !key)
 			return fail(400, { brandMessage: 'Choose a brand to restore.' });
-		if (!(await itemInScope(params.id)).item) error(404, 'That item is not on this formulary.');
-		await restoreBrandTag(prisma, params.id, key);
+		const { item } = await itemInScope(params.id);
+		if (!item) error(404, 'That item is not on this formulary.');
+		await restoreBrandTag(prisma, item.formularyItemId, key);
 	}
 };
