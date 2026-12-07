@@ -4,7 +4,8 @@
 
 Each row is one load at the level it was loaded. Reloads all or selected items
 (`?/reloadAll`, `?/reloadSelected`), adds curated sets (`?/addSet`), and updates or
-removes loads (`?/update`, `?/remove`).
+removes loads (`?/update`, `?/remove`). Shows a removal notice when an item page's
+Remove redirects here with `?removed=<name>&unlinked=<count>`.
 -->
 <script lang="ts">
 	import type { PageProps } from './$types';
@@ -17,6 +18,7 @@ removes loads (`?/update`, `?/remove`).
       import {naturalCompare} from "#lib/shared/natural-sort.ts";
       import type {LoadedItem} from "#lib/server/formulary/membership.ts";
       import {targetValue} from "#lib/catalog/load-target.ts";
+      import {page} from '$app/state';
 
       let { data, form }: PageProps = $props();
 
@@ -152,6 +154,11 @@ removes loads (`?/update`, `?/remove`).
 	{#if form?.removed}
 		<p class="notice" role="status">
 			Removed {form.removed.displayName} · {plural(form.removed.packagesUnlinked, 'package')} unlinked.
+		</p>
+	{:else if page.url.searchParams.has('removed')}
+		<!-- Arrived from an item page's Remove. -->
+		<p class="notice" role="status">
+			Removed {page.url.searchParams.get('removed')} · {plural(Number(page.url.searchParams.get('unlinked') ?? 0), 'package')} unlinked.
 		</p>
 	{:else if form?.message}
 		<p class="notice error" role="alert">{form.message}</p>

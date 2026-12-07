@@ -3,7 +3,8 @@
 `/formulary/items/[id]`: one formulary item.
 
 Shows the item's stat tiles, identity, packages, `ItemSummary`, `IngredientScenarios`
-and `ItemVialPrep`. Refreshes the item (`?/refresh`) and edits its name, release
+and `ItemVialPrep`. Refreshes the item (`?/refresh`), removes it from the formulary after a confirm that
+names any compounds using it (`?/remove`, which returns to `/formulary/items`), and edits its name, release
 abbreviation and brands (`?/setName`, `?/setReleaseAbbreviation`, `?/addBrand`,
 `?/removeBrand`, `?/restoreBrand`).
 -->
@@ -31,6 +32,18 @@ abbreviation and brands (`?/setName`, `?/setReleaseAbbreviation`, `?/addBrand`,
       import MgPerMl from '#lib/components/helpers/MgPerMl.svelte';
 
       let { data, form }: PageProps = $props();
+      let removing = $state(false);
+      // Removal retires the item and end-dates its package links; compounds that name it keep
+      // their reference (history is kept) but will point at a retired item, so say so first.
+      const removePrompt = $derived.by(() => {
+            const {formulas, slots} = data.usedBy;
+            const uses = [
+                  formulas ? `${formulas} compound formula${formulas === 1 ? '' : 's'}` : '',
+                  slots ? `${slots} compound ingredient line${slots === 1 ? '' : 's'}` : ''
+            ].filter(Boolean).join(' and ');
+            return `Remove "${data.item.displayName}" and its ${data.packages.length} package link${data.packages.length === 1 ? '' : 's'} from the formulary?`
+                  + (uses ? `\n\nIt is used by ${uses}, which will keep pointing at the removed item until you change them.` : '');
+      });
 
       let draft = $state('');
       /** Once the page title scrolls out of view, the identity panel takes it over. */
@@ -230,9 +243,27 @@ abbreviation and brands (`?/setName`, `?/setReleaseAbbreviation`, `?/addBrand`,
                               {refreshing ? 'Refreshing…' : 'Refresh'}
                         </button>
                   </form>
+                  <form
+                        method="POST"
+                        action="?/remove"
+                        use:enhance={({cancel}) => {
+                              if (!confirm(removePrompt)) return cancel();
+                              removing = true;
+                              return async ({update}) => {
+                                    try { await update(); } finally { removing = false; }
+                              };
+                        }}
+                  >
+                        <button class="ghost danger" disabled={removing || refreshing}>
+                              {removing ? 'Removing…' : 'Remove from formulary'}
+                        </button>
+                  </form>
             {/snippet}
       </PageHeader>
 
+      {#if form?.removeMessage}
+            <p class="notice error" role="alert">{form.removeMessage}</p>
+      {/if}
       {#if form?.refreshMessage}
             <p class="notice error" role="alert">{form.refreshMessage}</p>
       {:else if form?.refreshed}
@@ -600,6 +631,9 @@ abbreviation and brands (`?/setName`, `?/setReleaseAbbreviation`, `?/addBrand`,
 </main>
 
 <style>
+      button.danger {
+            color: var(--color-danger-ink);
+      }
       .ingredient-order {display: flex;flex-direction: column;gap: 0.25rem;margin: 0;padding-left: 1.25rem;}
       .ingredient-order li {display: flex;align-items: center;gap: 0.4rem;}
       .ingredient-order span {flex: 1;}
