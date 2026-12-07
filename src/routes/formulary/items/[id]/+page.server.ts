@@ -1,7 +1,12 @@
-import { error, fail } from '@sveltejs/kit';
+import { error, fail, redirect } from '@sveltejs/kit';
 import { prisma } from '#lib/server/infrastructure/database.ts';
 import { trackJob } from '#lib/server/infrastructure/jobs.ts';
-import { defaultScope, loadedItems, localNamesOf } from '#lib/server/formulary/membership.ts';
+import {
+	defaultScope,
+	loadedItems,
+	localNamesOf,
+	removeFromFormulary
+} from '#lib/server/formulary/membership.ts';
 import { formularyRows } from '#lib/server/formulary/read.ts';
 import {
 	addBrandTag,
@@ -19,7 +24,7 @@ import { parseSettings } from '#lib/formulary/settings.ts';
 import { projectRows } from '#lib/formulary/hierarchy.ts';
 import { summarizeItem } from '#lib/formulary/item-summary.ts';
 import { loadPackageSnapshots } from '../../../../lib/server/catalog/snapshot-store';
-import { loadStagedNode } from '#lib/server/catalog/sync.ts';
+import { loadStagedNode, rebuildProductForms } from '#lib/server/catalog/sync.ts';
 import { cmsBilling } from '#lib/server/providers/cms-billing.ts';
 import { withPharmClassRules } from '#lib/server/curation/pharm-class-view.ts';
 import { withLocalConcepts } from '#lib/server/curation/local-concept-view.ts';
@@ -167,6 +172,11 @@ export const load: PageServerLoad = async ({ params }) => {
 		strengthStyles: settings.strengthStyles,
 		item,
 		brands: await itemBrands(prisma, item.formularyItemId),
+		// Compounds that name this item, so Remove can warn before it leaves them pointing at a retired item.
+		usedBy: {
+			formulas: await prisma.compoundFormula.count({ where: { formularyItemId: item.formularyItemId } }),
+			slots: await prisma.formulaSlot.count({ where: { formularyItemId: item.formularyItemId } })
+		},
 		packages,
 		// The unstyled name: its strengths are parsed, and a display rule's "1:4,000" is not one.
 		summary: summarizeItem(packages, summaryItems, item.nameOverride ?? item.sourceName),
@@ -175,6 +185,23 @@ export const load: PageServerLoad = async ({ params }) => {
 };
 
 export const actions: Actions = {
+	remove: async ({ params }) => {
+		const { scope, item } = await itemInScope(params.id);
+		if (!item) error(404, 'That item is not on this formulary.');
+		let removed;
+		try {
+			removed = await removeFromFormulary(prisma, scope.id, item.formularyItemId);
+			await rebuildProductForms();
+		} catch (e) {
+			return fail(422, {
+				removeMessage: e instanceof Error ? e.message : 'The item could not be removed.'
+			});
+		}
+		redirect(
+			303,
+			`/formulary/items?removed=${encodeURIComponent(removed.displayName)}&unlinked=${removed.packagesUnlinked}`
+		);
+	},
 	refresh: async ({ params }) => {
 		const { scope, item } = await itemInScope(params.id);
 		if (!item) error(404, 'That item is not on this formulary.');
