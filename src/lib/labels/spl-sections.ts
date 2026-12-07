@@ -54,6 +54,7 @@ export const SECTION_CODES: Record<string, string[]> = {
 	use_in_specific_populations: ['43684-0'],
 	description: ['34089-3'],
 	clinical_pharmacology: ['34090-1'],
+	clinical_studies: ['34092-7'],
 	how_supplied: ['34069-5'],
 	storage_and_handling: ['44425-7'],
 	instructions_for_use: ['59845-8'],
