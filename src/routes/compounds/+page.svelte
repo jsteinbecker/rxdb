@@ -2,7 +2,7 @@
 @component
 `/compounds`: the formulary's compounds.
 
-Lists the compounds and creates new ones (`?/create`).
+Lists the compounds, each linked by its slug, and creates new ones (`?/create`).
 -->
 <script lang="ts">
 	import type { PageProps } from './$types';
@@ -45,7 +45,7 @@ Lists the compounds and creates new ones (`?/create`).
 		<ul class="list">
 			{#each data.compounds as compound (compound.id)}
 				<li>
-					<a href={resolve('/compounds/[id]', { id: compound.id })}>{compound.name}</a>
+					<a href={resolve('/compounds/[id]', { id: compound.slug })}>{compound.name}</a>
 					<span class="count">{plural(compound.components, 'component')}</span>
 					{#if compound.status !== 'draft'}<Badge tone="success" style="margin-left: auto">Finalized</Badge>{/if}
 				</li>

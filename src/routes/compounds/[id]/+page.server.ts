@@ -32,13 +32,14 @@ import { vialContent } from '#lib/compounds/generic-components.ts';
 import { componentStandards, componentsByItem } from '#lib/server/compounds/constituents.ts';
 import { loadPackageSnapshots } from '#lib/server/catalog/snapshot-store.ts';
 import { sameConsensusStep, vialPrepConsensus } from '#lib/compounds/vial-prep-consensus.ts';
+import { resolveCompound } from '#lib/server/readable-keys.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const strings = (value: unknown) =>
 	Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : [];
 
 /** Run a store call; a CompoundError becomes a notice, anything else is a real failure. */
-async function run(work: () => Promise<unknown>, id?: string) {
+async function run(work: () => Promise<unknown>, id?: string, key?: string) {
 	try {
 		await work();
 		// Components changed: the name follows them.
@@ -46,6 +47,11 @@ async function run(work: () => Promise<unknown>, id?: string) {
 	} catch (cause) {
 		if (cause instanceof CompoundError) return fail(cause.status, { message: cause.message });
 		throw cause;
+	}
+	// A rename moves the readable URL with it; send the page there.
+	if (id && key) {
+		const renamed = await prisma.compoundFormula.findUnique({ where: { id }, select: { slug: true } });
+		if (renamed && renamed.slug !== key) redirect(303, `/compounds/${encodeURIComponent(renamed.slug)}`);
 	}
 }
 
@@ -117,11 +123,21 @@ async function analyze(scopeId: string, id: string, settings: unknown) {
 	return { compound, rows, byPackage, shownTitle, vialPrep, components };
 }
 
-export const load: PageServerLoad = async ({ params }) => {
+/** The compound's id for a URL key: its slug ("amp-1-g-50-ml") or a legacy UUID. */
+async function compoundKey(key: string) {
 	const scope = await defaultScope(prisma);
+	const resolved = await resolveCompound(prisma, scope.id, key);
+	if (!resolved) error(404, 'That compound does not exist.');
+	return { scope, ...resolved };
+}
+
+export const load: PageServerLoad = async ({ params }) => {
+	const { scope, id, slug } = await compoundKey(params.id);
+	// Old UUID links land on the readable URL.
+	if (params.id !== slug) redirect(308, `/compounds/${encodeURIComponent(slug)}`);
 	const { compound, rows, byPackage, shownTitle, vialPrep, components } = await analyze(
 		scope.id,
-		params.id,
+		id,
 		scope.settings
 	);
 	const title = (packageId: string) => {
@@ -253,10 +269,10 @@ export const actions: Actions = {
 		}
 		const role: Role = data.get('role') === 'diluent' ? 'diluent' : 'active';
 		const conc = parseRational(picked.conc);
-		const scope = await defaultScope(prisma);
+		const { scope, id } = await compoundKey(params.id);
 		return run(
 			() =>
-				addComponent(prisma, scope.id, params.id, {
+				addComponent(prisma, scope.id, id, {
 					dosableComponentId: typeof picked.dosableComponentId === 'string' ? picked.dosableComponentId : '',
 					formularyItemId: typeof picked.formularyItemId === 'string' && picked.formularyItemId ? picked.formularyItemId : null,
 					packageIds: strings(picked.packageIds),
@@ -264,6 +280,7 @@ export const actions: Actions = {
 					conc: conc && conc.n > 0 ? conc : null,
 					doseUnit: typeof picked.doseUnit === 'string' && picked.doseUnit ? picked.doseUnit : 'mg'
 				}),
+			id,
 			params.id
 		);
 	},
@@ -271,44 +288,45 @@ export const actions: Actions = {
 		const data = await request.formData();
 		const itemId = String(data.get('formularyItemId') ?? '');
 		const reason = String(data.get('reason') ?? '');
-		const scope = await defaultScope(prisma);
+		const { scope, id } = await compoundKey(params.id);
 		return run(
 			() =>
-				setConstraint(prisma, scope.id, params.id, String(data.get('slotId') ?? ''), {
+				setConstraint(prisma, scope.id, id, String(data.get('slotId') ?? ''), {
 					formularyItemId: itemId || null,
 					packageIds: itemId ? data.getAll('packageId').map(String) : [],
 					reason: reason || null
 				}),
+			id,
 			params.id
 		);
 	},
 	saveLines: async ({ params, request }) => {
 		const payload = parseLinesPayload((await request.formData()).get('payload'));
 		if ('error' in payload) return fail(400, { message: payload.error });
-		const scope = await defaultScope(prisma);
-		return run(() => saveLines(prisma, scope.id, params.id, payload), params.id);
+		const { scope, id } = await compoundKey(params.id);
+		return run(() => saveLines(prisma, scope.id, id, payload), id, params.id);
 	},
 	remove: async ({ params, request }) => {
 		const slotId = (await request.formData()).get('slotId');
-		const scope = await defaultScope(prisma);
-		return run(() => removeComponent(prisma, scope.id, params.id, typeof slotId === 'string' ? slotId : ''), params.id);
+		const { scope, id } = await compoundKey(params.id);
+		return run(() => removeComponent(prisma, scope.id, id, typeof slotId === 'string' ? slotId : ''), id, params.id);
 	},
 	setSaved: async ({ params, request }) => {
 		const saved = (await request.formData()).get('saved') === 'true';
-		const scope = await defaultScope(prisma);
-		return run(() => setSaved(prisma, scope.id, params.id, saved));
+		const { scope, id } = await compoundKey(params.id);
+		return run(() => setSaved(prisma, scope.id, id, saved));
 	},
 	setRoute: async ({ params, request }) => {
 		const route = (await request.formData()).get('route');
-		const scope = await defaultScope(prisma);
-		return run(() => setRoute(prisma, scope.id, params.id, route));
+		const { scope, id } = await compoundKey(params.id);
+		return run(() => setRoute(prisma, scope.id, id, route));
 	},
 	adoptVialPrep: async ({ params, request }) => {
 		const data = await request.formData();
 		const itemId = String(data.get('itemId') ?? '');
 		const index = Number(data.get('step'));
-		const scope = await defaultScope(prisma);
-		const { compound, vialPrep } = await analyze(scope.id, params.id, scope.settings);
+		const { scope, id } = await compoundKey(params.id);
+		const { compound, vialPrep } = await analyze(scope.id, id, scope.settings);
 		if (!compound.route)
 			return fail(409, { message: 'Choose a route before adopting a vial preparation step.' });
 		const entry = vialPrep.find((candidate) => candidate.itemId === itemId);
@@ -319,7 +337,7 @@ export const actions: Actions = {
 		if (!step || result.status === 'not-needed')
 			return fail(409, { message: 'The labels no longer agree on that step. Reload and try again.' });
 		return run(() =>
-			setVialPrep(prisma, scope.id, params.id, entry.slotIds, {
+			setVialPrep(prisma, scope.id, id, entry.slotIds, {
 				step,
 				ndcs: result.voters.map((pkg) => pkg.ndc),
 				adoptedAt: new Date().toISOString()
@@ -335,12 +353,12 @@ export const actions: Actions = {
 			return fail(400, { message: 'Could not read the vial combination.' });
 		}
 		if (!Array.isArray(picks)) return fail(400, { message: 'Could not read the vial combination.' });
-		const scope = await defaultScope(prisma);
+		const { scope, id } = await compoundKey(params.id);
 		return run(() =>
 			setVialCounts(
 				prisma,
 				scope.id,
-				params.id,
+				id,
 				String(data.get('slotId') ?? ''),
 				picks.map((pick) => ({ packageId: String(pick?.packageId ?? ''), count: Number(pick?.count) }))
 			)
@@ -348,12 +366,12 @@ export const actions: Actions = {
 	},
 	clearVialPrep: async ({ params, request }) => {
 		const slotIds = (await request.formData()).getAll('slotId').map(String);
-		const scope = await defaultScope(prisma);
-		return run(() => setVialPrep(prisma, scope.id, params.id, slotIds, null));
+		const { scope, id } = await compoundKey(params.id);
+		return run(() => setVialPrep(prisma, scope.id, id, slotIds, null));
 	},
 	delete: async ({ params }) => {
-		const scope = await defaultScope(prisma);
-		const failed = await run(() => deleteCompound(prisma, scope.id, params.id));
+		const { scope, id } = await compoundKey(params.id);
+		const failed = await run(() => deleteCompound(prisma, scope.id, id));
 		if (failed) return failed;
 		redirect(303, '/compounds');
 	}

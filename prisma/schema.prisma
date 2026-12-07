@@ -365,6 +365,8 @@ model FormularyItem {
       id                  String     @id @db.Uuid
       type                EntityType @default(formulary_item)
       scopeId             String     @map("scope_id") @db.Uuid
+      /// Readable URL key from the load origin: "rxcui-308182", "ndc-00409-4888-01", "set-…"; retired items get "-retired-<id>". Filled by trigger.
+      slug                String     @default(dbgenerated())
       kind                String
       displayName         String     @map("display_name")
       /// User-chosen short form for a timed release ("SR", "XR"), replacing "Extended Release (12 HR)".
@@ -385,6 +387,7 @@ model FormularyItem {
       requiredBySlots       FormulaSlot[]
 
       @@unique([id, type])
+      @@unique([scopeId, slug])
       @@map("formulary_item")
 }
 
@@ -1281,6 +1284,8 @@ model PreparationIngredient {
 model CompoundFormula {
       id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
       scopeId          String           @map("scope_id") @db.Uuid
+      /// Readable URL key, kebab of the name ("-v2" on later versions); a trigger keeps it in step with renames.
+      slug             String           @default(dbgenerated())
       formularyItemId  String?          @map("formulary_item_id") @db.Uuid
       kind             CompoundingKind
       name             String
@@ -1305,6 +1310,7 @@ model CompoundFormula {
       buildPlans    BuildPlan[]
 
       @@unique([scopeId, name, version])
+      @@unique([scopeId, slug])
       @@map("compound_formula")
 }
 
@@ -1868,6 +1874,8 @@ model SplLabelSection {
 model DosableComponent {
       id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
       scopeId       String    @map("scope_id") @db.Uuid
+      /// Readable URL key, "Ampicillin-IV"; set once at creation by trigger.
+      slug          String    @default(dbgenerated())
       /// Sorted base-ingredient ids joined with ","; same key as `product_form.ingredient_key`.
       ingredientKey String    @map("ingredient_key")
       /// IV | IM | SC | PO, as `product_form_route` and `compound_formula.route` spell it.
@@ -1896,6 +1904,7 @@ model DosableComponent {
       formulaSlots FormulaSlot[]
 
       @@unique([scopeId, ingredientKey, route])
+      @@unique([scopeId, slug])
       @@map("dosable_component")
 }
 

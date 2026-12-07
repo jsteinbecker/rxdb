@@ -18,6 +18,8 @@ import type { ProseReconstitution } from '../../labels/dry-fill-volume';
 
 export interface DosableSummary {
 	id: string;
+	/** Readable URL key ("Ampicillin-IV"); link to `/formulary/dosables/{slug}`. */
+	slug: string;
 	label: string;
 	route: string;
 	/** Ingredient names in the component's order. */
@@ -34,6 +36,7 @@ export async function listDosables(db: PrismaClient, scopeId: string): Promise<D
 		where: { scopeId },
 		select: {
 			id: true,
+			slug: true,
 			displayName: true,
 			nameOverride: true,
 			route: true,
@@ -50,6 +53,7 @@ export async function listDosables(db: PrismaClient, scopeId: string): Promise<D
 	return rows
 		.map((row) => ({
 			id: row.id,
+			slug: row.slug,
 			label: componentLabel(row),
 			route: row.route,
 			ingredients: row.ingredients.map((entry) => ingredientLabel(entry.ingredient.name)),
@@ -63,6 +67,7 @@ export async function listDosables(db: PrismaClient, scopeId: string): Promise<D
 
 type CompoundUse = {
 	id: string;
+	slug: string;
 	name: string;
 	status: string;
 	/** Each line of the compound that draws from the component, with how far it is pinned. */
@@ -80,6 +85,7 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 		where: { id, scopeId },
 		select: {
 			id: true,
+			slug: true,
 			displayName: true,
 			nameOverride: true,
 			route: true,
@@ -100,7 +106,7 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 					formularyItemId: true,
 					source: true,
 					retiredAt: true,
-					formularyItem: { select: { displayName: true } }
+					formularyItem: { select: { displayName: true, slug: true } }
 				}
 			},
 			formulaSlots: {
@@ -109,7 +115,7 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 					role: true,
 					formularyItem: { select: { displayName: true } },
 					packageRestriction: { select: { reason: true, _count: { select: { packages: true } } } },
-					formula: { select: { id: true, name: true, status: true } }
+					formula: { select: { id: true, slug: true, name: true, status: true } }
 				}
 			}
 		}
@@ -167,6 +173,7 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 
 	return {
 		id: row.id,
+		slug: row.slug,
 		label: componentLabel(row),
 		concentration: { status: concentration.status, mgPerMl: concentration.mgPerMl },
 		crossCheck,
@@ -201,6 +208,7 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 		formularyItems: row.items
 			.map((item) => ({
 				id: item.formularyItemId,
+				slug: item.formularyItem.slug,
 				name: shownName.get(item.formularyItemId) ?? item.formularyItem.displayName,
 				source: item.source,
 				retired: item.retiredAt !== null,

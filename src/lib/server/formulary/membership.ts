@@ -201,6 +201,8 @@ export async function loadToFormulary(
 
 export type LoadedItem = {
 	formularyItemId: string;
+	/** Readable URL key ("rxcui-308182"); link to `/formulary/items/{slug}`. */
+	slug: string;
 	displayName: string;
 	/** Release period of a timed item ("12 HR"), or null. */
 	releasePeriod: string | null;
@@ -256,6 +258,7 @@ export async function loadedItems(db: PrismaClient, scopeId: string): Promise<Lo
 					formularyItem: {
 						select: {
 							id: true,
+							slug: true,
 							displayName: true,
 							releaseAbbreviation: true,
 							nameOverride: true,
@@ -332,6 +335,7 @@ export async function loadedItems(db: PrismaClient, scopeId: string): Promise<Lo
 		const baseName = local?.name ?? item.displayName;
 		return {
 			formularyItemId: item.id,
+			slug: item.slug,
 			displayName: itemName(baseName, item, styles),
 			sourceName: quantifiedScdName(baseName),
 			nameOverride: item.nameOverride,
