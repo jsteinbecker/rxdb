@@ -7,6 +7,10 @@ redirects to it.
 
 Shows its ingredients, route and formulary items, and sets the standard and alternative
 items (`?/setStandard`, `?/clearStandard`, `?/setAlternative`, `?/clearAlternative`).
+
+The dilution cross-check table shows diluent per gram after rounding reconciliation: when
+sibling vials print ratios that only rounding separates (3.4 and 3.3 mL/g), it shows the one
+reconciled ratio (3.35 mL/g) with the printed ones beside it.
 -->
 <script lang="ts">
 	import type { PageProps } from './$types';
@@ -239,7 +243,14 @@ items (`?/setStandard`, `?/clearStandard`, `?/setAlternative`, `?/clearAlternati
 								{#each cc.items as item (item.itemId)}
 									<tr>
 										<td>{itemName(item.itemId)}</td>
-										<td>{item.ratios.map((r) => `${r.mlPerG} mL/g (${r.ndcs.length} NDC)`).join(', ')}</td>
+										<td
+											>{item.ratios
+												.map(
+													(r) =>
+														`${r.mlPerG} mL/g${r.statedMlPerG.length ? ` (labels print ${r.statedMlPerG.join(', ')})` : ''} (${r.ndcs.length} NDC)`
+												)
+												.join(', ')}</td
+										>
 										<td>{item.displacements.length ? `${item.displacements.join(', ')} mL/g` : 'not stated'}</td>
 										<td
 											>{item.predictedMgPerMl !== null
