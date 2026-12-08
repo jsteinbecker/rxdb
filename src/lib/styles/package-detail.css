@@ -357,7 +357,10 @@
             color: #6b520c;
       }
 
+      /* Tables size to their content; the wrapper hugs the table and scrolls
+         when it is wider than the page. */
       .package-detail .table-wrap {
+            width: fit-content;
             max-width: 100%;
             overflow-x: auto;
             border: 1px solid #e0e7f0;
@@ -367,8 +370,7 @@
       }
 
       .package-detail .data-table {
-            width: 100%;
-            min-width: 36rem;
+            width: auto;
             border-collapse: separate;
             border-spacing: 0;
             font-size: 0.82rem;

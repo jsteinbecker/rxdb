@@ -3,7 +3,8 @@
 SPL label content: headings, styled paragraphs, nested lists and tables.
 
 Renders SPL label content (headings, styled paragraphs, nested lists and tables) as
-parsed by `labels/spl-sections.ts`. While a citation is being captured, each table row
+parsed by `labels/spl-sections.ts`. Tables size to their content (at least 34rem, scrolling
+sideways when wider than the page) rather than filling the column. While a citation is being captured, each table row
 gets a checkbox so it can be cited as its cells' text.
 
 Usage:
@@ -110,9 +111,9 @@ Usage:
       ul, ol {margin: 0.3rem 0;padding-left: 1.3rem;}
       li > :global(.label-blocks > p:first-child) {margin-top: 0;}
       li > :global(.label-blocks > p:last-child) {margin-bottom: 0.15rem;}
-      .table-wrap {overflow-x: auto;max-width: 100%;margin: 0.8rem 0 1rem;border: 1px solid #dfe6ef;
+      .table-wrap {width: fit-content;overflow-x: auto;max-width: 100%;margin: 0.8rem 0 1rem;border: 1px solid #dfe6ef;
             border-radius: 0.65rem;background: #fff;box-shadow: 0 2px 8px rgb(28 47 75 / 5%);}
-      table {width: 100%;min-width: 34rem;border-collapse: separate;border-spacing: 0;font-size: 0.82rem;}
+      table {min-width: 34rem;border-collapse: separate;border-spacing: 0;font-size: 0.82rem;}
       caption {text-align: left;font-weight: 650;padding: 0.75rem 0.85rem;color: #284d7b;background: #f7f9fc;
             border-bottom: 1px solid #e4eaf2;}
       th, td {border-bottom: 1px solid #e8edf3;border-right: 1px solid #edf1f5;padding: 0.65rem 0.8rem;text-align:

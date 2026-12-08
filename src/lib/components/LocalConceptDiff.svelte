@@ -4,7 +4,7 @@ A local concept's ingredients against RxNorm's.
 
 One row per ingredient with RxNorm's
 strength and the local one, tagged removed, changed or added, and a caption counting
-each kind of change.
+each kind of change. The table is only as wide as its content.
 
 Usage:
 ```svelte
@@ -65,7 +65,6 @@ Usage:
 	}
 
 	.diff {
-		width: 100%;
 		border-collapse: collapse;
 		font-size: 0.82rem;
 	}

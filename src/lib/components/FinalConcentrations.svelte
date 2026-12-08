@@ -3,7 +3,7 @@
 The "Final concentrations" table of the compound builder.
 
 One row per ingredient slot, with its resulting amount as a mixed fraction, or a dash while there isn't
-enough information to work it out.
+enough information to work it out. The table is only as wide as its content.
 
 Usage:
 ```svelte
@@ -53,7 +53,6 @@ Usage:
       }
 
       table {
-            width: 100%;
             border-collapse: collapse;
       }
 
@@ -67,6 +66,11 @@ Usage:
 
       td {
             text-align: right;
+      }
+
+      /* The table is only as wide as its content, so keep labels clear of amounts. */
+      tbody th {
+            padding-right: 2rem;
       }
 
       .blank {
