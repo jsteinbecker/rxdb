@@ -123,16 +123,17 @@ function reconcilable(a: Step, b: Step): boolean {
 
 /**
  * Maps each printed ratio to its reconciled ratio. Steps join a cluster when
- * reconcilable with any member; a cluster's value is the mean of its distinct
+ * reconcilable with every member; a cluster's value is the mean of its distinct
  * printed ratios, to 2 decimals.
  */
 function reconcileRatios(steps: Step[]): Map<number, { value: number; stated: number[] }> {
 	const clusters: Step[][] = [];
 	for (const step of steps) {
-		const joined = clusters.filter((c) => c.some((m) => reconcilable(m, step)));
-		const merged = [step, ...joined.flat()];
-		for (const c of joined) clusters.splice(clusters.indexOf(c), 1);
-		clusters.push(merged);
+		// Join only a cluster every member of which reconciles with the step, so a
+		// chain of pairwise matches can't pull far-apart ratios together.
+		const home = clusters.find((c) => c.every((m) => reconcilable(m, step)));
+		if (home) home.push(step);
+		else clusters.push([step]);
 	}
 	const out = new Map<number, { value: number; stated: number[] }>();
 	for (const cluster of clusters) {

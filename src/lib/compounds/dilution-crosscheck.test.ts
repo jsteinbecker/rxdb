@@ -131,3 +131,14 @@ test('different ratios aimed at different concentrations are not reconciled', ()
 	assert.equal(result.items[0].ratios[0].mlPerG, 3.4);
 	assert.equal(result.items[1].ratios[0].mlPerG, 3.3);
 });
+
+test('a chain of pairwise matches does not merge far-apart ratios', () => {
+	const result = dilutionCrossCheck('IV', [
+		{ itemId: 'a', packages: [pkg('a', [row(1000, 10, null, { finalVolumeMl: 13.5 })])] },
+		{ itemId: 'b', packages: [pkg('b', [row(1000, 10.4, null, { finalVolumeMl: 13.5 })])] },
+		{ itemId: 'c', packages: [pkg('c', [row(1000, 10.8, null, { finalVolumeMl: 13.5 })])] }
+	]);
+	assert.notEqual(result.verdict, 'consistent');
+	const ratios = new Set(result.items.map((i) => i.ratios[0].mlPerG));
+	assert.ok(ratios.size > 1);
+});
