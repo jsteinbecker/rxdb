@@ -100,3 +100,34 @@ test('the same internal conflict on several items is noted once (vancomycin IV)'
 	assert.equal(result.notes.length, new Set(result.notes).size);
 	assert.equal(result.notes.filter((n) => n.startsWith('Labels for one item')).length, 1);
 });
+
+test('nafcillin: 1 g in 3.4 mL and 2 g in 6.6 mL, both to 250 mg/mL, reconcile to 3.35 mL/g', () => {
+	const result = dilutionCrossCheck('IV', [
+		{ itemId: '1g', packages: [pkg('a', [row(1000, 3.4, 250, { finalVolumeMl: 4 })])] },
+		{ itemId: '2g', packages: [pkg('b', [row(2000, 6.6, 250, { finalVolumeMl: 8 })])] }
+	]);
+	assert.equal(result.verdict, 'consistent');
+	assert.equal(result.mgPerMl, 250);
+	assert.deepEqual(result.items.map((i) => i.ratios[0].mlPerG), [3.35, 3.35]);
+	assert.deepEqual(result.items[0].ratios[0].statedMlPerG, [3.4, 3.3]);
+	assert.match(result.notes[0], /3\.4 mL\/g and 3\.3 mL\/g.*3\.35 mL\/g/);
+});
+
+test('printed volumes that round from one ratio reconcile without a stated result', () => {
+	// 3.35 mL/g: 1 g -> 3.4 (3.35 rounds up), 3 g -> 10.0 (10.05 rounds down)
+	const result = dilutionCrossCheck('IV', [
+		{ itemId: '1g', packages: [pkg('a', [row(1000, 3.4)])] },
+		{ itemId: '3g', packages: [pkg('b', [row(3000, 10.0)])] }
+	]);
+	assert.equal(result.verdict, 'proportional');
+});
+
+test('different ratios aimed at different concentrations are not reconciled', () => {
+	const result = dilutionCrossCheck('IV', [
+		{ itemId: '1g', packages: [pkg('a', [row(1000, 3.4, 250, { finalVolumeMl: 4 })])] },
+		{ itemId: '2g', packages: [pkg('b', [row(2000, 6.6, 240)])] }
+	]);
+	assert.notEqual(result.verdict, 'consistent');
+	assert.equal(result.items[0].ratios[0].mlPerG, 3.4);
+	assert.equal(result.items[1].ratios[0].mlPerG, 3.3);
+});

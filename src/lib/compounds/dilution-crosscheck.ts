@@ -15,6 +15,13 @@
  * - **Displacement.** A step that also gives a concentration or final volume
  *   lets d be measured: d = final/g − r. Measurements that agree let the check
  *   predict the concentration of steps that state none.
+ * - **Rounding.** Labels print diluent volumes to 0.1 mL, so one underlying
+ *   ratio can print as 3.4 mL for 1 g and 6.6 mL for 2 g (3.4 vs 3.3 mL/g).
+ *   Ratios are reconciled into one, shown with an extra figure (3.35 mL/g),
+ *   when the printed volumes could round from a shared ratio, or when the
+ *   steps state the same final volume per gram and agreeing displacements
+ *   (the label aims both vials at one concentration). Genuinely different
+ *   instructions satisfy neither test and stay apart.
  *
  * Verdicts:
  * - `consistent`: one diluent-per-gram ratio across items and a known
@@ -42,8 +49,10 @@ export type CrossCheckVerdict =
 	| 'insufficient';
 
 export interface RatioGroup {
-	/** mL of diluent per gram of powder. */
+	/** mL of diluent per gram of powder (reconciled, so it may carry an extra figure). */
 	mlPerG: number;
+	/** Distinct per-gram ratios the labels print, when rounding was reconciled into `mlPerG`. */
+	statedMlPerG: number[];
 	/** Distinct vial contents (mg) using it. */
 	vialMassesMg: number[];
 	ndcs: string[];
@@ -83,6 +92,61 @@ const sameDisplacement = (a: number, b: number) =>
 	Math.abs(a - b) <= Math.max(DISPLACEMENT_TOLERANCE, 0.15 * Math.max(Math.abs(a), Math.abs(b)));
 const round = (value: number, places = 1) => Math.round(value * 10 ** places) / 10 ** places;
 
+/** Half the last printed unit of a volume, at most 0.05 mL (labels print to 0.1 mL). */
+function halfUnit(ml: number): number {
+	const decimals = (String(ml).split('.')[1] ?? '').length;
+	return Math.min(0.05, 0.5 * 10 ** -decimals);
+}
+
+interface Step {
+	/** Printed diluent per gram. */
+	mlPerG: number;
+	/** Per-gram ratios that round to the printed volume. */
+	low: number;
+	high: number;
+	/** Final volume per gram the step states, if any. */
+	finalPerG: number | null;
+}
+
+/** Two steps describe one ratio that only rounding separates. */
+function reconcilable(a: Step, b: Step): boolean {
+	if (sameRatio(a.mlPerG, b.mlPerG)) return true;
+	if (a.low <= b.high && b.low <= a.high) return true;
+	return (
+		a.finalPerG !== null &&
+		b.finalPerG !== null &&
+		Math.abs(a.finalPerG - b.finalPerG) <= 0.01 * Math.max(a.finalPerG, b.finalPerG) &&
+		sameDisplacement(a.finalPerG - a.mlPerG, b.finalPerG - b.mlPerG) &&
+		Math.abs(a.mlPerG - b.mlPerG) <= 0.05 * Math.max(a.mlPerG, b.mlPerG) // never more than 5% apart
+	);
+}
+
+/**
+ * Maps each printed ratio to its reconciled ratio. Steps join a cluster when
+ * reconcilable with any member; a cluster's value is the mean of its distinct
+ * printed ratios, to 2 decimals.
+ */
+function reconcileRatios(steps: Step[]): Map<number, { value: number; stated: number[] }> {
+	const clusters: Step[][] = [];
+	for (const step of steps) {
+		const joined = clusters.filter((c) => c.some((m) => reconcilable(m, step)));
+		const merged = [step, ...joined.flat()];
+		for (const c of joined) clusters.splice(clusters.indexOf(c), 1);
+		clusters.push(merged);
+	}
+	const out = new Map<number, { value: number; stated: number[] }>();
+	for (const cluster of clusters) {
+		const stated: number[] = [];
+		for (const s of cluster) {
+			const r = round(s.mlPerG, 2);
+			if (!stated.some((x) => sameRatio(x, r))) stated.push(r);
+		}
+		const value = round(stated.reduce((a, b) => a + b, 0) / stated.length, 2);
+		for (const s of cluster) out.set(s.mlPerG, { value, stated: stated.length > 1 ? stated.sort((a, b) => b - a) : [] });
+	}
+	return out;
+}
+
 function stepsFor(rows: readonly ProseReconstitution[], route: string) {
 	const usable = rows.filter((row) => (route === 'PO' ? true : !row.bottle));
 	const routed = usable.filter((row) => row.routes?.includes(route as never));
@@ -102,24 +166,43 @@ function finalPerGram(row: ProseReconstitution, combination: boolean): number | 
 	return null;
 }
 
-function checkItem(input: ItemInput, route: string, combination: boolean) {
-	const ratios: RatioGroup[] = [];
-	const displacements: number[] = [];
+/** Usable steps of an item, with the NDC and vial content each came from. */
+function itemSteps(input: ItemInput, route: string, combination: boolean) {
+	const steps: (Step & { ndc: string; vialMassMg: number })[] = [];
 	for (const pkg of input.packages) {
 		if (pkg.isDryFill === false) continue;
 		for (const row of stepsFor(pkg.reconstitution, route)) {
 			if (!row.vialMassMg || !row.diluentMl) continue;
-			const mlPerG = row.diluentMl / (row.vialMassMg / 1000);
-			let group = ratios.find((g) => sameRatio(g.mlPerG, mlPerG));
-			if (!group) ratios.push((group = { mlPerG, vialMassesMg: [], ndcs: [] }));
-			if (!group.vialMassesMg.includes(row.vialMassMg)) group.vialMassesMg.push(row.vialMassMg);
-			if (!group.ndcs.includes(pkg.ndc)) group.ndcs.push(pkg.ndc);
-			const perG = finalPerGram(row, combination);
-			if (perG !== null) displacements.push(perG - mlPerG);
+			const grams = row.vialMassMg / 1000;
+			const h = halfUnit(row.diluentMl);
+			steps.push({
+				ndc: pkg.ndc,
+				vialMassMg: row.vialMassMg,
+				mlPerG: row.diluentMl / grams,
+				low: (row.diluentMl - h) / grams,
+				high: (row.diluentMl + h) / grams,
+				finalPerG: finalPerGram(row, combination)
+			});
 		}
 	}
+	return steps;
+}
+
+function checkItem(
+	steps: ReturnType<typeof itemSteps>,
+	reconciled: Map<number, { value: number; stated: number[] }>
+) {
+	const ratios: RatioGroup[] = [];
+	const displacements: number[] = [];
+	for (const step of steps) {
+		const { value, stated } = reconciled.get(step.mlPerG)!;
+		let group = ratios.find((g) => g.mlPerG === value);
+		if (!group) ratios.push((group = { mlPerG: value, statedMlPerG: stated, vialMassesMg: [], ndcs: [] }));
+		if (!group.vialMassesMg.includes(step.vialMassMg)) group.vialMassesMg.push(step.vialMassMg);
+		if (!group.ndcs.includes(step.ndc)) group.ndcs.push(step.ndc);
+		if (step.finalPerG !== null) displacements.push(step.finalPerG - value);
+	}
 	ratios.sort((a, b) => b.ndcs.length - a.ndcs.length);
-	for (const g of ratios) g.mlPerG = round(g.mlPerG, 2);
 	return { ratios, displacements };
 }
 
@@ -135,10 +218,19 @@ export function dilutionCrossCheck(
 	items: readonly ItemInput[],
 	combination = false
 ): DilutionCrossCheck {
-	const raw = items
-		.map((input) => ({ input, ...checkItem(input, route, combination) }))
+	const perItem = items.map((input) => ({ input, steps: itemSteps(input, route, combination) }));
+	const reconciled = reconcileRatios(perItem.flatMap((entry) => entry.steps));
+	const raw = perItem
+		.map(({ input, steps }) => ({ input, ...checkItem(steps, reconciled) }))
 		.filter((entry) => entry.ratios.length);
 	const notes: string[] = [];
+	const roundingNotes = new Set<string>();
+	for (const { value, stated } of reconciled.values())
+		if (stated.length)
+			roundingNotes.add(
+				`Labels print ${stated.map((r) => `${r} mL/g`).join(' and ')}, which is one ${value} mL/g ratio rounded to 0.1 mL; treated as ${value} mL/g.`
+			);
+	notes.push(...roundingNotes);
 	const allDisplacements = raw.flatMap((entry) => entry.displacements);
 	const displacement = agreed(allDisplacements);
 	const displacementConflict = allDisplacements.length > 0 && displacement === null;
