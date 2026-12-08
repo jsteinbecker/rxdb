@@ -405,3 +405,21 @@ test('preparation steps in Clinical Studies are read, its dosing prose is not', 
 		[]
 	);
 });
+
+test("Azactam's constitution wording (ranges, at least, per gram) is read", () => {
+	const prep =
+		'In pediatric trials patients received 30 mg/kg every 8 hours. Preparation of Parenteral Solutions Upon the addition of the diluent to the container, contents should be shaken immediately and vigorously. Intravenous Solutions For Bolus Injection: The vial contents should be constituted with 6 mL to 10 mL Sterile Water for Injection, USP. For Infusion: If the vial contents are to be transferred to an appropriate infusion solution, each gram of aztreonam should be initially constituted with at least 3 mL Sterile Water for Injection, USP. Intramuscular Solutions The vial contents should be constituted with at least 3 mL of an appropriate diluent per gram aztreonam.';
+	const rows = parsePackageFacts(
+		'00003256016',
+		'1 VIAL in 1 CARTON / 1 g in 1 VIAL, SINGLE-DOSE',
+		'INJECTION, POWDER, FOR SOLUTION',
+		[{ name: 'Aztreonam', strength: '1 g/1' }],
+		{ clinical_studies: [prep] }
+	).reconstitution.map(({ vialMassMg, diluentMl, routes }) => ({ vialMassMg, diluentMl, routes }));
+	assert.deepEqual(rows, [
+		{ vialMassMg: 1000, diluentMl: 6, routes: ['IV'] },
+		{ vialMassMg: 1000, diluentMl: 10, routes: ['IV'] },
+		{ vialMassMg: 1000, diluentMl: 3, routes: ['IV'] },
+		{ vialMassMg: 1000, diluentMl: 3, routes: ['IM'] }
+	]);
+});

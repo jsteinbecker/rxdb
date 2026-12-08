@@ -412,6 +412,24 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 
 	const rewritten = sentences(text.replace(/\s*•\s*/g, '\n')).map((sentence) =>
 		sentence
+			// Aztreonam: "The vial contents should be constituted with 6 mL to
+			// 10 mL", "each gram of aztreonam should be initially constituted
+			// with at least 3 mL", "with at least 3 mL of an appropriate diluent
+			// per gram aztreonam". Constituting a dry fill is reconstituting it;
+			// a minimum volume is the volume to add; a range gives one row per end;
+			// "per gram" names a 1 g amount; "For Infusion:" is intravenous.
+			.replace(/\b(?<!re)constitut(?=(?:e[ds]?|ing|ion)\b)/gi, 'reconstitut')
+			.replace(/^For\s+Infusion\b/i, 'For intravenous infusion')
+			.replace(/\bat\s+least\s+([\d.]+\s*mL)\b/gi, '$1')
+			.replace(/\b([\d.]+)\s*mL\s+to\s+([\d.]+)\s*mL\b/gi, '$1 mL or $2 mL')
+			.replace(
+				/^(.*?)\beach\s+gram\s+of\s+[A-Za-z-]+\s+should\s+be\s+(?:initially\s+)?(reconstituted\s+with\s+[\d.]+\s*mL\b.*)$/i,
+				'$1the 1 g vial should be $2'
+			)
+			.replace(
+				/^(.*?)\bthe\s+vial\s+contents\s+should\s+be\s+(reconstituted\s+with\s+[\d.]+\s*mL\b[^.;]*?)\s+per\s+gram(?:\s+(?:of\s+)?[A-Za-z-]+)?\b(.*)$/i,
+				'$1the 1 g vial should be $2$3'
+			)
 			.replace(
 				/\bwithdraw\s+([\d.]+)\s*mL\s+of\s+([^.;]*?)\s+and\s+inject\s+(?:it\s+)?into\s+the\s+(vial\b[^.;]*)/i,
 				'add $1 mL of $2 to the $3'
