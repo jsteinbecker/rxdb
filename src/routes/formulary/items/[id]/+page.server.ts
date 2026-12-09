@@ -1,3 +1,4 @@
+import { dextroseName } from '#lib/medication/dextrose-name.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { prisma } from '#lib/server/infrastructure/database.ts';
 import { trackJob } from '#lib/server/infrastructure/jobs.ts';
@@ -186,7 +187,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		},
 		packages,
 		// The unstyled name: its strengths are parsed, and a display rule's "1:4,000" is not one.
-		summary: summarizeItem(packages, summaryItems, item.nameOverride ?? item.sourceName),
+		summary: summarizeItem(packages, summaryItems, item.nameOverride ?? dextroseName(item.sourceName)),
 		related
 	};
 };

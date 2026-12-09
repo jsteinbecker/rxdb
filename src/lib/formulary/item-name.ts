@@ -4,6 +4,7 @@
  *
  * @module
  */
+import { dextroseName } from '../medication/dextrose-name';
 import { orderNameIngredients } from '../medication/ingredient-order';
 import { quantifiedScdName } from '../medication/quantified-scd';
 import {
@@ -41,6 +42,7 @@ export function parseNameOverride(raw: unknown): { name: string | null } | { err
 /**
  * The name a formulary item is shown by: the user's override, else the sourced
  * name, with strengths in the item's own style or else the formulary's rules.
+ * A sourced name for injectable glucose reads as dextrose (dextroseName).
  */
 export function itemName(
 	sourced: string,
@@ -52,5 +54,7 @@ export function itemName(
 		naming.nameOverride ?? quantifiedScdName(sourced),
 		naming.ingredientOrder
 	);
-	return applyStrengthStyles(base, stylesForItem(styles, itemStrengthStyle(naming)));
+	const styled = applyStrengthStyles(base, stylesForItem(styles, itemStrengthStyle(naming)));
+	// Renamed last: strength rules are keyed by the sourced ingredient ("glucose").
+	return naming.nameOverride ? styled : dextroseName(styled);
 }
