@@ -5,6 +5,7 @@
  *
  * @module
  */
+import { dextroseName } from '../medication/dextrose-name';
 import type { UnitOfUseSize } from './ndc-packaging';
 import { hierarchyDoseForm } from '../formulary/hierarchy';
 import { LEADING_PERIOD, timeReleaseAfterRelease } from '../medication/time-release';
@@ -686,12 +687,13 @@ export function packageTitle(
 	item: PackageTitleSource & { ndc: string; displayTitle?: string | null }
 ): string {
 	const generated = item.displayTitle === undefined ? rxNormPackageTitle(item) : item.displayTitle;
-	return (
+	// Injectable glucose reads as dextrose, as its item and dosable component do.
+	return dextroseName(
 		generated ??
-		(item.genericName ? withBrand(item.genericName, item.brandName) : null) ??
-		item.brandName ??
-		item.description ??
-		`NDC ${formatNdc(item.ndc)}`
+			(item.genericName ? withBrand(item.genericName, item.brandName) : null) ??
+			item.brandName ??
+			item.description ??
+			`NDC ${formatNdc(item.ndc)}`
 	);
 }
 

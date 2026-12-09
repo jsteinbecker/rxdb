@@ -1466,7 +1466,7 @@ export type $CompoundFormulaPayload<ExtArgs extends runtime.Types.Extensions.Int
     id: string
     scopeId: string
     /**
-     * Readable URL key, kebab of the name ("-v2" on later versions); set once at creation by trigger.
+     * Readable URL key, kebab of the name ("-v2" on later versions); a trigger keeps it in step with renames.
      */
     slug: string
     formularyItemId: string | null

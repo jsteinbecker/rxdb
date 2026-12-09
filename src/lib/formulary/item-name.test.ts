@@ -5,7 +5,10 @@ import { itemName, parseNameOverride } from './item-name';
 const glucose = 'Glucose 12500 MG/250ML Injection';
 
 test('itemName uses the override, then the item style', () => {
-	assert.equal(itemName(glucose, { nameOverride: null, strengthStyle: null }), glucose);
+	assert.equal(
+		itemName(glucose, { nameOverride: null, strengthStyle: null }),
+		'Dextrose 12500 MG/250ML Injection'
+	);
 	const dextrose = 'Dextrose 12500 MG/250ML Injection';
 	assert.equal(itemName(glucose, { nameOverride: dextrose, strengthStyle: null }), dextrose);
 	assert.equal(
@@ -17,7 +20,7 @@ test('itemName uses the override, then the item style', () => {
 test('itemName restates a quantified SCD before the item style', () => {
 	assert.equal(
 		itemName('250 ML Glucose 50 MG/ML Injection', { nameOverride: null, strengthStyle: 'percent' }),
-		'Glucose 5% 250ML Injection'
+		'Dextrose 5% 250ML Injection'
 	);
 });
 
@@ -28,7 +31,7 @@ test('an item style handles grams, litres, fractions and combinations', () => {
 	assert.equal(percent('lidocaine 200 MG/20ML Injection'), 'lidocaine 1% 20ML Injection');
 	assert.equal(
 		percent('Glucose 12500 MG/250ML / sodium chloride 2250 MG/250ML Injection'),
-		'Glucose 5% 250ML / sodium chloride 0.9% 250ML Injection'
+		'Dextrose 5% 250ML / sodium chloride 0.9% 250ML Injection'
 	);
 	assert.equal(percent('heparin 5000 UNT/ML Injection'), 'heparin 5000 UNT/ML Injection');
 	assert.equal(percent('metformin 500 MG Oral Tablet'), 'metformin 500 MG Oral Tablet');
@@ -36,9 +39,12 @@ test('an item style handles grams, litres, fractions and combinations', () => {
 
 test('an item style replaces the formulary rules; "stored" shows the name as stored', () => {
 	const rules = [{ ingredient: 'glucose', withIngredients: [], doseForm: null, style: 'ratio' as const }];
-	assert.equal(itemName(glucose, { nameOverride: null, strengthStyle: null }, rules), 'Glucose 1:20 250ML Injection');
-	assert.equal(itemName(glucose, { nameOverride: null, strengthStyle: 'stored' }, rules), glucose);
-	assert.equal(itemName(glucose, { nameOverride: null, strengthStyle: 'bogus' }, rules), 'Glucose 1:20 250ML Injection');
+	assert.equal(itemName(glucose, { nameOverride: null, strengthStyle: null }, rules), 'Dextrose 1:20 250ML Injection');
+	assert.equal(
+		itemName(glucose, { nameOverride: null, strengthStyle: 'stored' }, rules),
+		'Dextrose 12500 MG/250ML Injection'
+	);
+	assert.equal(itemName(glucose, { nameOverride: null, strengthStyle: 'bogus' }, rules), 'Dextrose 1:20 250ML Injection');
 });
 
 test('parseNameOverride trims and clears', () => {

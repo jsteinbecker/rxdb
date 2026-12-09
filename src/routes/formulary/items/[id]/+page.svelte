@@ -10,6 +10,8 @@ and `ItemVialPrep`. Refreshes the item (`?/refresh`), removes it from the formul
 names any compounds using it (`?/remove`, which returns to `/formulary/items`), and edits its name, release
 abbreviation and brands (`?/setName`, `?/setReleaseAbbreviation`, `?/addBrand`,
 `?/removeBrand`, `?/restoreBrand`).
+
+A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the title and the summary.
 -->
 <script lang="ts">
       import type { PageProps } from './$types';
@@ -28,6 +30,7 @@ abbreviation and brands (`?/setName`, `?/setReleaseAbbreviation`, `?/addBrand`,
       import {pillImageKey, pillPhotoUrl} from "#lib/imprints/pill-image-layout.ts";
       import {abbreviatedRelease} from "#lib/medication/time-release.ts";
       import {itemName} from "#lib/formulary/item-name.ts";
+      import {dextroseName} from "#lib/medication/dextrose-name.ts";
       import {ingredientOrderKey, nameIngredients, orderIngredients} from "#lib/medication/ingredient-order.ts";
       import {ITEM_STRENGTH_STYLES} from "#lib/medication/strength-style.ts";
       import {strengthRules} from "#lib/client/strength-display.svelte.ts";
@@ -439,7 +442,7 @@ abbreviation and brands (`?/setName`, `?/setReleaseAbbreviation`, `?/addBrand`,
       <div class="content">
       {#if data.packages.length}
             <div class="panel">
-                  <ItemSummary summary={data.summary} title={item.nameOverride ?? item.sourceName} itemStyle={item.strengthStyle}/>
+                  <ItemSummary summary={data.summary} title={item.nameOverride ?? dextroseName(item.sourceName)} itemStyle={item.strengthStyle}/>
                   <IngredientScenarios summary={data.summary}/>
             </div>
       {/if}
