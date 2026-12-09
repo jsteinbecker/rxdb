@@ -134,7 +134,7 @@ export const withoutHydration = (name: string) =>
 	name.replace(HYDRATION_WORD, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 
 /** An acid as RxNorm names its moiety, by the anion: `clavulanic acid` → `clavulanate`. */
-const asAnion = (name: string) => name.replace(/\b(\w+)ic acid\b/g, '$1ate');
+export const asAnion = (name: string) => name.replace(/\b(\w+)ic acid\b/g, '$1ate');
 
 /**
  * The same substance whatever its water: SPL names the moiety `PIPERACILLIN

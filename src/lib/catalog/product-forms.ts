@@ -14,7 +14,7 @@
  *
  * @module
  */
-import { isFormOf, sameSubstance, scdStrengths, withoutHydration } from '../labels/spl-strength-checks';
+import { asAnion, isFormOf, sameSubstance, scdStrengths, withoutHydration } from '../labels/spl-strength-checks';
 import { RECONSTITUTION_ROUTES, type ReconstitutionRoute } from '../labels/reconstitution-terms';
 import { vialPrepVariants, type ConsensusStep } from '../compounds/vial-prep-consensus';
 import type { ProseReconstitution } from '../labels/dry-fill-volume';
@@ -82,8 +82,18 @@ const display = (name: string) => withoutHydration(name).toUpperCase();
 /** The base ingredient of one label active: its single moiety when it is a salt or hydrate of it. */
 export function baseIngredient(active: { name: string; moieties: { name: string }[] }): string {
 	const [moiety, ...more] = active.moieties;
-	return display(moiety && !more.length && isFormOf(active.name, moiety.name) ? moiety.name : active.name);
+	return display(moiety && !more.length && isSaltOf(active.name, moiety.name) ? moiety.name : active.name);
 }
+
+/** The substance a name is spelled as, whatever its water or acid/anion spelling: `clavulanate`. */
+const substance = (name: string) => asAnion(withoutHydration(name));
+
+/**
+ * A salt or hydrate of `moiety`, its acid spelled either way: `CLAVULANATE
+ * POTASSIUM` of `CLAVULANIC ACID` as well as `PIPERACILLIN SODIUM` of `PIPERACILLIN`.
+ */
+const isSaltOf = (ingredient: string, moiety: string) =>
+	isFormOf(ingredient, moiety) || substance(ingredient).includes(substance(moiety));
 
 export function buildProductForms(packages: readonly ProductFormInput[]): ProductFormBuild {
 	const skipped: ProductFormBuild['skipped'] = [];
@@ -114,16 +124,22 @@ export function buildProductForms(packages: readonly ProductFormInput[]): Produc
 
 /**
  * A label that codes no moiety leaves its salt as the name (HYDROCODONE
- * BITARTRATE) where the other labels give the base (HYDROCODONE). A name that is
- * another name plus one counterion word is folded into it.
+ * BITARTRATE, CLAVULANATE POTASSIUM) where the other labels give the base
+ * (HYDROCODONE, CLAVULANIC ACID). A name that is another name plus one counterion
+ * word is folded into it, and spellings of one substance (CLAVULANIC ACID and
+ * CLAVULANATE) fold into one, so synonyms never split a drug.
  */
 function foldSalts(names: Set<string>): (name: string) => string {
+	const sorted = [...names].sort();
+	const spelling = (name: string) => sorted.find((other) => substance(other) === substance(name)) ?? name;
 	return (name) => {
-		const base = [...names].find((other) => {
-			if (other === name || !name.startsWith(`${other} `)) return false;
-			return name.slice(other.length).trim().split(/\s+/).length === 1;
+		const own = substance(name);
+		const base = sorted.find((other) => {
+			const stem = substance(other);
+			if (stem === own || !own.startsWith(`${stem} `)) return false;
+			return own.slice(stem.length).trim().split(/\s+/).length === 1;
 		});
-		return base ?? name;
+		return spelling(base ?? name);
 	};
 }
 
