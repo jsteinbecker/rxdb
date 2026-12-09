@@ -11,8 +11,8 @@ asks to stop superseding. Posts to the page's `localConceptSave` and
 Usage:
 ```svelte
 <LocalConceptDialog bind:this={localConcept} editor={localConceptEditor} localConcept={item.localConcept} />
-<!-- later: localConcept.open('define' | 'edit'), or localConcept.confirmStop() -->
 ```
+Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 -->
 <script lang="ts">
 	import { enhance } from '$app/forms';

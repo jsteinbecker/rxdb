@@ -11,8 +11,8 @@ The correction is footnoted beside the value, keeping the original.
 Usage:
 ```svelte
 <IngredientCorrectionDialog bind:this={correction} {item} equivalents={data.equivalents} />
-<!-- later: correction.open(index) -->
 ```
+Later: correction.open(index)
 -->
 <script lang="ts">
       import {untrack} from 'svelte';

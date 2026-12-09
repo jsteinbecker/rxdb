@@ -27,6 +27,9 @@ Usage:
 - Name related components by their component name (`DetailGrid`, `PageHeader`).
 - Add `Usage:` with a short example when the props are not obvious from their names,
   or when snippets or `bind:` are involved. Skip it for one-prop components.
+- Never put an HTML comment (`<!-- ... -->`) inside the header, not even in the usage
+  example. HTML comments do not nest, so its `-->` closes the header early and the rest
+  of the header (e.g. "``` -->") renders as visible text on the page.
 - Route files (`+page.svelte`, `+layout.svelte`) get a header too: which URL it is,
   what the page shows, and the form actions it posts to.
 

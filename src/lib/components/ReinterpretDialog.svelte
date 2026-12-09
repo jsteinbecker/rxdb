@@ -10,8 +10,8 @@ sources are fetched again and read anew.
 Usage:
 ```svelte
 <ReinterpretDialog bind:this={reinterpret} {item} />
-<!-- later: reinterpret.open() -->
 ```
+Later: reinterpret.open()
 -->
 <script lang="ts">
       import {deserialize} from '$app/forms';
