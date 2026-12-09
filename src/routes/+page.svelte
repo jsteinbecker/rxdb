@@ -4,13 +4,15 @@
 
 Searches the local catalog first, then RxNav, openFDA and DailyMed live, with filters and
 expandable package rows. Results are for review until a drug or package is added to the
-formulary. The search and expanded rows survive a trip to a detail page and back.
+formulary. Form and Strength filter chips are capped and summarized by `FacetChipRow` so a
+broad search can't flood the page. The search and expanded rows survive a trip to a detail page and back.
 Products RxNorm lacks (compounding kits such as FIRST-Lansoprazole) come from an openFDA
 name search, are marked "Not in RxNorm", and link to their NDC page for a local concept.
 -->
 <script lang="ts">
 	import { watchJobs } from "#lib/client/jobs-watch.ts";
 	import RxCui from '#lib/components/RxCui.svelte';
+	import FacetChipRow from '#lib/components/search/FacetChipRow.svelte';
 	import BrandedName from '#lib/components/BrandedName.svelte';
       import {resolve} from '$app/paths';
       import {onDestroy, onMount} from 'svelte';
@@ -640,32 +642,22 @@ name search, are marked "Not in RxNorm", and link to their NDC page for a local 
 		{@const facets = sync.facets}
 		<section class="facets" aria-label="Narrow live results">
 			{#if facets.forms.length > 1 || filters.form}
-				<div class="facet-row">
-					<span class="facet-label">Form</span>
-					{#each facets.forms as facet (facet.value)}
-						<button
-							aria-pressed={filters.form === facet.value}
-							class="chip"
-							disabled={loading}
-							onclick={() => toggleFilter('form', facet.value)}
-							type="button">{facet.value} <span class="count">{facet.count}</span></button
-						>
-					{/each}
-				</div>
+				<FacetChipRow
+					disabled={loading}
+					facets={facets.forms}
+					label="Form"
+					ontoggle={(value) => toggleFilter('form', value)}
+					selected={filters.form}
+				/>
 			{/if}
 			{#if facets.strengths.length > 1 || filters.strength}
-				<div class="facet-row">
-					<span class="facet-label">Strength</span>
-					{#each facets.strengths as facet (facet.value)}
-						<button
-							aria-pressed={filters.strength === facet.value}
-							class="chip"
-							disabled={loading}
-							onclick={() => toggleFilter('strength', facet.value)}
-							type="button">{facet.value} <span class="count">{facet.count}</span></button
-						>
-					{/each}
-				</div>
+				<FacetChipRow
+					disabled={loading}
+					facets={facets.strengths}
+					label="Strength"
+					ontoggle={(value) => toggleFilter('strength', value)}
+					selected={filters.strength}
+				/>
 			{/if}
 			{#if facets.combos || facets.weak}
 				<div class="facet-row">
