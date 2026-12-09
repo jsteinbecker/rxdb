@@ -125,11 +125,19 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 	// The formulary's own rows give each package its NDC and shown title.
 	const rows = await formularyRows(db, scopeId, localNamesOf(await loadedItems(db, scopeId)));
 	const itemIds = new Set(row.items.map((item) => item.formularyItemId));
-	const packagesOf = new Map<string, { packageId: string; ndc: string; title: string }[]>();
+	const packagesOf = new Map<
+		string,
+		{ packageId: string; ndc: string; title: string; labeler: string | null }[]
+	>();
 	for (const entry of rows) {
 		if (!itemIds.has(entry.formularyItemId)) continue;
 		const list = packagesOf.get(entry.formularyItemId) ?? [];
-		list.push({ packageId: entry.packageId, ndc: entry.ndc, title: packageTitle(entry) });
+		list.push({
+			packageId: entry.packageId,
+			ndc: entry.ndc,
+			title: packageTitle(entry),
+			labeler: entry.labeler ?? null
+		});
 		packagesOf.set(entry.formularyItemId, list);
 	}
 	const shownName = new Map(rows.map((entry) => [entry.formularyItemId, entry.formularyItem]));
