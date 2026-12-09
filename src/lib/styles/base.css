@@ -1,0 +1,28 @@
+/*
+ * Base element styles that every page shares. Imported once by the root layout, after
+ * tokens.css. Selectors are wrapped in :where() so they carry no specificity: any
+ * component's own scoped rule still wins.
+ */
+
+/*
+ * Links: one accent colour whether visited or not (no browser blue-to-purple), no
+ * underline at rest, an underline on hover, and a visible focus ring for keyboard users.
+ */
+:where(a) {
+	color: var(--color-accent-ink);
+	text-decoration: none;
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1px;
+	border-radius: 2px;
+}
+:where(a:visited) {
+	color: var(--color-accent-ink);
+}
+:where(a:hover) {
+	color: var(--color-accent-strong);
+	text-decoration: underline;
+}
+:where(a:focus-visible) {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
