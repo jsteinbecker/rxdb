@@ -45,7 +45,7 @@ Usage:
 </li>
 
 <style>
-	.list-row + .list-row {
+	.list-row + :global(.list-row) {
 		border-top: 1px solid var(--color-border);
 	}
 	a {
