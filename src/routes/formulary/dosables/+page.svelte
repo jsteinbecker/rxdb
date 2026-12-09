@@ -3,12 +3,14 @@
 `/formulary/dosables`: the dosable components list.
 
 Lists each drug + route the formulary's items can be given by; compound lines are chosen
-from these. Each links to its page by slug (`/formulary/dosables/Ampicillin-IV`).
+from these. Each links to its page by slug (`/formulary/dosables/Ampicillin-IV`). Rows use the
+shared `RowList` / `ListRow` pattern; the filter bar narrows by name, route and retired.
 -->
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import { Badge } from '#lib/components/ui/index.ts';
+	import { RowList, ListRow } from '#lib/components/list/index.ts';
 	import { resolve } from '$app/paths';
 
 	let { data }: PageProps = $props();
@@ -27,6 +29,10 @@ from these. Each links to its page by slug (`/formulary/dosables/Ampicillin-IV`)
 				words.every((word) => d.label.toLowerCase().includes(word))
 		);
 	});
+	const meta = (d: { items: number; compounds: number }) =>
+		[plural(d.items, 'formulary item'), d.compounds ? plural(d.compounds, 'compound') : '']
+			.filter(Boolean)
+			.join(' · ');
 	const retiredCount = $derived(data.dosables.filter((d) => d.retired).length);
 </script>
 
@@ -61,18 +67,22 @@ from these. Each links to its page by slug (`/formulary/dosables/Ampicillin-IV`)
 	</div>
 
 	{#if shown.length}
-		<ul class="list">
+		<p class="tally">{plural(shown.length, 'component')}</p>
+		<RowList aria-label="Dosable components">
 			{#each shown as dosable (dosable.id)}
-				<li class:retired={dosable.retired}>
-					<a href={resolve('/formulary/dosables/[id]', { id: dosable.slug })}>{dosable.label}</a>
-					<span class="count">{plural(dosable.items, 'formulary item')}</span>
-					{#if dosable.compounds}<span class="count">· {plural(dosable.compounds, 'compound')}</span
-						>{/if}
-					{#if dosable.source === 'manual'}<Badge style="margin-left: auto">Manual</Badge>{/if}
-					{#if dosable.retired}<Badge tone="neutral" style={dosable.source === 'manual' ? undefined : 'margin-left: auto'}>Retired</Badge>{/if}
-				</li>
+				<ListRow
+					href={resolve('/formulary/dosables/[id]', { id: dosable.slug })}
+					title={dosable.label}
+					meta={meta(dosable)}
+					muted={dosable.retired}
+				>
+					{#snippet trailing()}
+						{#if dosable.source === 'manual'}<Badge>Manual</Badge>{/if}
+						{#if dosable.retired}<Badge tone="neutral">Retired</Badge>{/if}
+					{/snippet}
+				</ListRow>
 			{/each}
-		</ul>
+		</RowList>
 	{:else if data.dosables.length}
 		<p class="empty">Nothing matches those filters.</p>
 	{:else}
@@ -85,55 +95,53 @@ from these. Each links to its page by slug (`/formulary/dosables/Ampicillin-IV`)
 
 <style>
 	main {
-		--page-width: 760px;
+		--page-width: var(--page-form);
 	}
 	.filters {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem;
-		margin: 1.5rem 0 0.5rem;
+		gap: var(--space-2);
+		margin: var(--space-6) 0 var(--space-2);
 	}
 	.filters input[type='search'],
 	.filters select {
-		padding: 0.45rem 0.6rem;
-		border: 1px solid #c9d1dc;
-		border-radius: 8px;
+		padding: var(--space-2) var(--space-3);
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
+		color: var(--color-ink);
 		font: inherit;
+	}
+	.filters input[type='search']:focus,
+	.filters select:focus {
+		outline: 2px solid var(--color-accent-soft);
+		border-color: var(--color-accent);
 	}
 	.filters input[type='search'] {
 		flex: 1;
 		min-width: 12rem;
 	}
 	.toggle {
-		color: #5c6777;
-		font-size: 0.85rem;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		color: var(--color-ink-muted);
+		font-size: var(--text-sm);
 	}
-	.list {
-		margin: 1.25rem 0 0;
-		padding: 0;
-		list-style: none;
-		border-top: 1px solid #e3e7ee;
+	.tally {
+		margin: var(--space-4) 0 0;
+		color: var(--color-ink-faint);
+		font-size: var(--text-xs);
+		font-weight: var(--weight-medium);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
 	}
-	.list li {
-		display: flex;
-		align-items: baseline;
-		gap: 0.6rem;
-		padding: 0.7rem 0;
-		border-bottom: 1px solid #e3e7ee;
-	}
-	.list li.retired a {
-		color: #7a8494;
-	}
-	.list a {
-		font-weight: 650;
-	}
-	.count {
-		color: #5c6777;
-		font-size: 0.85rem;
+	.tally + :global(.row-list) {
+		margin-top: var(--space-2);
 	}
 	.empty {
-		margin-top: 1.5rem;
-		color: #5c6777;
+		margin-top: var(--space-6);
+		color: var(--color-ink-muted);
 	}
 </style>

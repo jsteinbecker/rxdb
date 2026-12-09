@@ -4,11 +4,14 @@ The app shell around every page.
 
 Renders the sidebar (`AppNav`), the toolbar (`AppToolbar`), the navigation progress bar
 and a shape-matched `PageSkeleton` while a page loads, and the background `JobProgress`
-panel. The page renders as `children`.
+panel. The page renders as `children`. Imports the global styles: design tokens, base
+element styles (`base.css`: one accent link colour, no visited purple) and the detail
+templates.
 -->
 <script lang="ts">
       import type { LayoutProps } from './$types';
       import '#lib/styles/tokens.css';
+      import '#lib/styles/base.css';
       import '#lib/styles/detail.css';
       import '#lib/styles/package-detail.css';
       import favicon from '#lib/assets/favicon.svg';
