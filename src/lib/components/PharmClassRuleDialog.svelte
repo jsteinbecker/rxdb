@@ -9,8 +9,8 @@ Posts to the page's `pharmClassRule` and `pharmClassRuleDelete` actions.
 Usage:
 ```svelte
 <PharmClassRuleDialog bind:this={dialog} known={data.known} confirmRemove={data.settings.confirmRemove} />
-<!-- later: dialog.edit(rule) to edit an existing rule -->
 ```
+Later: dialog.edit(rule) to edit an existing rule
 -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
