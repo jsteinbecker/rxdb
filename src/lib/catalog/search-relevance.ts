@@ -279,15 +279,72 @@ export function relevance(
 	const first = query.words[0];
 	if (first && lower.startsWith(first)) score += 5;
 	const combination = isCombination(candidate.name);
-	// One ingredient asked for: single-ingredient drugs answer it best. Two or more:
-	// a combination naming them all does.
+	// One ingredient asked for: single-ingredient drugs answer it best.
 	if (combination && query.words.length < 2) score -= 8;
-	if (combination && query.words.length >= 2 && !missing.some((m) => query.words.includes(m)))
-		score += 8;
+	// Two or more words: score them per ingredient, so `sodium chloride` finds NaCl
+	// before `sodium bicarbonate / sodium chloride`, while `pip tazo` still finds
+	// piperacillin / tazobactam. Fewer ingredients lead within a tier.
+	if (query.words.length >= 2 && !missing.some((m) => query.words.includes(m))) {
+		const tier = ingredientTier(query.words, candidate.name, known);
+		if (tier) score += TIER_BONUS[tier] - 2 * (ingredientsOf(candidate.name).length - 1);
+	}
 	// Normalize so a partial match never outranks a complete one.
 	score = Math.round((score * (parts - missing.length)) / parts);
 	return { matched: missing.length === 0, score, reasons: [...reasons], missing };
 }
+
+/** The ingredient parts of a name: `A 5 MG / B 10 MG Oral Tablet` has two. */
+export function ingredientsOf(name: string): string[] {
+	return name
+		.replace(/\{[^}]*\}/g, '')
+		.split(/ \/ /)
+		.map((part) => part.trim())
+		.filter(Boolean);
+}
+
+/**
+ * How the query words land on a name's ingredients:
+ * 1. one ingredient matches every word, in order (`sodium chloride` → NaCl);
+ * 2. each word lands on a different ingredient (`pip tazo` → piperacillin / tazobactam);
+ * 3. scattered, e.g. `sodium` from bicarbonate and `chloride` from NaCl.
+ * Null when some word is found in no ingredient (a brand alias match, say).
+ */
+export function ingredientTier(
+	words: string[],
+	name: string,
+	known?: ReadonlySet<string>
+): 1 | 2 | 3 | null {
+	const parts = ingredientsOf(name).map(tokens);
+	const inOrder = (part: string[]) => {
+		let from = 0;
+		for (const word of words) {
+			const at = part.findIndex((token, i) => i >= from && wordHit(word, [token], known));
+			if (at < 0) return false;
+			from = at + 1;
+		}
+		return true;
+	};
+	if (parts.some(inOrder)) return 1;
+	const homes = words.map((word) =>
+		parts.flatMap((part, i) => (wordHit(word, part, known) ? [i] : []))
+	);
+	if (homes.some((list) => !list.length)) return null;
+	// Each word on its own ingredient: a matching of words to distinct parts.
+	const used = new Set<number>();
+	const assign = (w: number): boolean => {
+		if (w === homes.length) return true;
+		for (const i of homes[w]) {
+			if (used.has(i)) continue;
+			used.add(i);
+			if (assign(w + 1)) return true;
+			used.delete(i);
+		}
+		return false;
+	};
+	return assign(0) ? 2 : 3;
+}
+
+const TIER_BONUS = { 1: 40, 2: 20, 3: 0 } as const;
 
 /** The query names one ingredient or brand, not a combination. */
 export const singleIngredientQuery = (query: ParsedQuery) => query.words.length < 2;

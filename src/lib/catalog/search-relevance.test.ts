@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import {
 	filtersFrom,
 	filtersQuery,
+	ingredientTier,
 	knownWords,
 	nameFacets,
 	parseQuery,
@@ -275,4 +276,45 @@ test('facets read packs, brands, units and metered doses off RxNorm names', () =
 		strength: '100 UNT/ML'
 	});
 	assert.deepEqual(nameFacets('Sterile Water'), { form: null, strength: null });
+});
+
+const rank = (query: string, names: string[]) => {
+	const parsed = parseQuery(query);
+	const known = knownWords(names);
+	return [...names].sort(
+		(a, b) => relevance(parsed, { name: b }, known).score - relevance(parsed, { name: a }, known).score
+	);
+};
+
+test('sodium chloride ranks plain saline above sodium bicarbonate / sodium chloride', () => {
+	const names = [
+		'sodium bicarbonate 515 MG / sodium chloride 1685 MG Powder for Nasal Solution',
+		'sodium bicarbonate 84 MG/ML / potassium chloride 2 MEQ/ML Injectable Solution',
+		'sodium chloride 9 MG/ML Injectable Solution',
+		'sodium chloride 1 GM Oral Tablet'
+	];
+	const ranked = rank('sodium chloride', names);
+	assert.deepEqual(ranked.slice(0, 2).sort(), [names[3], names[2]].sort());
+	assert.equal(ranked[2], names[0]);
+	assert.equal(ranked[3], names[1]);
+});
+
+test('pip tazo still finds piperacillin / tazobactam first', () => {
+	const names = [
+		'piperacillin 4000 MG Injection',
+		'tazobactam 500 MG Injection',
+		'piperacillin 4000 MG / tazobactam 500 MG Injection'
+	];
+	assert.equal(rank('pip tazo', names)[0], names[2]);
+	assert.equal(ingredientTier(['pip', 'tazo'], names[2]), 2);
+});
+
+test('ingredient tiers: one ingredient in order, one per ingredient, scattered', () => {
+	assert.equal(ingredientTier(['sodium', 'chloride'], 'sodium chloride 9 MG/ML Injectable Solution'), 1);
+	assert.equal(
+		ingredientTier(['sodium', 'chloride'], 'sodium bicarbonate 84 MG / potassium chloride 2 MEQ Oral Solution'),
+		2
+	);
+	assert.equal(ingredientTier(['chloride', 'sodium'], 'sodium chloride 9 MG/ML Injectable Solution'), 3);
+	assert.equal(ingredientTier(['sodium', 'zinc'], 'sodium chloride 9 MG/ML Injectable Solution'), null);
 });
