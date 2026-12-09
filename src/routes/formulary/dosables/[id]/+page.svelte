@@ -5,12 +5,15 @@
 `[id]` is the drug + route slug (`Ampicillin-IV`); a legacy UUID or another casing
 redirects to it.
 
-Shows its ingredients, route and formulary items, and sets the standard and alternative
+Shows its ingredients, route and formulary items (smallest vial first, each with its label
+concentrations as counted chips and its NDCs folded away, grouped by labeler), and sets the standard and alternative
 items (`?/setStandard`, `?/clearStandard`, `?/setAlternative`, `?/clearAlternative`).
 
 The dilution cross-check table shows diluent per gram after rounding reconciliation: when
 sibling vials print ratios that only rounding separates (3.4 and 3.3 mL/g), it shows the one
-reconciled ratio (3.35 mL/g) with the printed ones beside it.
+reconciled ratio (3.35 mL/g), marked ≈, with the printed ones on hover. Repeated per-NDC
+values are collapsed into distinct values with counts, and rows whose labels disagree carry
+an inline warning marker.
 -->
 <script lang="ts">
 	import type { PageProps } from './$types';
@@ -20,6 +23,7 @@ reconciled ratio (3.35 mL/g) with the printed ones beside it.
 	import BrandedName from '#lib/components/BrandedName.svelte';
 	import { resolve } from '$app/paths';
 	import { formatNdc } from '#lib/catalog/ndc.ts';
+	import { byLabeler, byStrength, tally } from '#lib/dosables/detail-view.ts';
 
 	let { data, form }: PageProps = $props();
 	const dosable = $derived(data.dosable);
@@ -53,6 +57,29 @@ reconciled ratio (3.35 mL/g) with the printed ones beside it.
 		conflict: 'Labels contradict each other',
 		insufficient: 'Not enough to compare'
 	};
+	/** Live items by vial strength, smallest first; unlinked ones after. */
+	const sortedItems = $derived([
+		...byStrength(dosable.formularyItems.filter((item) => !item.retired)),
+		...byStrength(dosable.formularyItems.filter((item) => item.retired))
+	]);
+	/** Why a cross-check row disagrees with itself, for its inline warning. */
+	const rowFlags = (item: { internalConflict: boolean; ratios: unknown[] }, displacementValues: number) => [
+		...(item.internalConflict ? [`labels give ${item.ratios.length} diluent volumes`] : []),
+		...(displacementValues > 1 ? [`labels imply ${displacementValues} different displacements`] : [])
+	];
+	/** An item's label concentrations, most NDCs first, with the chosen one marked. */
+	const concOptions = (c: {
+		mgPerMl: number | null;
+		options: { mgPerMl: number; ndcs: string[]; computed?: boolean }[];
+	}) =>
+		[...c.options]
+			.sort((a, b) => b.ndcs.length - a.ndcs.length)
+			.map((o) => ({
+				mgPerMl: o.mgPerMl,
+				ndcs: o.ndcs.length,
+				computed: Boolean(o.computed),
+				chosen: c.mgPerMl !== null && same(o.mgPerMl, c.mgPerMl)
+			}));
 	const itemName = (id: string) =>
 		dosable.formularyItems.find((item) => item.id === id)?.name ?? id;
 	/** The value in force: the assigned one, else the label vote. */
@@ -230,90 +257,135 @@ reconciled ratio (3.35 mL/g) with the printed ones beside it.
 						>
 						{#if cc.mgPerMl !== null}<strong>{conc(cc.mgPerMl)}</strong>{/if}
 					</p>
-					<ul class="notes">
-						{#each cc.notes as note, i (i)}<li>{note}</li>{/each}
-					</ul>
+					{#if cc.notes.length}
+						<ul class="notes">
+							{#each cc.notes as note, i (i)}<li>{note}</li>{/each}
+						</ul>
+						{#if cc.items.some((item) => rowFlags(item, tally(item.displacements).length).length)}
+							<p class="hint">Rows marked <span class="flag" aria-hidden="true">!</span> are where the labels disagree.</p>
+						{/if}
+					{/if}
 					{#if cc.items.length}
-						<table class="data-table">
-							<thead
-								><tr><th>Item</th><th>Diluent per gram</th><th>Displacement</th><th>Result</th></tr
-								></thead
-							>
+						<table class="data-table crosscheck-table">
+							<thead>
+								<tr>
+									<th>Item</th>
+									<th>Diluent per gram</th>
+									<th>Displacement</th>
+									<th class="num">Result</th>
+								</tr>
+							</thead>
 							<tbody>
-								{#each cc.items as item (item.itemId)}
-									<tr>
-										<td>{itemName(item.itemId)}</td>
-										<td
-											>{item.ratios
-												.map(
-													(r) =>
-														`${r.mlPerG} mL/g${r.statedMlPerG.length ? ` (labels print ${r.statedMlPerG.join(', ')})` : ''} (${r.ndcs.length} NDC)`
-												)
-												.join(', ')}</td
-										>
-										<td>{item.displacements.length ? `${item.displacements.join(', ')} mL/g` : 'not stated'}</td>
-										<td
+								{#each byStrength(cc.items.map((item) => ({ ...item, name: itemName(item.itemId) }))) as item (item.itemId)}
+									{@const displacements = tally(item.displacements)}
+									{@const flags = rowFlags(item, displacements.length)}
+									<tr class:flagged={flags.length > 0}>
+										<td>
+											<span class="item-cell">
+												{#if flags.length}
+													<span class="flag" title={flags.join('; ')} aria-label="Warning: {flags.join('; ')}">!</span>
+												{/if}
+												{item.name}
+											</span>
+											{#if flags.length}<span class="row-note">{flags.join('; ')}</span>{/if}
+										</td>
+										<td>
+											<span class="chips">
+												{#each item.ratios as r, i (i)}
+													<span
+														class="chip"
+														class:minor={i > 0}
+														title={r.statedMlPerG.length ? `Labels print ${r.statedMlPerG.join(', ')} mL/g` : undefined}
+														>{r.mlPerG} mL/g{#if r.statedMlPerG.length}<sup>≈</sup>{/if}
+														<span class="n">{r.ndcs.length} NDC{r.ndcs.length === 1 ? '' : 's'}</span></span
+													>
+												{/each}
+											</span>
+										</td>
+										<td>
+											{#if displacements.length}
+												<span class="chips">
+													{#each displacements as d, i (d.value)}
+														<span class="chip" class:minor={i > 0}
+															>{d.value} mL/g <span class="n">×{d.count}</span></span
+														>
+													{/each}
+												</span>
+											{:else}<span class="hint">not stated</span>{/if}
+										</td>
+										<td class="num"
 											>{item.predictedMgPerMl !== null
 												? conc(item.predictedMgPerMl)
-												: `under ${conc(item.upperBoundMgPerMl)}`}</td
+												: `≤ ${conc(item.upperBoundMgPerMl)}`}</td
 										>
 									</tr>
 								{/each}
 							</tbody>
 						</table>
+						<p class="hint legend">
+							Each value shows how many NDC labels give it. <sup>≈</sup> marks a ratio reconciled
+							from printed values that differ only by rounding (hover to see them). ≤ means the
+							label gives no final concentration, so only the diluent-only upper bound is known.
+						</p>
 					{/if}
 				</div>
 			{/if}
 		</DetailSection>
 	{/if}
 
-	<DetailSection title="Formulary items">
+	<DetailSection title="Formulary items" wide>
 		{#snippet actions()}<span class="count">{plural(dosable.formularyItems.length, 'item')} · {plural(ndcCount, 'NDC')}</span>{/snippet}
 		{#if dosable.formularyItems.length}
 			<ul class="items">
-				{#each dosable.formularyItems as item (item.id)}
-					<li class:retired={item.retired}>
+				{#each sortedItems as item (item.id)}
+					{@const groups = byLabeler(item.packages)}
+					<li class="item" class:retired={item.retired}>
 						<div class="item-head">
 							<a href={resolve('/formulary/items/[id]', { id: item.slug })}
 								><BrandedName text={item.name} /></a
 							>
 							{#if item.source === 'manual'}<Badge>Manual</Badge>{/if}
 							{#if item.retired}<Badge tone="neutral">Unlinked</Badge>{/if}
+							<span class="count">{plural(item.packages.length, 'NDC')} · {plural(groups.length, 'labeler')}</span>
 						</div>
 						{#if item.concentration && item.concentration.status !== 'not-needed'}
 							<div class="item-conc">
-								Reconstituted: <strong>{conc(item.concentration.mgPerMl)}</strong>
+								<span class="hint">Reconstituted</span>
+								<span class="chips">
+									{#each concOptions(item.concentration) as o, i (o.mgPerMl)}
+										<span class="chip" class:minor={i > 0} class:chosen={o.chosen}
+											>{conc(o.mgPerMl)}{#if o.computed}<sup>calc</sup>{/if}
+											<span class="n">{plural(o.ndcs, 'NDC')}</span></span
+										>
+									{/each}
+								</span>
 								<Badge tone={item.concentration.status === 'review' ? 'warning' : 'info'}
 									>{ITEM_STATUS[item.concentration.status]}</Badge
 								>
-								{#if item.concentration.options.length > 1}
-									<span class="hint"
-										>labels state {item.concentration.options
-											.map(
-												(o) =>
-													`${conc(o.mgPerMl)} (${plural(o.ndcs.length, 'NDC')}${o.computed ? ', computed' : ''})`
-											)
-											.join(', ')}</span
-									>
-								{/if}
-								{#if item.concentration.notes.length}
-									<ul class="notes">
-										{#each item.concentration.notes as note, i (i)}<li>{note}</li>{/each}
-									</ul>
-								{/if}
+								{#each item.concentration.notes as note, i (i)}
+									<span class="row-note"><span class="flag" aria-hidden="true">!</span>{note}</span>
+								{/each}
 							</div>
 						{/if}
 						{#if item.packages.length}
-							<ul class="packages">
-								{#each item.packages as pkg (pkg.packageId)}
-									<li>
-										<a class="mono" href={resolve('/formulary/ndc/[ndc]', { ndc: pkg.ndc })}
-											>{formatNdc(pkg.ndc)}</a
-										>
-										<span><BrandedName text={pkg.title} /></span>
-									</li>
+							<details class="ndcs">
+								<summary>Show {plural(item.packages.length, 'NDC')}</summary>
+								{#each groups as group (group.labeler)}
+									<div class="labeler">
+										<h4>{group.labeler} <span class="count">{group.packages.length}</span></h4>
+										<ul class="packages">
+											{#each group.packages as pkg (pkg.packageId)}
+												<li>
+													<a class="mono" href={resolve('/formulary/ndc/[ndc]', { ndc: pkg.ndc })}
+														>{formatNdc(pkg.ndc)}</a
+													>
+													<span class="pkg-title"><BrandedName text={pkg.title} /></span>
+												</li>
+											{/each}
+										</ul>
+									</div>
 								{/each}
-							</ul>
+							</details>
 						{:else}
 							<p class="hint">No current packages.</p>
 						{/if}
@@ -360,9 +432,106 @@ reconciled ratio (3.35 mL/g) with the printed ones beside it.
 		list-style: none;
 	}
 	.items > li + li {
-		padding-top: 0.7rem;
-		margin-top: 0.7rem;
+		padding-top: var(--space-3);
+		margin-top: var(--space-3);
 		border-top: 1px solid var(--color-border);
+	}
+	.item-head .count {
+		margin-left: auto;
+	}
+	.chips {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--space-1);
+	}
+	.chip {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.3rem;
+		padding: 0.05rem var(--space-2);
+		border-radius: var(--radius-pill);
+		background: var(--color-neutral-bg);
+		color: var(--color-ink);
+		font-size: var(--text-sm);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.chip.minor {
+		background: var(--color-warning-bg);
+		color: var(--color-warning-ink);
+	}
+	.chip.chosen {
+		background: var(--color-accent-soft);
+		color: var(--color-accent-strong);
+		font-weight: var(--weight-medium);
+	}
+	.chip .n {
+		color: var(--color-ink-muted);
+		font-size: var(--text-xs);
+		font-weight: var(--weight-regular);
+	}
+	.chip sup {
+		font-size: 0.65em;
+	}
+	.flag {
+		display: inline-grid;
+		place-items: center;
+		flex: none;
+		width: 1.05rem;
+		height: 1.05rem;
+		border-radius: 50%;
+		background: var(--color-warning-ink);
+		color: var(--color-surface);
+		font-size: 0.7rem;
+		font-weight: var(--weight-bold);
+		margin-right: 0.3rem;
+	}
+	.item-cell {
+		display: inline-flex;
+		align-items: center;
+	}
+	.row-note {
+		display: flex;
+		align-items: center;
+		flex-basis: 100%;
+		color: var(--color-warning-ink);
+		font-size: var(--text-xs);
+	}
+	.crosscheck-table tr.flagged td:first-child {
+		box-shadow: inset 3px 0 0 var(--color-warning-ink);
+	}
+	.crosscheck-table tr.flagged {
+		background: color-mix(in srgb, var(--color-warning-bg) 45%, transparent);
+	}
+	.crosscheck-table .num {
+		text-align: right;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+	.legend {
+		margin: var(--space-2) 0 0;
+		font-size: var(--text-xs);
+	}
+	.ndcs {
+		margin: var(--space-2) 0 0 var(--space-4);
+	}
+	.ndcs summary {
+		cursor: pointer;
+		color: var(--color-accent-ink);
+		font-size: var(--text-sm);
+	}
+	.labeler {
+		margin-top: var(--space-2);
+	}
+	.labeler h4 {
+		margin: 0 0 var(--space-1);
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--color-ink-muted);
+	}
+	.pkg-title {
+		color: var(--color-ink-muted);
 	}
 	.items > li.retired {
 		opacity: 0.65;
@@ -374,10 +543,10 @@ reconciled ratio (3.35 mL/g) with the printed ones beside it.
 		font-weight: 650;
 	}
 	.packages {
-		margin: 0.35rem 0 0 1rem;
 		display: grid;
-		gap: 0.2rem;
-		font-size: 0.88rem;
+		grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+		gap: 0.15rem var(--space-4);
+		font-size: var(--text-sm);
 	}
 	.packages li {
 		display: flex;
