@@ -33,6 +33,8 @@ export interface DosableComponentRefresh {
 	retired: number;
 	linked: number;
 	unlinked: number;
+	/** Components merged into a synonym (CLAVULANIC ACID / CLAVULANATE POTASSIUM). */
+	merged?: number;
 }
 
 /** Rebuilds the derived dosable components and their formulary item links; manual rows stay. */

@@ -94,3 +94,18 @@ test('a salt name with no moiety coded folds into the base other labels give', (
 	]);
 	assert.deepEqual(forms.map((f) => [f.ingredients, f.packageIds]), [[['HYDROCODONE'], ['p1', 'p2']]]);
 });
+
+test('acid and salt spellings of one moiety share a form: clavulanic acid, clavulanate potassium', () => {
+	const tablet = 'TABLET, FILM COATED';
+	const amox = { name: 'AMOXICILLIN', moieties: [{ name: 'AMOXICILLIN ANHYDROUS' }] };
+	const { forms } = buildProductForms([
+		pkg('1', { doseForm: tablet, actives: [amox, { name: 'CLAVULANATE POTASSIUM', moieties: [{ name: 'CLAVULANIC ACID' }] }] }),
+		pkg('2', { doseForm: tablet, actives: [amox, { name: 'CLAVULANATE POTASSIUM', moieties: [] }] }),
+		pkg('3', { doseForm: tablet, actives: [amox, { name: 'CLAVULANATE', moieties: [] }] })
+	]);
+	assert.deepEqual(
+		forms.map((f) => [f.ingredients, f.packageIds]),
+		[[['AMOXICILLIN', 'CLAVULANATE'], ['p1', 'p2', 'p3']]]
+	);
+	assert.equal(baseIngredient({ name: 'CLAVULANATE POTASSIUM', moieties: [{ name: 'CLAVULANIC ACID' }] }), 'CLAVULANIC ACID');
+});
