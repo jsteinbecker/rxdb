@@ -53,6 +53,7 @@ export type DosableComponentMinAggregateOutputType = {
   alternativeMgPerMl: runtime.Decimal | null
   alternativeNote: string | null
   alternativeSetAt: Date | null
+  strengthStyle: string | null
   retiredAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -73,6 +74,7 @@ export type DosableComponentMaxAggregateOutputType = {
   alternativeMgPerMl: runtime.Decimal | null
   alternativeNote: string | null
   alternativeSetAt: Date | null
+  strengthStyle: string | null
   retiredAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -93,6 +95,7 @@ export type DosableComponentCountAggregateOutputType = {
   alternativeMgPerMl: number
   alternativeNote: number
   alternativeSetAt: number
+  strengthStyle: number
   retiredAt: number
   createdAt: number
   updatedAt: number
@@ -125,6 +128,7 @@ export type DosableComponentMinAggregateInputType = {
   alternativeMgPerMl?: true
   alternativeNote?: true
   alternativeSetAt?: true
+  strengthStyle?: true
   retiredAt?: true
   createdAt?: true
   updatedAt?: true
@@ -145,6 +149,7 @@ export type DosableComponentMaxAggregateInputType = {
   alternativeMgPerMl?: true
   alternativeNote?: true
   alternativeSetAt?: true
+  strengthStyle?: true
   retiredAt?: true
   createdAt?: true
   updatedAt?: true
@@ -165,6 +170,7 @@ export type DosableComponentCountAggregateInputType = {
   alternativeMgPerMl?: true
   alternativeNote?: true
   alternativeSetAt?: true
+  strengthStyle?: true
   retiredAt?: true
   createdAt?: true
   updatedAt?: true
@@ -272,6 +278,7 @@ export type DosableComponentGroupByOutputType = {
   alternativeMgPerMl: runtime.Decimal | null
   alternativeNote: string | null
   alternativeSetAt: Date | null
+  strengthStyle: string | null
   retiredAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -315,6 +322,7 @@ export type DosableComponentWhereInput = {
   alternativeMgPerMl?: Prisma.DecimalNullableFilter<"DosableComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.StringNullableFilter<"DosableComponent"> | string | null
   alternativeSetAt?: Prisma.DateTimeNullableFilter<"DosableComponent"> | Date | string | null
+  strengthStyle?: Prisma.StringNullableFilter<"DosableComponent"> | string | null
   retiredAt?: Prisma.DateTimeNullableFilter<"DosableComponent"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"DosableComponent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DosableComponent"> | Date | string
@@ -339,6 +347,7 @@ export type DosableComponentOrderByWithRelationInput = {
   alternativeMgPerMl?: Prisma.SortOrderInput | Prisma.SortOrder
   alternativeNote?: Prisma.SortOrderInput | Prisma.SortOrder
   alternativeSetAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  strengthStyle?: Prisma.SortOrderInput | Prisma.SortOrder
   retiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -368,6 +377,7 @@ export type DosableComponentWhereUniqueInput = Prisma.AtLeast<{
   alternativeMgPerMl?: Prisma.DecimalNullableFilter<"DosableComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.StringNullableFilter<"DosableComponent"> | string | null
   alternativeSetAt?: Prisma.DateTimeNullableFilter<"DosableComponent"> | Date | string | null
+  strengthStyle?: Prisma.StringNullableFilter<"DosableComponent"> | string | null
   retiredAt?: Prisma.DateTimeNullableFilter<"DosableComponent"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"DosableComponent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DosableComponent"> | Date | string
@@ -392,6 +402,7 @@ export type DosableComponentOrderByWithAggregationInput = {
   alternativeMgPerMl?: Prisma.SortOrderInput | Prisma.SortOrder
   alternativeNote?: Prisma.SortOrderInput | Prisma.SortOrder
   alternativeSetAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  strengthStyle?: Prisma.SortOrderInput | Prisma.SortOrder
   retiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -420,6 +431,7 @@ export type DosableComponentScalarWhereWithAggregatesInput = {
   alternativeMgPerMl?: Prisma.DecimalNullableWithAggregatesFilter<"DosableComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.StringNullableWithAggregatesFilter<"DosableComponent"> | string | null
   alternativeSetAt?: Prisma.DateTimeNullableWithAggregatesFilter<"DosableComponent"> | Date | string | null
+  strengthStyle?: Prisma.StringNullableWithAggregatesFilter<"DosableComponent"> | string | null
   retiredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"DosableComponent"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DosableComponent"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"DosableComponent"> | Date | string
@@ -439,6 +451,7 @@ export type DosableComponentCreateInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -463,6 +476,7 @@ export type DosableComponentUncheckedCreateInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -485,6 +499,7 @@ export type DosableComponentUpdateInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -509,6 +524,7 @@ export type DosableComponentUncheckedUpdateInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -532,6 +548,7 @@ export type DosableComponentCreateManyInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -551,6 +568,7 @@ export type DosableComponentUpdateManyMutationInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -571,6 +589,7 @@ export type DosableComponentUncheckedUpdateManyInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -617,6 +636,7 @@ export type DosableComponentCountOrderByAggregateInput = {
   alternativeMgPerMl?: Prisma.SortOrder
   alternativeNote?: Prisma.SortOrder
   alternativeSetAt?: Prisma.SortOrder
+  strengthStyle?: Prisma.SortOrder
   retiredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -642,6 +662,7 @@ export type DosableComponentMaxOrderByAggregateInput = {
   alternativeMgPerMl?: Prisma.SortOrder
   alternativeNote?: Prisma.SortOrder
   alternativeSetAt?: Prisma.SortOrder
+  strengthStyle?: Prisma.SortOrder
   retiredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -662,6 +683,7 @@ export type DosableComponentMinOrderByAggregateInput = {
   alternativeMgPerMl?: Prisma.SortOrder
   alternativeNote?: Prisma.SortOrder
   alternativeSetAt?: Prisma.SortOrder
+  strengthStyle?: Prisma.SortOrder
   retiredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -777,6 +799,7 @@ export type DosableComponentCreateWithoutScopeInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -799,6 +822,7 @@ export type DosableComponentUncheckedCreateWithoutScopeInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -851,6 +875,7 @@ export type DosableComponentScalarWhereInput = {
   alternativeMgPerMl?: Prisma.DecimalNullableFilter<"DosableComponent"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.StringNullableFilter<"DosableComponent"> | string | null
   alternativeSetAt?: Prisma.DateTimeNullableFilter<"DosableComponent"> | Date | string | null
+  strengthStyle?: Prisma.StringNullableFilter<"DosableComponent"> | string | null
   retiredAt?: Prisma.DateTimeNullableFilter<"DosableComponent"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"DosableComponent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"DosableComponent"> | Date | string
@@ -870,6 +895,7 @@ export type DosableComponentCreateWithoutFormulaSlotsInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -893,6 +919,7 @@ export type DosableComponentUncheckedCreateWithoutFormulaSlotsInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -930,6 +957,7 @@ export type DosableComponentUpdateWithoutFormulaSlotsInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -953,6 +981,7 @@ export type DosableComponentUncheckedUpdateWithoutFormulaSlotsInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -974,6 +1003,7 @@ export type DosableComponentCreateWithoutIngredientsInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -997,6 +1027,7 @@ export type DosableComponentUncheckedCreateWithoutIngredientsInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1034,6 +1065,7 @@ export type DosableComponentUpdateWithoutIngredientsInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1057,6 +1089,7 @@ export type DosableComponentUncheckedUpdateWithoutIngredientsInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1078,6 +1111,7 @@ export type DosableComponentCreateWithoutItemsInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1101,6 +1135,7 @@ export type DosableComponentUncheckedCreateWithoutItemsInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1138,6 +1173,7 @@ export type DosableComponentUpdateWithoutItemsInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1161,6 +1197,7 @@ export type DosableComponentUncheckedUpdateWithoutItemsInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1182,6 +1219,7 @@ export type DosableComponentCreateManyScopeInput = {
   alternativeMgPerMl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: string | null
   alternativeSetAt?: Date | string | null
+  strengthStyle?: string | null
   retiredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1201,6 +1239,7 @@ export type DosableComponentUpdateWithoutScopeInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1223,6 +1262,7 @@ export type DosableComponentUncheckedUpdateWithoutScopeInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1245,6 +1285,7 @@ export type DosableComponentUncheckedUpdateManyWithoutScopeInput = {
   alternativeMgPerMl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   alternativeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternativeSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  strengthStyle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1314,6 +1355,7 @@ export type DosableComponentSelect<ExtArgs extends runtime.Types.Extensions.Inte
   alternativeMgPerMl?: boolean
   alternativeNote?: boolean
   alternativeSetAt?: boolean
+  strengthStyle?: boolean
   retiredAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1339,6 +1381,7 @@ export type DosableComponentSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   alternativeMgPerMl?: boolean
   alternativeNote?: boolean
   alternativeSetAt?: boolean
+  strengthStyle?: boolean
   retiredAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1360,6 +1403,7 @@ export type DosableComponentSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   alternativeMgPerMl?: boolean
   alternativeNote?: boolean
   alternativeSetAt?: boolean
+  strengthStyle?: boolean
   retiredAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1381,12 +1425,13 @@ export type DosableComponentSelectScalar = {
   alternativeMgPerMl?: boolean
   alternativeNote?: boolean
   alternativeSetAt?: boolean
+  strengthStyle?: boolean
   retiredAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type DosableComponentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "scopeId" | "slug" | "ingredientKey" | "route" | "displayName" | "nameOverride" | "source" | "standardMgPerMl" | "standardNote" | "standardSetAt" | "alternativeMgPerMl" | "alternativeNote" | "alternativeSetAt" | "retiredAt" | "createdAt" | "updatedAt", ExtArgs["result"]["dosableComponent"]>
+export type DosableComponentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "scopeId" | "slug" | "ingredientKey" | "route" | "displayName" | "nameOverride" | "source" | "standardMgPerMl" | "standardNote" | "standardSetAt" | "alternativeMgPerMl" | "alternativeNote" | "alternativeSetAt" | "strengthStyle" | "retiredAt" | "createdAt" | "updatedAt", ExtArgs["result"]["dosableComponent"]>
 export type DosableComponentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   scope?: boolean | Prisma.ScopeDefaultArgs<ExtArgs>
   ingredients?: boolean | Prisma.DosableComponent$ingredientsArgs<ExtArgs>
@@ -1444,6 +1489,11 @@ export type $DosableComponentPayload<ExtArgs extends runtime.Types.Extensions.In
     alternativeMgPerMl: runtime.Decimal | null
     alternativeNote: string | null
     alternativeSetAt: Date | null
+    /**
+     * How strengths show in the names of every item under this drug and route: percent |
+     * ratio | stored. Null follows the formulary's rules. An item's own value overrides it.
+     */
+    strengthStyle: string | null
     retiredAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -1888,6 +1938,7 @@ export interface DosableComponentFieldRefs {
   readonly alternativeMgPerMl: Prisma.FieldRef<"DosableComponent", 'Decimal'>
   readonly alternativeNote: Prisma.FieldRef<"DosableComponent", 'String'>
   readonly alternativeSetAt: Prisma.FieldRef<"DosableComponent", 'DateTime'>
+  readonly strengthStyle: Prisma.FieldRef<"DosableComponent", 'String'>
   readonly retiredAt: Prisma.FieldRef<"DosableComponent", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"DosableComponent", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"DosableComponent", 'DateTime'>

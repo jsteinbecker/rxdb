@@ -27,6 +27,27 @@ export type ItemNaming = {
 	ingredientOrder?: readonly string[] | null;
 };
 
+/**
+ * The style an item's name is shown in: its own override, else the first styled dosable
+ * component it sits under (`DOSABLE_STRENGTH_STYLES`), else null for the formulary's rules.
+ */
+export function effectiveStrengthStyle(item: {
+	strengthStyle: string | null;
+	dosableComponents?: readonly { dosableComponent: { strengthStyle: string | null } }[];
+}): ItemStrengthStyle | null {
+	return (
+		parseItemStrengthStyle(item.strengthStyle) ??
+		dosableStrengthStyle(item.dosableComponents ?? [])
+	);
+}
+
+/** The first styled dosable component's style, for an item that has none of its own. */
+export const dosableStrengthStyle = (
+	links: readonly { dosableComponent: { strengthStyle: string | null } }[]
+): ItemStrengthStyle | null =>
+	links.map((link) => parseItemStrengthStyle(link.dosableComponent.strengthStyle)).find(Boolean) ??
+	null;
+
 export const itemStrengthStyle = (naming: Pick<ItemNaming, 'strengthStyle'>): ItemStrengthStyle | null =>
 	parseItemStrengthStyle(naming.strengthStyle);
 

@@ -6,7 +6,8 @@
 import { error } from '@sveltejs/kit';
 import { toNdc11 } from '#lib/catalog/ndc.ts';
 import { prisma } from '#lib/server/infrastructure/database.ts';
-import { itemName } from '#lib/formulary/item-name.ts';
+import { effectiveStrengthStyle, itemName } from '#lib/formulary/item-name.ts';
+import { DOSABLE_STRENGTH_STYLES } from '#lib/server/formulary/strength-styles.ts';
 import { stagedTree, syncExternalPackages } from '#lib/server/catalog/sync.ts';
 import { productSet, withSetReconstitution } from '#lib/server/catalog/product-sets.ts';
 import { defaultScope, loadedItems, localNamesOf } from '#lib/server/formulary/membership.ts';
@@ -87,7 +88,8 @@ export async function loadPackageDetail(input: string) {
 					displayName: true,
 					nameOverride: true,
 					strengthStyle: true,
-					ingredientOrder: true
+					ingredientOrder: true,
+					dosableComponents: DOSABLE_STRENGTH_STYLES
 				}
 			}
 		}
@@ -110,10 +112,10 @@ export async function loadPackageDetail(input: string) {
 		id: formularyItem.id,
 		displayName: itemName(
 			localNames.get(formularyItem.id) ?? formularyItem.displayName,
-			formularyItem,
+			{ ...formularyItem, strengthStyle: effectiveStrengthStyle(formularyItem) },
 			styles
 		),
-		strengthStyle: formularyItem.strengthStyle
+		strengthStyle: effectiveStrengthStyle(formularyItem)
 	}));
 	const [shown] = await withLocalConcepts(
 		prisma,

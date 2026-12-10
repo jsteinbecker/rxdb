@@ -5,9 +5,9 @@
  * @module
  */
 import { quantifiedScdName } from '#lib/medication/quantified-scd.ts';
-import { itemName, itemStrengthStyle } from '#lib/formulary/item-name.ts';
+import { dosableStrengthStyle, effectiveStrengthStyle, itemName, itemStrengthStyle } from '#lib/formulary/item-name.ts';
 import type { ItemStrengthStyle } from '#lib/medication/strength-style.ts';
-import { scopeStrengthStyles } from './strength-styles';
+import { DOSABLE_STRENGTH_STYLES, scopeStrengthStyles } from './strength-styles';
 import { releasePeriod } from '#lib/medication/time-release.ts';
 import type { PrismaClient } from '../../../generated/client';
 import type { LocalConceptView } from '../../curation/local-concept-view';
@@ -210,8 +210,10 @@ export type LoadedItem = {
 	/** The name as sourced (RxNorm or the label), before the user's naming. */
 	sourceName: string;
 	nameOverride: string | null;
-	/** The item's own strength style; null follows the formulary's rules. */
+	/** The item's own strength style override; null follows its dosable, then the formulary's rules. */
 	strengthStyle: ItemStrengthStyle | null;
+	/** The style its dosable component sets, used when the item has none of its own. */
+	dosableStrengthStyle: ItemStrengthStyle | null;
 	/** Ingredient keys a combination's name lists first; empty keeps the sourced order. */
 	ingredientOrder: string[];
 	target: LoadTarget;
@@ -264,6 +266,7 @@ export async function loadedItems(db: PrismaClient, scopeId: string): Promise<Lo
 							nameOverride: true,
 							strengthStyle: true,
 							ingredientOrder: true,
+							dosableComponents: DOSABLE_STRENGTH_STYLES,
 							_count: {
 								select: {
 									formularyItemPackages: {
@@ -336,10 +339,11 @@ export async function loadedItems(db: PrismaClient, scopeId: string): Promise<Lo
 		return {
 			formularyItemId: item.id,
 			slug: item.slug,
-			displayName: itemName(baseName, item, styles),
+			displayName: itemName(baseName, { ...item, strengthStyle: effectiveStrengthStyle(item) }, styles),
 			sourceName: quantifiedScdName(baseName),
 			nameOverride: item.nameOverride,
 			strengthStyle: itemStrengthStyle(item),
+			dosableStrengthStyle: dosableStrengthStyle(item.dosableComponents),
 			ingredientOrder: item.ingredientOrder,
 			releasePeriod: releasePeriod(baseName),
 			releaseAbbreviation: item.releaseAbbreviation,

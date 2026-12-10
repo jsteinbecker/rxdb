@@ -11,7 +11,8 @@ import { loadPackageSnapshots } from '../catalog/snapshot-store';
 import { packageView } from '../../catalog/package-view';
 import { PACKAGE_PSEUDO_SCD } from '../catalog/pseudo-scd-store';
 import { fillFromConcept } from '../../medication/concept-fill';
-import { scopeStrengthStyles } from './strength-styles';
+import { DOSABLE_STRENGTH_STYLES, scopeStrengthStyles } from './strength-styles';
+import { effectiveStrengthStyle } from '#lib/formulary/item-name.ts';
 import { grossIngredients } from '../../medication/gross-strength';
 
 /**
@@ -48,7 +49,14 @@ export async function formularyRows(
 		select: {
 			preferenceRank: true,
 			formularyItem: {
-				select: { id: true, displayName: true, nameOverride: true, strengthStyle: true, ingredientOrder: true }
+				select: {
+					id: true,
+					displayName: true,
+					nameOverride: true,
+					strengthStyle: true,
+					ingredientOrder: true,
+					dosableComponents: DOSABLE_STRENGTH_STYLES
+				}
 			},
 			package: {
 				select: {
@@ -143,10 +151,10 @@ export async function formularyRows(
 					formularyItemId: link.formularyItem.id,
 					formularyItem: itemName(
 						names.get(link.formularyItem.id) ?? pseudo?.name ?? link.formularyItem.displayName,
-						link.formularyItem,
+						{ ...link.formularyItem, strengthStyle: effectiveStrengthStyle(link.formularyItem) },
 						styles
 					),
-					strengthStyle: link.formularyItem.strengthStyle,
+					strengthStyle: effectiveStrengthStyle(link.formularyItem),
 					ingredientOrder: link.formularyItem.ingredientOrder,
 					description: facts.description,
 					displayTitle: view.displayTitle,

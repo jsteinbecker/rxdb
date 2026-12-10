@@ -373,7 +373,8 @@ model FormularyItem {
       releaseAbbreviation String?    @map("release_abbreviation")
       /// User replacement for the sourced name ("Glucose" → "Dextrose"); null shows the sourced name.
       nameOverride        String?    @map("name_override")
-      /// How strengths show in this item's name: percent | ratio | stored; null follows the formulary's strength display rules.
+      /// This item's own override of how strengths show in its name: percent | ratio | stored.
+      /// Null follows its dosable component's `strengthStyle`, then the formulary's rules.
       strengthStyle       String?    @map("strength_style")
       /// Ingredient keys ("clavulanate") in the order a combination's name lists them; empty keeps the sourced order.
       ingredientOrder     String[]   @default([]) @map("ingredient_order")
@@ -1894,6 +1895,9 @@ model DosableComponent {
       alternativeMgPerMl Decimal?  @map("alternative_mg_per_ml") @db.Decimal
       alternativeNote    String?   @map("alternative_note")
       alternativeSetAt   DateTime? @map("alternative_set_at") @db.Timestamptz(6)
+      /// How strengths show in the names of every item under this drug and route: percent |
+      /// ratio | stored. Null follows the formulary's rules. An item's own value overrides it.
+      strengthStyle      String?   @map("strength_style")
       retiredAt     DateTime? @map("retired_at") @db.Timestamptz(6)
       createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
       updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)

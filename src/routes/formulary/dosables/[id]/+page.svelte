@@ -9,6 +9,10 @@ Shows its ingredients, route and formulary items (smallest vial first, each with
 concentrations as counted chips and its NDCs folded away, grouped by labeler), and sets the standard and alternative
 items (`?/setStandard`, `?/clearStandard`, `?/setAlternative`, `?/clearAlternative`).
 
+The strength display setting (`?/setStrengthStyle`) sets how strengths show in the name of
+every item under this drug and route (percent, ratio, as stored, or the formulary's rules),
+and lists the items that keep their own override.
+
 The dilution cross-check table shows diluent per gram after rounding reconciliation: when
 sibling vials print ratios that only rounding separates (3.4 and 3.3 mL/g), it shows the one
 reconciled ratio (3.35 mL/g), marked ≈, with the printed ones on hover. Repeated per-NDC
@@ -24,6 +28,7 @@ an inline warning marker.
 	import { resolve } from '$app/paths';
 	import { formatNdc } from '#lib/catalog/ndc.ts';
 	import { byLabeler, byStrength, tally } from '#lib/dosables/detail-view.ts';
+	import { ITEM_STRENGTH_STYLES } from '#lib/medication/strength-style.ts';
 
 	let { data, form }: PageProps = $props();
 	const dosable = $derived(data.dosable);
@@ -332,6 +337,26 @@ an inline warning marker.
 			{/if}
 		</DetailSection>
 	{/if}
+
+	<DetailSection title="Strength display">
+		<form method="POST" action="?/setStrengthStyle" class="strength-style" use:enhance={() => async ({ update }) => update({ reset: false })}>
+			<label>
+				Show strengths as
+				<select name="strengthStyle" value={dosable.strengthStyle} onchange={(event) => event.currentTarget.form?.requestSubmit()}>
+					{#each ITEM_STRENGTH_STYLES as option (option.label)}
+						<option value={option.value}>{option.label}</option>
+					{/each}
+				</select>
+			</label>
+		</form>
+		<p class="hint">
+			Applies to every item's name under this drug and route.
+			{#if dosable.strengthOverrides.length}
+				{plural(dosable.strengthOverrides.length, 'item')} keep{dosable.strengthOverrides.length === 1 ? 's' : ''} its own:
+				{#each dosable.strengthOverrides as item, index (item.slug)}{index ? ', ' : ''}<a href={resolve('/formulary/items/[id]', { id: item.slug })}>{item.name}</a> ({item.style}){/each}.
+			{/if}
+		</p>
+	</DetailSection>
 
 	<DetailSection title="Formulary items" wide>
 		{#snippet actions()}<span class="count">{plural(dosable.formularyItems.length, 'item')} · {plural(ndcCount, 'NDC')}</span>{/snippet}
