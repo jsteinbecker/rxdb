@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
 	dosingConceptKey,
 	dosingMeasureText,
+	measuredIngredient,
 	isCombo,
 	parseDosingMeasure,
 	type DosingMeasureSource
@@ -132,4 +133,68 @@ test('sum counts a heavy salt by its moiety equivalent, not its printed mass', (
 		}
 	};
 	assert.equal(dosingMeasureText(trophamine, { mode: 'sum' }), '22.506 mg/mL (sum)');
+});
+
+test('the measured ingredient is what a combination is dosed by', () => {
+	const pipTazo: DosingMeasureSource = {
+		ingredients: [
+			{ name: 'PIPERACILLIN SODIUM', strength: '4 g/1' },
+			{ name: 'TAZOBACTAM SODIUM', strength: '0.5 g/1' }
+		]
+	};
+	assert.deepEqual(
+		measuredIngredient(pipTazo, { mode: 'ingredient', ingredient: 'piperacillin' }),
+		{
+			name: 'PIPERACILLIN SODIUM',
+			strength: '4000 mg'
+		}
+	);
+	assert.deepEqual(measuredIngredient(pipTazo, { mode: 'sum' }), {
+		name: 'piperacillin + tazobactam',
+		strength: '4500 mg'
+	});
+	// A premix sums per its volume.
+	const bag: DosingMeasureSource = {
+		ingredients: [
+			{ name: 'PIPERACILLIN', strength: '2 g/50 mL' },
+			{ name: 'TAZOBACTAM', strength: '0.25 g/50 mL' }
+		]
+	};
+	assert.deepEqual(measuredIngredient(bag, { mode: 'sum' }), {
+		name: 'piperacillin + tazobactam',
+		strength: '2250 mg/50 mL'
+	});
+	assert.equal(measuredIngredient(pipTazo, null), null);
+	assert.equal(measuredIngredient(pipTazo, { mode: 'ingredient', ingredient: 'warfarin' }), null);
+	assert.equal(
+		measuredIngredient({ ingredients: [{ name: 'CEFEPIME', strength: '1 g/1' }] }, { mode: 'sum' }),
+		null
+	);
+});
+
+test('the builder reads a measured combination like a single-drug vial', async () => {
+	const { vialContent } = await import('../compounds/generic-components');
+	const { packageConcentration } = await import('../compounds/compound-builder');
+	const vial: DosingMeasureSource = {
+		ingredients: [
+			{ name: 'PIPERACILLIN', strength: '4 g/1' },
+			{ name: 'TAZOBACTAM', strength: '0.5 g/1' }
+		]
+	};
+	// Unmeasured, a combination has no single content to dose by.
+	assert.equal(vialContent(vial.ingredients!), null);
+	const byPip = measuredIngredient(vial, { mode: 'ingredient', ingredient: 'piperacillin' })!;
+	assert.deepEqual(vialContent([byPip]), { amount: { n: 4000, d: 1 }, unit: 'mg' });
+	const summed = measuredIngredient(vial, { mode: 'sum' })!;
+	assert.deepEqual(vialContent([summed]), { amount: { n: 4500, d: 1 }, unit: 'mg' });
+	const bag = measuredIngredient(
+		{
+			ingredients: [
+				{ name: 'PIPERACILLIN', strength: '2 g/50 mL' },
+				{ name: 'TAZOBACTAM', strength: '0.25 g/50 mL' }
+			]
+		},
+		{ mode: 'sum' }
+	)!;
+	assert.deepEqual(packageConcentration([bag]), { conc: { n: 45, d: 1 }, doseUnit: 'mg' });
 });

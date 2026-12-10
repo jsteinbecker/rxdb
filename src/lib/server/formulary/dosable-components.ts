@@ -13,6 +13,12 @@ import { localNamesOf, loadedItems } from './membership';
 import { packageTitle } from '../../catalog/package-title';
 import { ingredientLabel } from '../../formulary/hierarchy';
 import { loadPackageSnapshots } from '../catalog/snapshot-store';
+import { loadDosingMeasures } from '../curation/dosing-measure-store';
+import {
+	dosingConceptKey,
+	isCombo,
+	type DosingMeasureSource
+} from '../../medication/dosing-measure';
 import { standardConcentration, FLAG_TEXT } from '../../compounds/standard-concentration';
 import { dilutionCrossCheck } from '../../compounds/dilution-crosscheck';
 import type { ProseReconstitution } from '../../labels/dry-fill-volume';
@@ -176,6 +182,7 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 		})
 	}));
 	const combination = row.ingredients.length > 1;
+	const dosing = combination ? await comboDosingConcepts(db, concentrationInputs, snapshots) : [];
 	const concentration = standardConcentration(row.route, concentrationInputs, combination);
 	// Do the vial sizes' diluent volumes point at one concentration at all?
 	const crossCheck = dilutionCrossCheck(row.route, concentrationInputs, combination);
@@ -242,8 +249,57 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 				packages: packagesOf.get(item.formularyItemId) ?? []
 			}))
 			.sort((a, b) => Number(a.retired) - Number(b.retired) || a.name.localeCompare(b.name)),
-		compoundList: [...compounds.values()].sort((a, b) => a.name.localeCompare(b.name))
+		compoundList: [...compounds.values()].sort((a, b) => a.name.localeCompare(b.name)),
+		/** For a combination: each SCD concept under it and how it is dosed. */
+		dosing
 	};
+}
+
+/**
+ * The SCD concepts a combination drug + route's packages fall under, each with
+ * its dosing measure: the sum of its ingredients, or one ingredient (pip/tazo
+ * by piperacillin). `ndc` is one package of the concept, for the save action.
+ */
+async function comboDosingConcepts(
+	db: PrismaClient,
+	inputs: { packages: { ndc: string; title: string }[] }[],
+	snapshots: Awaited<ReturnType<typeof loadPackageSnapshots>>
+) {
+	const concepts = new Map<
+		string,
+		{ key: string; ndc: string; name: string; packages: number; source: DosingMeasureSource }
+	>();
+	for (const pkg of inputs.flatMap((input) => input.packages)) {
+		const item = snapshots.get(pkg.ndc)?.item;
+		if (!item || !isCombo(item)) continue;
+		const key = dosingConceptKey(item);
+		if (!key) continue;
+		const known = concepts.get(key);
+		if (known) {
+			known.packages++;
+			continue;
+		}
+		concepts.set(key, {
+			key,
+			ndc: pkg.ndc,
+			name: item.details?.rxnav?.conceptName ?? pkg.title,
+			packages: 1,
+			// Only what the dosing form reads, not the whole label.
+			source: {
+				ingredients: item.ingredients,
+				details: {
+					rxnav: item.details?.rxnav
+						? { rxcui: item.details.rxnav.rxcui, conceptName: item.details.rxnav.conceptName }
+						: null,
+					spl: item.details?.spl ? { ingredients: item.details.spl.ingredients } : null
+				}
+			}
+		});
+	}
+	const measures = await loadDosingMeasures([...concepts.keys()], db);
+	return [...concepts.values()]
+		.map((concept) => ({ ...concept, measure: measures.get(concept.key) ?? null }))
+		.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 interface Suggestion {

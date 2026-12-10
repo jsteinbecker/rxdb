@@ -33,6 +33,8 @@ import { componentStandards, componentsByItem } from '#lib/server/compounds/cons
 import { loadPackageSnapshots } from '#lib/server/catalog/snapshot-store.ts';
 import { sameConsensusStep, vialPrepConsensus } from '#lib/compounds/vial-prep-consensus.ts';
 import { resolveCompound } from '#lib/server/readable-keys.ts';
+import { dosingConceptKey, isCombo, measuredIngredient } from '#lib/medication/dosing-measure.ts';
+import { loadDosingMeasures } from '#lib/server/curation/dosing-measure-store.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const strings = (value: unknown) =>
@@ -120,7 +122,45 @@ async function analyze(scopeId: string, id: string, settings: unknown) {
 		};
 	});
 	const components = await componentsByItem(prisma, scopeId, compound.route);
-	return { compound, rows, byPackage, shownTitle, vialPrep, components };
+	// Only packages the builder can show: on a line, or a candidate of this route.
+	const onLines = new Set(compound.lines.flatMap((line) => line.packageIds));
+	const doseIngredients = await comboDosing(
+		rows.filter((row) => onLines.has(row.packageId) || components.has(row.formularyItemId))
+	);
+	return { compound, rows, byPackage, shownTitle, vialPrep, components, doseIngredients };
+}
+
+type Row = Awaited<ReturnType<typeof formularyRows>>[number];
+
+/**
+ * The ingredient lines each package is dosed by. A combination product with a
+ * dosing measure (set on its drug + route page) is dosed by that one measured
+ * line, so its vial content and labeled concentration count; any other
+ * package keeps its own ingredients.
+ */
+async function comboDosing(rows: Row[]) {
+	const combos = rows.filter((row) => isCombo(row));
+	const snapshots = await loadPackageSnapshots(
+		prisma,
+		combos.map((row) => row.ndc),
+		{ withoutLabel: true }
+	);
+	const sources = new Map(
+		combos.map((row) => [
+			row.packageId,
+			{ ...snapshots.get(row.ndc)?.item, ingredients: row.ingredients }
+		])
+	);
+	const measures = await loadDosingMeasures(
+		[...sources.values()].flatMap((source) => dosingConceptKey(source) ?? [])
+	);
+	return (row: Row) => {
+		const source = sources.get(row.packageId);
+		if (!source) return row.ingredients;
+		const key = dosingConceptKey(source);
+		const measured = key ? measuredIngredient(source, measures.get(key) ?? null) : null;
+		return measured ? [measured] : row.ingredients;
+	};
 }
 
 /** The compound's id for a URL key: its slug ("amp-1-g-50-ml") or a legacy UUID. */
@@ -135,11 +175,8 @@ export const load: PageServerLoad = async ({ params }) => {
 	const { scope, id, slug } = await compoundKey(params.id);
 	// Old UUID links land on the readable URL.
 	if (params.id !== slug) redirect(308, `/compounds/${encodeURIComponent(slug)}`);
-	const { compound, rows, byPackage, shownTitle, vialPrep, components } = await analyze(
-		scope.id,
-		id,
-		scope.settings
-	);
+	const { compound, rows, byPackage, shownTitle, vialPrep, components, doseIngredients } =
+		await analyze(scope.id, id, scope.settings);
 	const title = (packageId: string) => {
 		const row = byPackage.get(packageId);
 		return row ? shownTitle(row) : 'Package no longer on the formulary';
@@ -166,7 +203,7 @@ export const load: PageServerLoad = async ({ params }) => {
 	const vialsOf = (packageIds: string[]) =>
 		packageIds.flatMap((packageId) => {
 			const row = byPackage.get(packageId);
-			const content = row ? vialContent(row.ingredients) : null;
+			const content = row ? vialContent(doseIngredients(row)) : null;
 			return row && content
 				? [
 						{
@@ -193,7 +230,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		const row = byPackage.get(line.packageIds[0] ?? '');
 		if (line.role === 'diluent') return diluentStandards(containerVolume(row?.description));
 		const set = line.component ? standardsById.get(line.component.id) : undefined;
-		const label = row ? packageConcentration(row.ingredients) : null;
+		const label = row ? packageConcentration(doseIngredients(row)) : null;
 		return concentrationStandards({
 			doseUnit: line.doseUnit,
 			standardMgPerMl: set?.standardMgPerMl ?? null,
@@ -220,7 +257,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		candidates: rows.flatMap((row) => {
 			const component = components.get(row.formularyItemId);
 			if (!component) return [];
-			const label = packageConcentration(row.ingredients);
+			const label = packageConcentration(doseIngredients(row));
 			// A new line starts at the drug + route's standard concentration when one is set.
 			const standard = (label?.doseUnit ?? 'mg') === 'mg'
 				? concentrationStandards({
@@ -231,7 +268,7 @@ export const load: PageServerLoad = async ({ params }) => {
 					})[0]
 				: undefined;
 			const found = standard ? { conc: standard.value, doseUnit: 'mg' } : label;
-			const content = vialContent(row.ingredients);
+			const content = vialContent(doseIngredients(row));
 			return {
 				componentId: component.id,
 				component: component.name,
