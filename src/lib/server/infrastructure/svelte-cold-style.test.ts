@@ -28,6 +28,6 @@ test('a style requested before its component is compiled is still scoped CSS', a
 		server.moduleGraph.invalidateAll();
 		const css = (await server.transformRequest(`/Item.svelte?${query}`))?.code ?? '';
 		assert.match(css, /li\.svelte-\w+/, query);
-		assert.doesNotMatch(css, /<script>/, query);
+		assert.doesNotMatch(css, /<script>/i, query);
 	}
 });
