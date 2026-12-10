@@ -4,8 +4,10 @@ import { defaultScope } from '#lib/server/formulary/membership.ts';
 import {
 	loadDosable,
 	setAlternativeConcentration,
+	setDosableStrengthStyle,
 	setStandardConcentration
 } from '#lib/server/formulary/dosable-components.ts';
+import { parseItemStrengthStyle } from '#lib/medication/strength-style.ts';
 import { resolveDosable } from '#lib/server/readable-keys.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -61,6 +63,14 @@ export const actions: Actions = {
 		if (!(await setAlternativeConcentration(prisma, scope.id, id, mgPerMl, note)))
 			error(404, MISSING);
 		return { alternativeSaved: true };
+	},
+	/** Set how strengths show in every item's name under this drug and route. */
+	setStrengthStyle: async ({ params, request }) => {
+		const { scope, id } = await dosableId(params.id);
+		const form = await request.formData();
+		const style = parseItemStrengthStyle(form.get('strengthStyle'));
+		if (!(await setDosableStrengthStyle(prisma, scope.id, id, style))) error(404, MISSING);
+		return { strengthStyleSaved: true };
 	},
 	/** Remove the alternative concentration. */
 	clearAlternative: async ({ params }) => {

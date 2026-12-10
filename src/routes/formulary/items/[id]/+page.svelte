@@ -11,6 +11,9 @@ names any compounds using it (`?/remove`, which returns to `/formulary/items`), 
 abbreviation and brands (`?/setName`, `?/setReleaseAbbreviation`, `?/addBrand`,
 `?/removeBrand`, `?/restoreBrand`).
 
+How strengths show is set on the item's dosable component (`/formulary/dosables/[id]`); the
+item inherits it (`dosableStrengthStyle`) unless the name editor sets an override for this item only.
+
 A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the title and the summary.
 -->
 <script lang="ts">
@@ -89,7 +92,14 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
             [keys[index], keys[index + by]] = [keys[index + by], keys[index]];
             orderDraft = keys;
       };
-      const layout = $derived(packageLayout(data.packages, strengthRules(item.strengthStyle)));
+      /** The item's own override, else its dosable's style; null follows the formulary's rules. */
+      const shownStyle = $derived(item.strengthStyle ?? item.dosableStrengthStyle);
+      const inheritedLabel = $derived(
+            item.dosableStrengthStyle
+                  ? `Same as dosable (${ITEM_STRENGTH_STYLES.find((o) => o.value === item.dosableStrengthStyle)?.label})`
+                  : 'Same as dosable (formulary rules)'
+      );
+      const layout = $derived(packageLayout(data.packages, strengthRules(shownStyle)));
       const showAppearance = $derived(Object.keys(data.appearances).length > 0);
       // What a row's mockup draws, so adjacent identical pills share one merged cell.
       // The product code is identity, not appearance, and is left out of the key.
@@ -201,7 +211,7 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
                               Strengths shown as
                               <select name="strengthStyle" bind:value={styleDraft}>
                                     {#each ITEM_STRENGTH_STYLES as option (option.label)}
-                                          <option value={option.value}>{option.label}</option>
+                                          <option value={option.value}>{option.value === null ? inheritedLabel : `${option.label} (this item only)`}</option>
                                     {/each}
                               </select>
                         </label>
@@ -220,7 +230,7 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
                               </ol>
                         {/if}
                         <p class="none">
-                              Preview: {itemName(item.sourceName, {nameOverride: nameDraft && nameDraft !== item.sourceName ? nameDraft : null, strengthStyle: styleDraft, ingredientOrder: orderDraft}, data.strengthStyles)}
+                              Preview: {itemName(item.sourceName, {nameOverride: nameDraft && nameDraft !== item.sourceName ? nameDraft : null, strengthStyle: styleDraft ?? item.dosableStrengthStyle, ingredientOrder: orderDraft}, data.strengthStyles)}
                         </p>
                         <div class="name-actions">
                               <button class="ghost">Save</button>
@@ -442,7 +452,7 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
       <div class="content">
       {#if data.packages.length}
             <div class="panel">
-                  <ItemSummary summary={data.summary} title={item.nameOverride ?? dextroseName(item.sourceName)} itemStyle={item.strengthStyle}/>
+                  <ItemSummary summary={data.summary} title={item.nameOverride ?? dextroseName(item.sourceName)} itemStyle={shownStyle}/>
                   <IngredientScenarios summary={data.summary}/>
             </div>
       {/if}

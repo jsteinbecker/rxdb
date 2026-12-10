@@ -1330,6 +1330,7 @@ export const DosableComponentScalarFieldEnum = {
   alternativeMgPerMl: 'alternativeMgPerMl',
   alternativeNote: 'alternativeNote',
   alternativeSetAt: 'alternativeSetAt',
+  strengthStyle: 'strengthStyle',
   retiredAt: 'retiredAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

@@ -1445,7 +1445,8 @@ export type $FormularyItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
      */
     nameOverride: string | null
     /**
-     * How strengths show in this item's name: percent | ratio | stored; null follows the formulary's strength display rules.
+     * This item's own override of how strengths show in its name: percent | ratio | stored.
+     * Null follows its dosable component's `strengthStyle`, then the formulary's rules.
      */
     strengthStyle: string | null
     /**

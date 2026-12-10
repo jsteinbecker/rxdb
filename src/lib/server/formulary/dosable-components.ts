@@ -5,6 +5,7 @@
  *
  * @module
  */
+import { type ItemStrengthStyle, parseItemStrengthStyle } from '../../medication/strength-style';
 import type { PrismaClient } from '../../../generated/client';
 import { componentLabel } from '../compounds/constituents';
 import { formularyRows } from './read';
@@ -97,6 +98,7 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 			alternativeMgPerMl: true,
 			alternativeNote: true,
 			alternativeSetAt: true,
+			strengthStyle: true,
 			ingredients: {
 				orderBy: { ordinal: 'asc' },
 				select: { ingredient: { select: { name: true } } }
@@ -106,7 +108,7 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 					formularyItemId: true,
 					source: true,
 					retiredAt: true,
-					formularyItem: { select: { displayName: true, slug: true } }
+					formularyItem: { select: { displayName: true, slug: true, strengthStyle: true } }
 				}
 			},
 			formulaSlots: {
@@ -185,6 +187,17 @@ export async function loadDosable(db: PrismaClient, scopeId: string, id: string)
 		label: componentLabel(row),
 		concentration: { status: concentration.status, mgPerMl: concentration.mgPerMl },
 		crossCheck,
+		/** How strengths show in every item's name here; null follows the formulary's rules. */
+		strengthStyle: parseItemStrengthStyle(row.strengthStyle),
+		/** Live items that override that style with their own. */
+		strengthOverrides: row.items
+			.filter((link) => !link.retiredAt)
+			.flatMap((link) => {
+				const own = parseItemStrengthStyle(link.formularyItem.strengthStyle);
+				return own && own !== parseItemStrengthStyle(row.strengthStyle)
+					? [{ name: link.formularyItem.displayName, slug: link.formularyItem.slug, style: own }]
+					: [];
+			}),
 		/** The concentration a person assigned; wins over the label vote when set. */
 		assigned:
 			row.standardMgPerMl === null
@@ -328,6 +341,24 @@ export async function setStandardConcentration(
 						standardNote: note?.trim() || null,
 						standardSetAt: new Date()
 					}
+	});
+	return count > 0;
+}
+
+/**
+ * Set (or with null, clear) how strengths show in the names of every item under a drug and
+ * route. Items that carry their own style keep it. Returns false when the component is not
+ * in the scope.
+ */
+export async function setDosableStrengthStyle(
+	db: PrismaClient,
+	scopeId: string,
+	id: string,
+	style: ItemStrengthStyle | null
+): Promise<boolean> {
+	const { count } = await db.dosableComponent.updateMany({
+		where: { id, scopeId },
+		data: { strengthStyle: style }
 	});
 	return count > 0;
 }
