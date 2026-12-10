@@ -1,3 +1,4 @@
+import { breadcrumb } from '#lib/breadcrumb.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { prisma } from '#lib/server/infrastructure/database.ts';
 import { defaultScope, loadedItems, localNamesOf } from '#lib/server/formulary/membership.ts';
@@ -241,6 +242,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		});
 	};
 	return {
+		breadcrumb: breadcrumb(compound.name),
 		vialPrep,
 		scope: { id: scope.id, name: scope.name },
 		compound: {

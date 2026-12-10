@@ -1,3 +1,4 @@
+import { breadcrumb } from '#lib/breadcrumb.ts';
 import { error } from '@sveltejs/kit';
 import { findDefaultScope } from '#lib/server/formulary/membership.ts';
 import { formularyRows } from '#lib/server/formulary/read.ts';
@@ -17,9 +18,11 @@ export const load: PageServerLoad = async ({ params }) => {
 	for (const usage of onFormularyUsages)
 		for (const role of usage.roles)
 			if ('name' in role) names.set(role.name, (names.get(role.name) ?? 0) + 1);
+	const ranked = [...names].sort((a, b) => b[1] - a[1]).map(([name]) => name);
 	return {
+		breadcrumb: breadcrumb(ranked[0]),
 		unii,
-		names: [...names].sort((a, b) => b[1] - a[1]).map(([name]) => name),
+		names: ranked,
 		usages: onFormularyUsages
 	};
 };

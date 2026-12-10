@@ -2,7 +2,10 @@
 @component
 The toolbar above the view.
 
-Holds a menu button (narrow screens), a breadcrumb built from the path, and a quick search that lands on the Search page. It sits outside the page shell, so it stays
+Holds a menu button (narrow screens), a breadcrumb built from the path, and a quick search that lands on the Search page.
+A record page's last crumb shows the record's name rather than its slug or code: the page returns
+`breadcrumb: breadcrumb(name)` from its `load` (see `#lib/breadcrumb.ts`), and the crumb falls back to the URL
+segment only when it sends none. It sits outside the page shell, so it stays
 usable while a navigation dims the page.
 
 Usage:
@@ -14,6 +17,8 @@ Usage:
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import type { Breadcrumb } from '#lib/breadcrumb.ts';
+	import { styledName } from '#lib/client/strength-display.svelte.ts';
 
 	interface Props {
 		/** Called when the menu button (narrow screens) is pressed, to open the nav drawer. */
@@ -36,11 +41,18 @@ Usage:
 		'pill-rendering': 'Pill rendering'
 	};
 
-	/** Each path segment, linked to its prefix; segments with no page of their own (ndc, labeler) stay plain. */
+	/** Each path segment, linked to its prefix (the last one named by the page's `breadcrumb`, if any); segments with no page of their own (ndc, labeler) stay plain. */
 	const crumbs = $derived.by(() => {
 		const parts = page.url.pathname.split('/').filter(Boolean);
+		const named = page.data.breadcrumb as Breadcrumb | undefined;
+		const namedLabel = named
+			? named.styled
+				? styledName(named.label, named.strengthStyle)
+				: named.label
+			: null;
 		return parts.map((part, i) => ({
-			label: NAMES[part] ?? decodeURIComponent(part),
+			label:
+				(i === parts.length - 1 ? namedLabel : null) ?? NAMES[part] ?? decodeURIComponent(part),
 			href: '/' + parts.slice(0, i + 1).join('/'),
 			linked: i < parts.length - 1 && !['ndc', 'labeler', 'unii', 'dev'].includes(part)
 		}));

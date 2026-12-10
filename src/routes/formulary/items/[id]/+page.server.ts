@@ -1,3 +1,4 @@
+import { breadcrumb } from '#lib/breadcrumb.ts';
 import { dextroseName } from '#lib/medication/dextrose-name.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { prisma } from '#lib/server/infrastructure/database.ts';
@@ -178,6 +179,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		scope: { id: scope.id, name: scope.name },
 		// The formulary's rules, so the name editor previews what saving would show.
 		strengthStyles: settings.strengthStyles,
+		breadcrumb: breadcrumb(item.displayName),
 		item,
 		brands: await itemBrands(prisma, item.formularyItemId),
 		// Compounds that name this item, so Remove can warn before it leaves them pointing at a retired item.
