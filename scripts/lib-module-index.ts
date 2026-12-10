@@ -136,7 +136,7 @@ for (const [folder, description] of order) {
 	if (description) lines.push(description, '');
 	lines.push('| Module | Summary |', '| --- | --- |');
 	for (const { file, summary } of entries) {
-		const cell = (summary ?? '_Undocumented._').replace(/\|/g, '\\|');
+		const cell = (summary ?? '_Undocumented._').replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
 		lines.push(`| [\`${file}\`](../src/lib/${file}) | ${cell} |`);
 	}
 	lines.push('');
