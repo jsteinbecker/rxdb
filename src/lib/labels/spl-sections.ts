@@ -105,8 +105,13 @@ const local = (tag: string) => tag.slice(tag.indexOf(':') + 1);
 function parse(xml: string): Node {
 	const root: Node = { tag: '#root', attrs: {}, children: [] };
 	const stack: Node[] = [root];
-	const body = xml
-		.replace(/<!--[\s\S]*?-->/g, '')
+	let body = xml;
+	let previous: string;
+	do {
+		previous = body;
+		body = body.replace(/<!--[\s\S]*?-->/g, '');
+	} while (body !== previous);
+	body = body
 		.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, text: string) =>
 			text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 		)
