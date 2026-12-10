@@ -209,7 +209,7 @@ export function sentences(text: string): string[] {
 }
 
 const STRENGTH_RE =
-	/(\d+(?:[.,]\d+)?(?:\s*(?:mg|mcg|µg|g)?\s*\/\s*\d+(?:[.,]\d+)?)*)\s*(mg|mcg|µg|micrograms?|milligrams?|grams?|g|units?|IU|mEq|%)(?![a-z])/gi;
+	/(\d+(?:[.,]\d+)?(?:\s*\/\s*\d+(?:[.,]\d+)?)*)\s*(mg|mcg|µg|micrograms?|milligrams?|grams?|g|units?|IU|mEq|%)(?![a-z])/gi;
 
 /** Normalise one strength match: `2.5 mg/25 mg` → `2.5/25 mg`. */
 function normaliseStrength(amount: string, unit: string): string {
