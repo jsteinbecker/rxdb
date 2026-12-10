@@ -260,7 +260,7 @@ const VOLUME_LIST =
 	/((?:[\d.]+\s*(?:mL)?\s*,\s*)*[\d.]+\s*(?:mL)?\s*,?\s*(?:or|and)\s*[\d.]+)\s*mL\b/i;
 /** "1 g or 2 g", "500 mg, 1 g and 2 g", "1 or 2 grams" — not "125 or 250 mg/mL". */
 const MASS_LIST =
-	/((?:[\d.]+\s*(?:mcg|mg|gm|grams?|g)?\s*,\s*)*[\d.]+\s*(?:mcg|mg|gm|grams?|g)?\s*,?\s*(?:or|and)\s*[\d.]+)\s*(mcg|mg|gm|grams?|g)\b(?!\s*(?:\/|\s+per\s+)\s*mL)/gi;
+	/((?:\d+(?:\.\d+)?\s*(?:mcg|mg|gm|grams?|g)?\s*,\s*)*\d+(?:\.\d+)?\s*(?:mcg|mg|gm|grams?|g)?\s*,?\s*(?:or|and)\s*\d+(?:\.\d+)?)\s*(mcg|mg|gm|grams?|g)\b(?!\s*(?:\/|\s+per\s+)\s*mL)/gi;
 const LIST_ITEM = /([\d.]+)\s*(mcg|mg|gm|grams?|g)?/gi;
 const ROUTE_WORD = /\b(intravenous\w*|IV|intramuscular\w*|IM|subcutaneous\w*|SC|SQ)\b/gi;
 
