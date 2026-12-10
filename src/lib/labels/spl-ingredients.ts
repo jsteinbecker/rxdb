@@ -245,11 +245,16 @@ function parseXml(xml: string): XmlNode {
 	// Comments, CDATA, the declaration and the DOCTYPE carry nothing this
 	// reads, and each has its own escaping rules — dropped before tokenizing
 	// so the tag scanner never has to know they exist.
-	const body = xml
-		.replace(/<!--[\s\S]*?-->/g, '')
-		.replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, '')
-		.replace(/<\?[\s\S]*?\?>/g, '')
-		.replace(/<!DOCTYPE[^>]*>/gi, '');
+	let body = xml;
+	let previous: string;
+	do {
+		previous = body;
+		body = body
+			.replace(/<!--[\s\S]*?-->/g, '')
+			.replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, '')
+			.replace(/<\?[\s\S]*?\?>/g, '')
+			.replace(/<!DOCTYPE[^>]*>/gi, '');
+	} while (body !== previous);
 
 	const tags = /<\s*(\/?)\s*([\w:.-]+)((?:"[^"]*"|[^>"])*?)(\/?)\s*>/g;
 	let match: RegExpExecArray | null;
