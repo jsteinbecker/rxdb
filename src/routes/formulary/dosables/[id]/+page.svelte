@@ -13,6 +13,10 @@ The strength display setting (`?/setStrengthStyle`) sets how strengths show in t
 every item under this drug and route (percent, ratio, as stored, or the formulary's rules),
 and lists the items that keep their own override.
 
+For a combination, "Combination dosing" lists each product (SCD concept) under it with its
+dosing measure, the sum of ingredients or one ingredient, set through `?/setDosingMeasure`
+and `?/clearDosingMeasure` (each form posts one of the product's NDCs).
+
 The dilution cross-check table shows diluent per gram after rounding reconciliation: when
 sibling vials print ratios that only rounding separates (3.4 and 3.3 mL/g), it shows the one
 reconciled ratio (3.35 mL/g), marked ≈, with the printed ones on hover. Repeated per-NDC
@@ -25,6 +29,7 @@ an inline warning marker.
 	import { Badge, Button } from '#lib/components/ui/index.ts';
 	import { enhance } from '$app/forms';
 	import BrandedName from '#lib/components/BrandedName.svelte';
+	import DosingMeasureForm from '#lib/components/DosingMeasureForm.svelte';
 	import { resolve } from '$app/paths';
 	import { formatNdc } from '#lib/catalog/ndc.ts';
 	import { byLabeler, byStrength, tally } from '#lib/dosables/detail-view.ts';
@@ -99,6 +104,11 @@ an inline warning marker.
 		note = (which === 'standard' ? dosable.assigned?.note : dosable.alternative?.note) ?? '';
 		editing = which;
 	};
+	/** The last dosing-measure save's error, for the product row that sent it. */
+	const dosingError = (ndc: string) =>
+		form && 'dosingError' in form && 'dosingNdc' in form && form.dosingNdc === ndc
+			? String(form.dosingError)
+			: null;
 	const same = (a: number, b: number) => Math.abs(a - b) / b < 0.01;
 	const needsRecon = $derived(
 		dosable.formularyItems.some(
@@ -358,6 +368,30 @@ an inline warning marker.
 		</p>
 	</DetailSection>
 
+	{#if dosable.dosing.length}
+		<DetailSection title="Combination dosing" wide>
+			<p class="hint">
+				How a dose of this combination is measured: the sum of its ingredients, or one ingredient
+				(pip/tazo by piperacillin). The compound builder doses the vials by it; with none set it
+				can't read their content. Saved per product, so every NDC of it follows.
+			</p>
+			<ul class="dosing-concepts">
+				{#each dosable.dosing as concept (concept.key)}
+					<li>
+						<DosingMeasureForm
+							item={concept.source}
+							measure={concept.measure}
+							ndc={concept.ndc}
+							label={concept.name}
+							message={dosingError(concept.ndc)}
+						/>
+						<span class="count">{plural(concept.packages, 'NDC')}</span>
+					</li>
+				{/each}
+			</ul>
+		</DetailSection>
+	{/if}
+
 	<DetailSection title="Formulary items" wide>
 		{#snippet actions()}<span class="count">{plural(dosable.formularyItems.length, 'item')} · {plural(ndcCount, 'NDC')}</span>{/snippet}
 		{#if dosable.formularyItems.length}
@@ -593,6 +627,19 @@ an inline warning marker.
 	}
 	.compounds a {
 		font-weight: 650;
+	}
+	.dosing-concepts {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.dosing-concepts li {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+	.dosing-concepts li :global(.dosing) {
+		margin: 0.2rem 0;
 	}
 	.hint {
 		color: var(--color-ink-muted);

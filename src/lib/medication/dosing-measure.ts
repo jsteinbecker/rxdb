@@ -156,3 +156,42 @@ export function dosingMeasureText(
 			: [sum.mg, base.per === 1 ? '' : `/${base.per}`];
 	return `${Number(mg.toPrecision(6))} mg${per} (${measure.ingredients ? `sum of ${measure.ingredients.length}` : 'sum'})`;
 }
+
+/**
+ * The one ingredient line a combination product is dosed by, under its
+ * measure: the named ingredient's own line, or a synthetic line holding the
+ * summed mass (`4500 mg` for a 4 g/0.5 g pip/tazo vial). Dose math that only
+ * understands a single ingredient (vial content, labeled concentration) reads
+ * this in place of the product's ingredient list. Null with no measure, for a
+ * single-ingredient product, or when the measure no longer fits the product.
+ */
+export function measuredIngredient(
+	item: DosingMeasureSource,
+	measure: DosingMeasure | null
+): { name: string; strength: string | null } | null {
+	if (!measure || !isCombo(item)) return null;
+	const ingredients = item.ingredients ?? [];
+	let names: string;
+	let only: string[] | undefined;
+	if (measure.mode === 'ingredient') {
+		const match = ingredients.find((i) => group(i.name) === measure.ingredient);
+		if (!match) return null;
+		// A mass is normalized like a sum; units or mEq pass through as labeled.
+		if (!massStrength(match.strength)) return { name: match.name, strength: match.strength };
+		[names, only] = [match.name, [measure.ingredient]];
+	} else {
+		[names, only] = [
+			(measure.ingredients ?? ingredientGroups(item)).join(' + '),
+			measure.ingredients
+		];
+	}
+	const sum = summedMass(item, only);
+	if (!sum) return null;
+	const mg = Number(sum.mg.toPrecision(12));
+	// Per mL keeps its volume; a per-unit sum is one unit's content.
+	const strength =
+		sum.base.unit === 'mL'
+			? `${mg} mg/${Number(sum.base.per.toPrecision(12))} mL`
+			: `${Number((mg / sum.base.per).toPrecision(12))} mg`;
+	return { name: names, strength };
+}

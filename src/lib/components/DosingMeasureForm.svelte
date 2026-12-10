@@ -2,33 +2,40 @@
 @component
 A "⋯" popover for choosing a combination product's dosing measure.
 
-The measure is the sum of its
-ingredients (or a chosen subset), or one ingredient. The choice is saved for the whole
-SCD concept through the page's `?/setDosingMeasure` and `?/clearDosingMeasure`
-actions.
+The measure is the sum of its ingredients (or a chosen subset), or one ingredient (pip/tazo
+dosed by piperacillin). The choice is saved for the whole SCD concept through the page's
+`?/setDosingMeasure` and `?/clearDosingMeasure` actions, and the compound builder doses the
+product by it (vial content and labeled concentration). It lives on the drug + route page,
+one row per SCD concept; pass `ndc` there so the action knows which concept a row saves.
+Renders nothing for a single-ingredient product.
 
 Usage:
 ```svelte
-<DosingMeasureForm {item} measure={data.dosingMeasure} message={form?.message ?? null} />
+<DosingMeasureForm item={concept.source} measure={concept.measure} ndc={concept.ndc} label={concept.name} />
 ```
 -->
 <script lang="ts">
       import {enhance} from '$app/forms';
-      import type { StagedPackage } from '../catalog/types';
-      import {type DosingMeasure, dosingMeasureText, ingredientGroups, isCombo} from "#lib/medication/dosing-measure.ts";
+      import {type DosingMeasure, type DosingMeasureSource, dosingMeasureText, ingredientGroups, isCombo} from "#lib/medication/dosing-measure.ts";
 
       interface Props {
-            /** The package whose concept the measure is saved for. */
-            item: StagedPackage;
+            /** The product (any package of the concept) whose ingredients are offered. */
+            item: DosingMeasureSource;
             /** The saved measure, or null for the default. */
             measure: DosingMeasure | null;
             /** An error from the last submission, shown in the popover. @default null */
             message?: string | null;
+            /** A package NDC sent with the form, so the action can find the concept. @default null */
+            ndc?: string | null;
+            /** The row's label, e.g. the SCD concept name. @default 'Dosing measure' */
+            label?: string;
       }
       let {
             item,
             measure,
-            message = null
+            message = null,
+            ndc = null,
+            label = 'Dosing measure'
       }: Props = $props();
 
       const groups = $derived(ingredientGroups(item));
@@ -51,14 +58,14 @@ Usage:
 
 {#if isCombo(item)}
       <div class="dosing" bind:this={root}>
-            <span class="label">Dosing measure</span>
+            <span class="label">{label}</span>
             <span class="value" class:unset={!current}>{current ?? 'Not set'}</span>
             <button
                   class="trigger"
                   type="button"
                   aria-haspopup="dialog"
                   aria-expanded={open}
-                  aria-label="Change dosing measure"
+                  aria-label="Change dosing measure for {label}"
                   onclick={() => (open = !open)}>⋯
             </button
             >
@@ -99,6 +106,7 @@ Usage:
                                           </label>
                                     {/each}
                               </div>
+                              {#if ndc}<input type="hidden" name="ndc" value={ndc}/>{/if}
                               <input type="hidden" name="mode" value={mode}/>
                               <input type="hidden" name="ingredient" value={ingredient}/>
                               <div class="actions">
