@@ -1,3 +1,6 @@
+import { breadcrumb } from '#lib/breadcrumb.ts';
+import { packageTitle } from '#lib/catalog/package-title.ts';
+import { splitBrand } from '#lib/medication/brand-name.ts';
 import { loadPackageDetail } from '#lib/server/catalog/package-detail.ts';
 import { expectedPackageRevision, PackageConflict } from '#lib/server/catalog/package-state-store.ts';
 import { fail, isHttpError } from '@sveltejs/kit';
@@ -39,7 +42,15 @@ import type { ReviewRequest } from '#lib/curation/reinterpret.ts';
 
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = ({ params }) => loadPackageDetail(params.ndc);
+export const load: PageServerLoad = async ({ params }) => {
+	const detail = await loadPackageDetail(params.ndc);
+	// The crumb reads like the heading: the package's title, styled by its item's strength style.
+	const itemStyle = detail.formularyItems.length === 1 ? detail.formularyItems[0].strengthStyle : null;
+	return {
+		...detail,
+		breadcrumb: breadcrumb(splitBrand(packageTitle(detail.item)).name, { strengthStyle: itemStyle })
+	};
+};
 
 function parseReview(raw: FormDataEntryValue | null): ReviewRequest | null {
 	try {

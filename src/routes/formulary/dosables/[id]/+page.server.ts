@@ -1,3 +1,4 @@
+import { breadcrumb } from '#lib/breadcrumb.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { prisma } from '#lib/server/infrastructure/database.ts';
 import { defaultScope } from '#lib/server/formulary/membership.ts';
@@ -32,7 +33,7 @@ export const load: PageServerLoad = async ({ params }) => {
 	if (params.id !== slug) redirect(308, `/formulary/dosables/${encodeURIComponent(slug)}`);
 	const dosable = await loadDosable(prisma, scope.id, id);
 	if (!dosable) error(404, MISSING);
-	return { scope: { id: scope.id, name: scope.name }, dosable };
+	return { scope: { id: scope.id, name: scope.name }, dosable, breadcrumb: breadcrumb(dosable.label) };
 };
 
 /**

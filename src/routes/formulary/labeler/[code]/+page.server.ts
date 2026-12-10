@@ -1,3 +1,4 @@
+import { breadcrumb } from '#lib/breadcrumb.ts';
 import { error } from '@sveltejs/kit';
 import { findDefaultScope } from '#lib/server/formulary/membership.ts';
 import { formularyNdcStatuses } from '#lib/server/formulary/read.ts';
@@ -34,9 +35,11 @@ export const load: PageServerLoad = async ({ params }) => {
 		return { name, count: rest.reduce((sum, [, n]) => sum + n, spellings.get(name)!) };
 	});
 	const zero = zeroSegment(code, packages);
+	const labelerNames = ranked.sort((a, b) => b.count - a.count).map(({ name }) => name);
 	return {
+		breadcrumb: breadcrumb(labelerNames[0]),
 		code,
-		names: ranked.sort((a, b) => b.count - a.count).map(({ name }) => name),
+		names: labelerNames,
 		zero,
 		packages: packages.map((pkg) => {
 			// A package that can't settle its own format takes the labeler's.
