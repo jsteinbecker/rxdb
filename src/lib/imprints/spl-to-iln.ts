@@ -133,7 +133,15 @@ function attrs(tagSource: string): Record<string, string> {
 	return out;
 }
 
-const stripTags = (s: string) => s.replace(/<[^>]+>/g, '');
+const stripTags = (s: string) => {
+	let prev: string;
+	let cur = s;
+	do {
+		prev = cur;
+		cur = cur.replace(/<[^>]+>/g, '');
+	} while (cur !== prev);
+	return cur;
+};
 
 /** Extract every <characteristic> in an SPL XML string or fragment. */
 export function parseSplCharacteristics(xml: string): SplCharacteristic[] {
