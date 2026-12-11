@@ -4,6 +4,8 @@ on:
     paths: ['src/lib/labels/**', 'src/lib/catalog/**', 'src/lib/compounds/**', 'bench/label-parsing/**']
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   bench:
     runs-on: ubuntu-latest
