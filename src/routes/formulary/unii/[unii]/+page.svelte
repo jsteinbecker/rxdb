@@ -3,7 +3,9 @@
 `/formulary/unii/[unii]`: one ingredient, by UNII.
 
 Shows the ingredient's names, counts of products and packages using it (as active,
-excipient or moiety), and those products, with a link to FDA GSRS.
+excipient or moiety), and those products, with a link to FDA GSRS. Products are grouped by
+role; the group heading names the role, so each row's last column shows only what it adds
+(strength, a differing labeled name, the parent active), and package text drops the repeated NDC.
 -->
 <script lang="ts">
 	import type { PageProps } from './$types';
@@ -29,30 +31,28 @@ let { data }: PageProps = $props();
 
 	/** The labeled name, only when it differs from the name this page goes by. */
 	const labeledAs = (name: string) =>
-		name.toUpperCase() === (data.names[0] ?? '').toUpperCase() ? null : `Labeled “${name}”`;
-	const joined = (...parts: (string | null)[]) => parts.filter(Boolean).join(' · ') || null;
+		name.toUpperCase() === (data.names[0] ?? '').toUpperCase() ? null : `as “${name}”`;
 
-	/** Plain-language account of how this UNII shows up in a package. */
-	function roleSummary(role: Usage['roles'][number], usage: Usage): {label: string; detail: string | null} {
+	/**
+	 * What a role adds beyond its group heading, which already names the kind (active, excipient,
+	 * moiety…): the strength, the labeled name when it differs, or the parent active.
+	 */
+	function roleSummary(role: Usage['roles'][number], usage: Usage): {label: string | null; detail: string | null} {
 		switch (role.kind) {
 			case 'active':
-				return {label: `Active${role.strength ? ` · ${roleStrength(role, usage)}` : ''}`, detail: labeledAs(role.name)};
-			case 'inactive':
-				return {label: 'Inactive ingredient', detail: joined('Excipient, not part of the strength', labeledAs(role.name))};
 			case 'ionic':
-				return {
-					label: `Ion, counted in the label total${role.strength ? ` · ${roleStrength(role, usage)}` : ''}`,
-					detail: labeledAs(role.name)
-				};
+				return {label: role.strength ? roleStrength(role, usage) : null, detail: labeledAs(role.name)};
+			case 'inactive':
+				return {label: null, detail: labeledAs(role.name)};
 			case 'moiety':
-				return {
-					label: isIonName(role.name) ? 'Ion within an active' : 'Active moiety',
-					detail: `Part of ${role.of}, the labeled active`
-				};
+				return {label: `of ${role.of}`, detail: null};
 			case 'openfda':
-				return {label: 'openFDA UNII only', detail: "Not on the label's ingredient list"};
+				return {label: null, detail: 'Not on the label'};
 		}
 	}
+
+	/** openFDA package text ends with the NDC in parentheses, which the link beside it already shows. */
+	const packaging = (description: string) => description.replace(/\s*\([\d-]+\)\s*$/, '');
 
 const counts = $derived({
       active: data.usages.filter((u) => u.roles.some((r) => r.kind === 'active')).length,
@@ -120,10 +120,10 @@ const counts = $derived({
 
 	{#if data.usages.length}
 		<table class="data-table">
-			<thead><tr><th>Product</th><th>Packages (NDC)</th><th>Labeler</th><th>Appears as</th></tr></thead>
+			<thead><tr><th>Product</th><th>Packages</th><th>Labeler</th><th>Strength / label</th></tr></thead>
 			{#each groups as group (group.kind)}
 			<tbody>
-				<tr class="group"><th colspan="4">{group.label} <span class="muted">· {group.rows.length} products, {group.packageCount} packages</span></th></tr>
+				<tr class="group"><th colspan="4">{group.label} <span class="muted">· {group.rows.length} products · {group.packageCount} packages</span></th></tr>
 				{#each group.rows as {code, title, first, packages, roles} (code)}
                         <tr>
                               <td>
@@ -136,7 +136,7 @@ const counts = $derived({
                               {#each packages as usage (usage.ndc)}
                                     <div class="package">
                                           <a class="mono" href={resolve('/formulary/ndc/[ndc]', { ndc: usage.ndc })} data-nav-title={styledName(usage.title)}>{formatNdc(usage.ndc)}</a>
-                                          {#if usage.description}<div class="package-detail">{usage.description}</div>{/if}
+                                          {#if usage.description}<div class="package-detail">{packaging(usage.description)}</div>{/if}
                                     </div>
                               {/each}
                               </td>
@@ -150,8 +150,9 @@ const counts = $derived({
                               {#each roles as role, i (i)}
                                     {@const summary = roleSummary(role, first)}
                                     <div class="appears">
-                                          <span class="role {role.kind}">{summary.label}</span>
+                                          {#if summary.label}<span class="role {role.kind}">{summary.label}</span>{/if}
                                           {#if summary.detail}<div class="role-detail">{summary.detail}</div>{/if}
+                                          {#if !summary.label && !summary.detail}<span class="muted">—</span>{/if}
                                     </div>
                               {/each}
                               </td>
