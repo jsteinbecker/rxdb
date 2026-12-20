@@ -89,11 +89,6 @@ export type IdentifierNamespace = Prisma.IdentifierNamespaceModel
  */
 export type ExternalIdentifier = Prisma.ExternalIdentifierModel
 /**
- * Model NdcSegments
- * 
- */
-export type NdcSegments = Prisma.NdcSegmentsModel
-/**
  * Model UcumUnit
  * 
  */
