@@ -4,7 +4,8 @@ Settings editor for equivalence groups.
 
 An equivalence group is a set of a dimension's values (e.g. dose form
 spellings) merged and shown under one name. Suggests likely groups from the
-formulary's values, and edits, saves and deletes groups.
+formulary's values, and edits, saves and deletes groups. The group form stays hidden
+behind a “New group” button and opens as a panel to add a group, or to edit one.
 
 Usage:
 ```svelte
@@ -335,9 +336,9 @@ Usage:
 	{#if !draft}
 		<button
 			type="button"
-			class="ghost"
+			class="add"
 			onclick={() => open({ members: [] })}
-			disabled={!current.length}>New group</button
+			disabled={!current.length}><span aria-hidden="true">+</span> New group</button
 		>
 		{#if !current.length}<span class="small">No values in the formulary for this attribute.</span
 			>{/if}
@@ -355,7 +356,10 @@ Usage:
 				};
 			}}
 		>
-			<h4>{draft.index === null ? 'New group' : `Editing “${display}”`}</h4>
+			<div class="editor-head">
+				<h4>{draft.index === null ? 'New group' : `Editing “${display}”`}</h4>
+				<button type="button" class="close" onclick={() => (draft = null)} aria-label="Close without saving" title="Close">×</button>
+			</div>
 			<input type="hidden" name="group" value={groupPayload} />
 			{#if draft.index !== null}<input type="hidden" name="index" value={draft.index} />{/if}
 
@@ -700,9 +704,65 @@ Usage:
 	.editor {
 		display: grid;
 		gap: 0.85rem;
-		border: 1px solid #c9d4e2;
-		border-radius: 0.6rem;
+		margin-top: 0.75rem;
+		border: 1px solid var(--color-accent-ink);
+		border-radius: var(--radius-lg);
 		padding: 1rem;
+		background: var(--color-accent-soft);
+		box-shadow: 0 1px 3px rgb(24 33 47 / 0.08);
+	}
+
+	.editor-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.editor-head h4 {
+		margin: 0;
+	}
+
+	.close {
+		border: 0;
+		background: none;
+		font-size: 1.25rem;
+		line-height: 1;
+		color: var(--color-ink-muted);
+		cursor: pointer;
+		padding: 0 0.25rem;
+	}
+
+	button.add {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		width: 100%;
+		justify-self: stretch;
+		margin-top: 0.75rem;
+		padding: 0.6rem 0.9rem;
+		border: 1px dashed var(--color-border-strong);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
+		color: var(--color-accent-strong);
+		font: inherit;
+		font-weight: var(--weight-medium);
+		cursor: pointer;
+	}
+
+	button.add:hover:not(:disabled) {
+		border-color: var(--color-accent);
+		background: var(--color-accent-soft);
+	}
+
+	button.add:disabled {
+		opacity: 0.5;
+		cursor: default;
+	}
+
+	button.add span {
+		font-size: 1.15rem;
+		line-height: 1;
 	}
 
 	.search {

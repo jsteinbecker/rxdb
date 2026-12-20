@@ -2,7 +2,8 @@
 @component
 Settings editor for strength display rules.
 
-Define, edit and remove them. While a
+Lists the rules with Edit and remove buttons. The rule form stays hidden behind an
+“Add rule” button and opens as a panel to add a rule, or in place of it to edit one. While a
 rule is drafted, a preview shows how it would restyle the formulary's own products,
 only where the draft is the rule that wins.
 
@@ -61,9 +62,12 @@ Usage:
 	let doseForm = $state('');
 	let style = $state<StrengthStyle>('percent');
 	let saving = $state(false);
+	/** Whether the add/edit panel is showing. */
+	let formOpen = $state(false);
 
 	function edit(rule: StrengthStyleRule) {
 		editing = ruleKey(rule);
+		formOpen = true;
 		ingredient = rule.ingredient;
 		companions = [...rule.withIngredients];
 		companionDraft = '';
@@ -73,6 +77,7 @@ Usage:
 
 	function reset() {
 		editing = null;
+		formOpen = false;
 		ingredient = '';
 		companions = [];
 		companionDraft = '';
@@ -169,6 +174,13 @@ Usage:
 	<p class="empty">No rules: strengths show as stored.</p>
 {/if}
 
+{#if !formOpen}
+	<div class="add-row">
+		<button type="button" class="add" onclick={() => (formOpen = true)}>
+			<span aria-hidden="true">+</span> Add rule
+		</button>
+	</div>
+{:else}
 <form
 	class="builder"
 	method="POST"
@@ -182,7 +194,10 @@ Usage:
 		};
 	}}
 >
-	<h3>{editing ? 'Edit rule' : 'Add a rule'}</h3>
+	<div class="builder-head">
+		<h3>{editing ? `Edit rule for ${ingredient}` : 'New rule'}</h3>
+		<button type="button" class="close" onclick={reset} aria-label="Close without saving" title="Close">×</button>
+	</div>
 	{#if editing}<input type="hidden" name="originalKey" value={editing} />{/if}
 	{#each companions as name (name)}<input type="hidden" name="withIngredients" value={name} />{/each}
 	<div class="row">
@@ -268,10 +283,12 @@ Usage:
 
 	<div class="actions">
 		<button class="primary" disabled={saving}>{editing ? 'Save rule' : 'Add rule'}</button>
-		{#if editing}<button type="button" class="ghost" onclick={reset}>Cancel</button>{/if}
+		<button type="button" class="ghost" onclick={reset}>Cancel</button>
 	</div>
 	{#if message}<p class="notice error" role="alert">{message}</p>{/if}
 </form>
+{/if}
+{#if message && !formOpen}<p class="notice error" role="alert">{message}</p>{/if}
 
 <datalist id="strength-style-ingredients">
 	{#each ingredients as name (name)}<option value={name}></option>{/each}
@@ -323,9 +340,58 @@ Usage:
 	.builder {
 		display: grid;
 		gap: 0.85rem;
-		margin-top: 1.25rem;
-		padding-top: 1rem;
-		border-top: 1px solid #e3e8ee;
+		margin-top: 1rem;
+		padding: 1rem;
+		border: 1px solid var(--color-accent-ink);
+		border-radius: var(--radius-lg);
+		background: var(--color-accent-soft);
+		box-shadow: 0 1px 3px rgb(24 33 47 / 0.08);
+	}
+
+	.builder-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.close {
+		border: 0;
+		background: none;
+		font-size: 1.25rem;
+		line-height: 1;
+		color: var(--color-ink-muted);
+		cursor: pointer;
+		padding: 0 0.25rem;
+	}
+
+	.add-row {
+		margin-top: 0.75rem;
+	}
+
+	.add {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		width: 100%;
+		justify-content: center;
+		padding: 0.6rem 0.9rem;
+		border: 1px dashed var(--color-border-strong);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
+		color: var(--color-accent-strong);
+		font: inherit;
+		font-weight: var(--weight-medium);
+		cursor: pointer;
+	}
+
+	.add:hover {
+		border-color: var(--color-accent);
+		background: var(--color-accent-soft);
+	}
+
+	.add span {
+		font-size: 1.15rem;
+		line-height: 1;
 	}
 
 	.builder h3 {
