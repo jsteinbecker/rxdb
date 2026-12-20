@@ -3,7 +3,8 @@
 `/settings/naming`: the rules compounds are named by as their components are added.
 
 Edits the name template, each active and diluent's pattern, the joiner, letter case and the
-untitled name, with a live preview of sample compounds. Saving renames every draft compound.
+untitled name in `TokenField`s (tokens as chips with click-to-insert, faint marks under
+significant spaces), with a live preview of sample compounds. Saving renames every draft compound.
 Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 -->
 <script lang="ts">
@@ -12,6 +13,8 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 	import { untrack } from 'svelte';
 	import { Button, Card } from '#lib/components/ui/index.ts';
 	import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
+	import TokenField from '#lib/components/settings/TokenField.svelte';
+	import type { TokenOption } from '#lib/components/settings/token-field.ts';
 	import { buildCompoundName, NAME_CASES, type CompoundNaming } from '#lib/compounds/compound-naming.ts';
 
 	let { data, form }: PageProps = $props();
@@ -43,6 +46,19 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 		],
 		[]
 	] as const;
+	const NAME_TOKENS: TokenOption[] = [
+		{ name: 'actives', description: 'Every active, each written with the active pattern' },
+		{ name: 'diluents', description: 'Every diluent, each written with the diluent pattern' },
+		{ name: 'total', description: 'Total volume of the compound' }
+	];
+	const ACTIVE_TOKENS: TokenOption[] = [
+		{ name: 'ingredient', description: 'Ingredient names of the package' },
+		{ name: 'dose', description: 'Dose with its unit, e.g. 1250 mg' },
+		{ name: 'conc', description: 'Concentration, e.g. 50 mg/mL' },
+		{ name: 'volume', description: 'Volume in mL' }
+	];
+	const DILUENT_TOKENS = ACTIVE_TOKENS.filter((token) => token.name !== 'dose');
+	const GROUPS = ['[', ']'] as const;
 	const SAMPLE_LABELS = ['Active with diluent', 'Two actives', 'No components yet'];
 	const previews = $derived(
 		SAMPLES.map((sample) =>
@@ -68,8 +84,8 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 	<SettingsSection slug="naming">
 		{#snippet description()}
 			<p>
-				Compounds are named from their components as they are added. Use <code>{'{tokens}'}</code>
-				for values; text in <code>[brackets]</code> is left out when a token inside it is empty.
+				Compounds are named from their components as they are added. Click a token under a pattern, or type it
+				as <code>{'{token}'}</code>, for values; text in <code>[brackets]</code> is left out when a token inside it is empty.
 				Saving renames every draft compound; saved compounds keep their names.
 			</p>
 		{/snippet}
@@ -84,29 +100,26 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 		</Card>
 
 		<Card title="Patterns">
-			<label class="field">
-				<span class="field-label">Name</span>
-				<input name="template" bind:value={naming.template} maxlength="200" required />
-				<span class="field-help">Tokens: <code>{'{actives}'}</code> <code>{'{diluents}'}</code> <code>{'{total}'}</code></span>
-			</label>
-			<label class="field">
-				<span class="field-label">Each active</span>
-				<input name="active" bind:value={naming.active} maxlength="200" required />
-				<span class="field-help">Tokens: <code>{'{ingredient}'}</code> <code>{'{dose}'}</code> <code>{'{conc}'}</code> <code>{'{volume}'}</code></span>
-			</label>
-			<label class="field">
-				<span class="field-label">Each diluent</span>
-				<input name="diluent" bind:value={naming.diluent} maxlength="200" required />
-				<span class="field-help">Tokens: <code>{'{ingredient}'}</code> <code>{'{conc}'}</code> <code>{'{volume}'}</code></span>
-			</label>
+			<div class="field">
+				<label class="field-label" for="naming-template">Name</label>
+				<TokenField id="naming-template" name="template" bind:value={naming.template} tokens={NAME_TOKENS} groups={GROUPS} spaces="edges" maxlength={200} required />
+			</div>
+			<div class="field">
+				<label class="field-label" for="naming-active">Each active</label>
+				<TokenField id="naming-active" name="active" bind:value={naming.active} tokens={ACTIVE_TOKENS} groups={GROUPS} spaces="edges" maxlength={200} required />
+			</div>
+			<div class="field">
+				<label class="field-label" for="naming-diluent">Each diluent</label>
+				<TokenField id="naming-diluent" name="diluent" bind:value={naming.diluent} tokens={DILUENT_TOKENS} groups={GROUPS} spaces="edges" maxlength={200} required />
+			</div>
 		</Card>
 
 		<Card title="Formatting">
 			<div class="pair">
-				<label class="field">
-					<span class="field-label">Between components</span>
-					<input name="joiner" bind:value={naming.joiner} maxlength="20" />
-				</label>
+				<div class="field">
+					<label class="field-label" for="naming-joiner">Between components</label>
+					<TokenField id="naming-joiner" name="joiner" bind:value={naming.joiner} spaces="all" maxlength={20} />
+				</div>
 				<label class="field">
 					<span class="field-label">Letter case</span>
 					<select name="letterCase" bind:value={naming.letterCase}>
@@ -114,10 +127,10 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 					</select>
 				</label>
 			</div>
-			<label class="field">
-				<span class="field-label">Before any component is added</span>
-				<input name="untitled" bind:value={naming.untitled} maxlength="120" required />
-			</label>
+			<div class="field">
+				<label class="field-label" for="naming-untitled">Before any component is added</label>
+				<TokenField id="naming-untitled" name="untitled" bind:value={naming.untitled} spaces="edges" maxlength={120} required />
+			</div>
 		</Card>
 
 		{#snippet footer()}
