@@ -37,7 +37,7 @@ creates new ones (`?/create`).
 		</label>
 		<Button variant="primary">+ Compound</Button>
 		<span class="hint">
-			Named automatically from its components — rules in <a href={resolve('/settings')}>Settings</a
+			Named automatically from its components — rules in <a href={resolve('/settings/naming')}>Settings</a
 			>.
 		</span>
 	</form>

@@ -416,7 +416,7 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 						onclick={() => (levels = [...view.levels])}>{view.name}</button
 					>
 				{/each}
-				<a class="manage" href={resolve('/settings')}>Manage views →</a>
+				<a class="manage" href={resolve('/settings/views')}>Manage views →</a>
 			</div>
 		</div>
 		{#if !activeView}

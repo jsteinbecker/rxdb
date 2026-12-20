@@ -34,7 +34,7 @@ Usage:
 		item: '1440px',
 		package: '1440px',
 		compounds: '760px',
-		settings: '760px',
+		settings: '1120px',
 		dosables: '760px'
 	};
 </script>

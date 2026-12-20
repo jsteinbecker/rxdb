@@ -1,0 +1,86 @@
+/*
+ * Form controls inside the settings area (`/settings/*`), so every section's fields,
+ * checkboxes, notices and hints look the same. Imported by the settings layout and
+ * scoped to `.settings-content` with :where() so a component's own styles still win.
+ */
+:where(.settings-content) :where(.field) {
+	display: grid;
+	gap: var(--space-1);
+	margin-top: var(--space-4);
+}
+:where(.settings-content) :where(.field:first-child) {
+	margin-top: 0;
+}
+:where(.settings-content) :where(.field-label) {
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+	color: var(--color-ink);
+}
+:where(.settings-content) :where(.field-help, .hint) {
+	color: var(--color-ink-muted);
+	font-size: var(--text-xs);
+	line-height: 1.5;
+}
+:where(.settings-content) :where(.hint) {
+	font-size: var(--text-sm);
+	margin: 0 0 var(--space-3);
+}
+:where(.settings-content) :where(input:not([type]), input[type='text'], select) {
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-md);
+	padding: 0.55rem 0.8rem;
+	font: inherit;
+	background: var(--color-surface);
+	color: var(--color-ink);
+	min-width: 0;
+	max-width: 32rem;
+}
+:where(.settings-content) :where(input:not([type]), input[type='text'], select):focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 1px;
+	border-color: var(--color-accent);
+}
+:where(.settings-content) :where(code) {
+	padding: 0.05rem 0.3rem;
+	border-radius: var(--radius-sm);
+	background: var(--color-neutral-bg);
+	font-size: 0.85em;
+}
+
+/* A toggle row: the control, then a label and its help text. Rows in a list get dividers. */
+:where(.settings-content) :where(.option) {
+	display: flex;
+	gap: var(--space-3);
+	align-items: flex-start;
+	padding: var(--space-3) 0;
+	border-top: 1px solid var(--color-border);
+	cursor: pointer;
+}
+:where(.settings-content) :where(.option:first-of-type) {
+	border-top: 0;
+	padding-top: 0;
+}
+:where(.settings-content) :where(.option:last-of-type) {
+	padding-bottom: 0;
+}
+:where(.settings-content) :where(.option input) {
+	margin-top: 0.2rem;
+	accent-color: var(--color-accent);
+}
+:where(.settings-content) :where(.option-text) {
+	display: grid;
+	gap: 0.15rem;
+}
+
+:where(.settings-content) :where(.notice) {
+	margin: 0;
+	border-radius: var(--radius-md);
+	background: var(--color-success-bg);
+	color: var(--color-success-ink);
+	padding: 0.4rem 0.75rem;
+	font-size: var(--text-sm);
+}
+:where(.settings-content) :where(.notice.error) {
+	background: var(--color-danger-bg);
+	color: var(--color-danger-ink);
+}
