@@ -6,7 +6,8 @@ The value stays a plain string (`"{ingredient}[ {dose}]"`) in a real `<input>` (
 with `multiline`), so form posts, undo, autofill and IME work as usual. A mirror layer behind
 the transparent text draws the styling:
 
-- A token becomes a chip the moment its closing delimiter is typed. Tokens not in `tokens`
+- A token becomes a chip the moment its closing delimiter is typed; the chip shows only the
+  name, with the delimiters hidden (they still take their width, so the caret stays aligned). Tokens not in `tokens`
   show as red dashed chips and, unless `allowUnknown`, make the field invalid on submit.
 - Optional-section delimiters (`groups`, e.g. `[` `]`) are tinted so sections read at a glance.
 - `spaces` draws faint under-brackets beneath spaces: `'edges'` marks only the easy-to-miss ones
@@ -341,8 +342,9 @@ Usage:
 		color: var(--color-accent-strong);
 		font-weight: var(--weight-medium);
 	}
+	/* Braces stay in the text (so the caret lines up) but are invisible; they read as the chip's padding. */
 	.chip .delim {
-		opacity: 0.45;
+		color: transparent;
 	}
 	.chip.unknown {
 		background: var(--color-danger-bg);
