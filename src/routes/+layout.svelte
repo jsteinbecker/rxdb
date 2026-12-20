@@ -50,7 +50,10 @@ templates.
 	const pending = $derived(navigating.to !== null);
 	const kind = $derived(
 		// Same route (a filter or query change) keeps the page in place, dimmed.
-		navigating.to && navigating.to.route.id !== navigating.from?.route.id
+		// Moving between settings sections keeps the settings frame in place, dimmed.
+		navigating.to &&
+		navigating.to.route.id !== navigating.from?.route.id &&
+		!(navigating.to.route.id?.startsWith('/settings') && navigating.from?.route.id?.startsWith('/settings'))
 			? skeletonFor(navigating.to.route.id)
 			: null
 	);
