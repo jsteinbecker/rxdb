@@ -18,7 +18,7 @@ import {
 	gsrsMoieties,
 	gsrsMoietyFactor,
 	gsrsSalt,
-	prismaSubstanceTable
+	substanceTable
 } from '../medication/substance-store';
 import { jobFailure, jobNote, jobStage } from '../infrastructure/jobs';
 import { refreshProductForms } from './product-form-store';
@@ -96,9 +96,9 @@ export async function syncExternalPackages(
 			fetch: (ndcs) =>
 				enrichPackages(ndcs, env.OPENFDA_API_KEY2, undefined, {
 					...hints,
-					moietiesOf: gsrsMoieties(prismaSubstanceTable(prisma)),
-					moietyFactorOf: gsrsMoietyFactor(prismaSubstanceTable(prisma)),
-					saltOf: gsrsSalt(prismaSubstanceTable(prisma))
+					moietiesOf: gsrsMoieties(substanceTable()),
+					moietyFactorOf: gsrsMoietyFactor(substanceTable()),
+					saltOf: gsrsSalt(substanceTable())
 				}),
 			save: (items) => stageCollection(prisma, [], items)
 		},
@@ -355,8 +355,8 @@ export async function loadStagedNode(
 		jobNote(`${result.packagesLinked} packages linked`);
 	jobStage('Looking up CMS billing codes');
 	// A refresh re-checks cms.gov for a newer quarter; an add uses the daily check.
-	await ensureCrosswalk(prisma, { force });
-	const billed = await cmsBilling(prisma, packages);
+	await ensureCrosswalk({ force });
+	const billed = await cmsBilling(packages);
 	jobNote(`${billed.size} of ${packages.length} packages in the CMS NDC–HCPCS crosswalk`);
 	if (productForms) await rebuildProductForms();
 	return { ...result, cmsBilled: billed.size, scope: { id: scope.id, name: scope.name } };

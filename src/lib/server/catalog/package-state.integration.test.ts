@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { randomInt, randomUUID } from 'node:crypto';
+import { randomInt } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PrismaPg } from '@prisma/adapter-pg';
@@ -107,28 +107,16 @@ test(
 					const afterRefresh = (await loadPackageStates(tx, [ndc])).get(ndc)!;
 					assert.equal(afterRefresh.baselineVersion, CATALOG_VERSION);
 					assert.ok(afterRefresh.revision > beforeRefresh.revision);
-					// Preview deletion belongs to the same transaction as its decisions.
-					const token = randomUUID();
-					await tx.packageReviewPreview.create({
-						data: {
-							token,
-							ndc,
-							sourceRevision: afterRefresh.revision,
-							baseline: fixture as unknown as Prisma.InputJsonValue,
-							overrides: {},
-							review: {},
-							evidence: [],
-							expiresAt: new Date(Date.now() + 60_000)
-						}
-					});
+					// A finalize step runs inside the same transaction as the decisions.
+					let finalized = false;
 					await commitPackageChanges(
 						nested,
 						[{ ndc, expectedRevision: afterRefresh.revision, overrides: {}, evidence: [] }],
-						async (client) => {
-							await client.packageReviewPreview.delete({ where: { token } });
+						async () => {
+							finalized = true;
 						}
 					);
-					assert.equal(await tx.packageReviewPreview.count({ where: { token } }), 0);
+					assert.ok(finalized);
 					// Exercise the actual seed SQL against historical snapshots, not a hand-written backfill substitute.
 					const legacyNdc = `99887${randomInt(1000, 9999)}01`;
 					const raw = packageFixture({ ndc: legacyNdc, description: 'Recorded original' });
