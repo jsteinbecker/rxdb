@@ -45,8 +45,7 @@ test('staging stores evidence and snapshots without promoting catalog identities
 			}
 		]
 	});
-	const records: { sourceUrl: string; payload?: unknown; payloadRef?: Uint8Array }[] = [];
-	const shared = new Map<string, unknown>();
+	const records: { sourceUrl: string; payload?: unknown; payloadHash?: Uint8Array }[] = [];
 	const labels: { hash: Uint8Array }[] = [];
 	const sections: { labelHash: Uint8Array; position: number; text: string }[] = [];
 	const finished: string[] = [];
@@ -67,12 +66,6 @@ test('staging stores evidence and snapshots without promoting catalog identities
 			})
 		},
 		source: { upsert: async () => ({}) },
-		sourcePayload: {
-			createMany: async ({ data }: { data: { hash: Uint8Array; payload: unknown }[] }) => {
-				for (const row of data) shared.set(Buffer.from(row.hash).toString('hex'), row.payload);
-				return { count: data.length };
-			}
-		},
 		splLabel: {
 			createMany: async ({ data }: { data: { hash: Uint8Array }[] }) => {
 				// skipDuplicates: the baseline and the snapshot carry the same label.
@@ -112,11 +105,9 @@ test('staging stores evidence and snapshots without promoting catalog identities
 	assert.equal(transactions, 1);
 	assert.equal(records.length, 2);
 	assert.equal(finished.length, 2);
-	// Raw provider payloads are shared by content, not stored inline.
+	// Raw provider payloads are not stored: only their URL and hash.
 	assert.equal(records[0].payload, undefined);
-	assert.deepEqual(shared.get(Buffer.from(records[0].payloadRef!).toString('hex')), {
-		revision: 2
-	});
+	assert.ok(records[0].payloadHash?.length);
 	assert.equal(new URL(records[0].sourceUrl).searchParams.has('api_key'), false);
 	const stored = records[1].payload as ReturnType<typeof snapshotPackage>;
 	assert.equal(stored.item.splXml, null);

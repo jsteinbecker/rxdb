@@ -124,7 +124,6 @@ export const ModelName = {
   ProductFormRoute: 'ProductFormRoute',
   ProductFormRoutePrep: 'ProductFormRoutePrep',
   ProductFormRouteOverride: 'ProductFormRouteOverride',
-  SourcePayload: 'SourcePayload',
   SplLabel: 'SplLabel',
   SplLabelSection: 'SplLabelSection',
   DosableComponent: 'DosableComponent',
@@ -447,8 +446,7 @@ export const SourceRecordScalarFieldEnum = {
   sourceUrl: 'sourceUrl',
   observedAt: 'observedAt',
   payload: 'payload',
-  payloadHash: 'payloadHash',
-  payloadRef: 'payloadRef'
+  payloadHash: 'payloadHash'
 } as const
 
 export type SourceRecordScalarFieldEnum = (typeof SourceRecordScalarFieldEnum)[keyof typeof SourceRecordScalarFieldEnum]
@@ -1282,14 +1280,6 @@ export const ProductFormRouteOverrideScalarFieldEnum = {
 } as const
 
 export type ProductFormRouteOverrideScalarFieldEnum = (typeof ProductFormRouteOverrideScalarFieldEnum)[keyof typeof ProductFormRouteOverrideScalarFieldEnum]
-
-
-export const SourcePayloadScalarFieldEnum = {
-  hash: 'hash',
-  payload: 'payload'
-} as const
-
-export type SourcePayloadScalarFieldEnum = (typeof SourcePayloadScalarFieldEnum)[keyof typeof SourcePayloadScalarFieldEnum]
 
 
 export const SplLabelScalarFieldEnum = {

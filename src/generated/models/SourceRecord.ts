@@ -31,7 +31,6 @@ export type SourceRecordMinAggregateOutputType = {
   sourceUrl: string | null
   observedAt: Date | null
   payloadHash: runtime.Bytes | null
-  payloadRef: runtime.Bytes | null
 }
 
 export type SourceRecordMaxAggregateOutputType = {
@@ -41,7 +40,6 @@ export type SourceRecordMaxAggregateOutputType = {
   sourceUrl: string | null
   observedAt: Date | null
   payloadHash: runtime.Bytes | null
-  payloadRef: runtime.Bytes | null
 }
 
 export type SourceRecordCountAggregateOutputType = {
@@ -52,7 +50,6 @@ export type SourceRecordCountAggregateOutputType = {
   observedAt: number
   payload: number
   payloadHash: number
-  payloadRef: number
   _all: number
 }
 
@@ -64,7 +61,6 @@ export type SourceRecordMinAggregateInputType = {
   sourceUrl?: true
   observedAt?: true
   payloadHash?: true
-  payloadRef?: true
 }
 
 export type SourceRecordMaxAggregateInputType = {
@@ -74,7 +70,6 @@ export type SourceRecordMaxAggregateInputType = {
   sourceUrl?: true
   observedAt?: true
   payloadHash?: true
-  payloadRef?: true
 }
 
 export type SourceRecordCountAggregateInputType = {
@@ -85,7 +80,6 @@ export type SourceRecordCountAggregateInputType = {
   observedAt?: true
   payload?: true
   payloadHash?: true
-  payloadRef?: true
   _all?: true
 }
 
@@ -169,7 +163,6 @@ export type SourceRecordGroupByOutputType = {
   observedAt: Date
   payload: runtime.JsonValue | null
   payloadHash: runtime.Bytes
-  payloadRef: runtime.Bytes | null
   _count: SourceRecordCountAggregateOutputType | null
   _min: SourceRecordMinAggregateOutputType | null
   _max: SourceRecordMaxAggregateOutputType | null
@@ -201,9 +194,7 @@ export type SourceRecordWhereInput = {
   observedAt?: Prisma.DateTimeFilter<"SourceRecord"> | Date | string
   payload?: Prisma.JsonNullableFilter<"SourceRecord">
   payloadHash?: Prisma.BytesFilter<"SourceRecord"> | runtime.Bytes
-  payloadRef?: Prisma.BytesNullableFilter<"SourceRecord"> | runtime.Bytes | null
   ingestionRun?: Prisma.XOR<Prisma.IngestionRunScalarRelationFilter, Prisma.IngestionRunWhereInput>
-  sharedPayload?: Prisma.XOR<Prisma.SourcePayloadNullableScalarRelationFilter, Prisma.SourcePayloadWhereInput> | null
   externalIdentifiers?: Prisma.ExternalIdentifierListRelationFilter
   entityRelationships?: Prisma.EntityRelationshipListRelationFilter
   factAssertions?: Prisma.FactAssertionListRelationFilter
@@ -221,9 +212,7 @@ export type SourceRecordOrderByWithRelationInput = {
   observedAt?: Prisma.SortOrder
   payload?: Prisma.SortOrderInput | Prisma.SortOrder
   payloadHash?: Prisma.SortOrder
-  payloadRef?: Prisma.SortOrderInput | Prisma.SortOrder
   ingestionRun?: Prisma.IngestionRunOrderByWithRelationInput
-  sharedPayload?: Prisma.SourcePayloadOrderByWithRelationInput
   externalIdentifiers?: Prisma.ExternalIdentifierOrderByRelationAggregateInput
   entityRelationships?: Prisma.EntityRelationshipOrderByRelationAggregateInput
   factAssertions?: Prisma.FactAssertionOrderByRelationAggregateInput
@@ -245,9 +234,7 @@ export type SourceRecordWhereUniqueInput = Prisma.AtLeast<{
   observedAt?: Prisma.DateTimeFilter<"SourceRecord"> | Date | string
   payload?: Prisma.JsonNullableFilter<"SourceRecord">
   payloadHash?: Prisma.BytesFilter<"SourceRecord"> | runtime.Bytes
-  payloadRef?: Prisma.BytesNullableFilter<"SourceRecord"> | runtime.Bytes | null
   ingestionRun?: Prisma.XOR<Prisma.IngestionRunScalarRelationFilter, Prisma.IngestionRunWhereInput>
-  sharedPayload?: Prisma.XOR<Prisma.SourcePayloadNullableScalarRelationFilter, Prisma.SourcePayloadWhereInput> | null
   externalIdentifiers?: Prisma.ExternalIdentifierListRelationFilter
   entityRelationships?: Prisma.EntityRelationshipListRelationFilter
   factAssertions?: Prisma.FactAssertionListRelationFilter
@@ -265,7 +252,6 @@ export type SourceRecordOrderByWithAggregationInput = {
   observedAt?: Prisma.SortOrder
   payload?: Prisma.SortOrderInput | Prisma.SortOrder
   payloadHash?: Prisma.SortOrder
-  payloadRef?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SourceRecordCountOrderByAggregateInput
   _max?: Prisma.SourceRecordMaxOrderByAggregateInput
   _min?: Prisma.SourceRecordMinOrderByAggregateInput
@@ -282,7 +268,6 @@ export type SourceRecordScalarWhereWithAggregatesInput = {
   observedAt?: Prisma.DateTimeWithAggregatesFilter<"SourceRecord"> | Date | string
   payload?: Prisma.JsonNullableWithAggregatesFilter<"SourceRecord">
   payloadHash?: Prisma.BytesWithAggregatesFilter<"SourceRecord"> | runtime.Bytes
-  payloadRef?: Prisma.BytesNullableWithAggregatesFilter<"SourceRecord"> | runtime.Bytes | null
 }
 
 export type SourceRecordCreateInput = {
@@ -293,7 +278,6 @@ export type SourceRecordCreateInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
-  sharedPayload?: Prisma.SourcePayloadCreateNestedOneWithoutRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
@@ -311,7 +295,6 @@ export type SourceRecordUncheckedCreateInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  payloadRef?: runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -329,7 +312,6 @@ export type SourceRecordUpdateInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
-  sharedPayload?: Prisma.SourcePayloadUpdateOneWithoutRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
@@ -347,7 +329,6 @@ export type SourceRecordUncheckedUpdateInput = {
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  payloadRef?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -365,7 +346,6 @@ export type SourceRecordCreateManyInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  payloadRef?: runtime.Bytes | null
 }
 
 export type SourceRecordUpdateManyMutationInput = {
@@ -385,7 +365,6 @@ export type SourceRecordUncheckedUpdateManyInput = {
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  payloadRef?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
 }
 
 export type SourceRecordNullableScalarRelationFilter = {
@@ -416,7 +395,6 @@ export type SourceRecordCountOrderByAggregateInput = {
   observedAt?: Prisma.SortOrder
   payload?: Prisma.SortOrder
   payloadHash?: Prisma.SortOrder
-  payloadRef?: Prisma.SortOrder
 }
 
 export type SourceRecordMaxOrderByAggregateInput = {
@@ -426,7 +404,6 @@ export type SourceRecordMaxOrderByAggregateInput = {
   sourceUrl?: Prisma.SortOrder
   observedAt?: Prisma.SortOrder
   payloadHash?: Prisma.SortOrder
-  payloadRef?: Prisma.SortOrder
 }
 
 export type SourceRecordMinOrderByAggregateInput = {
@@ -436,7 +413,6 @@ export type SourceRecordMinOrderByAggregateInput = {
   sourceUrl?: Prisma.SortOrder
   observedAt?: Prisma.SortOrder
   payloadHash?: Prisma.SortOrder
-  payloadRef?: Prisma.SortOrder
 }
 
 export type SourceRecordCreateNestedOneWithoutExternalIdentifiersInput = {
@@ -515,10 +491,6 @@ export type SourceRecordUncheckedUpdateManyWithoutIngestionRunNestedInput = {
 
 export type BytesFieldUpdateOperationsInput = {
   set?: runtime.Bytes
-}
-
-export type NullableBytesFieldUpdateOperationsInput = {
-  set?: runtime.Bytes | null
 }
 
 export type SourceRecordCreateNestedOneWithoutFactAssertionsInput = {
@@ -601,48 +573,6 @@ export type SourceRecordUpdateOneWithoutStabilityStudiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SourceRecordUpdateToOneWithWhereWithoutStabilityStudiesInput, Prisma.SourceRecordUpdateWithoutStabilityStudiesInput>, Prisma.SourceRecordUncheckedUpdateWithoutStabilityStudiesInput>
 }
 
-export type SourceRecordCreateNestedManyWithoutSharedPayloadInput = {
-  create?: Prisma.XOR<Prisma.SourceRecordCreateWithoutSharedPayloadInput, Prisma.SourceRecordUncheckedCreateWithoutSharedPayloadInput> | Prisma.SourceRecordCreateWithoutSharedPayloadInput[] | Prisma.SourceRecordUncheckedCreateWithoutSharedPayloadInput[]
-  connectOrCreate?: Prisma.SourceRecordCreateOrConnectWithoutSharedPayloadInput | Prisma.SourceRecordCreateOrConnectWithoutSharedPayloadInput[]
-  createMany?: Prisma.SourceRecordCreateManySharedPayloadInputEnvelope
-  connect?: Prisma.SourceRecordWhereUniqueInput | Prisma.SourceRecordWhereUniqueInput[]
-}
-
-export type SourceRecordUncheckedCreateNestedManyWithoutSharedPayloadInput = {
-  create?: Prisma.XOR<Prisma.SourceRecordCreateWithoutSharedPayloadInput, Prisma.SourceRecordUncheckedCreateWithoutSharedPayloadInput> | Prisma.SourceRecordCreateWithoutSharedPayloadInput[] | Prisma.SourceRecordUncheckedCreateWithoutSharedPayloadInput[]
-  connectOrCreate?: Prisma.SourceRecordCreateOrConnectWithoutSharedPayloadInput | Prisma.SourceRecordCreateOrConnectWithoutSharedPayloadInput[]
-  createMany?: Prisma.SourceRecordCreateManySharedPayloadInputEnvelope
-  connect?: Prisma.SourceRecordWhereUniqueInput | Prisma.SourceRecordWhereUniqueInput[]
-}
-
-export type SourceRecordUpdateManyWithoutSharedPayloadNestedInput = {
-  create?: Prisma.XOR<Prisma.SourceRecordCreateWithoutSharedPayloadInput, Prisma.SourceRecordUncheckedCreateWithoutSharedPayloadInput> | Prisma.SourceRecordCreateWithoutSharedPayloadInput[] | Prisma.SourceRecordUncheckedCreateWithoutSharedPayloadInput[]
-  connectOrCreate?: Prisma.SourceRecordCreateOrConnectWithoutSharedPayloadInput | Prisma.SourceRecordCreateOrConnectWithoutSharedPayloadInput[]
-  upsert?: Prisma.SourceRecordUpsertWithWhereUniqueWithoutSharedPayloadInput | Prisma.SourceRecordUpsertWithWhereUniqueWithoutSharedPayloadInput[]
-  createMany?: Prisma.SourceRecordCreateManySharedPayloadInputEnvelope
-  set?: Prisma.SourceRecordWhereUniqueInput | Prisma.SourceRecordWhereUniqueInput[]
-  disconnect?: Prisma.SourceRecordWhereUniqueInput | Prisma.SourceRecordWhereUniqueInput[]
-  delete?: Prisma.SourceRecordWhereUniqueInput | Prisma.SourceRecordWhereUniqueInput[]
-  connect?: Prisma.SourceRecordWhereUniqueInput | Prisma.SourceRecordWhereUniqueInput[]
-  update?: Prisma.SourceRecordUpdateWithWhereUniqueWithoutSharedPayloadInput | Prisma.SourceRecordUpdateWithWhereUniqueWithoutSharedPayloadInput[]
-  updateMany?: Prisma.SourceRecordUpdateManyWithWhereWithoutSharedPayloadInput | Prisma.SourceRecordUpdateManyWithWhereWithoutSharedPayloadInput[]
-  deleteMany?: Prisma.SourceRecordScalarWhereInput | Prisma.SourceRecordScalarWhereInput[]
-}
-
-export type SourceRecordUncheckedUpdateManyWithoutSharedPayloadNestedInput = {
-  create?: Prisma.XOR<Prisma.SourceRecordCreateWithoutSharedPayloadInput, Prisma.SourceRecordUncheckedCreateWithoutSharedPayloadInput> | Prisma.SourceRecordCreateWithoutSharedPayloadInput[] | Prisma.SourceRecordUncheckedCreateWithoutSharedPayloadInput[]
-  connectOrCreate?: Prisma.SourceRecordCreateOrConnectWithoutSharedPayloadInput | Prisma.SourceRecordCreateOrConnectWithoutSharedPayloadInput[]
-  upsert?: Prisma.SourceRecordUpsertWithWhereUniqueWithoutSharedPayloadInput | Prisma.SourceRecordUpsertWithWhereUniqueWithoutSharedPayloadInput[]
-  createMany?: Prisma.SourceRecordCreateManySharedPayloadInputEnvelope
-  set?: Prisma.SourceRecordWhereUniqueInput | Prisma.SourceRecordWhereUniqueInput[]
-  disconnect?: Prisma.SourceRecordWhereUniqueInput | Prisma.SourceRecordWhereUniqueInput[]
-  delete?: Prisma.SourceRecordWhereUniqueInput | Prisma.SourceRecordWhereUniqueInput[]
-  connect?: Prisma.SourceRecordWhereUniqueInput | Prisma.SourceRecordWhereUniqueInput[]
-  update?: Prisma.SourceRecordUpdateWithWhereUniqueWithoutSharedPayloadInput | Prisma.SourceRecordUpdateWithWhereUniqueWithoutSharedPayloadInput[]
-  updateMany?: Prisma.SourceRecordUpdateManyWithWhereWithoutSharedPayloadInput | Prisma.SourceRecordUpdateManyWithWhereWithoutSharedPayloadInput[]
-  deleteMany?: Prisma.SourceRecordScalarWhereInput | Prisma.SourceRecordScalarWhereInput[]
-}
-
 export type SourceRecordCreateWithoutExternalIdentifiersInput = {
   id?: string
   sourceNativeId: string
@@ -651,7 +581,6 @@ export type SourceRecordCreateWithoutExternalIdentifiersInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
-  sharedPayload?: Prisma.SourcePayloadCreateNestedOneWithoutRecordsInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
@@ -668,7 +597,6 @@ export type SourceRecordUncheckedCreateWithoutExternalIdentifiersInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  payloadRef?: runtime.Bytes | null
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -701,7 +629,6 @@ export type SourceRecordUpdateWithoutExternalIdentifiersInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
-  sharedPayload?: Prisma.SourcePayloadUpdateOneWithoutRecordsNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
@@ -718,7 +645,6 @@ export type SourceRecordUncheckedUpdateWithoutExternalIdentifiersInput = {
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  payloadRef?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -735,7 +661,6 @@ export type SourceRecordCreateWithoutEntityRelationshipsInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
-  sharedPayload?: Prisma.SourcePayloadCreateNestedOneWithoutRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
@@ -752,7 +677,6 @@ export type SourceRecordUncheckedCreateWithoutEntityRelationshipsInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  payloadRef?: runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -785,7 +709,6 @@ export type SourceRecordUpdateWithoutEntityRelationshipsInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
-  sharedPayload?: Prisma.SourcePayloadUpdateOneWithoutRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
@@ -802,7 +725,6 @@ export type SourceRecordUncheckedUpdateWithoutEntityRelationshipsInput = {
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  payloadRef?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -818,7 +740,6 @@ export type SourceRecordCreateWithoutIngestionRunInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  sharedPayload?: Prisma.SourcePayloadCreateNestedOneWithoutRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
@@ -835,7 +756,6 @@ export type SourceRecordUncheckedCreateWithoutIngestionRunInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  payloadRef?: runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -882,7 +802,6 @@ export type SourceRecordScalarWhereInput = {
   observedAt?: Prisma.DateTimeFilter<"SourceRecord"> | Date | string
   payload?: Prisma.JsonNullableFilter<"SourceRecord">
   payloadHash?: Prisma.BytesFilter<"SourceRecord"> | runtime.Bytes
-  payloadRef?: Prisma.BytesNullableFilter<"SourceRecord"> | runtime.Bytes | null
 }
 
 export type SourceRecordCreateWithoutFactAssertionsInput = {
@@ -893,7 +812,6 @@ export type SourceRecordCreateWithoutFactAssertionsInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
-  sharedPayload?: Prisma.SourcePayloadCreateNestedOneWithoutRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
@@ -910,7 +828,6 @@ export type SourceRecordUncheckedCreateWithoutFactAssertionsInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  payloadRef?: runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -943,7 +860,6 @@ export type SourceRecordUpdateWithoutFactAssertionsInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
-  sharedPayload?: Prisma.SourcePayloadUpdateOneWithoutRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
@@ -960,7 +876,6 @@ export type SourceRecordUncheckedUpdateWithoutFactAssertionsInput = {
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  payloadRef?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -977,7 +892,6 @@ export type SourceRecordCreateWithoutEntityMappingsInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
-  sharedPayload?: Prisma.SourcePayloadCreateNestedOneWithoutRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
@@ -994,7 +908,6 @@ export type SourceRecordUncheckedCreateWithoutEntityMappingsInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  payloadRef?: runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -1027,7 +940,6 @@ export type SourceRecordUpdateWithoutEntityMappingsInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
-  sharedPayload?: Prisma.SourcePayloadUpdateOneWithoutRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
@@ -1044,7 +956,6 @@ export type SourceRecordUncheckedUpdateWithoutEntityMappingsInput = {
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  payloadRef?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -1061,7 +972,6 @@ export type SourceRecordCreateWithoutContainerSpecsInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
-  sharedPayload?: Prisma.SourcePayloadCreateNestedOneWithoutRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
@@ -1078,7 +988,6 @@ export type SourceRecordUncheckedCreateWithoutContainerSpecsInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  payloadRef?: runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -1111,7 +1020,6 @@ export type SourceRecordUpdateWithoutContainerSpecsInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
-  sharedPayload?: Prisma.SourcePayloadUpdateOneWithoutRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
@@ -1128,7 +1036,6 @@ export type SourceRecordUncheckedUpdateWithoutContainerSpecsInput = {
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  payloadRef?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -1145,7 +1052,6 @@ export type SourceRecordCreateWithoutCompoundingRulesInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
-  sharedPayload?: Prisma.SourcePayloadCreateNestedOneWithoutRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
@@ -1162,7 +1068,6 @@ export type SourceRecordUncheckedCreateWithoutCompoundingRulesInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  payloadRef?: runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -1195,7 +1100,6 @@ export type SourceRecordUpdateWithoutCompoundingRulesInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
-  sharedPayload?: Prisma.SourcePayloadUpdateOneWithoutRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
@@ -1212,7 +1116,6 @@ export type SourceRecordUncheckedUpdateWithoutCompoundingRulesInput = {
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  payloadRef?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -1229,7 +1132,6 @@ export type SourceRecordCreateWithoutStabilityStudiesInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
-  sharedPayload?: Prisma.SourcePayloadCreateNestedOneWithoutRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
@@ -1246,7 +1148,6 @@ export type SourceRecordUncheckedCreateWithoutStabilityStudiesInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  payloadRef?: runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
   factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -1279,7 +1180,6 @@ export type SourceRecordUpdateWithoutStabilityStudiesInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
-  sharedPayload?: Prisma.SourcePayloadUpdateOneWithoutRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
@@ -1296,73 +1196,12 @@ export type SourceRecordUncheckedUpdateWithoutStabilityStudiesInput = {
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  payloadRef?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutSourceRecordNestedInput
-}
-
-export type SourceRecordCreateWithoutSharedPayloadInput = {
-  id?: string
-  sourceNativeId: string
-  sourceUrl?: string | null
-  observedAt?: Date | string
-  payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  payloadHash: runtime.Bytes
-  ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
-  externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
-  entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
-  entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
-  containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutSourceRecordInput
-  compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutSourceRecordInput
-  stabilityStudies?: Prisma.StabilityStudyCreateNestedManyWithoutSourceRecordInput
-}
-
-export type SourceRecordUncheckedCreateWithoutSharedPayloadInput = {
-  id?: string
-  ingestionRunId: string
-  sourceNativeId: string
-  sourceUrl?: string | null
-  observedAt?: Date | string
-  payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  payloadHash: runtime.Bytes
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
-  entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
-  entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
-  containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutSourceRecordInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutSourceRecordInput
-  stabilityStudies?: Prisma.StabilityStudyUncheckedCreateNestedManyWithoutSourceRecordInput
-}
-
-export type SourceRecordCreateOrConnectWithoutSharedPayloadInput = {
-  where: Prisma.SourceRecordWhereUniqueInput
-  create: Prisma.XOR<Prisma.SourceRecordCreateWithoutSharedPayloadInput, Prisma.SourceRecordUncheckedCreateWithoutSharedPayloadInput>
-}
-
-export type SourceRecordCreateManySharedPayloadInputEnvelope = {
-  data: Prisma.SourceRecordCreateManySharedPayloadInput | Prisma.SourceRecordCreateManySharedPayloadInput[]
-  skipDuplicates?: boolean
-}
-
-export type SourceRecordUpsertWithWhereUniqueWithoutSharedPayloadInput = {
-  where: Prisma.SourceRecordWhereUniqueInput
-  update: Prisma.XOR<Prisma.SourceRecordUpdateWithoutSharedPayloadInput, Prisma.SourceRecordUncheckedUpdateWithoutSharedPayloadInput>
-  create: Prisma.XOR<Prisma.SourceRecordCreateWithoutSharedPayloadInput, Prisma.SourceRecordUncheckedCreateWithoutSharedPayloadInput>
-}
-
-export type SourceRecordUpdateWithWhereUniqueWithoutSharedPayloadInput = {
-  where: Prisma.SourceRecordWhereUniqueInput
-  data: Prisma.XOR<Prisma.SourceRecordUpdateWithoutSharedPayloadInput, Prisma.SourceRecordUncheckedUpdateWithoutSharedPayloadInput>
-}
-
-export type SourceRecordUpdateManyWithWhereWithoutSharedPayloadInput = {
-  where: Prisma.SourceRecordScalarWhereInput
-  data: Prisma.XOR<Prisma.SourceRecordUpdateManyMutationInput, Prisma.SourceRecordUncheckedUpdateManyWithoutSharedPayloadInput>
 }
 
 export type SourceRecordCreateManyIngestionRunInput = {
@@ -1372,7 +1211,6 @@ export type SourceRecordCreateManyIngestionRunInput = {
   observedAt?: Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
-  payloadRef?: runtime.Bytes | null
 }
 
 export type SourceRecordUpdateWithoutIngestionRunInput = {
@@ -1382,7 +1220,6 @@ export type SourceRecordUpdateWithoutIngestionRunInput = {
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  sharedPayload?: Prisma.SourcePayloadUpdateOneWithoutRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
@@ -1399,7 +1236,6 @@ export type SourceRecordUncheckedUpdateWithoutIngestionRunInput = {
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  payloadRef?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
   factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -1411,61 +1247,6 @@ export type SourceRecordUncheckedUpdateWithoutIngestionRunInput = {
 
 export type SourceRecordUncheckedUpdateManyWithoutIngestionRunInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceNativeId?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  payloadRef?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
-}
-
-export type SourceRecordCreateManySharedPayloadInput = {
-  id?: string
-  ingestionRunId: string
-  sourceNativeId: string
-  sourceUrl?: string | null
-  observedAt?: Date | string
-  payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  payloadHash: runtime.Bytes
-}
-
-export type SourceRecordUpdateWithoutSharedPayloadInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceNativeId?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
-  entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
-  entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
-  containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutSourceRecordNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutSourceRecordNestedInput
-  stabilityStudies?: Prisma.StabilityStudyUpdateManyWithoutSourceRecordNestedInput
-}
-
-export type SourceRecordUncheckedUpdateWithoutSharedPayloadInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ingestionRunId?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceNativeId?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
-  entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
-  entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
-  containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutSourceRecordNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutSourceRecordNestedInput
-  stabilityStudies?: Prisma.StabilityStudyUncheckedUpdateManyWithoutSourceRecordNestedInput
-}
-
-export type SourceRecordUncheckedUpdateManyWithoutSharedPayloadInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ingestionRunId?: Prisma.StringFieldUpdateOperationsInput | string
   sourceNativeId?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1566,9 +1347,7 @@ export type SourceRecordSelect<ExtArgs extends runtime.Types.Extensions.Internal
   observedAt?: boolean
   payload?: boolean
   payloadHash?: boolean
-  payloadRef?: boolean
   ingestionRun?: boolean | Prisma.IngestionRunDefaultArgs<ExtArgs>
-  sharedPayload?: boolean | Prisma.SourceRecord$sharedPayloadArgs<ExtArgs>
   externalIdentifiers?: boolean | Prisma.SourceRecord$externalIdentifiersArgs<ExtArgs>
   entityRelationships?: boolean | Prisma.SourceRecord$entityRelationshipsArgs<ExtArgs>
   factAssertions?: boolean | Prisma.SourceRecord$factAssertionsArgs<ExtArgs>
@@ -1587,9 +1366,7 @@ export type SourceRecordSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   observedAt?: boolean
   payload?: boolean
   payloadHash?: boolean
-  payloadRef?: boolean
   ingestionRun?: boolean | Prisma.IngestionRunDefaultArgs<ExtArgs>
-  sharedPayload?: boolean | Prisma.SourceRecord$sharedPayloadArgs<ExtArgs>
 }, ExtArgs["result"]["sourceRecord"]>
 
 export type SourceRecordSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1600,9 +1377,7 @@ export type SourceRecordSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   observedAt?: boolean
   payload?: boolean
   payloadHash?: boolean
-  payloadRef?: boolean
   ingestionRun?: boolean | Prisma.IngestionRunDefaultArgs<ExtArgs>
-  sharedPayload?: boolean | Prisma.SourceRecord$sharedPayloadArgs<ExtArgs>
 }, ExtArgs["result"]["sourceRecord"]>
 
 export type SourceRecordSelectScalar = {
@@ -1613,13 +1388,11 @@ export type SourceRecordSelectScalar = {
   observedAt?: boolean
   payload?: boolean
   payloadHash?: boolean
-  payloadRef?: boolean
 }
 
-export type SourceRecordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ingestionRunId" | "sourceNativeId" | "sourceUrl" | "observedAt" | "payload" | "payloadHash" | "payloadRef", ExtArgs["result"]["sourceRecord"]>
+export type SourceRecordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ingestionRunId" | "sourceNativeId" | "sourceUrl" | "observedAt" | "payload" | "payloadHash", ExtArgs["result"]["sourceRecord"]>
 export type SourceRecordInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ingestionRun?: boolean | Prisma.IngestionRunDefaultArgs<ExtArgs>
-  sharedPayload?: boolean | Prisma.SourceRecord$sharedPayloadArgs<ExtArgs>
   externalIdentifiers?: boolean | Prisma.SourceRecord$externalIdentifiersArgs<ExtArgs>
   entityRelationships?: boolean | Prisma.SourceRecord$entityRelationshipsArgs<ExtArgs>
   factAssertions?: boolean | Prisma.SourceRecord$factAssertionsArgs<ExtArgs>
@@ -1631,18 +1404,18 @@ export type SourceRecordInclude<ExtArgs extends runtime.Types.Extensions.Interna
 }
 export type SourceRecordIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ingestionRun?: boolean | Prisma.IngestionRunDefaultArgs<ExtArgs>
-  sharedPayload?: boolean | Prisma.SourceRecord$sharedPayloadArgs<ExtArgs>
 }
 export type SourceRecordIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ingestionRun?: boolean | Prisma.IngestionRunDefaultArgs<ExtArgs>
-  sharedPayload?: boolean | Prisma.SourceRecord$sharedPayloadArgs<ExtArgs>
 }
 
 export type $SourceRecordPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SourceRecord"
   objects: {
+    /**
+     * Set instead of `payload` when the body lives in source_payload, shared by every record with the same content.
+     */
     ingestionRun: Prisma.$IngestionRunPayload<ExtArgs>
-    sharedPayload: Prisma.$SourcePayloadPayload<ExtArgs> | null
     externalIdentifiers: Prisma.$ExternalIdentifierPayload<ExtArgs>[]
     entityRelationships: Prisma.$EntityRelationshipPayload<ExtArgs>[]
     factAssertions: Prisma.$FactAssertionPayload<ExtArgs>[]
@@ -1659,10 +1432,6 @@ export type $SourceRecordPayload<ExtArgs extends runtime.Types.Extensions.Intern
     observedAt: Date
     payload: runtime.JsonValue | null
     payloadHash: runtime.Bytes
-    /**
-     * Set instead of `payload` when the body lives in source_payload, shared by every record with the same content.
-     */
-    payloadRef: runtime.Bytes | null
   }, ExtArgs["result"]["sourceRecord"]>
   composites: {}
 }
@@ -2058,7 +1827,6 @@ readonly fields: SourceRecordFieldRefs;
 export interface Prisma__SourceRecordClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   ingestionRun<T extends Prisma.IngestionRunDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IngestionRunDefaultArgs<ExtArgs>>): Prisma.Prisma__IngestionRunClient<runtime.Types.Result.GetResult<Prisma.$IngestionRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  sharedPayload<T extends Prisma.SourceRecord$sharedPayloadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceRecord$sharedPayloadArgs<ExtArgs>>): Prisma.Prisma__SourcePayloadClient<runtime.Types.Result.GetResult<Prisma.$SourcePayloadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   externalIdentifiers<T extends Prisma.SourceRecord$externalIdentifiersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceRecord$externalIdentifiersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExternalIdentifierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   entityRelationships<T extends Prisma.SourceRecord$entityRelationshipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceRecord$entityRelationshipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityRelationshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   factAssertions<T extends Prisma.SourceRecord$factAssertionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceRecord$factAssertionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FactAssertionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2102,7 +1870,6 @@ export interface SourceRecordFieldRefs {
   readonly observedAt: Prisma.FieldRef<"SourceRecord", 'DateTime'>
   readonly payload: Prisma.FieldRef<"SourceRecord", 'Json'>
   readonly payloadHash: Prisma.FieldRef<"SourceRecord", 'Bytes'>
-  readonly payloadRef: Prisma.FieldRef<"SourceRecord", 'Bytes'>
 }
     
 
@@ -2501,25 +2268,6 @@ export type SourceRecordDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many SourceRecords to delete.
    */
   limit?: number
-}
-
-/**
- * SourceRecord.sharedPayload
- */
-export type SourceRecord$sharedPayloadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SourcePayload
-   */
-  select?: Prisma.SourcePayloadSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the SourcePayload
-   */
-  omit?: Prisma.SourcePayloadOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SourcePayloadInclude<ExtArgs> | null
-  where?: Prisma.SourcePayloadWhereInput
 }
 
 /**
