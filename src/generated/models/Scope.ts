@@ -181,14 +181,8 @@ export type ScopeWhereInput = {
   parent?: Prisma.XOR<Prisma.ScopeNullableScalarRelationFilter, Prisma.ScopeWhereInput> | null
   children?: Prisma.ScopeListRelationFilter
   formularyItems?: Prisma.FormularyItemListRelationFilter
-  factAssertions?: Prisma.FactAssertionListRelationFilter
-  resolutionPolicies?: Prisma.ResolutionPolicyListRelationFilter
-  propertyValues?: Prisma.PropertyValueListRelationFilter
   entityMappings?: Prisma.EntityMappingListRelationFilter
   reviewItems?: Prisma.ReviewItemListRelationFilter
-  derivationDirties?: Prisma.DerivationDirtyListRelationFilter
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexListRelationFilter
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionListRelationFilter
   catalogViews?: Prisma.CatalogViewListRelationFilter
   termMemberships?: Prisma.TermMembershipListRelationFilter
   compoundingRules?: Prisma.CompoundingRuleListRelationFilter
@@ -215,14 +209,8 @@ export type ScopeOrderByWithRelationInput = {
   parent?: Prisma.ScopeOrderByWithRelationInput
   children?: Prisma.ScopeOrderByRelationAggregateInput
   formularyItems?: Prisma.FormularyItemOrderByRelationAggregateInput
-  factAssertions?: Prisma.FactAssertionOrderByRelationAggregateInput
-  resolutionPolicies?: Prisma.ResolutionPolicyOrderByRelationAggregateInput
-  propertyValues?: Prisma.PropertyValueOrderByRelationAggregateInput
   entityMappings?: Prisma.EntityMappingOrderByRelationAggregateInput
   reviewItems?: Prisma.ReviewItemOrderByRelationAggregateInput
-  derivationDirties?: Prisma.DerivationDirtyOrderByRelationAggregateInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexOrderByRelationAggregateInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionOrderByRelationAggregateInput
   catalogViews?: Prisma.CatalogViewOrderByRelationAggregateInput
   termMemberships?: Prisma.TermMembershipOrderByRelationAggregateInput
   compoundingRules?: Prisma.CompoundingRuleOrderByRelationAggregateInput
@@ -252,14 +240,8 @@ export type ScopeWhereUniqueInput = Prisma.AtLeast<{
   parent?: Prisma.XOR<Prisma.ScopeNullableScalarRelationFilter, Prisma.ScopeWhereInput> | null
   children?: Prisma.ScopeListRelationFilter
   formularyItems?: Prisma.FormularyItemListRelationFilter
-  factAssertions?: Prisma.FactAssertionListRelationFilter
-  resolutionPolicies?: Prisma.ResolutionPolicyListRelationFilter
-  propertyValues?: Prisma.PropertyValueListRelationFilter
   entityMappings?: Prisma.EntityMappingListRelationFilter
   reviewItems?: Prisma.ReviewItemListRelationFilter
-  derivationDirties?: Prisma.DerivationDirtyListRelationFilter
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexListRelationFilter
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionListRelationFilter
   catalogViews?: Prisma.CatalogViewListRelationFilter
   termMemberships?: Prisma.TermMembershipListRelationFilter
   compoundingRules?: Prisma.CompoundingRuleListRelationFilter
@@ -307,14 +289,8 @@ export type ScopeCreateInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -340,14 +316,8 @@ export type ScopeUncheckedCreateInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -373,14 +343,8 @@ export type ScopeUpdateInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -406,14 +370,8 @@ export type ScopeUncheckedUpdateInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -580,48 +538,6 @@ export type ScopeUpdateOneRequiredWithoutFormularyItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ScopeUpdateToOneWithWhereWithoutFormularyItemsInput, Prisma.ScopeUpdateWithoutFormularyItemsInput>, Prisma.ScopeUncheckedUpdateWithoutFormularyItemsInput>
 }
 
-export type ScopeCreateNestedOneWithoutFactAssertionsInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutFactAssertionsInput, Prisma.ScopeUncheckedCreateWithoutFactAssertionsInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutFactAssertionsInput
-  connect?: Prisma.ScopeWhereUniqueInput
-}
-
-export type ScopeUpdateOneRequiredWithoutFactAssertionsNestedInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutFactAssertionsInput, Prisma.ScopeUncheckedCreateWithoutFactAssertionsInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutFactAssertionsInput
-  upsert?: Prisma.ScopeUpsertWithoutFactAssertionsInput
-  connect?: Prisma.ScopeWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ScopeUpdateToOneWithWhereWithoutFactAssertionsInput, Prisma.ScopeUpdateWithoutFactAssertionsInput>, Prisma.ScopeUncheckedUpdateWithoutFactAssertionsInput>
-}
-
-export type ScopeCreateNestedOneWithoutResolutionPoliciesInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutResolutionPoliciesInput, Prisma.ScopeUncheckedCreateWithoutResolutionPoliciesInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutResolutionPoliciesInput
-  connect?: Prisma.ScopeWhereUniqueInput
-}
-
-export type ScopeUpdateOneRequiredWithoutResolutionPoliciesNestedInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutResolutionPoliciesInput, Prisma.ScopeUncheckedCreateWithoutResolutionPoliciesInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutResolutionPoliciesInput
-  upsert?: Prisma.ScopeUpsertWithoutResolutionPoliciesInput
-  connect?: Prisma.ScopeWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ScopeUpdateToOneWithWhereWithoutResolutionPoliciesInput, Prisma.ScopeUpdateWithoutResolutionPoliciesInput>, Prisma.ScopeUncheckedUpdateWithoutResolutionPoliciesInput>
-}
-
-export type ScopeCreateNestedOneWithoutPropertyValuesInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutPropertyValuesInput, Prisma.ScopeUncheckedCreateWithoutPropertyValuesInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutPropertyValuesInput
-  connect?: Prisma.ScopeWhereUniqueInput
-}
-
-export type ScopeUpdateOneRequiredWithoutPropertyValuesNestedInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutPropertyValuesInput, Prisma.ScopeUncheckedCreateWithoutPropertyValuesInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutPropertyValuesInput
-  upsert?: Prisma.ScopeUpsertWithoutPropertyValuesInput
-  connect?: Prisma.ScopeWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ScopeUpdateToOneWithWhereWithoutPropertyValuesInput, Prisma.ScopeUpdateWithoutPropertyValuesInput>, Prisma.ScopeUncheckedUpdateWithoutPropertyValuesInput>
-}
-
 export type ScopeCreateNestedOneWithoutEntityMappingsInput = {
   create?: Prisma.XOR<Prisma.ScopeCreateWithoutEntityMappingsInput, Prisma.ScopeUncheckedCreateWithoutEntityMappingsInput>
   connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutEntityMappingsInput
@@ -648,48 +564,6 @@ export type ScopeUpdateOneRequiredWithoutReviewItemsNestedInput = {
   upsert?: Prisma.ScopeUpsertWithoutReviewItemsInput
   connect?: Prisma.ScopeWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ScopeUpdateToOneWithWhereWithoutReviewItemsInput, Prisma.ScopeUpdateWithoutReviewItemsInput>, Prisma.ScopeUncheckedUpdateWithoutReviewItemsInput>
-}
-
-export type ScopeCreateNestedOneWithoutDerivationDirtiesInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutDerivationDirtiesInput, Prisma.ScopeUncheckedCreateWithoutDerivationDirtiesInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutDerivationDirtiesInput
-  connect?: Prisma.ScopeWhereUniqueInput
-}
-
-export type ScopeUpdateOneRequiredWithoutDerivationDirtiesNestedInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutDerivationDirtiesInput, Prisma.ScopeUncheckedCreateWithoutDerivationDirtiesInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutDerivationDirtiesInput
-  upsert?: Prisma.ScopeUpsertWithoutDerivationDirtiesInput
-  connect?: Prisma.ScopeWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ScopeUpdateToOneWithWhereWithoutDerivationDirtiesInput, Prisma.ScopeUpdateWithoutDerivationDirtiesInput>, Prisma.ScopeUncheckedUpdateWithoutDerivationDirtiesInput>
-}
-
-export type ScopeCreateNestedOneWithoutPropertyGroupIndexesInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutPropertyGroupIndexesInput, Prisma.ScopeUncheckedCreateWithoutPropertyGroupIndexesInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutPropertyGroupIndexesInput
-  connect?: Prisma.ScopeWhereUniqueInput
-}
-
-export type ScopeUpdateOneRequiredWithoutPropertyGroupIndexesNestedInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutPropertyGroupIndexesInput, Prisma.ScopeUncheckedCreateWithoutPropertyGroupIndexesInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutPropertyGroupIndexesInput
-  upsert?: Prisma.ScopeUpsertWithoutPropertyGroupIndexesInput
-  connect?: Prisma.ScopeWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ScopeUpdateToOneWithWhereWithoutPropertyGroupIndexesInput, Prisma.ScopeUpdateWithoutPropertyGroupIndexesInput>, Prisma.ScopeUncheckedUpdateWithoutPropertyGroupIndexesInput>
-}
-
-export type ScopeCreateNestedOneWithoutPackageCatalogProjectionsInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutPackageCatalogProjectionsInput, Prisma.ScopeUncheckedCreateWithoutPackageCatalogProjectionsInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutPackageCatalogProjectionsInput
-  connect?: Prisma.ScopeWhereUniqueInput
-}
-
-export type ScopeUpdateOneRequiredWithoutPackageCatalogProjectionsNestedInput = {
-  create?: Prisma.XOR<Prisma.ScopeCreateWithoutPackageCatalogProjectionsInput, Prisma.ScopeUncheckedCreateWithoutPackageCatalogProjectionsInput>
-  connectOrCreate?: Prisma.ScopeCreateOrConnectWithoutPackageCatalogProjectionsInput
-  upsert?: Prisma.ScopeUpsertWithoutPackageCatalogProjectionsInput
-  connect?: Prisma.ScopeWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ScopeUpdateToOneWithWhereWithoutPackageCatalogProjectionsInput, Prisma.ScopeUpdateWithoutPackageCatalogProjectionsInput>, Prisma.ScopeUncheckedUpdateWithoutPackageCatalogProjectionsInput>
 }
 
 export type ScopeCreateNestedOneWithoutCatalogViewsInput = {
@@ -909,14 +783,8 @@ export type ScopeCreateWithoutChildrenInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -941,14 +809,8 @@ export type ScopeUncheckedCreateWithoutChildrenInput = {
   name: string
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -978,14 +840,8 @@ export type ScopeCreateWithoutParentInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -1010,14 +866,8 @@ export type ScopeUncheckedCreateWithoutParentInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -1063,14 +913,8 @@ export type ScopeUpdateWithoutChildrenInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -1095,14 +939,8 @@ export type ScopeUncheckedUpdateWithoutChildrenInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -1154,14 +992,8 @@ export type ScopeCreateWithoutFormularyItemsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -1186,14 +1018,8 @@ export type ScopeUncheckedCreateWithoutFormularyItemsInput = {
   name: string
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -1234,14 +1060,8 @@ export type ScopeUpdateWithoutFormularyItemsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -1266,446 +1086,8 @@ export type ScopeUncheckedUpdateWithoutFormularyItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUncheckedUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUncheckedUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUncheckedUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUncheckedUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUncheckedUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeCreateWithoutFactAssertionsInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
-  children?: Prisma.ScopeCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeUncheckedCreateWithoutFactAssertionsInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  parentId?: string | null
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellUncheckedCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostUncheckedCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanUncheckedCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentUncheckedCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentUncheckedCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeCreateOrConnectWithoutFactAssertionsInput = {
-  where: Prisma.ScopeWhereUniqueInput
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutFactAssertionsInput, Prisma.ScopeUncheckedCreateWithoutFactAssertionsInput>
-}
-
-export type ScopeUpsertWithoutFactAssertionsInput = {
-  update: Prisma.XOR<Prisma.ScopeUpdateWithoutFactAssertionsInput, Prisma.ScopeUncheckedUpdateWithoutFactAssertionsInput>
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutFactAssertionsInput, Prisma.ScopeUncheckedCreateWithoutFactAssertionsInput>
-  where?: Prisma.ScopeWhereInput
-}
-
-export type ScopeUpdateToOneWithWhereWithoutFactAssertionsInput = {
-  where?: Prisma.ScopeWhereInput
-  data: Prisma.XOR<Prisma.ScopeUpdateWithoutFactAssertionsInput, Prisma.ScopeUncheckedUpdateWithoutFactAssertionsInput>
-}
-
-export type ScopeUpdateWithoutFactAssertionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
-  children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeUncheckedUpdateWithoutFactAssertionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUncheckedUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUncheckedUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUncheckedUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUncheckedUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUncheckedUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeCreateWithoutResolutionPoliciesInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
-  children?: Prisma.ScopeCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeUncheckedCreateWithoutResolutionPoliciesInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  parentId?: string | null
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellUncheckedCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostUncheckedCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanUncheckedCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentUncheckedCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentUncheckedCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeCreateOrConnectWithoutResolutionPoliciesInput = {
-  where: Prisma.ScopeWhereUniqueInput
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutResolutionPoliciesInput, Prisma.ScopeUncheckedCreateWithoutResolutionPoliciesInput>
-}
-
-export type ScopeUpsertWithoutResolutionPoliciesInput = {
-  update: Prisma.XOR<Prisma.ScopeUpdateWithoutResolutionPoliciesInput, Prisma.ScopeUncheckedUpdateWithoutResolutionPoliciesInput>
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutResolutionPoliciesInput, Prisma.ScopeUncheckedCreateWithoutResolutionPoliciesInput>
-  where?: Prisma.ScopeWhereInput
-}
-
-export type ScopeUpdateToOneWithWhereWithoutResolutionPoliciesInput = {
-  where?: Prisma.ScopeWhereInput
-  data: Prisma.XOR<Prisma.ScopeUpdateWithoutResolutionPoliciesInput, Prisma.ScopeUncheckedUpdateWithoutResolutionPoliciesInput>
-}
-
-export type ScopeUpdateWithoutResolutionPoliciesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
-  children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeUncheckedUpdateWithoutResolutionPoliciesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUncheckedUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUncheckedUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUncheckedUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUncheckedUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUncheckedUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeCreateWithoutPropertyValuesInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
-  children?: Prisma.ScopeCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeUncheckedCreateWithoutPropertyValuesInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  parentId?: string | null
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellUncheckedCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostUncheckedCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanUncheckedCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentUncheckedCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentUncheckedCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeCreateOrConnectWithoutPropertyValuesInput = {
-  where: Prisma.ScopeWhereUniqueInput
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutPropertyValuesInput, Prisma.ScopeUncheckedCreateWithoutPropertyValuesInput>
-}
-
-export type ScopeUpsertWithoutPropertyValuesInput = {
-  update: Prisma.XOR<Prisma.ScopeUpdateWithoutPropertyValuesInput, Prisma.ScopeUncheckedUpdateWithoutPropertyValuesInput>
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutPropertyValuesInput, Prisma.ScopeUncheckedCreateWithoutPropertyValuesInput>
-  where?: Prisma.ScopeWhereInput
-}
-
-export type ScopeUpdateToOneWithWhereWithoutPropertyValuesInput = {
-  where?: Prisma.ScopeWhereInput
-  data: Prisma.XOR<Prisma.ScopeUpdateWithoutPropertyValuesInput, Prisma.ScopeUncheckedUpdateWithoutPropertyValuesInput>
-}
-
-export type ScopeUpdateWithoutPropertyValuesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
-  children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeUncheckedUpdateWithoutPropertyValuesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -1731,13 +1113,7 @@ export type ScopeCreateWithoutEntityMappingsInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -1763,13 +1139,7 @@ export type ScopeUncheckedCreateWithoutEntityMappingsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -1811,13 +1181,7 @@ export type ScopeUpdateWithoutEntityMappingsInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -1843,13 +1207,7 @@ export type ScopeUncheckedUpdateWithoutEntityMappingsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -1875,13 +1233,7 @@ export type ScopeCreateWithoutReviewItemsInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -1907,13 +1259,7 @@ export type ScopeUncheckedCreateWithoutReviewItemsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -1955,13 +1301,7 @@ export type ScopeUpdateWithoutReviewItemsInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -1987,445 +1327,7 @@ export type ScopeUncheckedUpdateWithoutReviewItemsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUncheckedUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUncheckedUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUncheckedUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUncheckedUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUncheckedUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeCreateWithoutDerivationDirtiesInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
-  children?: Prisma.ScopeCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeUncheckedCreateWithoutDerivationDirtiesInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  parentId?: string | null
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellUncheckedCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostUncheckedCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanUncheckedCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentUncheckedCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentUncheckedCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeCreateOrConnectWithoutDerivationDirtiesInput = {
-  where: Prisma.ScopeWhereUniqueInput
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutDerivationDirtiesInput, Prisma.ScopeUncheckedCreateWithoutDerivationDirtiesInput>
-}
-
-export type ScopeUpsertWithoutDerivationDirtiesInput = {
-  update: Prisma.XOR<Prisma.ScopeUpdateWithoutDerivationDirtiesInput, Prisma.ScopeUncheckedUpdateWithoutDerivationDirtiesInput>
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutDerivationDirtiesInput, Prisma.ScopeUncheckedCreateWithoutDerivationDirtiesInput>
-  where?: Prisma.ScopeWhereInput
-}
-
-export type ScopeUpdateToOneWithWhereWithoutDerivationDirtiesInput = {
-  where?: Prisma.ScopeWhereInput
-  data: Prisma.XOR<Prisma.ScopeUpdateWithoutDerivationDirtiesInput, Prisma.ScopeUncheckedUpdateWithoutDerivationDirtiesInput>
-}
-
-export type ScopeUpdateWithoutDerivationDirtiesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
-  children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeUncheckedUpdateWithoutDerivationDirtiesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUncheckedUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUncheckedUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUncheckedUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUncheckedUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUncheckedUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeCreateWithoutPropertyGroupIndexesInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
-  children?: Prisma.ScopeCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeUncheckedCreateWithoutPropertyGroupIndexesInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  parentId?: string | null
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellUncheckedCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostUncheckedCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanUncheckedCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentUncheckedCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentUncheckedCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeCreateOrConnectWithoutPropertyGroupIndexesInput = {
-  where: Prisma.ScopeWhereUniqueInput
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutPropertyGroupIndexesInput, Prisma.ScopeUncheckedCreateWithoutPropertyGroupIndexesInput>
-}
-
-export type ScopeUpsertWithoutPropertyGroupIndexesInput = {
-  update: Prisma.XOR<Prisma.ScopeUpdateWithoutPropertyGroupIndexesInput, Prisma.ScopeUncheckedUpdateWithoutPropertyGroupIndexesInput>
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutPropertyGroupIndexesInput, Prisma.ScopeUncheckedCreateWithoutPropertyGroupIndexesInput>
-  where?: Prisma.ScopeWhereInput
-}
-
-export type ScopeUpdateToOneWithWhereWithoutPropertyGroupIndexesInput = {
-  where?: Prisma.ScopeWhereInput
-  data: Prisma.XOR<Prisma.ScopeUpdateWithoutPropertyGroupIndexesInput, Prisma.ScopeUncheckedUpdateWithoutPropertyGroupIndexesInput>
-}
-
-export type ScopeUpdateWithoutPropertyGroupIndexesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
-  children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeUncheckedUpdateWithoutPropertyGroupIndexesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUncheckedUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUncheckedUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUncheckedUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUncheckedUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUncheckedUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeCreateWithoutPackageCatalogProjectionsInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
-  children?: Prisma.ScopeCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeUncheckedCreateWithoutPackageCatalogProjectionsInput = {
-  id?: string
-  kind: $Enums.ScopeKind
-  parentId?: string | null
-  name: string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
-  formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
-  entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
-  termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedCreateNestedManyWithoutScopeInput
-  stabilityCells?: Prisma.StabilityCellUncheckedCreateNestedManyWithoutScopeInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutScopeInput
-  preparationSpecs?: Prisma.PreparationSpecUncheckedCreateNestedManyWithoutScopeInput
-  compoundFormulas?: Prisma.CompoundFormulaUncheckedCreateNestedManyWithoutScopeInput
-  componentCosts?: Prisma.ComponentCostUncheckedCreateNestedManyWithoutScopeInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedCreateNestedManyWithoutScopeInput
-  optimizerProfiles?: Prisma.OptimizerProfileUncheckedCreateNestedManyWithoutScopeInput
-  buildPlans?: Prisma.BuildPlanUncheckedCreateNestedManyWithoutScopeInput
-  openComponents?: Prisma.OpenComponentUncheckedCreateNestedManyWithoutScopeInput
-  pharmClassRules?: Prisma.PharmClassRuleUncheckedCreateNestedManyWithoutScopeInput
-  dosableComponents?: Prisma.DosableComponentUncheckedCreateNestedManyWithoutScopeInput
-}
-
-export type ScopeCreateOrConnectWithoutPackageCatalogProjectionsInput = {
-  where: Prisma.ScopeWhereUniqueInput
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutPackageCatalogProjectionsInput, Prisma.ScopeUncheckedCreateWithoutPackageCatalogProjectionsInput>
-}
-
-export type ScopeUpsertWithoutPackageCatalogProjectionsInput = {
-  update: Prisma.XOR<Prisma.ScopeUpdateWithoutPackageCatalogProjectionsInput, Prisma.ScopeUncheckedUpdateWithoutPackageCatalogProjectionsInput>
-  create: Prisma.XOR<Prisma.ScopeCreateWithoutPackageCatalogProjectionsInput, Prisma.ScopeUncheckedCreateWithoutPackageCatalogProjectionsInput>
-  where?: Prisma.ScopeWhereInput
-}
-
-export type ScopeUpdateToOneWithWhereWithoutPackageCatalogProjectionsInput = {
-  where?: Prisma.ScopeWhereInput
-  data: Prisma.XOR<Prisma.ScopeUpdateWithoutPackageCatalogProjectionsInput, Prisma.ScopeUncheckedUpdateWithoutPackageCatalogProjectionsInput>
-}
-
-export type ScopeUpdateWithoutPackageCatalogProjectionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
-  children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
-  termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
-  budRegulatoryLimits?: Prisma.BudRegulatoryLimitUpdateManyWithoutScopeNestedInput
-  stabilityCells?: Prisma.StabilityCellUpdateManyWithoutScopeNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutScopeNestedInput
-  preparationSpecs?: Prisma.PreparationSpecUpdateManyWithoutScopeNestedInput
-  compoundFormulas?: Prisma.CompoundFormulaUpdateManyWithoutScopeNestedInput
-  componentCosts?: Prisma.ComponentCostUpdateManyWithoutScopeNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUpdateManyWithoutScopeNestedInput
-  optimizerProfiles?: Prisma.OptimizerProfileUpdateManyWithoutScopeNestedInput
-  buildPlans?: Prisma.BuildPlanUpdateManyWithoutScopeNestedInput
-  openComponents?: Prisma.OpenComponentUpdateManyWithoutScopeNestedInput
-  pharmClassRules?: Prisma.PharmClassRuleUpdateManyWithoutScopeNestedInput
-  dosableComponents?: Prisma.DosableComponentUpdateManyWithoutScopeNestedInput
-}
-
-export type ScopeUncheckedUpdateWithoutPackageCatalogProjectionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumScopeKindFieldUpdateOperationsInput | $Enums.ScopeKind
-  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
-  formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
-  entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -2451,14 +1353,8 @@ export type ScopeCreateWithoutCatalogViewsInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitCreateNestedManyWithoutScopeInput
@@ -2483,14 +1379,8 @@ export type ScopeUncheckedCreateWithoutCatalogViewsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedCreateNestedManyWithoutScopeInput
@@ -2531,14 +1421,8 @@ export type ScopeUpdateWithoutCatalogViewsInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitUpdateManyWithoutScopeNestedInput
@@ -2563,14 +1447,8 @@ export type ScopeUncheckedUpdateWithoutCatalogViewsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedUpdateManyWithoutScopeNestedInput
@@ -2595,14 +1473,8 @@ export type ScopeCreateWithoutTermMembershipsInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitCreateNestedManyWithoutScopeInput
@@ -2627,14 +1499,8 @@ export type ScopeUncheckedCreateWithoutTermMembershipsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedCreateNestedManyWithoutScopeInput
@@ -2675,14 +1541,8 @@ export type ScopeUpdateWithoutTermMembershipsInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitUpdateManyWithoutScopeNestedInput
@@ -2707,14 +1567,8 @@ export type ScopeUncheckedUpdateWithoutTermMembershipsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedUpdateManyWithoutScopeNestedInput
@@ -2739,14 +1593,8 @@ export type ScopeCreateWithoutCompoundingRulesInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitCreateNestedManyWithoutScopeInput
@@ -2771,14 +1619,8 @@ export type ScopeUncheckedCreateWithoutCompoundingRulesInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedCreateNestedManyWithoutScopeInput
@@ -2819,14 +1661,8 @@ export type ScopeUpdateWithoutCompoundingRulesInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitUpdateManyWithoutScopeNestedInput
@@ -2851,14 +1687,8 @@ export type ScopeUncheckedUpdateWithoutCompoundingRulesInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   budRegulatoryLimits?: Prisma.BudRegulatoryLimitUncheckedUpdateManyWithoutScopeNestedInput
@@ -2883,14 +1713,8 @@ export type ScopeCreateWithoutBudRegulatoryLimitsInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -2915,14 +1739,8 @@ export type ScopeUncheckedCreateWithoutBudRegulatoryLimitsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -2963,14 +1781,8 @@ export type ScopeUpdateWithoutBudRegulatoryLimitsInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -2995,14 +1807,8 @@ export type ScopeUncheckedUpdateWithoutBudRegulatoryLimitsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -3027,14 +1833,8 @@ export type ScopeCreateWithoutStabilityCellsInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -3059,14 +1859,8 @@ export type ScopeUncheckedCreateWithoutStabilityCellsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -3107,14 +1901,8 @@ export type ScopeUpdateWithoutStabilityCellsInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -3139,14 +1927,8 @@ export type ScopeUncheckedUpdateWithoutStabilityCellsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -3171,14 +1953,8 @@ export type ScopeCreateWithoutComponentInUseLimitsInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -3203,14 +1979,8 @@ export type ScopeUncheckedCreateWithoutComponentInUseLimitsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -3251,14 +2021,8 @@ export type ScopeUpdateWithoutComponentInUseLimitsInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -3283,14 +2047,8 @@ export type ScopeUncheckedUpdateWithoutComponentInUseLimitsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -3315,14 +2073,8 @@ export type ScopeCreateWithoutPreparationSpecsInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -3347,14 +2099,8 @@ export type ScopeUncheckedCreateWithoutPreparationSpecsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -3395,14 +2141,8 @@ export type ScopeUpdateWithoutPreparationSpecsInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -3427,14 +2167,8 @@ export type ScopeUncheckedUpdateWithoutPreparationSpecsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -3459,14 +2193,8 @@ export type ScopeCreateWithoutCompoundFormulasInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -3491,14 +2219,8 @@ export type ScopeUncheckedCreateWithoutCompoundFormulasInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -3539,14 +2261,8 @@ export type ScopeUpdateWithoutCompoundFormulasInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -3571,14 +2287,8 @@ export type ScopeUncheckedUpdateWithoutCompoundFormulasInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -3603,14 +2313,8 @@ export type ScopeCreateWithoutComponentCostsInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -3635,14 +2339,8 @@ export type ScopeUncheckedCreateWithoutComponentCostsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -3683,14 +2381,8 @@ export type ScopeUpdateWithoutComponentCostsInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -3715,14 +2407,8 @@ export type ScopeUncheckedUpdateWithoutComponentCostsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -3747,14 +2433,8 @@ export type ScopeCreateWithoutComponentAvailabilitiesInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -3779,14 +2459,8 @@ export type ScopeUncheckedCreateWithoutComponentAvailabilitiesInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -3827,14 +2501,8 @@ export type ScopeUpdateWithoutComponentAvailabilitiesInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -3859,14 +2527,8 @@ export type ScopeUncheckedUpdateWithoutComponentAvailabilitiesInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -3891,14 +2553,8 @@ export type ScopeCreateWithoutOptimizerProfilesInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -3923,14 +2579,8 @@ export type ScopeUncheckedCreateWithoutOptimizerProfilesInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -3971,14 +2621,8 @@ export type ScopeUpdateWithoutOptimizerProfilesInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -4003,14 +2647,8 @@ export type ScopeUncheckedUpdateWithoutOptimizerProfilesInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -4035,14 +2673,8 @@ export type ScopeCreateWithoutBuildPlansInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -4067,14 +2699,8 @@ export type ScopeUncheckedCreateWithoutBuildPlansInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -4115,14 +2741,8 @@ export type ScopeUpdateWithoutBuildPlansInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -4147,14 +2767,8 @@ export type ScopeUncheckedUpdateWithoutBuildPlansInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -4179,14 +2793,8 @@ export type ScopeCreateWithoutOpenComponentsInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -4211,14 +2819,8 @@ export type ScopeUncheckedCreateWithoutOpenComponentsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -4259,14 +2861,8 @@ export type ScopeUpdateWithoutOpenComponentsInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -4291,14 +2887,8 @@ export type ScopeUncheckedUpdateWithoutOpenComponentsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -4323,14 +2913,8 @@ export type ScopeCreateWithoutPharmClassRulesInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -4355,14 +2939,8 @@ export type ScopeUncheckedCreateWithoutPharmClassRulesInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -4403,14 +2981,8 @@ export type ScopeUpdateWithoutPharmClassRulesInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -4435,14 +3007,8 @@ export type ScopeUncheckedUpdateWithoutPharmClassRulesInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -4467,14 +3033,8 @@ export type ScopeCreateWithoutDosableComponentsInput = {
   parent?: Prisma.ScopeCreateNestedOneWithoutChildrenInput
   children?: Prisma.ScopeCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutScopeInput
@@ -4499,14 +3059,8 @@ export type ScopeUncheckedCreateWithoutDosableComponentsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedCreateNestedManyWithoutParentInput
   formularyItems?: Prisma.FormularyItemUncheckedCreateNestedManyWithoutScopeInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutScopeInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedCreateNestedManyWithoutScopeInput
-  propertyValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutScopeInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutScopeInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutScopeInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutScopeInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutScopeInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutScopeInput
   catalogViews?: Prisma.CatalogViewUncheckedCreateNestedManyWithoutScopeInput
   termMemberships?: Prisma.TermMembershipUncheckedCreateNestedManyWithoutScopeInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutScopeInput
@@ -4547,14 +3101,8 @@ export type ScopeUpdateWithoutDosableComponentsInput = {
   parent?: Prisma.ScopeUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -4579,14 +3127,8 @@ export type ScopeUncheckedUpdateWithoutDosableComponentsInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -4617,14 +3159,8 @@ export type ScopeUpdateWithoutParentInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutScopeNestedInput
@@ -4649,14 +3185,8 @@ export type ScopeUncheckedUpdateWithoutParentInput = {
   settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   children?: Prisma.ScopeUncheckedUpdateManyWithoutParentNestedInput
   formularyItems?: Prisma.FormularyItemUncheckedUpdateManyWithoutScopeNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutScopeNestedInput
-  resolutionPolicies?: Prisma.ResolutionPolicyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutScopeNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutScopeNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutScopeNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutScopeNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutScopeNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutScopeNestedInput
   catalogViews?: Prisma.CatalogViewUncheckedUpdateManyWithoutScopeNestedInput
   termMemberships?: Prisma.TermMembershipUncheckedUpdateManyWithoutScopeNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutScopeNestedInput
@@ -4689,14 +3219,8 @@ export type ScopeUncheckedUpdateManyWithoutParentInput = {
 export type ScopeCountOutputType = {
   children: number
   formularyItems: number
-  factAssertions: number
-  resolutionPolicies: number
-  propertyValues: number
   entityMappings: number
   reviewItems: number
-  derivationDirties: number
-  propertyGroupIndexes: number
-  packageCatalogProjections: number
   catalogViews: number
   termMemberships: number
   compoundingRules: number
@@ -4717,14 +3241,8 @@ export type ScopeCountOutputType = {
 export type ScopeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   children?: boolean | ScopeCountOutputTypeCountChildrenArgs
   formularyItems?: boolean | ScopeCountOutputTypeCountFormularyItemsArgs
-  factAssertions?: boolean | ScopeCountOutputTypeCountFactAssertionsArgs
-  resolutionPolicies?: boolean | ScopeCountOutputTypeCountResolutionPoliciesArgs
-  propertyValues?: boolean | ScopeCountOutputTypeCountPropertyValuesArgs
   entityMappings?: boolean | ScopeCountOutputTypeCountEntityMappingsArgs
   reviewItems?: boolean | ScopeCountOutputTypeCountReviewItemsArgs
-  derivationDirties?: boolean | ScopeCountOutputTypeCountDerivationDirtiesArgs
-  propertyGroupIndexes?: boolean | ScopeCountOutputTypeCountPropertyGroupIndexesArgs
-  packageCatalogProjections?: boolean | ScopeCountOutputTypeCountPackageCatalogProjectionsArgs
   catalogViews?: boolean | ScopeCountOutputTypeCountCatalogViewsArgs
   termMemberships?: boolean | ScopeCountOutputTypeCountTermMembershipsArgs
   compoundingRules?: boolean | ScopeCountOutputTypeCountCompoundingRulesArgs
@@ -4769,27 +3287,6 @@ export type ScopeCountOutputTypeCountFormularyItemsArgs<ExtArgs extends runtime.
 /**
  * ScopeCountOutputType without action
  */
-export type ScopeCountOutputTypeCountFactAssertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FactAssertionWhereInput
-}
-
-/**
- * ScopeCountOutputType without action
- */
-export type ScopeCountOutputTypeCountResolutionPoliciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ResolutionPolicyWhereInput
-}
-
-/**
- * ScopeCountOutputType without action
- */
-export type ScopeCountOutputTypeCountPropertyValuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PropertyValueWhereInput
-}
-
-/**
- * ScopeCountOutputType without action
- */
 export type ScopeCountOutputTypeCountEntityMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EntityMappingWhereInput
 }
@@ -4799,27 +3296,6 @@ export type ScopeCountOutputTypeCountEntityMappingsArgs<ExtArgs extends runtime.
  */
 export type ScopeCountOutputTypeCountReviewItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ReviewItemWhereInput
-}
-
-/**
- * ScopeCountOutputType without action
- */
-export type ScopeCountOutputTypeCountDerivationDirtiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.DerivationDirtyWhereInput
-}
-
-/**
- * ScopeCountOutputType without action
- */
-export type ScopeCountOutputTypeCountPropertyGroupIndexesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PropertyGroupIndexWhereInput
-}
-
-/**
- * ScopeCountOutputType without action
- */
-export type ScopeCountOutputTypeCountPackageCatalogProjectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PackageCatalogProjectionWhereInput
 }
 
 /**
@@ -4937,14 +3413,8 @@ export type ScopeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   parent?: boolean | Prisma.Scope$parentArgs<ExtArgs>
   children?: boolean | Prisma.Scope$childrenArgs<ExtArgs>
   formularyItems?: boolean | Prisma.Scope$formularyItemsArgs<ExtArgs>
-  factAssertions?: boolean | Prisma.Scope$factAssertionsArgs<ExtArgs>
-  resolutionPolicies?: boolean | Prisma.Scope$resolutionPoliciesArgs<ExtArgs>
-  propertyValues?: boolean | Prisma.Scope$propertyValuesArgs<ExtArgs>
   entityMappings?: boolean | Prisma.Scope$entityMappingsArgs<ExtArgs>
   reviewItems?: boolean | Prisma.Scope$reviewItemsArgs<ExtArgs>
-  derivationDirties?: boolean | Prisma.Scope$derivationDirtiesArgs<ExtArgs>
-  propertyGroupIndexes?: boolean | Prisma.Scope$propertyGroupIndexesArgs<ExtArgs>
-  packageCatalogProjections?: boolean | Prisma.Scope$packageCatalogProjectionsArgs<ExtArgs>
   catalogViews?: boolean | Prisma.Scope$catalogViewsArgs<ExtArgs>
   termMemberships?: boolean | Prisma.Scope$termMembershipsArgs<ExtArgs>
   compoundingRules?: boolean | Prisma.Scope$compoundingRulesArgs<ExtArgs>
@@ -4994,14 +3464,8 @@ export type ScopeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   parent?: boolean | Prisma.Scope$parentArgs<ExtArgs>
   children?: boolean | Prisma.Scope$childrenArgs<ExtArgs>
   formularyItems?: boolean | Prisma.Scope$formularyItemsArgs<ExtArgs>
-  factAssertions?: boolean | Prisma.Scope$factAssertionsArgs<ExtArgs>
-  resolutionPolicies?: boolean | Prisma.Scope$resolutionPoliciesArgs<ExtArgs>
-  propertyValues?: boolean | Prisma.Scope$propertyValuesArgs<ExtArgs>
   entityMappings?: boolean | Prisma.Scope$entityMappingsArgs<ExtArgs>
   reviewItems?: boolean | Prisma.Scope$reviewItemsArgs<ExtArgs>
-  derivationDirties?: boolean | Prisma.Scope$derivationDirtiesArgs<ExtArgs>
-  propertyGroupIndexes?: boolean | Prisma.Scope$propertyGroupIndexesArgs<ExtArgs>
-  packageCatalogProjections?: boolean | Prisma.Scope$packageCatalogProjectionsArgs<ExtArgs>
   catalogViews?: boolean | Prisma.Scope$catalogViewsArgs<ExtArgs>
   termMemberships?: boolean | Prisma.Scope$termMembershipsArgs<ExtArgs>
   compoundingRules?: boolean | Prisma.Scope$compoundingRulesArgs<ExtArgs>
@@ -5032,14 +3496,8 @@ export type $ScopePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     parent: Prisma.$ScopePayload<ExtArgs> | null
     children: Prisma.$ScopePayload<ExtArgs>[]
     formularyItems: Prisma.$FormularyItemPayload<ExtArgs>[]
-    factAssertions: Prisma.$FactAssertionPayload<ExtArgs>[]
-    resolutionPolicies: Prisma.$ResolutionPolicyPayload<ExtArgs>[]
-    propertyValues: Prisma.$PropertyValuePayload<ExtArgs>[]
     entityMappings: Prisma.$EntityMappingPayload<ExtArgs>[]
     reviewItems: Prisma.$ReviewItemPayload<ExtArgs>[]
-    derivationDirties: Prisma.$DerivationDirtyPayload<ExtArgs>[]
-    propertyGroupIndexes: Prisma.$PropertyGroupIndexPayload<ExtArgs>[]
-    packageCatalogProjections: Prisma.$PackageCatalogProjectionPayload<ExtArgs>[]
     catalogViews: Prisma.$CatalogViewPayload<ExtArgs>[]
     termMemberships: Prisma.$TermMembershipPayload<ExtArgs>[]
     compoundingRules: Prisma.$CompoundingRulePayload<ExtArgs>[]
@@ -5462,14 +3920,8 @@ export interface Prisma__ScopeClient<T, Null = never, ExtArgs extends runtime.Ty
   parent<T extends Prisma.Scope$parentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$parentArgs<ExtArgs>>): Prisma.Prisma__ScopeClient<runtime.Types.Result.GetResult<Prisma.$ScopePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   children<T extends Prisma.Scope$childrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScopePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   formularyItems<T extends Prisma.Scope$formularyItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$formularyItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FormularyItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  factAssertions<T extends Prisma.Scope$factAssertionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$factAssertionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FactAssertionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  resolutionPolicies<T extends Prisma.Scope$resolutionPoliciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$resolutionPoliciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResolutionPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  propertyValues<T extends Prisma.Scope$propertyValuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$propertyValuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyValuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   entityMappings<T extends Prisma.Scope$entityMappingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$entityMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewItems<T extends Prisma.Scope$reviewItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$reviewItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  derivationDirties<T extends Prisma.Scope$derivationDirtiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$derivationDirtiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DerivationDirtyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  propertyGroupIndexes<T extends Prisma.Scope$propertyGroupIndexesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$propertyGroupIndexesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyGroupIndexPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  packageCatalogProjections<T extends Prisma.Scope$packageCatalogProjectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$packageCatalogProjectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PackageCatalogProjectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   catalogViews<T extends Prisma.Scope$catalogViewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$catalogViewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CatalogViewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   termMemberships<T extends Prisma.Scope$termMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$termMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TermMembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   compoundingRules<T extends Prisma.Scope$compoundingRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scope$compoundingRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompoundingRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5987,78 +4439,6 @@ export type Scope$formularyItemsArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * Scope.factAssertions
- */
-export type Scope$factAssertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the FactAssertion
-   */
-  select?: Prisma.FactAssertionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the FactAssertion
-   */
-  omit?: Prisma.FactAssertionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.FactAssertionInclude<ExtArgs> | null
-  where?: Prisma.FactAssertionWhereInput
-  orderBy?: Prisma.FactAssertionOrderByWithRelationInput | Prisma.FactAssertionOrderByWithRelationInput[]
-  cursor?: Prisma.FactAssertionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.FactAssertionScalarFieldEnum | Prisma.FactAssertionScalarFieldEnum[]
-}
-
-/**
- * Scope.resolutionPolicies
- */
-export type Scope$resolutionPoliciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ResolutionPolicy
-   */
-  select?: Prisma.ResolutionPolicySelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ResolutionPolicy
-   */
-  omit?: Prisma.ResolutionPolicyOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ResolutionPolicyInclude<ExtArgs> | null
-  where?: Prisma.ResolutionPolicyWhereInput
-  orderBy?: Prisma.ResolutionPolicyOrderByWithRelationInput | Prisma.ResolutionPolicyOrderByWithRelationInput[]
-  cursor?: Prisma.ResolutionPolicyWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ResolutionPolicyScalarFieldEnum | Prisma.ResolutionPolicyScalarFieldEnum[]
-}
-
-/**
- * Scope.propertyValues
- */
-export type Scope$propertyValuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PropertyValue
-   */
-  select?: Prisma.PropertyValueSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PropertyValue
-   */
-  omit?: Prisma.PropertyValueOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PropertyValueInclude<ExtArgs> | null
-  where?: Prisma.PropertyValueWhereInput
-  orderBy?: Prisma.PropertyValueOrderByWithRelationInput | Prisma.PropertyValueOrderByWithRelationInput[]
-  cursor?: Prisma.PropertyValueWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PropertyValueScalarFieldEnum | Prisma.PropertyValueScalarFieldEnum[]
-}
-
-/**
  * Scope.entityMappings
  */
 export type Scope$entityMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -6104,78 +4484,6 @@ export type Scope$reviewItemsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.ReviewItemScalarFieldEnum | Prisma.ReviewItemScalarFieldEnum[]
-}
-
-/**
- * Scope.derivationDirties
- */
-export type Scope$derivationDirtiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the DerivationDirty
-   */
-  select?: Prisma.DerivationDirtySelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the DerivationDirty
-   */
-  omit?: Prisma.DerivationDirtyOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.DerivationDirtyInclude<ExtArgs> | null
-  where?: Prisma.DerivationDirtyWhereInput
-  orderBy?: Prisma.DerivationDirtyOrderByWithRelationInput | Prisma.DerivationDirtyOrderByWithRelationInput[]
-  cursor?: Prisma.DerivationDirtyWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.DerivationDirtyScalarFieldEnum | Prisma.DerivationDirtyScalarFieldEnum[]
-}
-
-/**
- * Scope.propertyGroupIndexes
- */
-export type Scope$propertyGroupIndexesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PropertyGroupIndex
-   */
-  select?: Prisma.PropertyGroupIndexSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PropertyGroupIndex
-   */
-  omit?: Prisma.PropertyGroupIndexOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PropertyGroupIndexInclude<ExtArgs> | null
-  where?: Prisma.PropertyGroupIndexWhereInput
-  orderBy?: Prisma.PropertyGroupIndexOrderByWithRelationInput | Prisma.PropertyGroupIndexOrderByWithRelationInput[]
-  cursor?: Prisma.PropertyGroupIndexWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PropertyGroupIndexScalarFieldEnum | Prisma.PropertyGroupIndexScalarFieldEnum[]
-}
-
-/**
- * Scope.packageCatalogProjections
- */
-export type Scope$packageCatalogProjectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PackageCatalogProjection
-   */
-  select?: Prisma.PackageCatalogProjectionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PackageCatalogProjection
-   */
-  omit?: Prisma.PackageCatalogProjectionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PackageCatalogProjectionInclude<ExtArgs> | null
-  where?: Prisma.PackageCatalogProjectionWhereInput
-  orderBy?: Prisma.PackageCatalogProjectionOrderByWithRelationInput | Prisma.PackageCatalogProjectionOrderByWithRelationInput[]
-  cursor?: Prisma.PackageCatalogProjectionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PackageCatalogProjectionScalarFieldEnum | Prisma.PackageCatalogProjectionScalarFieldEnum[]
 }
 
 /**

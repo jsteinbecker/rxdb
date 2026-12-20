@@ -30,11 +30,7 @@ export type ReviewItemMinAggregateOutputType = {
   kind: string | null
   severity: string | null
   entityId: string | null
-  propertyId: string | null
   mappingId: string | null
-  oldValueId: string | null
-  newValueId: string | null
-  resolutionRunId: string | null
   status: string | null
   resolvedBy: string | null
   resolvedAt: Date | null
@@ -48,11 +44,7 @@ export type ReviewItemMaxAggregateOutputType = {
   kind: string | null
   severity: string | null
   entityId: string | null
-  propertyId: string | null
   mappingId: string | null
-  oldValueId: string | null
-  newValueId: string | null
-  resolutionRunId: string | null
   status: string | null
   resolvedBy: string | null
   resolvedAt: Date | null
@@ -66,11 +58,7 @@ export type ReviewItemCountAggregateOutputType = {
   kind: number
   severity: number
   entityId: number
-  propertyId: number
   mappingId: number
-  oldValueId: number
-  newValueId: number
-  resolutionRunId: number
   status: number
   resolvedBy: number
   resolvedAt: number
@@ -86,11 +74,7 @@ export type ReviewItemMinAggregateInputType = {
   kind?: true
   severity?: true
   entityId?: true
-  propertyId?: true
   mappingId?: true
-  oldValueId?: true
-  newValueId?: true
-  resolutionRunId?: true
   status?: true
   resolvedBy?: true
   resolvedAt?: true
@@ -104,11 +88,7 @@ export type ReviewItemMaxAggregateInputType = {
   kind?: true
   severity?: true
   entityId?: true
-  propertyId?: true
   mappingId?: true
-  oldValueId?: true
-  newValueId?: true
-  resolutionRunId?: true
   status?: true
   resolvedBy?: true
   resolvedAt?: true
@@ -122,11 +102,7 @@ export type ReviewItemCountAggregateInputType = {
   kind?: true
   severity?: true
   entityId?: true
-  propertyId?: true
   mappingId?: true
-  oldValueId?: true
-  newValueId?: true
-  resolutionRunId?: true
   status?: true
   resolvedBy?: true
   resolvedAt?: true
@@ -213,11 +189,7 @@ export type ReviewItemGroupByOutputType = {
   kind: string
   severity: string
   entityId: string | null
-  propertyId: string | null
   mappingId: string | null
-  oldValueId: string | null
-  newValueId: string | null
-  resolutionRunId: string | null
   status: string
   resolvedBy: string | null
   resolvedAt: Date | null
@@ -252,11 +224,7 @@ export type ReviewItemWhereInput = {
   kind?: Prisma.StringFilter<"ReviewItem"> | string
   severity?: Prisma.StringFilter<"ReviewItem"> | string
   entityId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  propertyId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
   mappingId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  oldValueId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  newValueId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  resolutionRunId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
   status?: Prisma.StringFilter<"ReviewItem"> | string
   resolvedBy?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
   resolvedAt?: Prisma.DateTimeNullableFilter<"ReviewItem"> | Date | string | null
@@ -264,11 +232,7 @@ export type ReviewItemWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"ReviewItem"> | Date | string
   scope?: Prisma.XOR<Prisma.ScopeScalarRelationFilter, Prisma.ScopeWhereInput>
   entity?: Prisma.XOR<Prisma.EntityNullableScalarRelationFilter, Prisma.EntityWhereInput> | null
-  property?: Prisma.XOR<Prisma.PropertyDefinitionNullableScalarRelationFilter, Prisma.PropertyDefinitionWhereInput> | null
   mapping?: Prisma.XOR<Prisma.EntityMappingNullableScalarRelationFilter, Prisma.EntityMappingWhereInput> | null
-  oldValue?: Prisma.XOR<Prisma.PropertyValueNullableScalarRelationFilter, Prisma.PropertyValueWhereInput> | null
-  newValue?: Prisma.XOR<Prisma.PropertyValueNullableScalarRelationFilter, Prisma.PropertyValueWhereInput> | null
-  resolutionRun?: Prisma.XOR<Prisma.ResolutionRunNullableScalarRelationFilter, Prisma.ResolutionRunWhereInput> | null
 }
 
 export type ReviewItemOrderByWithRelationInput = {
@@ -277,11 +241,7 @@ export type ReviewItemOrderByWithRelationInput = {
   kind?: Prisma.SortOrder
   severity?: Prisma.SortOrder
   entityId?: Prisma.SortOrderInput | Prisma.SortOrder
-  propertyId?: Prisma.SortOrderInput | Prisma.SortOrder
   mappingId?: Prisma.SortOrderInput | Prisma.SortOrder
-  oldValueId?: Prisma.SortOrderInput | Prisma.SortOrder
-  newValueId?: Prisma.SortOrderInput | Prisma.SortOrder
-  resolutionRunId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   resolvedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   resolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -289,11 +249,7 @@ export type ReviewItemOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   scope?: Prisma.ScopeOrderByWithRelationInput
   entity?: Prisma.EntityOrderByWithRelationInput
-  property?: Prisma.PropertyDefinitionOrderByWithRelationInput
   mapping?: Prisma.EntityMappingOrderByWithRelationInput
-  oldValue?: Prisma.PropertyValueOrderByWithRelationInput
-  newValue?: Prisma.PropertyValueOrderByWithRelationInput
-  resolutionRun?: Prisma.ResolutionRunOrderByWithRelationInput
 }
 
 export type ReviewItemWhereUniqueInput = Prisma.AtLeast<{
@@ -305,11 +261,7 @@ export type ReviewItemWhereUniqueInput = Prisma.AtLeast<{
   kind?: Prisma.StringFilter<"ReviewItem"> | string
   severity?: Prisma.StringFilter<"ReviewItem"> | string
   entityId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  propertyId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
   mappingId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  oldValueId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  newValueId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  resolutionRunId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
   status?: Prisma.StringFilter<"ReviewItem"> | string
   resolvedBy?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
   resolvedAt?: Prisma.DateTimeNullableFilter<"ReviewItem"> | Date | string | null
@@ -317,11 +269,7 @@ export type ReviewItemWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"ReviewItem"> | Date | string
   scope?: Prisma.XOR<Prisma.ScopeScalarRelationFilter, Prisma.ScopeWhereInput>
   entity?: Prisma.XOR<Prisma.EntityNullableScalarRelationFilter, Prisma.EntityWhereInput> | null
-  property?: Prisma.XOR<Prisma.PropertyDefinitionNullableScalarRelationFilter, Prisma.PropertyDefinitionWhereInput> | null
   mapping?: Prisma.XOR<Prisma.EntityMappingNullableScalarRelationFilter, Prisma.EntityMappingWhereInput> | null
-  oldValue?: Prisma.XOR<Prisma.PropertyValueNullableScalarRelationFilter, Prisma.PropertyValueWhereInput> | null
-  newValue?: Prisma.XOR<Prisma.PropertyValueNullableScalarRelationFilter, Prisma.PropertyValueWhereInput> | null
-  resolutionRun?: Prisma.XOR<Prisma.ResolutionRunNullableScalarRelationFilter, Prisma.ResolutionRunWhereInput> | null
 }, "id">
 
 export type ReviewItemOrderByWithAggregationInput = {
@@ -330,11 +278,7 @@ export type ReviewItemOrderByWithAggregationInput = {
   kind?: Prisma.SortOrder
   severity?: Prisma.SortOrder
   entityId?: Prisma.SortOrderInput | Prisma.SortOrder
-  propertyId?: Prisma.SortOrderInput | Prisma.SortOrder
   mappingId?: Prisma.SortOrderInput | Prisma.SortOrder
-  oldValueId?: Prisma.SortOrderInput | Prisma.SortOrder
-  newValueId?: Prisma.SortOrderInput | Prisma.SortOrder
-  resolutionRunId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   resolvedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   resolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -354,11 +298,7 @@ export type ReviewItemScalarWhereWithAggregatesInput = {
   kind?: Prisma.StringWithAggregatesFilter<"ReviewItem"> | string
   severity?: Prisma.StringWithAggregatesFilter<"ReviewItem"> | string
   entityId?: Prisma.UuidNullableWithAggregatesFilter<"ReviewItem"> | string | null
-  propertyId?: Prisma.UuidNullableWithAggregatesFilter<"ReviewItem"> | string | null
   mappingId?: Prisma.UuidNullableWithAggregatesFilter<"ReviewItem"> | string | null
-  oldValueId?: Prisma.UuidNullableWithAggregatesFilter<"ReviewItem"> | string | null
-  newValueId?: Prisma.UuidNullableWithAggregatesFilter<"ReviewItem"> | string | null
-  resolutionRunId?: Prisma.UuidNullableWithAggregatesFilter<"ReviewItem"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"ReviewItem"> | string
   resolvedBy?: Prisma.UuidNullableWithAggregatesFilter<"ReviewItem"> | string | null
   resolvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ReviewItem"> | Date | string | null
@@ -377,11 +317,7 @@ export type ReviewItemCreateInput = {
   createdAt?: Date | string
   scope: Prisma.ScopeCreateNestedOneWithoutReviewItemsInput
   entity?: Prisma.EntityCreateNestedOneWithoutReviewItemsInput
-  property?: Prisma.PropertyDefinitionCreateNestedOneWithoutReviewItemsInput
   mapping?: Prisma.EntityMappingCreateNestedOneWithoutReviewItemsInput
-  oldValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsOldInput
-  newValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsNewInput
-  resolutionRun?: Prisma.ResolutionRunCreateNestedOneWithoutReviewItemsInput
 }
 
 export type ReviewItemUncheckedCreateInput = {
@@ -390,11 +326,7 @@ export type ReviewItemUncheckedCreateInput = {
   kind: string
   severity: string
   entityId?: string | null
-  propertyId?: string | null
   mappingId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
   status?: string
   resolvedBy?: string | null
   resolvedAt?: Date | string | null
@@ -413,11 +345,7 @@ export type ReviewItemUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scope?: Prisma.ScopeUpdateOneRequiredWithoutReviewItemsNestedInput
   entity?: Prisma.EntityUpdateOneWithoutReviewItemsNestedInput
-  property?: Prisma.PropertyDefinitionUpdateOneWithoutReviewItemsNestedInput
   mapping?: Prisma.EntityMappingUpdateOneWithoutReviewItemsNestedInput
-  oldValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsOldNestedInput
-  newValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsNewNestedInput
-  resolutionRun?: Prisma.ResolutionRunUpdateOneWithoutReviewItemsNestedInput
 }
 
 export type ReviewItemUncheckedUpdateInput = {
@@ -426,11 +354,7 @@ export type ReviewItemUncheckedUpdateInput = {
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   severity?: Prisma.StringFieldUpdateOperationsInput | string
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -444,11 +368,7 @@ export type ReviewItemCreateManyInput = {
   kind: string
   severity: string
   entityId?: string | null
-  propertyId?: string | null
   mappingId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
   status?: string
   resolvedBy?: string | null
   resolvedAt?: Date | string | null
@@ -473,11 +393,7 @@ export type ReviewItemUncheckedUpdateManyInput = {
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   severity?: Prisma.StringFieldUpdateOperationsInput | string
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -501,11 +417,7 @@ export type ReviewItemCountOrderByAggregateInput = {
   kind?: Prisma.SortOrder
   severity?: Prisma.SortOrder
   entityId?: Prisma.SortOrder
-  propertyId?: Prisma.SortOrder
   mappingId?: Prisma.SortOrder
-  oldValueId?: Prisma.SortOrder
-  newValueId?: Prisma.SortOrder
-  resolutionRunId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   resolvedBy?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
@@ -519,11 +431,7 @@ export type ReviewItemMaxOrderByAggregateInput = {
   kind?: Prisma.SortOrder
   severity?: Prisma.SortOrder
   entityId?: Prisma.SortOrder
-  propertyId?: Prisma.SortOrder
   mappingId?: Prisma.SortOrder
-  oldValueId?: Prisma.SortOrder
-  newValueId?: Prisma.SortOrder
-  resolutionRunId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   resolvedBy?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
@@ -537,11 +445,7 @@ export type ReviewItemMinOrderByAggregateInput = {
   kind?: Prisma.SortOrder
   severity?: Prisma.SortOrder
   entityId?: Prisma.SortOrder
-  propertyId?: Prisma.SortOrder
   mappingId?: Prisma.SortOrder
-  oldValueId?: Prisma.SortOrder
-  newValueId?: Prisma.SortOrder
-  resolutionRunId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   resolvedBy?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
@@ -633,174 +537,6 @@ export type ReviewItemUncheckedUpdateManyWithoutEntityNestedInput = {
   deleteMany?: Prisma.ReviewItemScalarWhereInput | Prisma.ReviewItemScalarWhereInput[]
 }
 
-export type ReviewItemCreateNestedManyWithoutPropertyInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutPropertyInput, Prisma.ReviewItemUncheckedCreateWithoutPropertyInput> | Prisma.ReviewItemCreateWithoutPropertyInput[] | Prisma.ReviewItemUncheckedCreateWithoutPropertyInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutPropertyInput | Prisma.ReviewItemCreateOrConnectWithoutPropertyInput[]
-  createMany?: Prisma.ReviewItemCreateManyPropertyInputEnvelope
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-}
-
-export type ReviewItemUncheckedCreateNestedManyWithoutPropertyInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutPropertyInput, Prisma.ReviewItemUncheckedCreateWithoutPropertyInput> | Prisma.ReviewItemCreateWithoutPropertyInput[] | Prisma.ReviewItemUncheckedCreateWithoutPropertyInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutPropertyInput | Prisma.ReviewItemCreateOrConnectWithoutPropertyInput[]
-  createMany?: Prisma.ReviewItemCreateManyPropertyInputEnvelope
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-}
-
-export type ReviewItemUpdateManyWithoutPropertyNestedInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutPropertyInput, Prisma.ReviewItemUncheckedCreateWithoutPropertyInput> | Prisma.ReviewItemCreateWithoutPropertyInput[] | Prisma.ReviewItemUncheckedCreateWithoutPropertyInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutPropertyInput | Prisma.ReviewItemCreateOrConnectWithoutPropertyInput[]
-  upsert?: Prisma.ReviewItemUpsertWithWhereUniqueWithoutPropertyInput | Prisma.ReviewItemUpsertWithWhereUniqueWithoutPropertyInput[]
-  createMany?: Prisma.ReviewItemCreateManyPropertyInputEnvelope
-  set?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  disconnect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  delete?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  update?: Prisma.ReviewItemUpdateWithWhereUniqueWithoutPropertyInput | Prisma.ReviewItemUpdateWithWhereUniqueWithoutPropertyInput[]
-  updateMany?: Prisma.ReviewItemUpdateManyWithWhereWithoutPropertyInput | Prisma.ReviewItemUpdateManyWithWhereWithoutPropertyInput[]
-  deleteMany?: Prisma.ReviewItemScalarWhereInput | Prisma.ReviewItemScalarWhereInput[]
-}
-
-export type ReviewItemUncheckedUpdateManyWithoutPropertyNestedInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutPropertyInput, Prisma.ReviewItemUncheckedCreateWithoutPropertyInput> | Prisma.ReviewItemCreateWithoutPropertyInput[] | Prisma.ReviewItemUncheckedCreateWithoutPropertyInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutPropertyInput | Prisma.ReviewItemCreateOrConnectWithoutPropertyInput[]
-  upsert?: Prisma.ReviewItemUpsertWithWhereUniqueWithoutPropertyInput | Prisma.ReviewItemUpsertWithWhereUniqueWithoutPropertyInput[]
-  createMany?: Prisma.ReviewItemCreateManyPropertyInputEnvelope
-  set?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  disconnect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  delete?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  update?: Prisma.ReviewItemUpdateWithWhereUniqueWithoutPropertyInput | Prisma.ReviewItemUpdateWithWhereUniqueWithoutPropertyInput[]
-  updateMany?: Prisma.ReviewItemUpdateManyWithWhereWithoutPropertyInput | Prisma.ReviewItemUpdateManyWithWhereWithoutPropertyInput[]
-  deleteMany?: Prisma.ReviewItemScalarWhereInput | Prisma.ReviewItemScalarWhereInput[]
-}
-
-export type ReviewItemCreateNestedManyWithoutResolutionRunInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutResolutionRunInput, Prisma.ReviewItemUncheckedCreateWithoutResolutionRunInput> | Prisma.ReviewItemCreateWithoutResolutionRunInput[] | Prisma.ReviewItemUncheckedCreateWithoutResolutionRunInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutResolutionRunInput | Prisma.ReviewItemCreateOrConnectWithoutResolutionRunInput[]
-  createMany?: Prisma.ReviewItemCreateManyResolutionRunInputEnvelope
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-}
-
-export type ReviewItemUncheckedCreateNestedManyWithoutResolutionRunInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutResolutionRunInput, Prisma.ReviewItemUncheckedCreateWithoutResolutionRunInput> | Prisma.ReviewItemCreateWithoutResolutionRunInput[] | Prisma.ReviewItemUncheckedCreateWithoutResolutionRunInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutResolutionRunInput | Prisma.ReviewItemCreateOrConnectWithoutResolutionRunInput[]
-  createMany?: Prisma.ReviewItemCreateManyResolutionRunInputEnvelope
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-}
-
-export type ReviewItemUpdateManyWithoutResolutionRunNestedInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutResolutionRunInput, Prisma.ReviewItemUncheckedCreateWithoutResolutionRunInput> | Prisma.ReviewItemCreateWithoutResolutionRunInput[] | Prisma.ReviewItemUncheckedCreateWithoutResolutionRunInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutResolutionRunInput | Prisma.ReviewItemCreateOrConnectWithoutResolutionRunInput[]
-  upsert?: Prisma.ReviewItemUpsertWithWhereUniqueWithoutResolutionRunInput | Prisma.ReviewItemUpsertWithWhereUniqueWithoutResolutionRunInput[]
-  createMany?: Prisma.ReviewItemCreateManyResolutionRunInputEnvelope
-  set?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  disconnect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  delete?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  update?: Prisma.ReviewItemUpdateWithWhereUniqueWithoutResolutionRunInput | Prisma.ReviewItemUpdateWithWhereUniqueWithoutResolutionRunInput[]
-  updateMany?: Prisma.ReviewItemUpdateManyWithWhereWithoutResolutionRunInput | Prisma.ReviewItemUpdateManyWithWhereWithoutResolutionRunInput[]
-  deleteMany?: Prisma.ReviewItemScalarWhereInput | Prisma.ReviewItemScalarWhereInput[]
-}
-
-export type ReviewItemUncheckedUpdateManyWithoutResolutionRunNestedInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutResolutionRunInput, Prisma.ReviewItemUncheckedCreateWithoutResolutionRunInput> | Prisma.ReviewItemCreateWithoutResolutionRunInput[] | Prisma.ReviewItemUncheckedCreateWithoutResolutionRunInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutResolutionRunInput | Prisma.ReviewItemCreateOrConnectWithoutResolutionRunInput[]
-  upsert?: Prisma.ReviewItemUpsertWithWhereUniqueWithoutResolutionRunInput | Prisma.ReviewItemUpsertWithWhereUniqueWithoutResolutionRunInput[]
-  createMany?: Prisma.ReviewItemCreateManyResolutionRunInputEnvelope
-  set?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  disconnect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  delete?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  update?: Prisma.ReviewItemUpdateWithWhereUniqueWithoutResolutionRunInput | Prisma.ReviewItemUpdateWithWhereUniqueWithoutResolutionRunInput[]
-  updateMany?: Prisma.ReviewItemUpdateManyWithWhereWithoutResolutionRunInput | Prisma.ReviewItemUpdateManyWithWhereWithoutResolutionRunInput[]
-  deleteMany?: Prisma.ReviewItemScalarWhereInput | Prisma.ReviewItemScalarWhereInput[]
-}
-
-export type ReviewItemCreateNestedManyWithoutOldValueInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutOldValueInput, Prisma.ReviewItemUncheckedCreateWithoutOldValueInput> | Prisma.ReviewItemCreateWithoutOldValueInput[] | Prisma.ReviewItemUncheckedCreateWithoutOldValueInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutOldValueInput | Prisma.ReviewItemCreateOrConnectWithoutOldValueInput[]
-  createMany?: Prisma.ReviewItemCreateManyOldValueInputEnvelope
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-}
-
-export type ReviewItemCreateNestedManyWithoutNewValueInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutNewValueInput, Prisma.ReviewItemUncheckedCreateWithoutNewValueInput> | Prisma.ReviewItemCreateWithoutNewValueInput[] | Prisma.ReviewItemUncheckedCreateWithoutNewValueInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutNewValueInput | Prisma.ReviewItemCreateOrConnectWithoutNewValueInput[]
-  createMany?: Prisma.ReviewItemCreateManyNewValueInputEnvelope
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-}
-
-export type ReviewItemUncheckedCreateNestedManyWithoutOldValueInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutOldValueInput, Prisma.ReviewItemUncheckedCreateWithoutOldValueInput> | Prisma.ReviewItemCreateWithoutOldValueInput[] | Prisma.ReviewItemUncheckedCreateWithoutOldValueInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutOldValueInput | Prisma.ReviewItemCreateOrConnectWithoutOldValueInput[]
-  createMany?: Prisma.ReviewItemCreateManyOldValueInputEnvelope
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-}
-
-export type ReviewItemUncheckedCreateNestedManyWithoutNewValueInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutNewValueInput, Prisma.ReviewItemUncheckedCreateWithoutNewValueInput> | Prisma.ReviewItemCreateWithoutNewValueInput[] | Prisma.ReviewItemUncheckedCreateWithoutNewValueInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutNewValueInput | Prisma.ReviewItemCreateOrConnectWithoutNewValueInput[]
-  createMany?: Prisma.ReviewItemCreateManyNewValueInputEnvelope
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-}
-
-export type ReviewItemUpdateManyWithoutOldValueNestedInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutOldValueInput, Prisma.ReviewItemUncheckedCreateWithoutOldValueInput> | Prisma.ReviewItemCreateWithoutOldValueInput[] | Prisma.ReviewItemUncheckedCreateWithoutOldValueInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutOldValueInput | Prisma.ReviewItemCreateOrConnectWithoutOldValueInput[]
-  upsert?: Prisma.ReviewItemUpsertWithWhereUniqueWithoutOldValueInput | Prisma.ReviewItemUpsertWithWhereUniqueWithoutOldValueInput[]
-  createMany?: Prisma.ReviewItemCreateManyOldValueInputEnvelope
-  set?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  disconnect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  delete?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  update?: Prisma.ReviewItemUpdateWithWhereUniqueWithoutOldValueInput | Prisma.ReviewItemUpdateWithWhereUniqueWithoutOldValueInput[]
-  updateMany?: Prisma.ReviewItemUpdateManyWithWhereWithoutOldValueInput | Prisma.ReviewItemUpdateManyWithWhereWithoutOldValueInput[]
-  deleteMany?: Prisma.ReviewItemScalarWhereInput | Prisma.ReviewItemScalarWhereInput[]
-}
-
-export type ReviewItemUpdateManyWithoutNewValueNestedInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutNewValueInput, Prisma.ReviewItemUncheckedCreateWithoutNewValueInput> | Prisma.ReviewItemCreateWithoutNewValueInput[] | Prisma.ReviewItemUncheckedCreateWithoutNewValueInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutNewValueInput | Prisma.ReviewItemCreateOrConnectWithoutNewValueInput[]
-  upsert?: Prisma.ReviewItemUpsertWithWhereUniqueWithoutNewValueInput | Prisma.ReviewItemUpsertWithWhereUniqueWithoutNewValueInput[]
-  createMany?: Prisma.ReviewItemCreateManyNewValueInputEnvelope
-  set?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  disconnect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  delete?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  update?: Prisma.ReviewItemUpdateWithWhereUniqueWithoutNewValueInput | Prisma.ReviewItemUpdateWithWhereUniqueWithoutNewValueInput[]
-  updateMany?: Prisma.ReviewItemUpdateManyWithWhereWithoutNewValueInput | Prisma.ReviewItemUpdateManyWithWhereWithoutNewValueInput[]
-  deleteMany?: Prisma.ReviewItemScalarWhereInput | Prisma.ReviewItemScalarWhereInput[]
-}
-
-export type ReviewItemUncheckedUpdateManyWithoutOldValueNestedInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutOldValueInput, Prisma.ReviewItemUncheckedCreateWithoutOldValueInput> | Prisma.ReviewItemCreateWithoutOldValueInput[] | Prisma.ReviewItemUncheckedCreateWithoutOldValueInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutOldValueInput | Prisma.ReviewItemCreateOrConnectWithoutOldValueInput[]
-  upsert?: Prisma.ReviewItemUpsertWithWhereUniqueWithoutOldValueInput | Prisma.ReviewItemUpsertWithWhereUniqueWithoutOldValueInput[]
-  createMany?: Prisma.ReviewItemCreateManyOldValueInputEnvelope
-  set?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  disconnect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  delete?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  update?: Prisma.ReviewItemUpdateWithWhereUniqueWithoutOldValueInput | Prisma.ReviewItemUpdateWithWhereUniqueWithoutOldValueInput[]
-  updateMany?: Prisma.ReviewItemUpdateManyWithWhereWithoutOldValueInput | Prisma.ReviewItemUpdateManyWithWhereWithoutOldValueInput[]
-  deleteMany?: Prisma.ReviewItemScalarWhereInput | Prisma.ReviewItemScalarWhereInput[]
-}
-
-export type ReviewItemUncheckedUpdateManyWithoutNewValueNestedInput = {
-  create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutNewValueInput, Prisma.ReviewItemUncheckedCreateWithoutNewValueInput> | Prisma.ReviewItemCreateWithoutNewValueInput[] | Prisma.ReviewItemUncheckedCreateWithoutNewValueInput[]
-  connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutNewValueInput | Prisma.ReviewItemCreateOrConnectWithoutNewValueInput[]
-  upsert?: Prisma.ReviewItemUpsertWithWhereUniqueWithoutNewValueInput | Prisma.ReviewItemUpsertWithWhereUniqueWithoutNewValueInput[]
-  createMany?: Prisma.ReviewItemCreateManyNewValueInputEnvelope
-  set?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  disconnect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  delete?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  connect?: Prisma.ReviewItemWhereUniqueInput | Prisma.ReviewItemWhereUniqueInput[]
-  update?: Prisma.ReviewItemUpdateWithWhereUniqueWithoutNewValueInput | Prisma.ReviewItemUpdateWithWhereUniqueWithoutNewValueInput[]
-  updateMany?: Prisma.ReviewItemUpdateManyWithWhereWithoutNewValueInput | Prisma.ReviewItemUpdateManyWithWhereWithoutNewValueInput[]
-  deleteMany?: Prisma.ReviewItemScalarWhereInput | Prisma.ReviewItemScalarWhereInput[]
-}
-
 export type ReviewItemCreateNestedManyWithoutMappingInput = {
   create?: Prisma.XOR<Prisma.ReviewItemCreateWithoutMappingInput, Prisma.ReviewItemUncheckedCreateWithoutMappingInput> | Prisma.ReviewItemCreateWithoutMappingInput[] | Prisma.ReviewItemUncheckedCreateWithoutMappingInput[]
   connectOrCreate?: Prisma.ReviewItemCreateOrConnectWithoutMappingInput | Prisma.ReviewItemCreateOrConnectWithoutMappingInput[]
@@ -853,11 +589,7 @@ export type ReviewItemCreateWithoutScopeInput = {
   note?: string | null
   createdAt?: Date | string
   entity?: Prisma.EntityCreateNestedOneWithoutReviewItemsInput
-  property?: Prisma.PropertyDefinitionCreateNestedOneWithoutReviewItemsInput
   mapping?: Prisma.EntityMappingCreateNestedOneWithoutReviewItemsInput
-  oldValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsOldInput
-  newValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsNewInput
-  resolutionRun?: Prisma.ResolutionRunCreateNestedOneWithoutReviewItemsInput
 }
 
 export type ReviewItemUncheckedCreateWithoutScopeInput = {
@@ -865,11 +597,7 @@ export type ReviewItemUncheckedCreateWithoutScopeInput = {
   kind: string
   severity: string
   entityId?: string | null
-  propertyId?: string | null
   mappingId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
   status?: string
   resolvedBy?: string | null
   resolvedAt?: Date | string | null
@@ -912,11 +640,7 @@ export type ReviewItemScalarWhereInput = {
   kind?: Prisma.StringFilter<"ReviewItem"> | string
   severity?: Prisma.StringFilter<"ReviewItem"> | string
   entityId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  propertyId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
   mappingId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  oldValueId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  newValueId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
-  resolutionRunId?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
   status?: Prisma.StringFilter<"ReviewItem"> | string
   resolvedBy?: Prisma.UuidNullableFilter<"ReviewItem"> | string | null
   resolvedAt?: Prisma.DateTimeNullableFilter<"ReviewItem"> | Date | string | null
@@ -934,11 +658,7 @@ export type ReviewItemCreateWithoutEntityInput = {
   note?: string | null
   createdAt?: Date | string
   scope: Prisma.ScopeCreateNestedOneWithoutReviewItemsInput
-  property?: Prisma.PropertyDefinitionCreateNestedOneWithoutReviewItemsInput
   mapping?: Prisma.EntityMappingCreateNestedOneWithoutReviewItemsInput
-  oldValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsOldInput
-  newValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsNewInput
-  resolutionRun?: Prisma.ResolutionRunCreateNestedOneWithoutReviewItemsInput
 }
 
 export type ReviewItemUncheckedCreateWithoutEntityInput = {
@@ -946,11 +666,7 @@ export type ReviewItemUncheckedCreateWithoutEntityInput = {
   scopeId: string
   kind: string
   severity: string
-  propertyId?: string | null
   mappingId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
   status?: string
   resolvedBy?: string | null
   resolvedAt?: Date | string | null
@@ -984,246 +700,6 @@ export type ReviewItemUpdateManyWithWhereWithoutEntityInput = {
   data: Prisma.XOR<Prisma.ReviewItemUpdateManyMutationInput, Prisma.ReviewItemUncheckedUpdateManyWithoutEntityInput>
 }
 
-export type ReviewItemCreateWithoutPropertyInput = {
-  id?: string
-  kind: string
-  severity: string
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-  scope: Prisma.ScopeCreateNestedOneWithoutReviewItemsInput
-  entity?: Prisma.EntityCreateNestedOneWithoutReviewItemsInput
-  mapping?: Prisma.EntityMappingCreateNestedOneWithoutReviewItemsInput
-  oldValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsOldInput
-  newValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsNewInput
-  resolutionRun?: Prisma.ResolutionRunCreateNestedOneWithoutReviewItemsInput
-}
-
-export type ReviewItemUncheckedCreateWithoutPropertyInput = {
-  id?: string
-  scopeId: string
-  kind: string
-  severity: string
-  entityId?: string | null
-  mappingId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-}
-
-export type ReviewItemCreateOrConnectWithoutPropertyInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.ReviewItemCreateWithoutPropertyInput, Prisma.ReviewItemUncheckedCreateWithoutPropertyInput>
-}
-
-export type ReviewItemCreateManyPropertyInputEnvelope = {
-  data: Prisma.ReviewItemCreateManyPropertyInput | Prisma.ReviewItemCreateManyPropertyInput[]
-  skipDuplicates?: boolean
-}
-
-export type ReviewItemUpsertWithWhereUniqueWithoutPropertyInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  update: Prisma.XOR<Prisma.ReviewItemUpdateWithoutPropertyInput, Prisma.ReviewItemUncheckedUpdateWithoutPropertyInput>
-  create: Prisma.XOR<Prisma.ReviewItemCreateWithoutPropertyInput, Prisma.ReviewItemUncheckedCreateWithoutPropertyInput>
-}
-
-export type ReviewItemUpdateWithWhereUniqueWithoutPropertyInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  data: Prisma.XOR<Prisma.ReviewItemUpdateWithoutPropertyInput, Prisma.ReviewItemUncheckedUpdateWithoutPropertyInput>
-}
-
-export type ReviewItemUpdateManyWithWhereWithoutPropertyInput = {
-  where: Prisma.ReviewItemScalarWhereInput
-  data: Prisma.XOR<Prisma.ReviewItemUpdateManyMutationInput, Prisma.ReviewItemUncheckedUpdateManyWithoutPropertyInput>
-}
-
-export type ReviewItemCreateWithoutResolutionRunInput = {
-  id?: string
-  kind: string
-  severity: string
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-  scope: Prisma.ScopeCreateNestedOneWithoutReviewItemsInput
-  entity?: Prisma.EntityCreateNestedOneWithoutReviewItemsInput
-  property?: Prisma.PropertyDefinitionCreateNestedOneWithoutReviewItemsInput
-  mapping?: Prisma.EntityMappingCreateNestedOneWithoutReviewItemsInput
-  oldValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsOldInput
-  newValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsNewInput
-}
-
-export type ReviewItemUncheckedCreateWithoutResolutionRunInput = {
-  id?: string
-  scopeId: string
-  kind: string
-  severity: string
-  entityId?: string | null
-  propertyId?: string | null
-  mappingId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-}
-
-export type ReviewItemCreateOrConnectWithoutResolutionRunInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.ReviewItemCreateWithoutResolutionRunInput, Prisma.ReviewItemUncheckedCreateWithoutResolutionRunInput>
-}
-
-export type ReviewItemCreateManyResolutionRunInputEnvelope = {
-  data: Prisma.ReviewItemCreateManyResolutionRunInput | Prisma.ReviewItemCreateManyResolutionRunInput[]
-  skipDuplicates?: boolean
-}
-
-export type ReviewItemUpsertWithWhereUniqueWithoutResolutionRunInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  update: Prisma.XOR<Prisma.ReviewItemUpdateWithoutResolutionRunInput, Prisma.ReviewItemUncheckedUpdateWithoutResolutionRunInput>
-  create: Prisma.XOR<Prisma.ReviewItemCreateWithoutResolutionRunInput, Prisma.ReviewItemUncheckedCreateWithoutResolutionRunInput>
-}
-
-export type ReviewItemUpdateWithWhereUniqueWithoutResolutionRunInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  data: Prisma.XOR<Prisma.ReviewItemUpdateWithoutResolutionRunInput, Prisma.ReviewItemUncheckedUpdateWithoutResolutionRunInput>
-}
-
-export type ReviewItemUpdateManyWithWhereWithoutResolutionRunInput = {
-  where: Prisma.ReviewItemScalarWhereInput
-  data: Prisma.XOR<Prisma.ReviewItemUpdateManyMutationInput, Prisma.ReviewItemUncheckedUpdateManyWithoutResolutionRunInput>
-}
-
-export type ReviewItemCreateWithoutOldValueInput = {
-  id?: string
-  kind: string
-  severity: string
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-  scope: Prisma.ScopeCreateNestedOneWithoutReviewItemsInput
-  entity?: Prisma.EntityCreateNestedOneWithoutReviewItemsInput
-  property?: Prisma.PropertyDefinitionCreateNestedOneWithoutReviewItemsInput
-  mapping?: Prisma.EntityMappingCreateNestedOneWithoutReviewItemsInput
-  newValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsNewInput
-  resolutionRun?: Prisma.ResolutionRunCreateNestedOneWithoutReviewItemsInput
-}
-
-export type ReviewItemUncheckedCreateWithoutOldValueInput = {
-  id?: string
-  scopeId: string
-  kind: string
-  severity: string
-  entityId?: string | null
-  propertyId?: string | null
-  mappingId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-}
-
-export type ReviewItemCreateOrConnectWithoutOldValueInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.ReviewItemCreateWithoutOldValueInput, Prisma.ReviewItemUncheckedCreateWithoutOldValueInput>
-}
-
-export type ReviewItemCreateManyOldValueInputEnvelope = {
-  data: Prisma.ReviewItemCreateManyOldValueInput | Prisma.ReviewItemCreateManyOldValueInput[]
-  skipDuplicates?: boolean
-}
-
-export type ReviewItemCreateWithoutNewValueInput = {
-  id?: string
-  kind: string
-  severity: string
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-  scope: Prisma.ScopeCreateNestedOneWithoutReviewItemsInput
-  entity?: Prisma.EntityCreateNestedOneWithoutReviewItemsInput
-  property?: Prisma.PropertyDefinitionCreateNestedOneWithoutReviewItemsInput
-  mapping?: Prisma.EntityMappingCreateNestedOneWithoutReviewItemsInput
-  oldValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsOldInput
-  resolutionRun?: Prisma.ResolutionRunCreateNestedOneWithoutReviewItemsInput
-}
-
-export type ReviewItemUncheckedCreateWithoutNewValueInput = {
-  id?: string
-  scopeId: string
-  kind: string
-  severity: string
-  entityId?: string | null
-  propertyId?: string | null
-  mappingId?: string | null
-  oldValueId?: string | null
-  resolutionRunId?: string | null
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-}
-
-export type ReviewItemCreateOrConnectWithoutNewValueInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.ReviewItemCreateWithoutNewValueInput, Prisma.ReviewItemUncheckedCreateWithoutNewValueInput>
-}
-
-export type ReviewItemCreateManyNewValueInputEnvelope = {
-  data: Prisma.ReviewItemCreateManyNewValueInput | Prisma.ReviewItemCreateManyNewValueInput[]
-  skipDuplicates?: boolean
-}
-
-export type ReviewItemUpsertWithWhereUniqueWithoutOldValueInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  update: Prisma.XOR<Prisma.ReviewItemUpdateWithoutOldValueInput, Prisma.ReviewItemUncheckedUpdateWithoutOldValueInput>
-  create: Prisma.XOR<Prisma.ReviewItemCreateWithoutOldValueInput, Prisma.ReviewItemUncheckedCreateWithoutOldValueInput>
-}
-
-export type ReviewItemUpdateWithWhereUniqueWithoutOldValueInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  data: Prisma.XOR<Prisma.ReviewItemUpdateWithoutOldValueInput, Prisma.ReviewItemUncheckedUpdateWithoutOldValueInput>
-}
-
-export type ReviewItemUpdateManyWithWhereWithoutOldValueInput = {
-  where: Prisma.ReviewItemScalarWhereInput
-  data: Prisma.XOR<Prisma.ReviewItemUpdateManyMutationInput, Prisma.ReviewItemUncheckedUpdateManyWithoutOldValueInput>
-}
-
-export type ReviewItemUpsertWithWhereUniqueWithoutNewValueInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  update: Prisma.XOR<Prisma.ReviewItemUpdateWithoutNewValueInput, Prisma.ReviewItemUncheckedUpdateWithoutNewValueInput>
-  create: Prisma.XOR<Prisma.ReviewItemCreateWithoutNewValueInput, Prisma.ReviewItemUncheckedCreateWithoutNewValueInput>
-}
-
-export type ReviewItemUpdateWithWhereUniqueWithoutNewValueInput = {
-  where: Prisma.ReviewItemWhereUniqueInput
-  data: Prisma.XOR<Prisma.ReviewItemUpdateWithoutNewValueInput, Prisma.ReviewItemUncheckedUpdateWithoutNewValueInput>
-}
-
-export type ReviewItemUpdateManyWithWhereWithoutNewValueInput = {
-  where: Prisma.ReviewItemScalarWhereInput
-  data: Prisma.XOR<Prisma.ReviewItemUpdateManyMutationInput, Prisma.ReviewItemUncheckedUpdateManyWithoutNewValueInput>
-}
-
 export type ReviewItemCreateWithoutMappingInput = {
   id?: string
   kind: string
@@ -1235,10 +711,6 @@ export type ReviewItemCreateWithoutMappingInput = {
   createdAt?: Date | string
   scope: Prisma.ScopeCreateNestedOneWithoutReviewItemsInput
   entity?: Prisma.EntityCreateNestedOneWithoutReviewItemsInput
-  property?: Prisma.PropertyDefinitionCreateNestedOneWithoutReviewItemsInput
-  oldValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsOldInput
-  newValue?: Prisma.PropertyValueCreateNestedOneWithoutReviewsAsNewInput
-  resolutionRun?: Prisma.ResolutionRunCreateNestedOneWithoutReviewItemsInput
 }
 
 export type ReviewItemUncheckedCreateWithoutMappingInput = {
@@ -1247,10 +719,6 @@ export type ReviewItemUncheckedCreateWithoutMappingInput = {
   kind: string
   severity: string
   entityId?: string | null
-  propertyId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
   status?: string
   resolvedBy?: string | null
   resolvedAt?: Date | string | null
@@ -1289,11 +757,7 @@ export type ReviewItemCreateManyScopeInput = {
   kind: string
   severity: string
   entityId?: string | null
-  propertyId?: string | null
   mappingId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
   status?: string
   resolvedBy?: string | null
   resolvedAt?: Date | string | null
@@ -1311,11 +775,7 @@ export type ReviewItemUpdateWithoutScopeInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entity?: Prisma.EntityUpdateOneWithoutReviewItemsNestedInput
-  property?: Prisma.PropertyDefinitionUpdateOneWithoutReviewItemsNestedInput
   mapping?: Prisma.EntityMappingUpdateOneWithoutReviewItemsNestedInput
-  oldValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsOldNestedInput
-  newValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsNewNestedInput
-  resolutionRun?: Prisma.ResolutionRunUpdateOneWithoutReviewItemsNestedInput
 }
 
 export type ReviewItemUncheckedUpdateWithoutScopeInput = {
@@ -1323,11 +783,7 @@ export type ReviewItemUncheckedUpdateWithoutScopeInput = {
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   severity?: Prisma.StringFieldUpdateOperationsInput | string
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1340,11 +796,7 @@ export type ReviewItemUncheckedUpdateManyWithoutScopeInput = {
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   severity?: Prisma.StringFieldUpdateOperationsInput | string
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1357,11 +809,7 @@ export type ReviewItemCreateManyEntityInput = {
   scopeId: string
   kind: string
   severity: string
-  propertyId?: string | null
   mappingId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
   status?: string
   resolvedBy?: string | null
   resolvedAt?: Date | string | null
@@ -1379,11 +827,7 @@ export type ReviewItemUpdateWithoutEntityInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scope?: Prisma.ScopeUpdateOneRequiredWithoutReviewItemsNestedInput
-  property?: Prisma.PropertyDefinitionUpdateOneWithoutReviewItemsNestedInput
   mapping?: Prisma.EntityMappingUpdateOneWithoutReviewItemsNestedInput
-  oldValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsOldNestedInput
-  newValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsNewNestedInput
-  resolutionRun?: Prisma.ResolutionRunUpdateOneWithoutReviewItemsNestedInput
 }
 
 export type ReviewItemUncheckedUpdateWithoutEntityInput = {
@@ -1391,11 +835,7 @@ export type ReviewItemUncheckedUpdateWithoutEntityInput = {
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   severity?: Prisma.StringFieldUpdateOperationsInput | string
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1408,283 +848,7 @@ export type ReviewItemUncheckedUpdateManyWithoutEntityInput = {
   scopeId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   severity?: Prisma.StringFieldUpdateOperationsInput | string
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ReviewItemCreateManyPropertyInput = {
-  id?: string
-  scopeId: string
-  kind: string
-  severity: string
-  entityId?: string | null
-  mappingId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-}
-
-export type ReviewItemUpdateWithoutPropertyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  scope?: Prisma.ScopeUpdateOneRequiredWithoutReviewItemsNestedInput
-  entity?: Prisma.EntityUpdateOneWithoutReviewItemsNestedInput
-  mapping?: Prisma.EntityMappingUpdateOneWithoutReviewItemsNestedInput
-  oldValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsOldNestedInput
-  newValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsNewNestedInput
-  resolutionRun?: Prisma.ResolutionRunUpdateOneWithoutReviewItemsNestedInput
-}
-
-export type ReviewItemUncheckedUpdateWithoutPropertyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  scopeId?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ReviewItemUncheckedUpdateManyWithoutPropertyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  scopeId?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ReviewItemCreateManyResolutionRunInput = {
-  id?: string
-  scopeId: string
-  kind: string
-  severity: string
-  entityId?: string | null
-  propertyId?: string | null
-  mappingId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-}
-
-export type ReviewItemUpdateWithoutResolutionRunInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  scope?: Prisma.ScopeUpdateOneRequiredWithoutReviewItemsNestedInput
-  entity?: Prisma.EntityUpdateOneWithoutReviewItemsNestedInput
-  property?: Prisma.PropertyDefinitionUpdateOneWithoutReviewItemsNestedInput
-  mapping?: Prisma.EntityMappingUpdateOneWithoutReviewItemsNestedInput
-  oldValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsOldNestedInput
-  newValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsNewNestedInput
-}
-
-export type ReviewItemUncheckedUpdateWithoutResolutionRunInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  scopeId?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ReviewItemUncheckedUpdateManyWithoutResolutionRunInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  scopeId?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ReviewItemCreateManyOldValueInput = {
-  id?: string
-  scopeId: string
-  kind: string
-  severity: string
-  entityId?: string | null
-  propertyId?: string | null
-  mappingId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-}
-
-export type ReviewItemCreateManyNewValueInput = {
-  id?: string
-  scopeId: string
-  kind: string
-  severity: string
-  entityId?: string | null
-  propertyId?: string | null
-  mappingId?: string | null
-  oldValueId?: string | null
-  resolutionRunId?: string | null
-  status?: string
-  resolvedBy?: string | null
-  resolvedAt?: Date | string | null
-  note?: string | null
-  createdAt?: Date | string
-}
-
-export type ReviewItemUpdateWithoutOldValueInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  scope?: Prisma.ScopeUpdateOneRequiredWithoutReviewItemsNestedInput
-  entity?: Prisma.EntityUpdateOneWithoutReviewItemsNestedInput
-  property?: Prisma.PropertyDefinitionUpdateOneWithoutReviewItemsNestedInput
-  mapping?: Prisma.EntityMappingUpdateOneWithoutReviewItemsNestedInput
-  newValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsNewNestedInput
-  resolutionRun?: Prisma.ResolutionRunUpdateOneWithoutReviewItemsNestedInput
-}
-
-export type ReviewItemUncheckedUpdateWithoutOldValueInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  scopeId?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ReviewItemUncheckedUpdateManyWithoutOldValueInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  scopeId?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ReviewItemUpdateWithoutNewValueInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  scope?: Prisma.ScopeUpdateOneRequiredWithoutReviewItemsNestedInput
-  entity?: Prisma.EntityUpdateOneWithoutReviewItemsNestedInput
-  property?: Prisma.PropertyDefinitionUpdateOneWithoutReviewItemsNestedInput
-  mapping?: Prisma.EntityMappingUpdateOneWithoutReviewItemsNestedInput
-  oldValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsOldNestedInput
-  resolutionRun?: Prisma.ResolutionRunUpdateOneWithoutReviewItemsNestedInput
-}
-
-export type ReviewItemUncheckedUpdateWithoutNewValueInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  scopeId?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ReviewItemUncheckedUpdateManyWithoutNewValueInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  scopeId?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.StringFieldUpdateOperationsInput | string
-  severity?: Prisma.StringFieldUpdateOperationsInput | string
-  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mappingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1698,10 +862,6 @@ export type ReviewItemCreateManyMappingInput = {
   kind: string
   severity: string
   entityId?: string | null
-  propertyId?: string | null
-  oldValueId?: string | null
-  newValueId?: string | null
-  resolutionRunId?: string | null
   status?: string
   resolvedBy?: string | null
   resolvedAt?: Date | string | null
@@ -1720,10 +880,6 @@ export type ReviewItemUpdateWithoutMappingInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scope?: Prisma.ScopeUpdateOneRequiredWithoutReviewItemsNestedInput
   entity?: Prisma.EntityUpdateOneWithoutReviewItemsNestedInput
-  property?: Prisma.PropertyDefinitionUpdateOneWithoutReviewItemsNestedInput
-  oldValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsOldNestedInput
-  newValue?: Prisma.PropertyValueUpdateOneWithoutReviewsAsNewNestedInput
-  resolutionRun?: Prisma.ResolutionRunUpdateOneWithoutReviewItemsNestedInput
 }
 
 export type ReviewItemUncheckedUpdateWithoutMappingInput = {
@@ -1732,10 +888,6 @@ export type ReviewItemUncheckedUpdateWithoutMappingInput = {
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   severity?: Prisma.StringFieldUpdateOperationsInput | string
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1749,10 +901,6 @@ export type ReviewItemUncheckedUpdateManyWithoutMappingInput = {
   kind?: Prisma.StringFieldUpdateOperationsInput | string
   severity?: Prisma.StringFieldUpdateOperationsInput | string
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  newValueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionRunId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   resolvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1768,11 +916,7 @@ export type ReviewItemSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   kind?: boolean
   severity?: boolean
   entityId?: boolean
-  propertyId?: boolean
   mappingId?: boolean
-  oldValueId?: boolean
-  newValueId?: boolean
-  resolutionRunId?: boolean
   status?: boolean
   resolvedBy?: boolean
   resolvedAt?: boolean
@@ -1780,11 +924,7 @@ export type ReviewItemSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   scope?: boolean | Prisma.ScopeDefaultArgs<ExtArgs>
   entity?: boolean | Prisma.ReviewItem$entityArgs<ExtArgs>
-  property?: boolean | Prisma.ReviewItem$propertyArgs<ExtArgs>
   mapping?: boolean | Prisma.ReviewItem$mappingArgs<ExtArgs>
-  oldValue?: boolean | Prisma.ReviewItem$oldValueArgs<ExtArgs>
-  newValue?: boolean | Prisma.ReviewItem$newValueArgs<ExtArgs>
-  resolutionRun?: boolean | Prisma.ReviewItem$resolutionRunArgs<ExtArgs>
 }, ExtArgs["result"]["reviewItem"]>
 
 export type ReviewItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1793,11 +933,7 @@ export type ReviewItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   kind?: boolean
   severity?: boolean
   entityId?: boolean
-  propertyId?: boolean
   mappingId?: boolean
-  oldValueId?: boolean
-  newValueId?: boolean
-  resolutionRunId?: boolean
   status?: boolean
   resolvedBy?: boolean
   resolvedAt?: boolean
@@ -1805,11 +941,7 @@ export type ReviewItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   scope?: boolean | Prisma.ScopeDefaultArgs<ExtArgs>
   entity?: boolean | Prisma.ReviewItem$entityArgs<ExtArgs>
-  property?: boolean | Prisma.ReviewItem$propertyArgs<ExtArgs>
   mapping?: boolean | Prisma.ReviewItem$mappingArgs<ExtArgs>
-  oldValue?: boolean | Prisma.ReviewItem$oldValueArgs<ExtArgs>
-  newValue?: boolean | Prisma.ReviewItem$newValueArgs<ExtArgs>
-  resolutionRun?: boolean | Prisma.ReviewItem$resolutionRunArgs<ExtArgs>
 }, ExtArgs["result"]["reviewItem"]>
 
 export type ReviewItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1818,11 +950,7 @@ export type ReviewItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   kind?: boolean
   severity?: boolean
   entityId?: boolean
-  propertyId?: boolean
   mappingId?: boolean
-  oldValueId?: boolean
-  newValueId?: boolean
-  resolutionRunId?: boolean
   status?: boolean
   resolvedBy?: boolean
   resolvedAt?: boolean
@@ -1830,11 +958,7 @@ export type ReviewItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   scope?: boolean | Prisma.ScopeDefaultArgs<ExtArgs>
   entity?: boolean | Prisma.ReviewItem$entityArgs<ExtArgs>
-  property?: boolean | Prisma.ReviewItem$propertyArgs<ExtArgs>
   mapping?: boolean | Prisma.ReviewItem$mappingArgs<ExtArgs>
-  oldValue?: boolean | Prisma.ReviewItem$oldValueArgs<ExtArgs>
-  newValue?: boolean | Prisma.ReviewItem$newValueArgs<ExtArgs>
-  resolutionRun?: boolean | Prisma.ReviewItem$resolutionRunArgs<ExtArgs>
 }, ExtArgs["result"]["reviewItem"]>
 
 export type ReviewItemSelectScalar = {
@@ -1843,11 +967,7 @@ export type ReviewItemSelectScalar = {
   kind?: boolean
   severity?: boolean
   entityId?: boolean
-  propertyId?: boolean
   mappingId?: boolean
-  oldValueId?: boolean
-  newValueId?: boolean
-  resolutionRunId?: boolean
   status?: boolean
   resolvedBy?: boolean
   resolvedAt?: boolean
@@ -1855,33 +975,21 @@ export type ReviewItemSelectScalar = {
   createdAt?: boolean
 }
 
-export type ReviewItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "scopeId" | "kind" | "severity" | "entityId" | "propertyId" | "mappingId" | "oldValueId" | "newValueId" | "resolutionRunId" | "status" | "resolvedBy" | "resolvedAt" | "note" | "createdAt", ExtArgs["result"]["reviewItem"]>
+export type ReviewItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "scopeId" | "kind" | "severity" | "entityId" | "mappingId" | "status" | "resolvedBy" | "resolvedAt" | "note" | "createdAt", ExtArgs["result"]["reviewItem"]>
 export type ReviewItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   scope?: boolean | Prisma.ScopeDefaultArgs<ExtArgs>
   entity?: boolean | Prisma.ReviewItem$entityArgs<ExtArgs>
-  property?: boolean | Prisma.ReviewItem$propertyArgs<ExtArgs>
   mapping?: boolean | Prisma.ReviewItem$mappingArgs<ExtArgs>
-  oldValue?: boolean | Prisma.ReviewItem$oldValueArgs<ExtArgs>
-  newValue?: boolean | Prisma.ReviewItem$newValueArgs<ExtArgs>
-  resolutionRun?: boolean | Prisma.ReviewItem$resolutionRunArgs<ExtArgs>
 }
 export type ReviewItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   scope?: boolean | Prisma.ScopeDefaultArgs<ExtArgs>
   entity?: boolean | Prisma.ReviewItem$entityArgs<ExtArgs>
-  property?: boolean | Prisma.ReviewItem$propertyArgs<ExtArgs>
   mapping?: boolean | Prisma.ReviewItem$mappingArgs<ExtArgs>
-  oldValue?: boolean | Prisma.ReviewItem$oldValueArgs<ExtArgs>
-  newValue?: boolean | Prisma.ReviewItem$newValueArgs<ExtArgs>
-  resolutionRun?: boolean | Prisma.ReviewItem$resolutionRunArgs<ExtArgs>
 }
 export type ReviewItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   scope?: boolean | Prisma.ScopeDefaultArgs<ExtArgs>
   entity?: boolean | Prisma.ReviewItem$entityArgs<ExtArgs>
-  property?: boolean | Prisma.ReviewItem$propertyArgs<ExtArgs>
   mapping?: boolean | Prisma.ReviewItem$mappingArgs<ExtArgs>
-  oldValue?: boolean | Prisma.ReviewItem$oldValueArgs<ExtArgs>
-  newValue?: boolean | Prisma.ReviewItem$newValueArgs<ExtArgs>
-  resolutionRun?: boolean | Prisma.ReviewItem$resolutionRunArgs<ExtArgs>
 }
 
 export type $ReviewItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1889,11 +997,7 @@ export type $ReviewItemPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     scope: Prisma.$ScopePayload<ExtArgs>
     entity: Prisma.$EntityPayload<ExtArgs> | null
-    property: Prisma.$PropertyDefinitionPayload<ExtArgs> | null
     mapping: Prisma.$EntityMappingPayload<ExtArgs> | null
-    oldValue: Prisma.$PropertyValuePayload<ExtArgs> | null
-    newValue: Prisma.$PropertyValuePayload<ExtArgs> | null
-    resolutionRun: Prisma.$ResolutionRunPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1901,11 +1005,7 @@ export type $ReviewItemPayload<ExtArgs extends runtime.Types.Extensions.Internal
     kind: string
     severity: string
     entityId: string | null
-    propertyId: string | null
     mappingId: string | null
-    oldValueId: string | null
-    newValueId: string | null
-    resolutionRunId: string | null
     status: string
     resolvedBy: string | null
     resolvedAt: Date | null
@@ -2307,11 +1407,7 @@ export interface Prisma__ReviewItemClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   scope<T extends Prisma.ScopeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ScopeDefaultArgs<ExtArgs>>): Prisma.Prisma__ScopeClient<runtime.Types.Result.GetResult<Prisma.$ScopePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   entity<T extends Prisma.ReviewItem$entityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReviewItem$entityArgs<ExtArgs>>): Prisma.Prisma__EntityClient<runtime.Types.Result.GetResult<Prisma.$EntityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  property<T extends Prisma.ReviewItem$propertyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReviewItem$propertyArgs<ExtArgs>>): Prisma.Prisma__PropertyDefinitionClient<runtime.Types.Result.GetResult<Prisma.$PropertyDefinitionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   mapping<T extends Prisma.ReviewItem$mappingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReviewItem$mappingArgs<ExtArgs>>): Prisma.Prisma__EntityMappingClient<runtime.Types.Result.GetResult<Prisma.$EntityMappingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  oldValue<T extends Prisma.ReviewItem$oldValueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReviewItem$oldValueArgs<ExtArgs>>): Prisma.Prisma__PropertyValueClient<runtime.Types.Result.GetResult<Prisma.$PropertyValuePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  newValue<T extends Prisma.ReviewItem$newValueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReviewItem$newValueArgs<ExtArgs>>): Prisma.Prisma__PropertyValueClient<runtime.Types.Result.GetResult<Prisma.$PropertyValuePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  resolutionRun<T extends Prisma.ReviewItem$resolutionRunArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReviewItem$resolutionRunArgs<ExtArgs>>): Prisma.Prisma__ResolutionRunClient<runtime.Types.Result.GetResult<Prisma.$ResolutionRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2346,11 +1442,7 @@ export interface ReviewItemFieldRefs {
   readonly kind: Prisma.FieldRef<"ReviewItem", 'String'>
   readonly severity: Prisma.FieldRef<"ReviewItem", 'String'>
   readonly entityId: Prisma.FieldRef<"ReviewItem", 'String'>
-  readonly propertyId: Prisma.FieldRef<"ReviewItem", 'String'>
   readonly mappingId: Prisma.FieldRef<"ReviewItem", 'String'>
-  readonly oldValueId: Prisma.FieldRef<"ReviewItem", 'String'>
-  readonly newValueId: Prisma.FieldRef<"ReviewItem", 'String'>
-  readonly resolutionRunId: Prisma.FieldRef<"ReviewItem", 'String'>
   readonly status: Prisma.FieldRef<"ReviewItem", 'String'>
   readonly resolvedBy: Prisma.FieldRef<"ReviewItem", 'String'>
   readonly resolvedAt: Prisma.FieldRef<"ReviewItem", 'DateTime'>
@@ -2776,25 +1868,6 @@ export type ReviewItem$entityArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * ReviewItem.property
- */
-export type ReviewItem$propertyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PropertyDefinition
-   */
-  select?: Prisma.PropertyDefinitionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PropertyDefinition
-   */
-  omit?: Prisma.PropertyDefinitionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PropertyDefinitionInclude<ExtArgs> | null
-  where?: Prisma.PropertyDefinitionWhereInput
-}
-
-/**
  * ReviewItem.mapping
  */
 export type ReviewItem$mappingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2811,63 +1884,6 @@ export type ReviewItem$mappingArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.EntityMappingInclude<ExtArgs> | null
   where?: Prisma.EntityMappingWhereInput
-}
-
-/**
- * ReviewItem.oldValue
- */
-export type ReviewItem$oldValueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PropertyValue
-   */
-  select?: Prisma.PropertyValueSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PropertyValue
-   */
-  omit?: Prisma.PropertyValueOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PropertyValueInclude<ExtArgs> | null
-  where?: Prisma.PropertyValueWhereInput
-}
-
-/**
- * ReviewItem.newValue
- */
-export type ReviewItem$newValueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PropertyValue
-   */
-  select?: Prisma.PropertyValueSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PropertyValue
-   */
-  omit?: Prisma.PropertyValueOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PropertyValueInclude<ExtArgs> | null
-  where?: Prisma.PropertyValueWhereInput
-}
-
-/**
- * ReviewItem.resolutionRun
- */
-export type ReviewItem$resolutionRunArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ResolutionRun
-   */
-  select?: Prisma.ResolutionRunSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ResolutionRun
-   */
-  omit?: Prisma.ResolutionRunOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ResolutionRunInclude<ExtArgs> | null
-  where?: Prisma.ResolutionRunWhereInput
 }
 
 /**

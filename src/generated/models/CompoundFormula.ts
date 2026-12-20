@@ -761,6 +761,14 @@ export type CompoundFormulaUncheckedUpdateManyWithoutFormularyItemNestedInput = 
   deleteMany?: Prisma.CompoundFormulaScalarWhereInput | Prisma.CompoundFormulaScalarWhereInput[]
 }
 
+export type NullableBigIntFieldUpdateOperationsInput = {
+  set?: bigint | number | null
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
+}
+
 export type CompoundFormulaCreateNestedOneWithoutFormulaSlotsInput = {
   create?: Prisma.XOR<Prisma.CompoundFormulaCreateWithoutFormulaSlotsInput, Prisma.CompoundFormulaUncheckedCreateWithoutFormulaSlotsInput>
   connectOrCreate?: Prisma.CompoundFormulaCreateOrConnectWithoutFormulaSlotsInput

@@ -159,7 +159,6 @@ export type SourceWhereInput = {
   code?: Prisma.StringFilter<"Source"> | string
   description?: Prisma.StringNullableFilter<"Source"> | string | null
   ingestionRuns?: Prisma.IngestionRunListRelationFilter
-  factAssertions?: Prisma.FactAssertionListRelationFilter
   entityMappings?: Prisma.EntityMappingListRelationFilter
 }
 
@@ -167,7 +166,6 @@ export type SourceOrderByWithRelationInput = {
   code?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   ingestionRuns?: Prisma.IngestionRunOrderByRelationAggregateInput
-  factAssertions?: Prisma.FactAssertionOrderByRelationAggregateInput
   entityMappings?: Prisma.EntityMappingOrderByRelationAggregateInput
 }
 
@@ -178,7 +176,6 @@ export type SourceWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.SourceWhereInput | Prisma.SourceWhereInput[]
   description?: Prisma.StringNullableFilter<"Source"> | string | null
   ingestionRuns?: Prisma.IngestionRunListRelationFilter
-  factAssertions?: Prisma.FactAssertionListRelationFilter
   entityMappings?: Prisma.EntityMappingListRelationFilter
 }, "code">
 
@@ -202,7 +199,6 @@ export type SourceCreateInput = {
   code: string
   description?: string | null
   ingestionRuns?: Prisma.IngestionRunCreateNestedManyWithoutSourceRefInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRefInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceInput
 }
 
@@ -210,7 +206,6 @@ export type SourceUncheckedCreateInput = {
   code: string
   description?: string | null
   ingestionRuns?: Prisma.IngestionRunUncheckedCreateNestedManyWithoutSourceRefInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRefInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceInput
 }
 
@@ -218,7 +213,6 @@ export type SourceUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ingestionRuns?: Prisma.IngestionRunUpdateManyWithoutSourceRefNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRefNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceNestedInput
 }
 
@@ -226,7 +220,6 @@ export type SourceUncheckedUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ingestionRuns?: Prisma.IngestionRunUncheckedUpdateManyWithoutSourceRefNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRefNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceNestedInput
 }
 
@@ -279,20 +272,6 @@ export type SourceUpdateOneRequiredWithoutIngestionRunsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SourceUpdateToOneWithWhereWithoutIngestionRunsInput, Prisma.SourceUpdateWithoutIngestionRunsInput>, Prisma.SourceUncheckedUpdateWithoutIngestionRunsInput>
 }
 
-export type SourceCreateNestedOneWithoutFactAssertionsInput = {
-  create?: Prisma.XOR<Prisma.SourceCreateWithoutFactAssertionsInput, Prisma.SourceUncheckedCreateWithoutFactAssertionsInput>
-  connectOrCreate?: Prisma.SourceCreateOrConnectWithoutFactAssertionsInput
-  connect?: Prisma.SourceWhereUniqueInput
-}
-
-export type SourceUpdateOneRequiredWithoutFactAssertionsNestedInput = {
-  create?: Prisma.XOR<Prisma.SourceCreateWithoutFactAssertionsInput, Prisma.SourceUncheckedCreateWithoutFactAssertionsInput>
-  connectOrCreate?: Prisma.SourceCreateOrConnectWithoutFactAssertionsInput
-  upsert?: Prisma.SourceUpsertWithoutFactAssertionsInput
-  connect?: Prisma.SourceWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.SourceUpdateToOneWithWhereWithoutFactAssertionsInput, Prisma.SourceUpdateWithoutFactAssertionsInput>, Prisma.SourceUncheckedUpdateWithoutFactAssertionsInput>
-}
-
 export type SourceCreateNestedOneWithoutEntityMappingsInput = {
   create?: Prisma.XOR<Prisma.SourceCreateWithoutEntityMappingsInput, Prisma.SourceUncheckedCreateWithoutEntityMappingsInput>
   connectOrCreate?: Prisma.SourceCreateOrConnectWithoutEntityMappingsInput
@@ -310,14 +289,12 @@ export type SourceUpdateOneRequiredWithoutEntityMappingsNestedInput = {
 export type SourceCreateWithoutIngestionRunsInput = {
   code: string
   description?: string | null
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRefInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceInput
 }
 
 export type SourceUncheckedCreateWithoutIngestionRunsInput = {
   code: string
   description?: string | null
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRefInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceInput
 }
 
@@ -340,58 +317,12 @@ export type SourceUpdateToOneWithWhereWithoutIngestionRunsInput = {
 export type SourceUpdateWithoutIngestionRunsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRefNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceNestedInput
 }
 
 export type SourceUncheckedUpdateWithoutIngestionRunsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRefNestedInput
-  entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceNestedInput
-}
-
-export type SourceCreateWithoutFactAssertionsInput = {
-  code: string
-  description?: string | null
-  ingestionRuns?: Prisma.IngestionRunCreateNestedManyWithoutSourceRefInput
-  entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceInput
-}
-
-export type SourceUncheckedCreateWithoutFactAssertionsInput = {
-  code: string
-  description?: string | null
-  ingestionRuns?: Prisma.IngestionRunUncheckedCreateNestedManyWithoutSourceRefInput
-  entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceInput
-}
-
-export type SourceCreateOrConnectWithoutFactAssertionsInput = {
-  where: Prisma.SourceWhereUniqueInput
-  create: Prisma.XOR<Prisma.SourceCreateWithoutFactAssertionsInput, Prisma.SourceUncheckedCreateWithoutFactAssertionsInput>
-}
-
-export type SourceUpsertWithoutFactAssertionsInput = {
-  update: Prisma.XOR<Prisma.SourceUpdateWithoutFactAssertionsInput, Prisma.SourceUncheckedUpdateWithoutFactAssertionsInput>
-  create: Prisma.XOR<Prisma.SourceCreateWithoutFactAssertionsInput, Prisma.SourceUncheckedCreateWithoutFactAssertionsInput>
-  where?: Prisma.SourceWhereInput
-}
-
-export type SourceUpdateToOneWithWhereWithoutFactAssertionsInput = {
-  where?: Prisma.SourceWhereInput
-  data: Prisma.XOR<Prisma.SourceUpdateWithoutFactAssertionsInput, Prisma.SourceUncheckedUpdateWithoutFactAssertionsInput>
-}
-
-export type SourceUpdateWithoutFactAssertionsInput = {
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ingestionRuns?: Prisma.IngestionRunUpdateManyWithoutSourceRefNestedInput
-  entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceNestedInput
-}
-
-export type SourceUncheckedUpdateWithoutFactAssertionsInput = {
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ingestionRuns?: Prisma.IngestionRunUncheckedUpdateManyWithoutSourceRefNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceNestedInput
 }
 
@@ -399,14 +330,12 @@ export type SourceCreateWithoutEntityMappingsInput = {
   code: string
   description?: string | null
   ingestionRuns?: Prisma.IngestionRunCreateNestedManyWithoutSourceRefInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRefInput
 }
 
 export type SourceUncheckedCreateWithoutEntityMappingsInput = {
   code: string
   description?: string | null
   ingestionRuns?: Prisma.IngestionRunUncheckedCreateNestedManyWithoutSourceRefInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRefInput
 }
 
 export type SourceCreateOrConnectWithoutEntityMappingsInput = {
@@ -429,14 +358,12 @@ export type SourceUpdateWithoutEntityMappingsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ingestionRuns?: Prisma.IngestionRunUpdateManyWithoutSourceRefNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRefNestedInput
 }
 
 export type SourceUncheckedUpdateWithoutEntityMappingsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ingestionRuns?: Prisma.IngestionRunUncheckedUpdateManyWithoutSourceRefNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRefNestedInput
 }
 
 
@@ -446,13 +373,11 @@ export type SourceUncheckedUpdateWithoutEntityMappingsInput = {
 
 export type SourceCountOutputType = {
   ingestionRuns: number
-  factAssertions: number
   entityMappings: number
 }
 
 export type SourceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ingestionRuns?: boolean | SourceCountOutputTypeCountIngestionRunsArgs
-  factAssertions?: boolean | SourceCountOutputTypeCountFactAssertionsArgs
   entityMappings?: boolean | SourceCountOutputTypeCountEntityMappingsArgs
 }
 
@@ -476,13 +401,6 @@ export type SourceCountOutputTypeCountIngestionRunsArgs<ExtArgs extends runtime.
 /**
  * SourceCountOutputType without action
  */
-export type SourceCountOutputTypeCountFactAssertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FactAssertionWhereInput
-}
-
-/**
- * SourceCountOutputType without action
- */
 export type SourceCountOutputTypeCountEntityMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EntityMappingWhereInput
 }
@@ -492,7 +410,6 @@ export type SourceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   code?: boolean
   description?: boolean
   ingestionRuns?: boolean | Prisma.Source$ingestionRunsArgs<ExtArgs>
-  factAssertions?: boolean | Prisma.Source$factAssertionsArgs<ExtArgs>
   entityMappings?: boolean | Prisma.Source$entityMappingsArgs<ExtArgs>
   _count?: boolean | Prisma.SourceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["source"]>
@@ -515,7 +432,6 @@ export type SourceSelectScalar = {
 export type SourceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"code" | "description", ExtArgs["result"]["source"]>
 export type SourceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ingestionRuns?: boolean | Prisma.Source$ingestionRunsArgs<ExtArgs>
-  factAssertions?: boolean | Prisma.Source$factAssertionsArgs<ExtArgs>
   entityMappings?: boolean | Prisma.Source$entityMappingsArgs<ExtArgs>
   _count?: boolean | Prisma.SourceCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -526,7 +442,6 @@ export type $SourcePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Source"
   objects: {
     ingestionRuns: Prisma.$IngestionRunPayload<ExtArgs>[]
-    factAssertions: Prisma.$FactAssertionPayload<ExtArgs>[]
     entityMappings: Prisma.$EntityMappingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -927,7 +842,6 @@ readonly fields: SourceFieldRefs;
 export interface Prisma__SourceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   ingestionRuns<T extends Prisma.Source$ingestionRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Source$ingestionRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IngestionRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  factAssertions<T extends Prisma.Source$factAssertionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Source$factAssertionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FactAssertionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   entityMappings<T extends Prisma.Source$entityMappingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Source$entityMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1374,30 +1288,6 @@ export type Source$ingestionRunsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.IngestionRunScalarFieldEnum | Prisma.IngestionRunScalarFieldEnum[]
-}
-
-/**
- * Source.factAssertions
- */
-export type Source$factAssertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the FactAssertion
-   */
-  select?: Prisma.FactAssertionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the FactAssertion
-   */
-  omit?: Prisma.FactAssertionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.FactAssertionInclude<ExtArgs> | null
-  where?: Prisma.FactAssertionWhereInput
-  orderBy?: Prisma.FactAssertionOrderByWithRelationInput | Prisma.FactAssertionOrderByWithRelationInput[]
-  cursor?: Prisma.FactAssertionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.FactAssertionScalarFieldEnum | Prisma.FactAssertionScalarFieldEnum[]
 }
 
 /**

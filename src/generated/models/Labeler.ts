@@ -168,7 +168,6 @@ export type LabelerWhereInput = {
   name?: Prisma.StringFilter<"Labeler"> | string
   entity?: Prisma.XOR<Prisma.EntityScalarRelationFilter, Prisma.EntityWhereInput>
   products?: Prisma.ProductListRelationFilter
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionListRelationFilter
 }
 
 export type LabelerOrderByWithRelationInput = {
@@ -177,7 +176,6 @@ export type LabelerOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   entity?: Prisma.EntityOrderByWithRelationInput
   products?: Prisma.ProductOrderByRelationAggregateInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionOrderByRelationAggregateInput
 }
 
 export type LabelerWhereUniqueInput = Prisma.AtLeast<{
@@ -190,7 +188,6 @@ export type LabelerWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Labeler"> | string
   entity?: Prisma.XOR<Prisma.EntityScalarRelationFilter, Prisma.EntityWhereInput>
   products?: Prisma.ProductListRelationFilter
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionListRelationFilter
 }, "id" | "id_type">
 
 export type LabelerOrderByWithAggregationInput = {
@@ -215,7 +212,6 @@ export type LabelerCreateInput = {
   name: string
   entity: Prisma.EntityCreateNestedOneWithoutLabelerInput
   products?: Prisma.ProductCreateNestedManyWithoutLabelerInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutLabelerInput
 }
 
 export type LabelerUncheckedCreateInput = {
@@ -223,14 +219,12 @@ export type LabelerUncheckedCreateInput = {
   type?: $Enums.EntityType
   name: string
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutLabelerInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutLabelerInput
 }
 
 export type LabelerUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   entity?: Prisma.EntityUpdateOneRequiredWithoutLabelerNestedInput
   products?: Prisma.ProductUpdateManyWithoutLabelerNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutLabelerNestedInput
 }
 
 export type LabelerUncheckedUpdateInput = {
@@ -238,7 +232,6 @@ export type LabelerUncheckedUpdateInput = {
   type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
   name?: Prisma.StringFieldUpdateOperationsInput | string
   products?: Prisma.ProductUncheckedUpdateManyWithoutLabelerNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutLabelerNestedInput
 }
 
 export type LabelerCreateManyInput = {
@@ -336,32 +329,14 @@ export type LabelerUpdateOneRequiredWithoutProductsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LabelerUpdateToOneWithWhereWithoutProductsInput, Prisma.LabelerUpdateWithoutProductsInput>, Prisma.LabelerUncheckedUpdateWithoutProductsInput>
 }
 
-export type LabelerCreateNestedOneWithoutPackageCatalogProjectionsInput = {
-  create?: Prisma.XOR<Prisma.LabelerCreateWithoutPackageCatalogProjectionsInput, Prisma.LabelerUncheckedCreateWithoutPackageCatalogProjectionsInput>
-  connectOrCreate?: Prisma.LabelerCreateOrConnectWithoutPackageCatalogProjectionsInput
-  connect?: Prisma.LabelerWhereUniqueInput
-}
-
-export type LabelerUpdateOneWithoutPackageCatalogProjectionsNestedInput = {
-  create?: Prisma.XOR<Prisma.LabelerCreateWithoutPackageCatalogProjectionsInput, Prisma.LabelerUncheckedCreateWithoutPackageCatalogProjectionsInput>
-  connectOrCreate?: Prisma.LabelerCreateOrConnectWithoutPackageCatalogProjectionsInput
-  upsert?: Prisma.LabelerUpsertWithoutPackageCatalogProjectionsInput
-  disconnect?: Prisma.LabelerWhereInput | boolean
-  delete?: Prisma.LabelerWhereInput | boolean
-  connect?: Prisma.LabelerWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LabelerUpdateToOneWithWhereWithoutPackageCatalogProjectionsInput, Prisma.LabelerUpdateWithoutPackageCatalogProjectionsInput>, Prisma.LabelerUncheckedUpdateWithoutPackageCatalogProjectionsInput>
-}
-
 export type LabelerCreateWithoutEntityInput = {
   name: string
   products?: Prisma.ProductCreateNestedManyWithoutLabelerInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutLabelerInput
 }
 
 export type LabelerUncheckedCreateWithoutEntityInput = {
   name: string
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutLabelerInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutLabelerInput
 }
 
 export type LabelerCreateOrConnectWithoutEntityInput = {
@@ -383,26 +358,22 @@ export type LabelerUpdateToOneWithWhereWithoutEntityInput = {
 export type LabelerUpdateWithoutEntityInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   products?: Prisma.ProductUpdateManyWithoutLabelerNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutLabelerNestedInput
 }
 
 export type LabelerUncheckedUpdateWithoutEntityInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   products?: Prisma.ProductUncheckedUpdateManyWithoutLabelerNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutLabelerNestedInput
 }
 
 export type LabelerCreateWithoutProductsInput = {
   name: string
   entity: Prisma.EntityCreateNestedOneWithoutLabelerInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutLabelerInput
 }
 
 export type LabelerUncheckedCreateWithoutProductsInput = {
   id: string
   type?: $Enums.EntityType
   name: string
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutLabelerInput
 }
 
 export type LabelerCreateOrConnectWithoutProductsInput = {
@@ -424,56 +395,12 @@ export type LabelerUpdateToOneWithWhereWithoutProductsInput = {
 export type LabelerUpdateWithoutProductsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   entity?: Prisma.EntityUpdateOneRequiredWithoutLabelerNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutLabelerNestedInput
 }
 
 export type LabelerUncheckedUpdateWithoutProductsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutLabelerNestedInput
-}
-
-export type LabelerCreateWithoutPackageCatalogProjectionsInput = {
-  name: string
-  entity: Prisma.EntityCreateNestedOneWithoutLabelerInput
-  products?: Prisma.ProductCreateNestedManyWithoutLabelerInput
-}
-
-export type LabelerUncheckedCreateWithoutPackageCatalogProjectionsInput = {
-  id: string
-  type?: $Enums.EntityType
-  name: string
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutLabelerInput
-}
-
-export type LabelerCreateOrConnectWithoutPackageCatalogProjectionsInput = {
-  where: Prisma.LabelerWhereUniqueInput
-  create: Prisma.XOR<Prisma.LabelerCreateWithoutPackageCatalogProjectionsInput, Prisma.LabelerUncheckedCreateWithoutPackageCatalogProjectionsInput>
-}
-
-export type LabelerUpsertWithoutPackageCatalogProjectionsInput = {
-  update: Prisma.XOR<Prisma.LabelerUpdateWithoutPackageCatalogProjectionsInput, Prisma.LabelerUncheckedUpdateWithoutPackageCatalogProjectionsInput>
-  create: Prisma.XOR<Prisma.LabelerCreateWithoutPackageCatalogProjectionsInput, Prisma.LabelerUncheckedCreateWithoutPackageCatalogProjectionsInput>
-  where?: Prisma.LabelerWhereInput
-}
-
-export type LabelerUpdateToOneWithWhereWithoutPackageCatalogProjectionsInput = {
-  where?: Prisma.LabelerWhereInput
-  data: Prisma.XOR<Prisma.LabelerUpdateWithoutPackageCatalogProjectionsInput, Prisma.LabelerUncheckedUpdateWithoutPackageCatalogProjectionsInput>
-}
-
-export type LabelerUpdateWithoutPackageCatalogProjectionsInput = {
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  entity?: Prisma.EntityUpdateOneRequiredWithoutLabelerNestedInput
-  products?: Prisma.ProductUpdateManyWithoutLabelerNestedInput
-}
-
-export type LabelerUncheckedUpdateWithoutPackageCatalogProjectionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  products?: Prisma.ProductUncheckedUpdateManyWithoutLabelerNestedInput
 }
 
 
@@ -483,12 +410,10 @@ export type LabelerUncheckedUpdateWithoutPackageCatalogProjectionsInput = {
 
 export type LabelerCountOutputType = {
   products: number
-  packageCatalogProjections: number
 }
 
 export type LabelerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   products?: boolean | LabelerCountOutputTypeCountProductsArgs
-  packageCatalogProjections?: boolean | LabelerCountOutputTypeCountPackageCatalogProjectionsArgs
 }
 
 /**
@@ -508,13 +433,6 @@ export type LabelerCountOutputTypeCountProductsArgs<ExtArgs extends runtime.Type
   where?: Prisma.ProductWhereInput
 }
 
-/**
- * LabelerCountOutputType without action
- */
-export type LabelerCountOutputTypeCountPackageCatalogProjectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PackageCatalogProjectionWhereInput
-}
-
 
 export type LabelerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -522,7 +440,6 @@ export type LabelerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name?: boolean
   entity?: boolean | Prisma.EntityDefaultArgs<ExtArgs>
   products?: boolean | Prisma.Labeler$productsArgs<ExtArgs>
-  packageCatalogProjections?: boolean | Prisma.Labeler$packageCatalogProjectionsArgs<ExtArgs>
   _count?: boolean | Prisma.LabelerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["labeler"]>
 
@@ -550,7 +467,6 @@ export type LabelerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type LabelerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   entity?: boolean | Prisma.EntityDefaultArgs<ExtArgs>
   products?: boolean | Prisma.Labeler$productsArgs<ExtArgs>
-  packageCatalogProjections?: boolean | Prisma.Labeler$packageCatalogProjectionsArgs<ExtArgs>
   _count?: boolean | Prisma.LabelerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LabelerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -565,7 +481,6 @@ export type $LabelerPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     entity: Prisma.$EntityPayload<ExtArgs>
     products: Prisma.$ProductPayload<ExtArgs>[]
-    packageCatalogProjections: Prisma.$PackageCatalogProjectionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -967,7 +882,6 @@ export interface Prisma__LabelerClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   entity<T extends Prisma.EntityDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EntityDefaultArgs<ExtArgs>>): Prisma.Prisma__EntityClient<runtime.Types.Result.GetResult<Prisma.$EntityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   products<T extends Prisma.Labeler$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Labeler$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  packageCatalogProjections<T extends Prisma.Labeler$packageCatalogProjectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Labeler$packageCatalogProjectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PackageCatalogProjectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1422,30 +1336,6 @@ export type Labeler$productsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[]
-}
-
-/**
- * Labeler.packageCatalogProjections
- */
-export type Labeler$packageCatalogProjectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PackageCatalogProjection
-   */
-  select?: Prisma.PackageCatalogProjectionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PackageCatalogProjection
-   */
-  omit?: Prisma.PackageCatalogProjectionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PackageCatalogProjectionInclude<ExtArgs> | null
-  where?: Prisma.PackageCatalogProjectionWhereInput
-  orderBy?: Prisma.PackageCatalogProjectionOrderByWithRelationInput | Prisma.PackageCatalogProjectionOrderByWithRelationInput[]
-  cursor?: Prisma.PackageCatalogProjectionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PackageCatalogProjectionScalarFieldEnum | Prisma.PackageCatalogProjectionScalarFieldEnum[]
 }
 
 /**

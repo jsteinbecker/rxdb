@@ -257,7 +257,6 @@ export type CatalogViewLevelWhereInput = {
   sortExpression?: Prisma.JsonNullableFilter<"CatalogViewLevel">
   labelTemplate?: Prisma.StringNullableFilter<"CatalogViewLevel"> | string | null
   view?: Prisma.XOR<Prisma.CatalogViewScalarRelationFilter, Prisma.CatalogViewWhereInput>
-  property?: Prisma.XOR<Prisma.PropertyDefinitionScalarRelationFilter, Prisma.PropertyDefinitionWhereInput>
 }
 
 export type CatalogViewLevelOrderByWithRelationInput = {
@@ -272,7 +271,6 @@ export type CatalogViewLevelOrderByWithRelationInput = {
   sortExpression?: Prisma.SortOrderInput | Prisma.SortOrder
   labelTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   view?: Prisma.CatalogViewOrderByWithRelationInput
-  property?: Prisma.PropertyDefinitionOrderByWithRelationInput
 }
 
 export type CatalogViewLevelWhereUniqueInput = Prisma.AtLeast<{
@@ -291,7 +289,6 @@ export type CatalogViewLevelWhereUniqueInput = Prisma.AtLeast<{
   sortExpression?: Prisma.JsonNullableFilter<"CatalogViewLevel">
   labelTemplate?: Prisma.StringNullableFilter<"CatalogViewLevel"> | string | null
   view?: Prisma.XOR<Prisma.CatalogViewScalarRelationFilter, Prisma.CatalogViewWhereInput>
-  property?: Prisma.XOR<Prisma.PropertyDefinitionScalarRelationFilter, Prisma.PropertyDefinitionWhereInput>
 }, "viewId_position">
 
 export type CatalogViewLevelOrderByWithAggregationInput = {
@@ -330,6 +327,7 @@ export type CatalogViewLevelScalarWhereWithAggregatesInput = {
 
 export type CatalogViewLevelCreateInput = {
   position: number
+  propertyId: string
   pinnedMajorVersion: number
   mode?: string
   nullBehavior?: string
@@ -338,7 +336,6 @@ export type CatalogViewLevelCreateInput = {
   sortExpression?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   labelTemplate?: string | null
   view: Prisma.CatalogViewCreateNestedOneWithoutCatalogViewLevelsInput
-  property: Prisma.PropertyDefinitionCreateNestedOneWithoutCatalogViewLevelsInput
 }
 
 export type CatalogViewLevelUncheckedCreateInput = {
@@ -356,6 +353,7 @@ export type CatalogViewLevelUncheckedCreateInput = {
 
 export type CatalogViewLevelUpdateInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  propertyId?: Prisma.StringFieldUpdateOperationsInput | string
   pinnedMajorVersion?: Prisma.IntFieldUpdateOperationsInput | number
   mode?: Prisma.StringFieldUpdateOperationsInput | string
   nullBehavior?: Prisma.StringFieldUpdateOperationsInput | string
@@ -364,7 +362,6 @@ export type CatalogViewLevelUpdateInput = {
   sortExpression?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   labelTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   view?: Prisma.CatalogViewUpdateOneRequiredWithoutCatalogViewLevelsNestedInput
-  property?: Prisma.PropertyDefinitionUpdateOneRequiredWithoutCatalogViewLevelsNestedInput
 }
 
 export type CatalogViewLevelUncheckedUpdateInput = {
@@ -395,6 +392,7 @@ export type CatalogViewLevelCreateManyInput = {
 
 export type CatalogViewLevelUpdateManyMutationInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  propertyId?: Prisma.StringFieldUpdateOperationsInput | string
   pinnedMajorVersion?: Prisma.IntFieldUpdateOperationsInput | number
   mode?: Prisma.StringFieldUpdateOperationsInput | string
   nullBehavior?: Prisma.StringFieldUpdateOperationsInput | string
@@ -479,48 +477,6 @@ export type CatalogViewLevelSumOrderByAggregateInput = {
   pinnedMajorVersion?: Prisma.SortOrder
 }
 
-export type CatalogViewLevelCreateNestedManyWithoutPropertyInput = {
-  create?: Prisma.XOR<Prisma.CatalogViewLevelCreateWithoutPropertyInput, Prisma.CatalogViewLevelUncheckedCreateWithoutPropertyInput> | Prisma.CatalogViewLevelCreateWithoutPropertyInput[] | Prisma.CatalogViewLevelUncheckedCreateWithoutPropertyInput[]
-  connectOrCreate?: Prisma.CatalogViewLevelCreateOrConnectWithoutPropertyInput | Prisma.CatalogViewLevelCreateOrConnectWithoutPropertyInput[]
-  createMany?: Prisma.CatalogViewLevelCreateManyPropertyInputEnvelope
-  connect?: Prisma.CatalogViewLevelWhereUniqueInput | Prisma.CatalogViewLevelWhereUniqueInput[]
-}
-
-export type CatalogViewLevelUncheckedCreateNestedManyWithoutPropertyInput = {
-  create?: Prisma.XOR<Prisma.CatalogViewLevelCreateWithoutPropertyInput, Prisma.CatalogViewLevelUncheckedCreateWithoutPropertyInput> | Prisma.CatalogViewLevelCreateWithoutPropertyInput[] | Prisma.CatalogViewLevelUncheckedCreateWithoutPropertyInput[]
-  connectOrCreate?: Prisma.CatalogViewLevelCreateOrConnectWithoutPropertyInput | Prisma.CatalogViewLevelCreateOrConnectWithoutPropertyInput[]
-  createMany?: Prisma.CatalogViewLevelCreateManyPropertyInputEnvelope
-  connect?: Prisma.CatalogViewLevelWhereUniqueInput | Prisma.CatalogViewLevelWhereUniqueInput[]
-}
-
-export type CatalogViewLevelUpdateManyWithoutPropertyNestedInput = {
-  create?: Prisma.XOR<Prisma.CatalogViewLevelCreateWithoutPropertyInput, Prisma.CatalogViewLevelUncheckedCreateWithoutPropertyInput> | Prisma.CatalogViewLevelCreateWithoutPropertyInput[] | Prisma.CatalogViewLevelUncheckedCreateWithoutPropertyInput[]
-  connectOrCreate?: Prisma.CatalogViewLevelCreateOrConnectWithoutPropertyInput | Prisma.CatalogViewLevelCreateOrConnectWithoutPropertyInput[]
-  upsert?: Prisma.CatalogViewLevelUpsertWithWhereUniqueWithoutPropertyInput | Prisma.CatalogViewLevelUpsertWithWhereUniqueWithoutPropertyInput[]
-  createMany?: Prisma.CatalogViewLevelCreateManyPropertyInputEnvelope
-  set?: Prisma.CatalogViewLevelWhereUniqueInput | Prisma.CatalogViewLevelWhereUniqueInput[]
-  disconnect?: Prisma.CatalogViewLevelWhereUniqueInput | Prisma.CatalogViewLevelWhereUniqueInput[]
-  delete?: Prisma.CatalogViewLevelWhereUniqueInput | Prisma.CatalogViewLevelWhereUniqueInput[]
-  connect?: Prisma.CatalogViewLevelWhereUniqueInput | Prisma.CatalogViewLevelWhereUniqueInput[]
-  update?: Prisma.CatalogViewLevelUpdateWithWhereUniqueWithoutPropertyInput | Prisma.CatalogViewLevelUpdateWithWhereUniqueWithoutPropertyInput[]
-  updateMany?: Prisma.CatalogViewLevelUpdateManyWithWhereWithoutPropertyInput | Prisma.CatalogViewLevelUpdateManyWithWhereWithoutPropertyInput[]
-  deleteMany?: Prisma.CatalogViewLevelScalarWhereInput | Prisma.CatalogViewLevelScalarWhereInput[]
-}
-
-export type CatalogViewLevelUncheckedUpdateManyWithoutPropertyNestedInput = {
-  create?: Prisma.XOR<Prisma.CatalogViewLevelCreateWithoutPropertyInput, Prisma.CatalogViewLevelUncheckedCreateWithoutPropertyInput> | Prisma.CatalogViewLevelCreateWithoutPropertyInput[] | Prisma.CatalogViewLevelUncheckedCreateWithoutPropertyInput[]
-  connectOrCreate?: Prisma.CatalogViewLevelCreateOrConnectWithoutPropertyInput | Prisma.CatalogViewLevelCreateOrConnectWithoutPropertyInput[]
-  upsert?: Prisma.CatalogViewLevelUpsertWithWhereUniqueWithoutPropertyInput | Prisma.CatalogViewLevelUpsertWithWhereUniqueWithoutPropertyInput[]
-  createMany?: Prisma.CatalogViewLevelCreateManyPropertyInputEnvelope
-  set?: Prisma.CatalogViewLevelWhereUniqueInput | Prisma.CatalogViewLevelWhereUniqueInput[]
-  disconnect?: Prisma.CatalogViewLevelWhereUniqueInput | Prisma.CatalogViewLevelWhereUniqueInput[]
-  delete?: Prisma.CatalogViewLevelWhereUniqueInput | Prisma.CatalogViewLevelWhereUniqueInput[]
-  connect?: Prisma.CatalogViewLevelWhereUniqueInput | Prisma.CatalogViewLevelWhereUniqueInput[]
-  update?: Prisma.CatalogViewLevelUpdateWithWhereUniqueWithoutPropertyInput | Prisma.CatalogViewLevelUpdateWithWhereUniqueWithoutPropertyInput[]
-  updateMany?: Prisma.CatalogViewLevelUpdateManyWithWhereWithoutPropertyInput | Prisma.CatalogViewLevelUpdateManyWithWhereWithoutPropertyInput[]
-  deleteMany?: Prisma.CatalogViewLevelScalarWhereInput | Prisma.CatalogViewLevelScalarWhereInput[]
-}
-
 export type CatalogViewLevelCreateNestedManyWithoutViewInput = {
   create?: Prisma.XOR<Prisma.CatalogViewLevelCreateWithoutViewInput, Prisma.CatalogViewLevelUncheckedCreateWithoutViewInput> | Prisma.CatalogViewLevelCreateWithoutViewInput[] | Prisma.CatalogViewLevelUncheckedCreateWithoutViewInput[]
   connectOrCreate?: Prisma.CatalogViewLevelCreateOrConnectWithoutViewInput | Prisma.CatalogViewLevelCreateOrConnectWithoutViewInput[]
@@ -563,74 +519,9 @@ export type CatalogViewLevelUncheckedUpdateManyWithoutViewNestedInput = {
   deleteMany?: Prisma.CatalogViewLevelScalarWhereInput | Prisma.CatalogViewLevelScalarWhereInput[]
 }
 
-export type CatalogViewLevelCreateWithoutPropertyInput = {
-  position: number
-  pinnedMajorVersion: number
-  mode?: string
-  nullBehavior?: string
-  multiValueBehavior?: string
-  sortStrategy?: string
-  sortExpression?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  labelTemplate?: string | null
-  view: Prisma.CatalogViewCreateNestedOneWithoutCatalogViewLevelsInput
-}
-
-export type CatalogViewLevelUncheckedCreateWithoutPropertyInput = {
-  viewId: string
-  position: number
-  pinnedMajorVersion: number
-  mode?: string
-  nullBehavior?: string
-  multiValueBehavior?: string
-  sortStrategy?: string
-  sortExpression?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  labelTemplate?: string | null
-}
-
-export type CatalogViewLevelCreateOrConnectWithoutPropertyInput = {
-  where: Prisma.CatalogViewLevelWhereUniqueInput
-  create: Prisma.XOR<Prisma.CatalogViewLevelCreateWithoutPropertyInput, Prisma.CatalogViewLevelUncheckedCreateWithoutPropertyInput>
-}
-
-export type CatalogViewLevelCreateManyPropertyInputEnvelope = {
-  data: Prisma.CatalogViewLevelCreateManyPropertyInput | Prisma.CatalogViewLevelCreateManyPropertyInput[]
-  skipDuplicates?: boolean
-}
-
-export type CatalogViewLevelUpsertWithWhereUniqueWithoutPropertyInput = {
-  where: Prisma.CatalogViewLevelWhereUniqueInput
-  update: Prisma.XOR<Prisma.CatalogViewLevelUpdateWithoutPropertyInput, Prisma.CatalogViewLevelUncheckedUpdateWithoutPropertyInput>
-  create: Prisma.XOR<Prisma.CatalogViewLevelCreateWithoutPropertyInput, Prisma.CatalogViewLevelUncheckedCreateWithoutPropertyInput>
-}
-
-export type CatalogViewLevelUpdateWithWhereUniqueWithoutPropertyInput = {
-  where: Prisma.CatalogViewLevelWhereUniqueInput
-  data: Prisma.XOR<Prisma.CatalogViewLevelUpdateWithoutPropertyInput, Prisma.CatalogViewLevelUncheckedUpdateWithoutPropertyInput>
-}
-
-export type CatalogViewLevelUpdateManyWithWhereWithoutPropertyInput = {
-  where: Prisma.CatalogViewLevelScalarWhereInput
-  data: Prisma.XOR<Prisma.CatalogViewLevelUpdateManyMutationInput, Prisma.CatalogViewLevelUncheckedUpdateManyWithoutPropertyInput>
-}
-
-export type CatalogViewLevelScalarWhereInput = {
-  AND?: Prisma.CatalogViewLevelScalarWhereInput | Prisma.CatalogViewLevelScalarWhereInput[]
-  OR?: Prisma.CatalogViewLevelScalarWhereInput[]
-  NOT?: Prisma.CatalogViewLevelScalarWhereInput | Prisma.CatalogViewLevelScalarWhereInput[]
-  viewId?: Prisma.UuidFilter<"CatalogViewLevel"> | string
-  position?: Prisma.IntFilter<"CatalogViewLevel"> | number
-  propertyId?: Prisma.UuidFilter<"CatalogViewLevel"> | string
-  pinnedMajorVersion?: Prisma.IntFilter<"CatalogViewLevel"> | number
-  mode?: Prisma.StringFilter<"CatalogViewLevel"> | string
-  nullBehavior?: Prisma.StringFilter<"CatalogViewLevel"> | string
-  multiValueBehavior?: Prisma.StringFilter<"CatalogViewLevel"> | string
-  sortStrategy?: Prisma.StringFilter<"CatalogViewLevel"> | string
-  sortExpression?: Prisma.JsonNullableFilter<"CatalogViewLevel">
-  labelTemplate?: Prisma.StringNullableFilter<"CatalogViewLevel"> | string | null
-}
-
 export type CatalogViewLevelCreateWithoutViewInput = {
   position: number
+  propertyId: string
   pinnedMajorVersion: number
   mode?: string
   nullBehavior?: string
@@ -638,7 +529,6 @@ export type CatalogViewLevelCreateWithoutViewInput = {
   sortStrategy?: string
   sortExpression?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   labelTemplate?: string | null
-  property: Prisma.PropertyDefinitionCreateNestedOneWithoutCatalogViewLevelsInput
 }
 
 export type CatalogViewLevelUncheckedCreateWithoutViewInput = {
@@ -679,52 +569,20 @@ export type CatalogViewLevelUpdateManyWithWhereWithoutViewInput = {
   data: Prisma.XOR<Prisma.CatalogViewLevelUpdateManyMutationInput, Prisma.CatalogViewLevelUncheckedUpdateManyWithoutViewInput>
 }
 
-export type CatalogViewLevelCreateManyPropertyInput = {
-  viewId: string
-  position: number
-  pinnedMajorVersion: number
-  mode?: string
-  nullBehavior?: string
-  multiValueBehavior?: string
-  sortStrategy?: string
-  sortExpression?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  labelTemplate?: string | null
-}
-
-export type CatalogViewLevelUpdateWithoutPropertyInput = {
-  position?: Prisma.IntFieldUpdateOperationsInput | number
-  pinnedMajorVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  mode?: Prisma.StringFieldUpdateOperationsInput | string
-  nullBehavior?: Prisma.StringFieldUpdateOperationsInput | string
-  multiValueBehavior?: Prisma.StringFieldUpdateOperationsInput | string
-  sortStrategy?: Prisma.StringFieldUpdateOperationsInput | string
-  sortExpression?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  labelTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  view?: Prisma.CatalogViewUpdateOneRequiredWithoutCatalogViewLevelsNestedInput
-}
-
-export type CatalogViewLevelUncheckedUpdateWithoutPropertyInput = {
-  viewId?: Prisma.StringFieldUpdateOperationsInput | string
-  position?: Prisma.IntFieldUpdateOperationsInput | number
-  pinnedMajorVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  mode?: Prisma.StringFieldUpdateOperationsInput | string
-  nullBehavior?: Prisma.StringFieldUpdateOperationsInput | string
-  multiValueBehavior?: Prisma.StringFieldUpdateOperationsInput | string
-  sortStrategy?: Prisma.StringFieldUpdateOperationsInput | string
-  sortExpression?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  labelTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type CatalogViewLevelUncheckedUpdateManyWithoutPropertyInput = {
-  viewId?: Prisma.StringFieldUpdateOperationsInput | string
-  position?: Prisma.IntFieldUpdateOperationsInput | number
-  pinnedMajorVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  mode?: Prisma.StringFieldUpdateOperationsInput | string
-  nullBehavior?: Prisma.StringFieldUpdateOperationsInput | string
-  multiValueBehavior?: Prisma.StringFieldUpdateOperationsInput | string
-  sortStrategy?: Prisma.StringFieldUpdateOperationsInput | string
-  sortExpression?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  labelTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+export type CatalogViewLevelScalarWhereInput = {
+  AND?: Prisma.CatalogViewLevelScalarWhereInput | Prisma.CatalogViewLevelScalarWhereInput[]
+  OR?: Prisma.CatalogViewLevelScalarWhereInput[]
+  NOT?: Prisma.CatalogViewLevelScalarWhereInput | Prisma.CatalogViewLevelScalarWhereInput[]
+  viewId?: Prisma.UuidFilter<"CatalogViewLevel"> | string
+  position?: Prisma.IntFilter<"CatalogViewLevel"> | number
+  propertyId?: Prisma.UuidFilter<"CatalogViewLevel"> | string
+  pinnedMajorVersion?: Prisma.IntFilter<"CatalogViewLevel"> | number
+  mode?: Prisma.StringFilter<"CatalogViewLevel"> | string
+  nullBehavior?: Prisma.StringFilter<"CatalogViewLevel"> | string
+  multiValueBehavior?: Prisma.StringFilter<"CatalogViewLevel"> | string
+  sortStrategy?: Prisma.StringFilter<"CatalogViewLevel"> | string
+  sortExpression?: Prisma.JsonNullableFilter<"CatalogViewLevel">
+  labelTemplate?: Prisma.StringNullableFilter<"CatalogViewLevel"> | string | null
 }
 
 export type CatalogViewLevelCreateManyViewInput = {
@@ -741,6 +599,7 @@ export type CatalogViewLevelCreateManyViewInput = {
 
 export type CatalogViewLevelUpdateWithoutViewInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  propertyId?: Prisma.StringFieldUpdateOperationsInput | string
   pinnedMajorVersion?: Prisma.IntFieldUpdateOperationsInput | number
   mode?: Prisma.StringFieldUpdateOperationsInput | string
   nullBehavior?: Prisma.StringFieldUpdateOperationsInput | string
@@ -748,7 +607,6 @@ export type CatalogViewLevelUpdateWithoutViewInput = {
   sortStrategy?: Prisma.StringFieldUpdateOperationsInput | string
   sortExpression?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   labelTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  property?: Prisma.PropertyDefinitionUpdateOneRequiredWithoutCatalogViewLevelsNestedInput
 }
 
 export type CatalogViewLevelUncheckedUpdateWithoutViewInput = {
@@ -789,7 +647,6 @@ export type CatalogViewLevelSelect<ExtArgs extends runtime.Types.Extensions.Inte
   sortExpression?: boolean
   labelTemplate?: boolean
   view?: boolean | Prisma.CatalogViewDefaultArgs<ExtArgs>
-  property?: boolean | Prisma.PropertyDefinitionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["catalogViewLevel"]>
 
 export type CatalogViewLevelSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -804,7 +661,6 @@ export type CatalogViewLevelSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   sortExpression?: boolean
   labelTemplate?: boolean
   view?: boolean | Prisma.CatalogViewDefaultArgs<ExtArgs>
-  property?: boolean | Prisma.PropertyDefinitionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["catalogViewLevel"]>
 
 export type CatalogViewLevelSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -819,7 +675,6 @@ export type CatalogViewLevelSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   sortExpression?: boolean
   labelTemplate?: boolean
   view?: boolean | Prisma.CatalogViewDefaultArgs<ExtArgs>
-  property?: boolean | Prisma.PropertyDefinitionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["catalogViewLevel"]>
 
 export type CatalogViewLevelSelectScalar = {
@@ -838,22 +693,18 @@ export type CatalogViewLevelSelectScalar = {
 export type CatalogViewLevelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"viewId" | "position" | "propertyId" | "pinnedMajorVersion" | "mode" | "nullBehavior" | "multiValueBehavior" | "sortStrategy" | "sortExpression" | "labelTemplate", ExtArgs["result"]["catalogViewLevel"]>
 export type CatalogViewLevelInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   view?: boolean | Prisma.CatalogViewDefaultArgs<ExtArgs>
-  property?: boolean | Prisma.PropertyDefinitionDefaultArgs<ExtArgs>
 }
 export type CatalogViewLevelIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   view?: boolean | Prisma.CatalogViewDefaultArgs<ExtArgs>
-  property?: boolean | Prisma.PropertyDefinitionDefaultArgs<ExtArgs>
 }
 export type CatalogViewLevelIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   view?: boolean | Prisma.CatalogViewDefaultArgs<ExtArgs>
-  property?: boolean | Prisma.PropertyDefinitionDefaultArgs<ExtArgs>
 }
 
 export type $CatalogViewLevelPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CatalogViewLevel"
   objects: {
     view: Prisma.$CatalogViewPayload<ExtArgs>
-    property: Prisma.$PropertyDefinitionPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     viewId: string
@@ -1261,7 +1112,6 @@ readonly fields: CatalogViewLevelFieldRefs;
 export interface Prisma__CatalogViewLevelClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   view<T extends Prisma.CatalogViewDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CatalogViewDefaultArgs<ExtArgs>>): Prisma.Prisma__CatalogViewClient<runtime.Types.Result.GetResult<Prisma.$CatalogViewPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  property<T extends Prisma.PropertyDefinitionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PropertyDefinitionDefaultArgs<ExtArgs>>): Prisma.Prisma__PropertyDefinitionClient<runtime.Types.Result.GetResult<Prisma.$PropertyDefinitionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

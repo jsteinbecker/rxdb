@@ -139,31 +139,6 @@ export type IngestionRun = Prisma.IngestionRunModel
  */
 export type SourceRecord = Prisma.SourceRecordModel
 /**
- * Model PropertyDefinition
- * 
- */
-export type PropertyDefinition = Prisma.PropertyDefinitionModel
-/**
- * Model FactAssertion
- * 
- */
-export type FactAssertion = Prisma.FactAssertionModel
-/**
- * Model ResolutionPolicy
- * 
- */
-export type ResolutionPolicy = Prisma.ResolutionPolicyModel
-/**
- * Model ResolutionRun
- * 
- */
-export type ResolutionRun = Prisma.ResolutionRunModel
-/**
- * Model PropertyValue
- * 
- */
-export type PropertyValue = Prisma.PropertyValueModel
-/**
  * Model EntityMapping
  * 
  */
@@ -173,31 +148,6 @@ export type EntityMapping = Prisma.EntityMappingModel
  * 
  */
 export type ReviewItem = Prisma.ReviewItemModel
-/**
- * Model Derivation
- * 
- */
-export type Derivation = Prisma.DerivationModel
-/**
- * Model DerivationInput
- * 
- */
-export type DerivationInput = Prisma.DerivationInputModel
-/**
- * Model DerivationDirty
- * 
- */
-export type DerivationDirty = Prisma.DerivationDirtyModel
-/**
- * Model PropertyGroupIndex
- * 
- */
-export type PropertyGroupIndex = Prisma.PropertyGroupIndexModel
-/**
- * Model PackageCatalogProjection
- * 
- */
-export type PackageCatalogProjection = Prisma.PackageCatalogProjectionModel
 /**
  * Model CatalogView
  * 

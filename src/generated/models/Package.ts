@@ -194,7 +194,6 @@ export type PackageWhereInput = {
   components?: Prisma.PackageComponentListRelationFilter
   containedIn?: Prisma.PackageComponentListRelationFilter
   formularyItemPackages?: Prisma.FormularyItemPackageListRelationFilter
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionListRelationFilter
   containerSpecs?: Prisma.ContainerSpecListRelationFilter
   componentInUseLimits?: Prisma.ComponentInUseLimitListRelationFilter
   slotCandidates?: Prisma.SlotCandidateListRelationFilter
@@ -218,7 +217,6 @@ export type PackageOrderByWithRelationInput = {
   components?: Prisma.PackageComponentOrderByRelationAggregateInput
   containedIn?: Prisma.PackageComponentOrderByRelationAggregateInput
   formularyItemPackages?: Prisma.FormularyItemPackageOrderByRelationAggregateInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionOrderByRelationAggregateInput
   containerSpecs?: Prisma.ContainerSpecOrderByRelationAggregateInput
   componentInUseLimits?: Prisma.ComponentInUseLimitOrderByRelationAggregateInput
   slotCandidates?: Prisma.SlotCandidateOrderByRelationAggregateInput
@@ -246,7 +244,6 @@ export type PackageWhereUniqueInput = Prisma.AtLeast<{
   components?: Prisma.PackageComponentListRelationFilter
   containedIn?: Prisma.PackageComponentListRelationFilter
   formularyItemPackages?: Prisma.FormularyItemPackageListRelationFilter
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionListRelationFilter
   containerSpecs?: Prisma.ContainerSpecListRelationFilter
   componentInUseLimits?: Prisma.ComponentInUseLimitListRelationFilter
   slotCandidates?: Prisma.SlotCandidateListRelationFilter
@@ -292,7 +289,6 @@ export type PackageCreateInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -315,7 +311,6 @@ export type PackageUncheckedCreateInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -337,7 +332,6 @@ export type PackageUpdateInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -360,7 +354,6 @@ export type PackageUncheckedUpdateInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
@@ -520,20 +513,6 @@ export type PackageUpdateOneWithoutContainedInNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PackageUpdateToOneWithWhereWithoutContainedInInput, Prisma.PackageUpdateWithoutContainedInInput>, Prisma.PackageUncheckedUpdateWithoutContainedInInput>
 }
 
-export type PackageCreateNestedOneWithoutPackageCatalogProjectionsInput = {
-  create?: Prisma.XOR<Prisma.PackageCreateWithoutPackageCatalogProjectionsInput, Prisma.PackageUncheckedCreateWithoutPackageCatalogProjectionsInput>
-  connectOrCreate?: Prisma.PackageCreateOrConnectWithoutPackageCatalogProjectionsInput
-  connect?: Prisma.PackageWhereUniqueInput
-}
-
-export type PackageUpdateOneRequiredWithoutPackageCatalogProjectionsNestedInput = {
-  create?: Prisma.XOR<Prisma.PackageCreateWithoutPackageCatalogProjectionsInput, Prisma.PackageUncheckedCreateWithoutPackageCatalogProjectionsInput>
-  connectOrCreate?: Prisma.PackageCreateOrConnectWithoutPackageCatalogProjectionsInput
-  upsert?: Prisma.PackageUpsertWithoutPackageCatalogProjectionsInput
-  connect?: Prisma.PackageWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PackageUpdateToOneWithWhereWithoutPackageCatalogProjectionsInput, Prisma.PackageUpdateWithoutPackageCatalogProjectionsInput>, Prisma.PackageUncheckedUpdateWithoutPackageCatalogProjectionsInput>
-}
-
 export type PackageCreateNestedOneWithoutContainerSpecsInput = {
   create?: Prisma.XOR<Prisma.PackageCreateWithoutContainerSpecsInput, Prisma.PackageUncheckedCreateWithoutContainerSpecsInput>
   connectOrCreate?: Prisma.PackageCreateOrConnectWithoutContainerSpecsInput
@@ -686,7 +665,6 @@ export type PackageCreateWithoutEntityInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -707,7 +685,6 @@ export type PackageUncheckedCreateWithoutEntityInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -744,7 +721,6 @@ export type PackageUpdateWithoutEntityInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -765,7 +741,6 @@ export type PackageUncheckedUpdateWithoutEntityInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
@@ -786,7 +761,6 @@ export type PackageCreateWithoutFormularyItemPackagesInput = {
   entity: Prisma.EntityCreateNestedOneWithoutPackageInput
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -808,7 +782,6 @@ export type PackageUncheckedCreateWithoutFormularyItemPackagesInput = {
   isUnitOfUse?: boolean | null
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -845,7 +818,6 @@ export type PackageUpdateWithoutFormularyItemPackagesInput = {
   entity?: Prisma.EntityUpdateOneRequiredWithoutPackageNestedInput
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -867,7 +839,6 @@ export type PackageUncheckedUpdateWithoutFormularyItemPackagesInput = {
   isUnitOfUse?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
@@ -888,7 +859,6 @@ export type PackageCreateWithoutComponentsInput = {
   entity: Prisma.EntityCreateNestedOneWithoutPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -910,7 +880,6 @@ export type PackageUncheckedCreateWithoutComponentsInput = {
   isUnitOfUse?: boolean | null
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -936,7 +905,6 @@ export type PackageCreateWithoutContainedInInput = {
   entity: Prisma.EntityCreateNestedOneWithoutPackageInput
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -958,7 +926,6 @@ export type PackageUncheckedCreateWithoutContainedInInput = {
   isUnitOfUse?: boolean | null
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -995,7 +962,6 @@ export type PackageUpdateWithoutComponentsInput = {
   entity?: Prisma.EntityUpdateOneRequiredWithoutPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -1017,7 +983,6 @@ export type PackageUncheckedUpdateWithoutComponentsInput = {
   isUnitOfUse?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
@@ -1049,7 +1014,6 @@ export type PackageUpdateWithoutContainedInInput = {
   entity?: Prisma.EntityUpdateOneRequiredWithoutPackageNestedInput
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -1070,109 +1034,6 @@ export type PackageUncheckedUpdateWithoutContainedInInput = {
   billingUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isUnitOfUse?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
-  formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
-  containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
-  slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
-  componentCosts?: Prisma.ComponentCostUncheckedUpdateManyWithoutPackageNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedUpdateManyWithoutPackageNestedInput
-  buildPlanLines?: Prisma.BuildPlanLineUncheckedUpdateManyWithoutPackageNestedInput
-  openComponents?: Prisma.OpenComponentUncheckedUpdateManyWithoutPackageNestedInput
-  productForm?: Prisma.ProductFormPackageUncheckedUpdateOneWithoutPackageNestedInput
-  productFormRoutePreps?: Prisma.ProductFormRoutePrepUncheckedUpdateManyWithoutPackageNestedInput
-  formulaSlotPackages?: Prisma.FormulaSlotPackageUncheckedUpdateManyWithoutPackageNestedInput
-}
-
-export type PackageCreateWithoutPackageCatalogProjectionsInput = {
-  description?: string | null
-  containerType?: string | null
-  billingUnit?: string | null
-  isUnitOfUse?: boolean | null
-  entity: Prisma.EntityCreateNestedOneWithoutPackageInput
-  components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
-  containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
-  formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
-  slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
-  componentCosts?: Prisma.ComponentCostCreateNestedManyWithoutPackageInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityCreateNestedManyWithoutPackageInput
-  buildPlanLines?: Prisma.BuildPlanLineCreateNestedManyWithoutPackageInput
-  openComponents?: Prisma.OpenComponentCreateNestedManyWithoutPackageInput
-  productForm?: Prisma.ProductFormPackageCreateNestedOneWithoutPackageInput
-  productFormRoutePreps?: Prisma.ProductFormRoutePrepCreateNestedManyWithoutPackageInput
-  formulaSlotPackages?: Prisma.FormulaSlotPackageCreateNestedManyWithoutPackageInput
-}
-
-export type PackageUncheckedCreateWithoutPackageCatalogProjectionsInput = {
-  id: string
-  type?: $Enums.EntityType
-  description?: string | null
-  containerType?: string | null
-  billingUnit?: string | null
-  isUnitOfUse?: boolean | null
-  components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
-  containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
-  formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
-  slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
-  componentCosts?: Prisma.ComponentCostUncheckedCreateNestedManyWithoutPackageInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUncheckedCreateNestedManyWithoutPackageInput
-  buildPlanLines?: Prisma.BuildPlanLineUncheckedCreateNestedManyWithoutPackageInput
-  openComponents?: Prisma.OpenComponentUncheckedCreateNestedManyWithoutPackageInput
-  productForm?: Prisma.ProductFormPackageUncheckedCreateNestedOneWithoutPackageInput
-  productFormRoutePreps?: Prisma.ProductFormRoutePrepUncheckedCreateNestedManyWithoutPackageInput
-  formulaSlotPackages?: Prisma.FormulaSlotPackageUncheckedCreateNestedManyWithoutPackageInput
-}
-
-export type PackageCreateOrConnectWithoutPackageCatalogProjectionsInput = {
-  where: Prisma.PackageWhereUniqueInput
-  create: Prisma.XOR<Prisma.PackageCreateWithoutPackageCatalogProjectionsInput, Prisma.PackageUncheckedCreateWithoutPackageCatalogProjectionsInput>
-}
-
-export type PackageUpsertWithoutPackageCatalogProjectionsInput = {
-  update: Prisma.XOR<Prisma.PackageUpdateWithoutPackageCatalogProjectionsInput, Prisma.PackageUncheckedUpdateWithoutPackageCatalogProjectionsInput>
-  create: Prisma.XOR<Prisma.PackageCreateWithoutPackageCatalogProjectionsInput, Prisma.PackageUncheckedCreateWithoutPackageCatalogProjectionsInput>
-  where?: Prisma.PackageWhereInput
-}
-
-export type PackageUpdateToOneWithWhereWithoutPackageCatalogProjectionsInput = {
-  where?: Prisma.PackageWhereInput
-  data: Prisma.XOR<Prisma.PackageUpdateWithoutPackageCatalogProjectionsInput, Prisma.PackageUncheckedUpdateWithoutPackageCatalogProjectionsInput>
-}
-
-export type PackageUpdateWithoutPackageCatalogProjectionsInput = {
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  containerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  billingUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isUnitOfUse?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  entity?: Prisma.EntityUpdateOneRequiredWithoutPackageNestedInput
-  components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
-  containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
-  formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
-  componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
-  slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
-  componentCosts?: Prisma.ComponentCostUpdateManyWithoutPackageNestedInput
-  componentAvailabilities?: Prisma.ComponentAvailabilityUpdateManyWithoutPackageNestedInput
-  buildPlanLines?: Prisma.BuildPlanLineUpdateManyWithoutPackageNestedInput
-  openComponents?: Prisma.OpenComponentUpdateManyWithoutPackageNestedInput
-  productForm?: Prisma.ProductFormPackageUpdateOneWithoutPackageNestedInput
-  productFormRoutePreps?: Prisma.ProductFormRoutePrepUpdateManyWithoutPackageNestedInput
-  formulaSlotPackages?: Prisma.FormulaSlotPackageUpdateManyWithoutPackageNestedInput
-}
-
-export type PackageUncheckedUpdateWithoutPackageCatalogProjectionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  containerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  billingUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isUnitOfUse?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
-  containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
@@ -1195,7 +1056,6 @@ export type PackageCreateWithoutContainerSpecsInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
   componentCosts?: Prisma.ComponentCostCreateNestedManyWithoutPackageInput
@@ -1217,7 +1077,6 @@ export type PackageUncheckedCreateWithoutContainerSpecsInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
   componentCosts?: Prisma.ComponentCostUncheckedCreateNestedManyWithoutPackageInput
@@ -1254,7 +1113,6 @@ export type PackageUpdateWithoutContainerSpecsInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
   componentCosts?: Prisma.ComponentCostUpdateManyWithoutPackageNestedInput
@@ -1276,7 +1134,6 @@ export type PackageUncheckedUpdateWithoutContainerSpecsInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
   componentCosts?: Prisma.ComponentCostUncheckedUpdateManyWithoutPackageNestedInput
@@ -1297,7 +1154,6 @@ export type PackageCreateWithoutComponentInUseLimitsInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
   componentCosts?: Prisma.ComponentCostCreateNestedManyWithoutPackageInput
@@ -1319,7 +1175,6 @@ export type PackageUncheckedCreateWithoutComponentInUseLimitsInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
   componentCosts?: Prisma.ComponentCostUncheckedCreateNestedManyWithoutPackageInput
@@ -1356,7 +1211,6 @@ export type PackageUpdateWithoutComponentInUseLimitsInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
   componentCosts?: Prisma.ComponentCostUpdateManyWithoutPackageNestedInput
@@ -1378,7 +1232,6 @@ export type PackageUncheckedUpdateWithoutComponentInUseLimitsInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
   componentCosts?: Prisma.ComponentCostUncheckedUpdateManyWithoutPackageNestedInput
@@ -1399,7 +1252,6 @@ export type PackageCreateWithoutSlotCandidatesInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   componentCosts?: Prisma.ComponentCostCreateNestedManyWithoutPackageInput
@@ -1421,7 +1273,6 @@ export type PackageUncheckedCreateWithoutSlotCandidatesInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   componentCosts?: Prisma.ComponentCostUncheckedCreateNestedManyWithoutPackageInput
@@ -1458,7 +1309,6 @@ export type PackageUpdateWithoutSlotCandidatesInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   componentCosts?: Prisma.ComponentCostUpdateManyWithoutPackageNestedInput
@@ -1480,7 +1330,6 @@ export type PackageUncheckedUpdateWithoutSlotCandidatesInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   componentCosts?: Prisma.ComponentCostUncheckedUpdateManyWithoutPackageNestedInput
@@ -1501,7 +1350,6 @@ export type PackageCreateWithoutComponentCostsInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -1523,7 +1371,6 @@ export type PackageUncheckedCreateWithoutComponentCostsInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -1560,7 +1407,6 @@ export type PackageUpdateWithoutComponentCostsInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -1582,7 +1428,6 @@ export type PackageUncheckedUpdateWithoutComponentCostsInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
@@ -1603,7 +1448,6 @@ export type PackageCreateWithoutComponentAvailabilitiesInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -1625,7 +1469,6 @@ export type PackageUncheckedCreateWithoutComponentAvailabilitiesInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -1662,7 +1505,6 @@ export type PackageUpdateWithoutComponentAvailabilitiesInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -1684,7 +1526,6 @@ export type PackageUncheckedUpdateWithoutComponentAvailabilitiesInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
@@ -1705,7 +1546,6 @@ export type PackageCreateWithoutBuildPlanLinesInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -1727,7 +1567,6 @@ export type PackageUncheckedCreateWithoutBuildPlanLinesInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -1764,7 +1603,6 @@ export type PackageUpdateWithoutBuildPlanLinesInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -1786,7 +1624,6 @@ export type PackageUncheckedUpdateWithoutBuildPlanLinesInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
@@ -1807,7 +1644,6 @@ export type PackageCreateWithoutOpenComponentsInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -1829,7 +1665,6 @@ export type PackageUncheckedCreateWithoutOpenComponentsInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -1866,7 +1701,6 @@ export type PackageUpdateWithoutOpenComponentsInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -1888,7 +1722,6 @@ export type PackageUncheckedUpdateWithoutOpenComponentsInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
@@ -1909,7 +1742,6 @@ export type PackageCreateWithoutProductFormInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -1931,7 +1763,6 @@ export type PackageUncheckedCreateWithoutProductFormInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -1968,7 +1799,6 @@ export type PackageUpdateWithoutProductFormInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -1990,7 +1820,6 @@ export type PackageUncheckedUpdateWithoutProductFormInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
@@ -2011,7 +1840,6 @@ export type PackageCreateWithoutProductFormRoutePrepsInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -2033,7 +1861,6 @@ export type PackageUncheckedCreateWithoutProductFormRoutePrepsInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -2070,7 +1897,6 @@ export type PackageUpdateWithoutProductFormRoutePrepsInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -2092,7 +1918,6 @@ export type PackageUncheckedUpdateWithoutProductFormRoutePrepsInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
@@ -2113,7 +1938,6 @@ export type PackageCreateWithoutFormulaSlotPackagesInput = {
   components?: Prisma.PackageComponentCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateCreateNestedManyWithoutPackageInput
@@ -2135,7 +1959,6 @@ export type PackageUncheckedCreateWithoutFormulaSlotPackagesInput = {
   components?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutParentPackageInput
   containedIn?: Prisma.PackageComponentUncheckedCreateNestedManyWithoutChildPackageInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedCreateNestedManyWithoutPackageInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedCreateNestedManyWithoutPackageInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutPackageInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedCreateNestedManyWithoutPackageInput
   slotCandidates?: Prisma.SlotCandidateUncheckedCreateNestedManyWithoutPackageInput
@@ -2172,7 +1995,6 @@ export type PackageUpdateWithoutFormulaSlotPackagesInput = {
   components?: Prisma.PackageComponentUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUpdateManyWithoutPackageNestedInput
@@ -2194,7 +2016,6 @@ export type PackageUncheckedUpdateWithoutFormulaSlotPackagesInput = {
   components?: Prisma.PackageComponentUncheckedUpdateManyWithoutParentPackageNestedInput
   containedIn?: Prisma.PackageComponentUncheckedUpdateManyWithoutChildPackageNestedInput
   formularyItemPackages?: Prisma.FormularyItemPackageUncheckedUpdateManyWithoutPackageNestedInput
-  packageCatalogProjections?: Prisma.PackageCatalogProjectionUncheckedUpdateManyWithoutPackageNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutPackageNestedInput
   componentInUseLimits?: Prisma.ComponentInUseLimitUncheckedUpdateManyWithoutPackageNestedInput
   slotCandidates?: Prisma.SlotCandidateUncheckedUpdateManyWithoutPackageNestedInput
@@ -2215,7 +2036,6 @@ export type PackageCountOutputType = {
   components: number
   containedIn: number
   formularyItemPackages: number
-  packageCatalogProjections: number
   containerSpecs: number
   componentInUseLimits: number
   slotCandidates: number
@@ -2231,7 +2051,6 @@ export type PackageCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   components?: boolean | PackageCountOutputTypeCountComponentsArgs
   containedIn?: boolean | PackageCountOutputTypeCountContainedInArgs
   formularyItemPackages?: boolean | PackageCountOutputTypeCountFormularyItemPackagesArgs
-  packageCatalogProjections?: boolean | PackageCountOutputTypeCountPackageCatalogProjectionsArgs
   containerSpecs?: boolean | PackageCountOutputTypeCountContainerSpecsArgs
   componentInUseLimits?: boolean | PackageCountOutputTypeCountComponentInUseLimitsArgs
   slotCandidates?: boolean | PackageCountOutputTypeCountSlotCandidatesArgs
@@ -2272,13 +2091,6 @@ export type PackageCountOutputTypeCountContainedInArgs<ExtArgs extends runtime.T
  */
 export type PackageCountOutputTypeCountFormularyItemPackagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.FormularyItemPackageWhereInput
-}
-
-/**
- * PackageCountOutputType without action
- */
-export type PackageCountOutputTypeCountPackageCatalogProjectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PackageCatalogProjectionWhereInput
 }
 
 /**
@@ -2356,7 +2168,6 @@ export type PackageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   components?: boolean | Prisma.Package$componentsArgs<ExtArgs>
   containedIn?: boolean | Prisma.Package$containedInArgs<ExtArgs>
   formularyItemPackages?: boolean | Prisma.Package$formularyItemPackagesArgs<ExtArgs>
-  packageCatalogProjections?: boolean | Prisma.Package$packageCatalogProjectionsArgs<ExtArgs>
   containerSpecs?: boolean | Prisma.Package$containerSpecsArgs<ExtArgs>
   componentInUseLimits?: boolean | Prisma.Package$componentInUseLimitsArgs<ExtArgs>
   slotCandidates?: boolean | Prisma.Package$slotCandidatesArgs<ExtArgs>
@@ -2405,7 +2216,6 @@ export type PackageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   components?: boolean | Prisma.Package$componentsArgs<ExtArgs>
   containedIn?: boolean | Prisma.Package$containedInArgs<ExtArgs>
   formularyItemPackages?: boolean | Prisma.Package$formularyItemPackagesArgs<ExtArgs>
-  packageCatalogProjections?: boolean | Prisma.Package$packageCatalogProjectionsArgs<ExtArgs>
   containerSpecs?: boolean | Prisma.Package$containerSpecsArgs<ExtArgs>
   componentInUseLimits?: boolean | Prisma.Package$componentInUseLimitsArgs<ExtArgs>
   slotCandidates?: boolean | Prisma.Package$slotCandidatesArgs<ExtArgs>
@@ -2432,7 +2242,6 @@ export type $PackagePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     components: Prisma.$PackageComponentPayload<ExtArgs>[]
     containedIn: Prisma.$PackageComponentPayload<ExtArgs>[]
     formularyItemPackages: Prisma.$FormularyItemPackagePayload<ExtArgs>[]
-    packageCatalogProjections: Prisma.$PackageCatalogProjectionPayload<ExtArgs>[]
     containerSpecs: Prisma.$ContainerSpecPayload<ExtArgs>[]
     componentInUseLimits: Prisma.$ComponentInUseLimitPayload<ExtArgs>[]
     slotCandidates: Prisma.$SlotCandidatePayload<ExtArgs>[]
@@ -2849,7 +2658,6 @@ export interface Prisma__PackageClient<T, Null = never, ExtArgs extends runtime.
   components<T extends Prisma.Package$componentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Package$componentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PackageComponentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   containedIn<T extends Prisma.Package$containedInArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Package$containedInArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PackageComponentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   formularyItemPackages<T extends Prisma.Package$formularyItemPackagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Package$formularyItemPackagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FormularyItemPackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  packageCatalogProjections<T extends Prisma.Package$packageCatalogProjectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Package$packageCatalogProjectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PackageCatalogProjectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   containerSpecs<T extends Prisma.Package$containerSpecsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Package$containerSpecsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContainerSpecPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   componentInUseLimits<T extends Prisma.Package$componentInUseLimitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Package$componentInUseLimitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ComponentInUseLimitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   slotCandidates<T extends Prisma.Package$slotCandidatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Package$slotCandidatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SlotCandidatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3365,30 +3173,6 @@ export type Package$formularyItemPackagesArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.FormularyItemPackageScalarFieldEnum | Prisma.FormularyItemPackageScalarFieldEnum[]
-}
-
-/**
- * Package.packageCatalogProjections
- */
-export type Package$packageCatalogProjectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PackageCatalogProjection
-   */
-  select?: Prisma.PackageCatalogProjectionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PackageCatalogProjection
-   */
-  omit?: Prisma.PackageCatalogProjectionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PackageCatalogProjectionInclude<ExtArgs> | null
-  where?: Prisma.PackageCatalogProjectionWhereInput
-  orderBy?: Prisma.PackageCatalogProjectionOrderByWithRelationInput | Prisma.PackageCatalogProjectionOrderByWithRelationInput[]
-  cursor?: Prisma.PackageCatalogProjectionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PackageCatalogProjectionScalarFieldEnum | Prisma.PackageCatalogProjectionScalarFieldEnum[]
 }
 
 /**
