@@ -7,6 +7,11 @@ card per step the labels state, grouped by route. Each card carries how many of 
 route's labels state it, and the fields where a minority step differs from the
 most-stated one are flagged on the card.
 
+When labels for the same gross size (same powder, bottle or vial, concentration and
+diluent) disagree only on the diluent amount, those cards fold into one: the diluent
+stage becomes a compact grid of every stated volume with its label count, and a
+short note tells the reader to follow the unit of use's own instructions or its PI.
+
 The total volume on the solution is derived (vial content ÷ concentration), so it is
 marked approximate; labels' own withdrawal volumes live on the package view.
 
@@ -17,7 +22,12 @@ Usage:
 -->
 <script lang="ts">
   import { formatNdc } from '#lib/catalog/ndc.ts';
-  import type { ConsensusStep, VialPrepRouteGroup, VialPrepVariants } from '#lib/compounds/vial-prep-consensus.ts';
+  import type {
+    ConsensusStep,
+    VialPrepRouteGroup,
+    VialPrepVariant,
+    VialPrepVariants
+  } from '#lib/compounds/vial-prep-consensus.ts';
 
   /** Every vial preparation the item's packages' labels state, by route, with where they differ. */
   interface Props {
@@ -52,6 +62,41 @@ Usage:
   };
   const groupLabel = (group: VialPrepRouteGroup) =>
     group.route ?? (prep.status === 'stated' && prep.groups.length > 1 ? 'Route not stated' : 'Any route');
+
+  /** One card: a variant, or several that differ only in diluent volume (one gross size). */
+  interface Card {
+    /** The variant's index in the group (the first one, for a folded card). */
+    v: number;
+    step: ConsensusStep;
+    ndcs: string[];
+    of: number;
+    /** Every stated diluent volume, smallest first, with its labels; set when folded. */
+    volumes: { ml: number; ndcs: string[] }[] | null;
+  }
+  /** Everything about a step but its diluent amount; steps sharing it differ only in volume. */
+  const sizeKey = (s: ConsensusStep) =>
+    JSON.stringify([s.vialMassMg, s.bottleMl ?? null, s.concentrationMgPerMl, [...s.diluents].sort()]);
+  const cardsOf = (group: VialPrepRouteGroup): Card[] => {
+    const one = (variant: VialPrepVariant, v: number): Card => ({ v, step: variant.step, ndcs: variant.ndcs, of: variant.of, volumes: null });
+    if (group.status !== 'split') return group.variants.map(one);
+    const bySize = new Map<string, number[]>();
+    group.variants.forEach((variant, v) => {
+      const key = sizeKey(variant.step);
+      bySize.set(key, [...(bySize.get(key) ?? []), v]);
+    });
+    return [...bySize.values()].map((members) => {
+      const first = group.variants[members[0]];
+      if (members.length === 1) return one(first, members[0]);
+      const byMl = new Map<number, string[]>();
+      for (const v of members) {
+        const { step, ndcs } = group.variants[v];
+        byMl.set(step.diluentMl, [...(byMl.get(step.diluentMl) ?? []), ...ndcs]);
+      }
+      const volumes = [...byMl].map(([ml, ndcs]) => ({ ml, ndcs })).sort((a, b) => a.ml - b.ml);
+      const ndcs = [...new Set(volumes.flatMap((x) => x.ndcs))];
+      return { v: members[0], step: first.step, ndcs, of: first.of, volumes: volumes.length > 1 ? volumes : null };
+    });
+  };
 
   const dryFills = $derived(total - (prep.status === 'stated' ? prep.readyToUse.length : total));
 </script>
@@ -114,15 +159,18 @@ Usage:
         </header>
 
         <ol class="recipes" class:alternatives>
-          {#each group.variants as variant, v}
-            {@const step = variant.step}
-            {@const d = group.differs[v]}
+          {#each cardsOf(group) as card, c (card.v)}
+            {@const v = card.v}
+            {@const variant = card}
+            {@const step = card.step}
+            {@const volumes = card.volumes}
+            {@const d = volumes ? { ...group.differs[v], diluentMl: false } : group.differs[v]}
             {@const kind = step.bottleMl != null ? 'bottle' : 'vial'}
             {@const final = derivedMl(step)}
             {@const odd = d.diluentMl || d.diluents || d.concentration}
             {@const agreed = variant.ndcs.length === variant.of}
-            {#if v && alternatives}<li class="or" aria-hidden="true"><span>or</span></li>{/if}
-            <li class="recipe" class:odd>
+            {#if c && alternatives}<li class="or" aria-hidden="true"><span>or</span></li>{/if}
+            <li class="recipe" class:odd class:varies={volumes}>
               <div class="flow">
                 <figure class="stage">
                   {@render container(kind, 'powder')}
@@ -140,7 +188,18 @@ Usage:
                     <path class="drop-shine" d="M12 33 a8 8 0 0 0 5 8" />
                   </svg>
                   <figcaption>
-                    <strong class:diff={d.diluentMl}>Add {fmt(step.diluentMl)} mL</strong>
+                    {#if volumes}
+                      <strong>Add per label</strong>
+                      <span class="volumes" role="list" aria-label="Diluent volume stated by each label">
+                        {#each volumes as vol}
+                          <span role="listitem" title={vol.ndcs.map(formatNdc).join(', ')}>
+                            <b>{fmt(vol.ml)}</b> mL<small>×{vol.ndcs.length}</small>
+                          </span>
+                        {/each}
+                      </span>
+                    {:else}
+                      <strong class:diff={d.diluentMl}>Add {fmt(step.diluentMl)} mL</strong>
+                    {/if}
                     <span class="diluents" class:diff={d.diluents}>
                       {#each step.diluents.length ? step.diluents : ['diluent'] as name, i}
                         {#if i}<i>or</i>{/if}<span class="chip" class:generic={!step.diluents.length}>{name}</span>
@@ -170,6 +229,13 @@ Usage:
                   </figcaption>
                 </figure>
               </div>
+
+              {#if volumes}
+                <p class="refer">
+                  <b aria-hidden="true">!</b>
+                  Volume varies by manufacturer. Use the amount on the {kind === 'bottle' ? 'bottle' : 'vial'} in hand or its PI.
+                </p>
+              {/if}
 
               <details class="agreement">
                 <summary>
@@ -256,6 +322,19 @@ Usage:
     background: linear-gradient(90deg, var(--tint), white 60%);
   }
   .recipe.odd { border-style: dashed; border-color: #fdba74; background: linear-gradient(90deg, #fff7ed, white 60%); }
+  .recipe.varies { border-style: solid; border-color: #fed7aa; background: linear-gradient(90deg, var(--tint), white 60%); }
+  .volumes { display: grid; grid-template-columns: repeat(3, auto); gap: 0.15rem 0.3rem; justify-content: start; }
+  .volumes > span {
+    font-size: 0.78rem; color: var(--muted); white-space: nowrap; padding: 0.02rem 0.35rem;
+    border: 1px solid #bae6fd; border-radius: 0.3rem; background: white; font-variant-numeric: tabular-nums;
+  }
+  .volumes b { color: var(--ink); font-weight: 650; }
+  .volumes small { margin-left: 0.2rem; font-size: 0.68rem; color: var(--muted); }
+  .refer { grid-column: 1 / -1; margin: -0.25rem 0 0; font-size: 0.8rem; color: #9a3412; }
+  .refer b {
+    display: inline-grid; place-items: center; width: 1rem; height: 1rem; margin-right: 0.3rem;
+    border-radius: 50%; font-size: 0.65rem; background: #ffedd5; vertical-align: 0.05rem;
+  }
   .or { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; }
   .or::before, .or::after { content: ''; flex: 1; border-top: 1px dashed var(--line); }
 
