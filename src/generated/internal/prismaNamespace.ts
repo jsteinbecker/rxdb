@@ -462,7 +462,6 @@ export const ModelName = {
   ProductFormRoute: 'ProductFormRoute',
   ProductFormRoutePrep: 'ProductFormRoutePrep',
   ProductFormRouteOverride: 'ProductFormRouteOverride',
-  SourcePayload: 'SourcePayload',
   SplLabel: 'SplLabel',
   SplLabelSection: 'SplLabelSection',
   DosableComponent: 'DosableComponent',
@@ -485,7 +484,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "scope" | "entity" | "labeler" | "ingredient" | "product" | "clinicalDrug" | "localConcept" | "localConceptIngredient" | "package" | "formularyItem" | "formularyItemBrand" | "formularyItemPackage" | "identifierNamespace" | "externalIdentifier" | "packageComponent" | "productIngredient" | "relationshipType" | "entityRelationship" | "source" | "ingestionRun" | "sourceRecord" | "propertyDefinition" | "factAssertion" | "resolutionPolicy" | "resolutionRun" | "propertyValue" | "entityMapping" | "reviewItem" | "derivation" | "derivationInput" | "derivationDirty" | "propertyGroupIndex" | "packageCatalogProjection" | "catalogView" | "catalogViewLevel" | "compoundingTerm" | "termMembership" | "containerSpec" | "compoundingRule" | "budRegulatoryLimit" | "stabilityStudy" | "stabilityCell" | "componentInUseLimit" | "preparationSpec" | "preparationIngredient" | "compoundFormula" | "formulaSlot" | "slotCandidate" | "componentCost" | "componentAvailability" | "optimizerProfile" | "buildPlan" | "buildPlanLine" | "buildPlanFinding" | "openComponent" | "scdDosingMeasure" | "pharmClassRule" | "packageCuration" | "productForm" | "productFormIngredient" | "productFormStrength" | "productFormPackage" | "productFormRoute" | "productFormRoutePrep" | "productFormRouteOverride" | "sourcePayload" | "splLabel" | "splLabelSection" | "dosableComponent" | "dosableComponentIngredient" | "dosableComponentItem" | "formulaSlotPackageRestriction" | "formulaSlotPackage"
+    modelProps: "scope" | "entity" | "labeler" | "ingredient" | "product" | "clinicalDrug" | "localConcept" | "localConceptIngredient" | "package" | "formularyItem" | "formularyItemBrand" | "formularyItemPackage" | "identifierNamespace" | "externalIdentifier" | "packageComponent" | "productIngredient" | "relationshipType" | "entityRelationship" | "source" | "ingestionRun" | "sourceRecord" | "propertyDefinition" | "factAssertion" | "resolutionPolicy" | "resolutionRun" | "propertyValue" | "entityMapping" | "reviewItem" | "derivation" | "derivationInput" | "derivationDirty" | "propertyGroupIndex" | "packageCatalogProjection" | "catalogView" | "catalogViewLevel" | "compoundingTerm" | "termMembership" | "containerSpec" | "compoundingRule" | "budRegulatoryLimit" | "stabilityStudy" | "stabilityCell" | "componentInUseLimit" | "preparationSpec" | "preparationIngredient" | "compoundFormula" | "formulaSlot" | "slotCandidate" | "componentCost" | "componentAvailability" | "optimizerProfile" | "buildPlan" | "buildPlanLine" | "buildPlanFinding" | "openComponent" | "scdDosingMeasure" | "pharmClassRule" | "packageCuration" | "productForm" | "productFormIngredient" | "productFormStrength" | "productFormPackage" | "productFormRoute" | "productFormRoutePrep" | "productFormRouteOverride" | "splLabel" | "splLabelSection" | "dosableComponent" | "dosableComponentIngredient" | "dosableComponentItem" | "formulaSlotPackageRestriction" | "formulaSlotPackage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -5299,80 +5298,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    SourcePayload: {
-      payload: Prisma.$SourcePayloadPayload<ExtArgs>
-      fields: Prisma.SourcePayloadFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.SourcePayloadFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourcePayloadPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.SourcePayloadFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourcePayloadPayload>
-        }
-        findFirst: {
-          args: Prisma.SourcePayloadFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourcePayloadPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.SourcePayloadFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourcePayloadPayload>
-        }
-        findMany: {
-          args: Prisma.SourcePayloadFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourcePayloadPayload>[]
-        }
-        create: {
-          args: Prisma.SourcePayloadCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourcePayloadPayload>
-        }
-        createMany: {
-          args: Prisma.SourcePayloadCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.SourcePayloadCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourcePayloadPayload>[]
-        }
-        delete: {
-          args: Prisma.SourcePayloadDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourcePayloadPayload>
-        }
-        update: {
-          args: Prisma.SourcePayloadUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourcePayloadPayload>
-        }
-        deleteMany: {
-          args: Prisma.SourcePayloadDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.SourcePayloadUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.SourcePayloadUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourcePayloadPayload>[]
-        }
-        upsert: {
-          args: Prisma.SourcePayloadUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourcePayloadPayload>
-        }
-        aggregate: {
-          args: Prisma.SourcePayloadAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateSourcePayload>
-        }
-        groupBy: {
-          args: Prisma.SourcePayloadGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SourcePayloadGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.SourcePayloadCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SourcePayloadCountAggregateOutputType> | number
-        }
-      }
-    }
     SplLabel: {
       payload: Prisma.$SplLabelPayload<ExtArgs>
       fields: Prisma.SplLabelFieldRefs
@@ -6203,8 +6128,7 @@ export const SourceRecordScalarFieldEnum = {
   sourceUrl: 'sourceUrl',
   observedAt: 'observedAt',
   payload: 'payload',
-  payloadHash: 'payloadHash',
-  payloadRef: 'payloadRef'
+  payloadHash: 'payloadHash'
 } as const
 
 export type SourceRecordScalarFieldEnum = (typeof SourceRecordScalarFieldEnum)[keyof typeof SourceRecordScalarFieldEnum]
@@ -6965,14 +6889,6 @@ export const ProductFormRouteOverrideScalarFieldEnum = {
 export type ProductFormRouteOverrideScalarFieldEnum = (typeof ProductFormRouteOverrideScalarFieldEnum)[keyof typeof ProductFormRouteOverrideScalarFieldEnum]
 
 
-export const SourcePayloadScalarFieldEnum = {
-  hash: 'hash',
-  payload: 'payload'
-} as const
-
-export type SourcePayloadScalarFieldEnum = (typeof SourcePayloadScalarFieldEnum)[keyof typeof SourcePayloadScalarFieldEnum]
-
-
 export const SplLabelScalarFieldEnum = {
   hash: 'hash',
   setId: 'setId',
@@ -7631,7 +7547,6 @@ export type GlobalOmitConfig = {
   productFormRoute?: Prisma.ProductFormRouteOmit
   productFormRoutePrep?: Prisma.ProductFormRoutePrepOmit
   productFormRouteOverride?: Prisma.ProductFormRouteOverrideOmit
-  sourcePayload?: Prisma.SourcePayloadOmit
   splLabel?: Prisma.SplLabelOmit
   splLabelSection?: Prisma.SplLabelSectionOmit
   dosableComponent?: Prisma.DosableComponentOmit

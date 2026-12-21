@@ -371,20 +371,11 @@ async function latestRecords(db: Db, evidence: SourcePayload[]) {
 }
 
 /**
- * Raw provider responses are stored once by content in `source_payload`: the
- * NDCs of one product fetch the same label and SPL. Cache snapshots and user
- * records stay inline, since the app queries into them.
+ * Raw provider responses are not kept: their record holds the source URL and
+ * the payload's hash, and a re-parse fetches the source again. Cache snapshots
+ * and user records stay inline, since the app queries into them.
  */
-const shares = (source: string) => source !== CACHE_SOURCE && !source.startsWith('user-');
-
-async function sharedPayload(db: Db, hash: Buffer, payload: unknown) {
-	const key = new Uint8Array(hash);
-	await db.sourcePayload.createMany({
-		data: [{ hash: key, payload: payload as Prisma.InputJsonValue }],
-		skipDuplicates: true
-	});
-	return key;
-}
+const isRaw = (source: string) => source !== CACHE_SOURCE && !source.startsWith('user-');
 
 /** A cache snapshot keeps its label sections in spl_label, by hash. */
 async function storedForm(db: Db, item: SourcePayload): Promise<SourcePayload> {
@@ -411,7 +402,7 @@ export async function recordEvidence(
 		if (previous && hash.equals(previous.payloadHash)) {
 			await db.sourceRecord.update({
 				where: { id: previous.id },
-				data: shares(item.source)
+				data: isRaw(item.source)
 					? { observedAt: new Date() }
 					: { payload: item.payload as Prisma.InputJsonValue, observedAt: new Date() }
 			});
@@ -438,9 +429,7 @@ export async function recordEvidence(
 				ingestionRunId: runId,
 				sourceNativeId: item.nativeId,
 				sourceUrl: url.href,
-				...(shares(item.source)
-					? { payloadRef: await sharedPayload(db, hash, item.payload) }
-					: { payload: item.payload as Prisma.InputJsonValue }),
+				...(isRaw(item.source) ? {} : { payload: item.payload as Prisma.InputJsonValue }),
 				payloadHash: hash
 			}
 		});
