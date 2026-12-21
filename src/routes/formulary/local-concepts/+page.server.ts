@@ -97,7 +97,7 @@ export const actions: Actions = {
 				throw new LocalConceptInputError(
 					'No evidence NDC was recorded for this concept, so its RxNorm SCD is unknown.'
 				);
-			const [item] = await syncExternalPackages([ndc]);
+			const [item] = await syncExternalPackages([ndc], { persist: true });
 			if (!item) throw new LocalConceptInputError(`No package data available for NDC ${ndc}.`);
 			const target = await supersedeTarget(prisma, scopeId, item);
 			if (target.blocked || !target.scd)

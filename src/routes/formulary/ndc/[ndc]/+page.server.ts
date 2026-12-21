@@ -2,12 +2,15 @@ import { breadcrumb } from '#lib/breadcrumb.ts';
 import { packageTitle } from '#lib/catalog/package-title.ts';
 import { splitBrand } from '#lib/medication/brand-name.ts';
 import { loadPackageDetail } from '#lib/server/catalog/package-detail.ts';
-import { expectedPackageRevision, PackageConflict } from '#lib/server/catalog/package-state-store.ts';
+import {
+	expectedPackageRevision,
+	PackageConflict
+} from '#lib/server/catalog/package-state-store.ts';
 import { fail, isHttpError } from '@sveltejs/kit';
 import { toNdc11 } from '#lib/catalog/ndc.ts';
 import { prisma } from '#lib/server/infrastructure/database.ts';
 
-import { syncExternalPackages } from '#lib/server/catalog/sync.ts';
+import { ensureStoredPackage, syncExternalPackages } from '#lib/server/catalog/sync.ts';
 import { defaultScope, unlinkPackage } from '#lib/server/formulary/membership.ts';
 
 import { supersedeTarget } from '#lib/server/curation/local-concept-target.ts';
@@ -35,7 +38,10 @@ import {
 	removePropertyOverrides,
 	savePropertyOverride
 } from '#lib/server/curation/property-override.ts';
-import { clearDosingMeasure, saveDosingMeasure } from '#lib/server/curation/dosing-measure-store.ts';
+import {
+	clearDosingMeasure,
+	saveDosingMeasure
+} from '#lib/server/curation/dosing-measure-store.ts';
 import { isAmbiguityKind } from '#lib/catalog/labeler-ambiguity.ts';
 import { readCitationInput } from '#lib/server/curation/override-citation.ts';
 import type { ReviewRequest } from '#lib/curation/reinterpret.ts';
@@ -45,7 +51,8 @@ import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ params }) => {
 	const detail = await loadPackageDetail(params.ndc);
 	// The crumb reads like the heading: the package's title, styled by its item's strength style.
-	const itemStyle = detail.formularyItems.length === 1 ? detail.formularyItems[0].strengthStyle : null;
+	const itemStyle =
+		detail.formularyItems.length === 1 ? detail.formularyItems[0].strengthStyle : null;
 	return {
 		...detail,
 		breadcrumb: breadcrumb(splitBrand(packageTitle(detail.item)).name, { strengthStyle: itemStyle })
@@ -68,7 +75,24 @@ function parseReview(raw: FormDataEntryValue | null): ReviewRequest | null {
 	}
 }
 
-export const actions: Actions = {
+/**
+ * Every action curates the package, so one a page view only held in memory
+ * is stored first.
+ */
+function storingPackage(actions: Actions): Actions {
+	return Object.fromEntries(
+		Object.entries(actions).map(([name, action]) => [
+			name,
+			async (event: Parameters<Actions[string]>[0]) => {
+				const ndc = toNdc11(event.params.ndc);
+				if (ndc) await ensureStoredPackage(ndc);
+				return action(event);
+			}
+		])
+	);
+}
+
+export const actions: Actions = storingPackage({
 	override: async ({ params, request }) => {
 		const ndc = toNdc11(params.ndc);
 		if (!ndc) return fail(400, { message: 'Invalid NDC.' });
@@ -100,7 +124,7 @@ export const actions: Actions = {
 		const ndc = toNdc11(params.ndc);
 		if (!ndc) return fail(400, { action: 'dosingMeasure', message: 'Invalid NDC.' });
 		const form = await request.formData();
-		const [item] = await syncExternalPackages([ndc]);
+		const [item] = await syncExternalPackages([ndc], { persist: true });
 		if (!item) return fail(404, { action: 'dosingMeasure', message: 'No package data available.' });
 		try {
 			await saveDosingMeasure(
@@ -120,7 +144,7 @@ export const actions: Actions = {
 	clearDosingMeasure: async ({ params }) => {
 		const ndc = toNdc11(params.ndc);
 		if (!ndc) return fail(400, { action: 'dosingMeasure', message: 'Invalid NDC.' });
-		const [item] = await syncExternalPackages([ndc]);
+		const [item] = await syncExternalPackages([ndc], { persist: true });
 		if (!item) return fail(404, { action: 'dosingMeasure', message: 'No package data available.' });
 		await clearDosingMeasure(item);
 		return { dosingMeasureSaved: true };
@@ -243,7 +267,7 @@ export const actions: Actions = {
 		const ndc = toNdc11(params.ndc);
 		if (!ndc) return fail(400, { action: 'pharmClassRule', message: 'Invalid NDC.' });
 		const form = await request.formData();
-		const [item] = await syncExternalPackages([ndc]);
+		const [item] = await syncExternalPackages([ndc], { persist: true });
 		if (!item)
 			return fail(404, { action: 'pharmClassRule', message: 'No package data available.' });
 		const classKey = packageClassKey(item);
@@ -318,7 +342,7 @@ export const actions: Actions = {
 				await updateLocalConcept(prisma, id, parseLocalConceptInput({ ...raw, ...stored }));
 				return { localConceptSaved: true };
 			}
-			const [item] = await syncExternalPackages([ndc]);
+			const [item] = await syncExternalPackages([ndc], { persist: true });
 			if (!item)
 				return fail(404, { action: 'localConceptSave', message: 'No package data available.' });
 			const { evidenceSetId, evidenceVersion, evidenceNdc } = localConceptDraft(item).input;
@@ -375,4 +399,4 @@ export const actions: Actions = {
 			});
 		}
 	}
-};
+} satisfies Actions);
