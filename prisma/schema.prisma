@@ -582,10 +582,8 @@ model SourceRecord {
       payload        Json?
       payloadHash    Bytes    @map("payload_hash")
       /// Set instead of `payload` when the body lives in source_payload, shared by every record with the same content.
-      payloadRef     Bytes?   @map("payload_ref")
 
       ingestionRun        IngestionRun         @relation(fields: [ingestionRunId], references: [id])
-      sharedPayload       SourcePayload?       @relation(fields: [payloadRef], references: [hash], onDelete: Restrict)
       externalIdentifiers ExternalIdentifier[]
       entityRelationships EntityRelationship[]
       entityMappings      EntityMapping[]
@@ -1417,15 +1415,6 @@ model ProductFormRouteOverride {
 
       @@unique([productFormRouteId, field])
       @@map("product_form_route_override")
-}
-
-/// Raw provider payloads stored once by content hash; many NDCs fetch the same label or SPL.
-model SourcePayload {
-      hash    Bytes          @id
-      payload Json
-      records SourceRecord[]
-
-      @@map("source_payload")
 }
 
 /// One label's section text, stored once by content hash and referenced from package JSON as `details.label.sectionsHash`.

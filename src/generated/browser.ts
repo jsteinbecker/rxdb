@@ -298,11 +298,6 @@ export type ProductFormRoutePrep = Prisma.ProductFormRoutePrepModel
  */
 export type ProductFormRouteOverride = Prisma.ProductFormRouteOverrideModel
 /**
- * Model SourcePayload
- * Raw provider payloads stored once by content hash; many NDCs fetch the same label or SPL.
- */
-export type SourcePayload = Prisma.SourcePayloadModel
-/**
  * Model SplLabel
  * One label's section text, stored once by content hash and referenced from package JSON as `details.label.sectionsHash`.
  */
