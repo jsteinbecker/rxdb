@@ -14,23 +14,24 @@
  * In development a photo saved by hand into `dev-pill-photos/` comes first of
  * all, and is never stored: the folder is the record.
  *
- * Each answer, "none" included, is kept in `pill_photo`, so a package is
- * looked up once; a "none" is looked up again after a month, in case the
- * label has since gained a photo.
+ * Each answer, "none" included, is kept in memory for this server process
+ * (never in the database), so a package is looked up once per run; a "none"
+ * is looked up again after a month, in case the label has since gained a photo.
  *
  * @module
  */
 import { loggedFetch } from '../infrastructure/log';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import type { PrismaClient } from '../../../generated/client';
 import { C3PI_SET_ID, type PillPhotoRef } from '../../imprints/pill-image-layout';
 import { appearanceOf, type PillAppearance } from '../../labels/spl-characteristics';
 import { parseSplIngredients } from '../../labels/spl-ingredients';
 import { localPillPhoto } from './local-pill-photos';
 import { labelPhoto } from './pill-image-store';
 
-type Db = Pick<PrismaClient, 'pillPhoto'>;
+type FoundPhoto = { setId: string | null; image: string | null; checkedAt: number };
+/** Answers so far, by NDC then part. */
+const found = new Map<string, Map<number, FoundPhoto>>();
 
 const DAILYMED_SPL = 'https://dailymed.nlm.nih.gov/dailymed/services/v2/spls';
 const C3PI_DIRECTORY = 'https://data.lhncbc.nlm.nih.gov/public/Pills/directory_of_images.txt';
@@ -113,7 +114,6 @@ const inFlight = new Map<string, Promise<(PillPhotoRef | null)[]>>();
  * down) answer null and are not stored, so the next view tries again.
  */
 export async function resolvePillPhotos(
-	db: Db,
 	ndc: string,
 	setId: string | null,
 	appearances: PillAppearance[],
@@ -127,15 +127,14 @@ export async function resolvePillPhotos(
 	const key = `${ndc}|${setId}|${appearances.length}`;
 	let work = inFlight.get(key);
 	if (!work) {
-		work = resolve(db, ndc, setId, appearances).finally(() => inFlight.delete(key));
+		work = resolve(ndc, setId, appearances).finally(() => inFlight.delete(key));
 		inFlight.set(key, work);
 	}
-	const found = await work;
-	return found.map((photo, index) => saved[index] ?? photo);
+	const photos = await work;
+	return photos.map((photo, index) => saved[index] ?? photo);
 }
 
 async function resolve(
-	db: Db,
 	ndc: string,
 	setId: string | null,
 	appearances: PillAppearance[]
@@ -143,21 +142,18 @@ async function resolve(
 	const named = appearances.map((appearance) => labelPhoto(setId, appearance));
 	if (named.every(Boolean)) return named;
 
-	const stored = new Map(
-		(await db.pillPhoto.findMany({ where: { ndc } })).map((row) => [row.part, row])
-	);
 	let reread: Promise<{ productCode: string | null; image: string }[]> | null = null;
 
 	return Promise.all(
 		appearances.map(async (appearance, index) => {
 			if (named[index]) return named[index];
 			const part = index + 1;
-			const row = stored.get(part);
+			const row = found.get(ndc)?.get(part);
 			if (row?.setId && row.image) return { setId: row.setId, image: row.image };
-			if (row && Date.now() - row.checkedAt.getTime() < RECHECK_MS) return null;
+			if (row && Date.now() - row.checkedAt < RECHECK_MS) return null;
 
 			try {
-				let found: PillPhotoRef | null = null;
+				let photo: PillPhotoRef | null = null;
 				// Only a snapshot that predates the photo field can be wrong about
 				// the label; `null` means the label was read and has none.
 				if (setId && appearance.image === undefined) {
@@ -166,19 +162,17 @@ async function resolve(
 					const match =
 						photos.find((photo) => photo.productCode === appearance.productCode) ??
 						(photos.length === 1 && appearances.length === 1 ? photos[0] : undefined);
-					if (match) found = { setId, image: match.image };
+					if (match) photo = { setId, image: match.image };
 				}
-				found ??= await c3piPhoto(ndc, part);
-				await db.pillPhoto.upsert({
-					where: { ndc_part: { ndc, part } },
-					create: { ndc, part, setId: found?.setId ?? null, image: found?.image ?? null },
-					update: {
-						setId: found?.setId ?? null,
-						image: found?.image ?? null,
-						checkedAt: new Date()
-					}
+				photo ??= await c3piPhoto(ndc, part);
+				const parts = found.get(ndc) ?? new Map<number, FoundPhoto>();
+				parts.set(part, {
+					setId: photo?.setId ?? null,
+					image: photo?.image ?? null,
+					checkedAt: Date.now()
 				});
-				return found;
+				found.set(ndc, parts);
+				return photo;
 			} catch (caught) {
 				console.warn('pill photo lookup failed', ndc, part, caught);
 				return null;
@@ -187,20 +181,15 @@ async function resolve(
 	);
 }
 
-/** Photos already found for packages, by NDC then part — no network. */
-export async function storedPillPhotos(
-	db: Db,
-	ndcs: string[]
-): Promise<Map<string, Map<number, PillPhotoRef>>> {
+/** Photos already found this run for packages, by NDC then part — no network. */
+export function storedPillPhotos(ndcs: string[]): Map<string, Map<number, PillPhotoRef>> {
 	const out = new Map<string, Map<number, PillPhotoRef>>();
-	if (!ndcs.length) return out;
-	for (const row of await db.pillPhoto.findMany({
-		where: { ndc: { in: ndcs }, image: { not: null } }
-	})) {
-		if (!row.setId || !row.image) continue;
-		const parts = out.get(row.ndc) ?? new Map<number, PillPhotoRef>();
-		parts.set(row.part, { setId: row.setId, image: row.image });
-		out.set(row.ndc, parts);
-	}
+	for (const ndc of ndcs)
+		for (const [part, row] of found.get(ndc) ?? []) {
+			if (!row.setId || !row.image) continue;
+			const parts = out.get(ndc) ?? new Map<number, PillPhotoRef>();
+			parts.set(part, { setId: row.setId, image: row.image });
+			out.set(ndc, parts);
+		}
 	return out;
 }

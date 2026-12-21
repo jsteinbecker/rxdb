@@ -412,8 +412,6 @@ export const ModelName = {
   IdentifierNamespace: 'IdentifierNamespace',
   ExternalIdentifier: 'ExternalIdentifier',
   NdcSegments: 'NdcSegments',
-  UcumUnit: 'UcumUnit',
-  UcumUnitAlias: 'UcumUnitAlias',
   PackageComponent: 'PackageComponent',
   ProductIngredient: 'ProductIngredient',
   RelationshipType: 'RelationshipType',
@@ -446,13 +444,8 @@ export const ModelName = {
   BuildPlanFinding: 'BuildPlanFinding',
   OpenComponent: 'OpenComponent',
   ScdDosingMeasure: 'ScdDosingMeasure',
-  PillImageLayout: 'PillImageLayout',
-  PillPhoto: 'PillPhoto',
-  UniiSubstance: 'UniiSubstance',
   PharmClassRule: 'PharmClassRule',
-  CmsCrosswalkRow: 'CmsCrosswalkRow',
   PackageCuration: 'PackageCuration',
-  PackageReviewPreview: 'PackageReviewPreview',
   ProductForm: 'ProductForm',
   ProductFormIngredient: 'ProductFormIngredient',
   ProductFormStrength: 'ProductFormStrength',
@@ -483,7 +476,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "scope" | "entity" | "labeler" | "ingredient" | "product" | "clinicalDrug" | "localConcept" | "localConceptIngredient" | "package" | "formularyItem" | "formularyItemBrand" | "formularyItemPackage" | "identifierNamespace" | "externalIdentifier" | "ndcSegments" | "ucumUnit" | "ucumUnitAlias" | "packageComponent" | "productIngredient" | "relationshipType" | "entityRelationship" | "source" | "ingestionRun" | "sourceRecord" | "entityMapping" | "reviewItem" | "catalogView" | "catalogViewLevel" | "compoundingTerm" | "termMembership" | "containerSpec" | "compoundingRule" | "budRegulatoryLimit" | "stabilityStudy" | "stabilityCell" | "componentInUseLimit" | "preparationSpec" | "preparationIngredient" | "compoundFormula" | "formulaSlot" | "slotCandidate" | "componentCost" | "componentAvailability" | "optimizerProfile" | "buildPlan" | "buildPlanLine" | "buildPlanFinding" | "openComponent" | "scdDosingMeasure" | "pillImageLayout" | "pillPhoto" | "uniiSubstance" | "pharmClassRule" | "cmsCrosswalkRow" | "packageCuration" | "packageReviewPreview" | "productForm" | "productFormIngredient" | "productFormStrength" | "productFormPackage" | "productFormRoute" | "productFormRoutePrep" | "productFormRouteOverride" | "sourcePayload" | "splLabel" | "splLabelSection" | "dosableComponent" | "dosableComponentIngredient" | "dosableComponentItem" | "formulaSlotPackageRestriction" | "formulaSlotPackage"
+    modelProps: "scope" | "entity" | "labeler" | "ingredient" | "product" | "clinicalDrug" | "localConcept" | "localConceptIngredient" | "package" | "formularyItem" | "formularyItemBrand" | "formularyItemPackage" | "identifierNamespace" | "externalIdentifier" | "ndcSegments" | "packageComponent" | "productIngredient" | "relationshipType" | "entityRelationship" | "source" | "ingestionRun" | "sourceRecord" | "entityMapping" | "reviewItem" | "catalogView" | "catalogViewLevel" | "compoundingTerm" | "termMembership" | "containerSpec" | "compoundingRule" | "budRegulatoryLimit" | "stabilityStudy" | "stabilityCell" | "componentInUseLimit" | "preparationSpec" | "preparationIngredient" | "compoundFormula" | "formulaSlot" | "slotCandidate" | "componentCost" | "componentAvailability" | "optimizerProfile" | "buildPlan" | "buildPlanLine" | "buildPlanFinding" | "openComponent" | "scdDosingMeasure" | "pharmClassRule" | "packageCuration" | "productForm" | "productFormIngredient" | "productFormStrength" | "productFormPackage" | "productFormRoute" | "productFormRoutePrep" | "productFormRouteOverride" | "sourcePayload" | "splLabel" | "splLabelSection" | "dosableComponent" | "dosableComponentIngredient" | "dosableComponentItem" | "formulaSlotPackageRestriction" | "formulaSlotPackage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1594,154 +1587,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.NdcSegmentsCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.NdcSegmentsCountAggregateOutputType> | number
-        }
-      }
-    }
-    UcumUnit: {
-      payload: Prisma.$UcumUnitPayload<ExtArgs>
-      fields: Prisma.UcumUnitFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.UcumUnitFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.UcumUnitFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitPayload>
-        }
-        findFirst: {
-          args: Prisma.UcumUnitFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.UcumUnitFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitPayload>
-        }
-        findMany: {
-          args: Prisma.UcumUnitFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitPayload>[]
-        }
-        create: {
-          args: Prisma.UcumUnitCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitPayload>
-        }
-        createMany: {
-          args: Prisma.UcumUnitCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.UcumUnitCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitPayload>[]
-        }
-        delete: {
-          args: Prisma.UcumUnitDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitPayload>
-        }
-        update: {
-          args: Prisma.UcumUnitUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitPayload>
-        }
-        deleteMany: {
-          args: Prisma.UcumUnitDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.UcumUnitUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.UcumUnitUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitPayload>[]
-        }
-        upsert: {
-          args: Prisma.UcumUnitUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitPayload>
-        }
-        aggregate: {
-          args: Prisma.UcumUnitAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateUcumUnit>
-        }
-        groupBy: {
-          args: Prisma.UcumUnitGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UcumUnitGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.UcumUnitCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UcumUnitCountAggregateOutputType> | number
-        }
-      }
-    }
-    UcumUnitAlias: {
-      payload: Prisma.$UcumUnitAliasPayload<ExtArgs>
-      fields: Prisma.UcumUnitAliasFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.UcumUnitAliasFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitAliasPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.UcumUnitAliasFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitAliasPayload>
-        }
-        findFirst: {
-          args: Prisma.UcumUnitAliasFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitAliasPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.UcumUnitAliasFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitAliasPayload>
-        }
-        findMany: {
-          args: Prisma.UcumUnitAliasFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitAliasPayload>[]
-        }
-        create: {
-          args: Prisma.UcumUnitAliasCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitAliasPayload>
-        }
-        createMany: {
-          args: Prisma.UcumUnitAliasCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.UcumUnitAliasCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitAliasPayload>[]
-        }
-        delete: {
-          args: Prisma.UcumUnitAliasDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitAliasPayload>
-        }
-        update: {
-          args: Prisma.UcumUnitAliasUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitAliasPayload>
-        }
-        deleteMany: {
-          args: Prisma.UcumUnitAliasDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.UcumUnitAliasUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.UcumUnitAliasUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitAliasPayload>[]
-        }
-        upsert: {
-          args: Prisma.UcumUnitAliasUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UcumUnitAliasPayload>
-        }
-        aggregate: {
-          args: Prisma.UcumUnitAliasAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateUcumUnitAlias>
-        }
-        groupBy: {
-          args: Prisma.UcumUnitAliasGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UcumUnitAliasGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.UcumUnitAliasCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UcumUnitAliasCountAggregateOutputType> | number
         }
       }
     }
@@ -4113,228 +3958,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    PillImageLayout: {
-      payload: Prisma.$PillImageLayoutPayload<ExtArgs>
-      fields: Prisma.PillImageLayoutFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.PillImageLayoutFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillImageLayoutPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.PillImageLayoutFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillImageLayoutPayload>
-        }
-        findFirst: {
-          args: Prisma.PillImageLayoutFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillImageLayoutPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.PillImageLayoutFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillImageLayoutPayload>
-        }
-        findMany: {
-          args: Prisma.PillImageLayoutFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillImageLayoutPayload>[]
-        }
-        create: {
-          args: Prisma.PillImageLayoutCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillImageLayoutPayload>
-        }
-        createMany: {
-          args: Prisma.PillImageLayoutCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.PillImageLayoutCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillImageLayoutPayload>[]
-        }
-        delete: {
-          args: Prisma.PillImageLayoutDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillImageLayoutPayload>
-        }
-        update: {
-          args: Prisma.PillImageLayoutUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillImageLayoutPayload>
-        }
-        deleteMany: {
-          args: Prisma.PillImageLayoutDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.PillImageLayoutUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.PillImageLayoutUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillImageLayoutPayload>[]
-        }
-        upsert: {
-          args: Prisma.PillImageLayoutUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillImageLayoutPayload>
-        }
-        aggregate: {
-          args: Prisma.PillImageLayoutAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePillImageLayout>
-        }
-        groupBy: {
-          args: Prisma.PillImageLayoutGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PillImageLayoutGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.PillImageLayoutCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PillImageLayoutCountAggregateOutputType> | number
-        }
-      }
-    }
-    PillPhoto: {
-      payload: Prisma.$PillPhotoPayload<ExtArgs>
-      fields: Prisma.PillPhotoFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.PillPhotoFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillPhotoPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.PillPhotoFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillPhotoPayload>
-        }
-        findFirst: {
-          args: Prisma.PillPhotoFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillPhotoPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.PillPhotoFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillPhotoPayload>
-        }
-        findMany: {
-          args: Prisma.PillPhotoFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillPhotoPayload>[]
-        }
-        create: {
-          args: Prisma.PillPhotoCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillPhotoPayload>
-        }
-        createMany: {
-          args: Prisma.PillPhotoCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.PillPhotoCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillPhotoPayload>[]
-        }
-        delete: {
-          args: Prisma.PillPhotoDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillPhotoPayload>
-        }
-        update: {
-          args: Prisma.PillPhotoUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillPhotoPayload>
-        }
-        deleteMany: {
-          args: Prisma.PillPhotoDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.PillPhotoUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.PillPhotoUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillPhotoPayload>[]
-        }
-        upsert: {
-          args: Prisma.PillPhotoUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PillPhotoPayload>
-        }
-        aggregate: {
-          args: Prisma.PillPhotoAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePillPhoto>
-        }
-        groupBy: {
-          args: Prisma.PillPhotoGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PillPhotoGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.PillPhotoCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PillPhotoCountAggregateOutputType> | number
-        }
-      }
-    }
-    UniiSubstance: {
-      payload: Prisma.$UniiSubstancePayload<ExtArgs>
-      fields: Prisma.UniiSubstanceFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.UniiSubstanceFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniiSubstancePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.UniiSubstanceFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniiSubstancePayload>
-        }
-        findFirst: {
-          args: Prisma.UniiSubstanceFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniiSubstancePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.UniiSubstanceFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniiSubstancePayload>
-        }
-        findMany: {
-          args: Prisma.UniiSubstanceFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniiSubstancePayload>[]
-        }
-        create: {
-          args: Prisma.UniiSubstanceCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniiSubstancePayload>
-        }
-        createMany: {
-          args: Prisma.UniiSubstanceCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.UniiSubstanceCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniiSubstancePayload>[]
-        }
-        delete: {
-          args: Prisma.UniiSubstanceDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniiSubstancePayload>
-        }
-        update: {
-          args: Prisma.UniiSubstanceUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniiSubstancePayload>
-        }
-        deleteMany: {
-          args: Prisma.UniiSubstanceDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.UniiSubstanceUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.UniiSubstanceUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniiSubstancePayload>[]
-        }
-        upsert: {
-          args: Prisma.UniiSubstanceUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UniiSubstancePayload>
-        }
-        aggregate: {
-          args: Prisma.UniiSubstanceAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateUniiSubstance>
-        }
-        groupBy: {
-          args: Prisma.UniiSubstanceGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UniiSubstanceGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.UniiSubstanceCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UniiSubstanceCountAggregateOutputType> | number
-        }
-      }
-    }
     PharmClassRule: {
       payload: Prisma.$PharmClassRulePayload<ExtArgs>
       fields: Prisma.PharmClassRuleFieldRefs
@@ -4409,80 +4032,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    CmsCrosswalkRow: {
-      payload: Prisma.$CmsCrosswalkRowPayload<ExtArgs>
-      fields: Prisma.CmsCrosswalkRowFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.CmsCrosswalkRowFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CmsCrosswalkRowPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.CmsCrosswalkRowFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CmsCrosswalkRowPayload>
-        }
-        findFirst: {
-          args: Prisma.CmsCrosswalkRowFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CmsCrosswalkRowPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.CmsCrosswalkRowFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CmsCrosswalkRowPayload>
-        }
-        findMany: {
-          args: Prisma.CmsCrosswalkRowFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CmsCrosswalkRowPayload>[]
-        }
-        create: {
-          args: Prisma.CmsCrosswalkRowCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CmsCrosswalkRowPayload>
-        }
-        createMany: {
-          args: Prisma.CmsCrosswalkRowCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.CmsCrosswalkRowCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CmsCrosswalkRowPayload>[]
-        }
-        delete: {
-          args: Prisma.CmsCrosswalkRowDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CmsCrosswalkRowPayload>
-        }
-        update: {
-          args: Prisma.CmsCrosswalkRowUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CmsCrosswalkRowPayload>
-        }
-        deleteMany: {
-          args: Prisma.CmsCrosswalkRowDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.CmsCrosswalkRowUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.CmsCrosswalkRowUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CmsCrosswalkRowPayload>[]
-        }
-        upsert: {
-          args: Prisma.CmsCrosswalkRowUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CmsCrosswalkRowPayload>
-        }
-        aggregate: {
-          args: Prisma.CmsCrosswalkRowAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateCmsCrosswalkRow>
-        }
-        groupBy: {
-          args: Prisma.CmsCrosswalkRowGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CmsCrosswalkRowGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.CmsCrosswalkRowCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CmsCrosswalkRowCountAggregateOutputType> | number
-        }
-      }
-    }
     PackageCuration: {
       payload: Prisma.$PackageCurationPayload<ExtArgs>
       fields: Prisma.PackageCurationFieldRefs
@@ -4554,80 +4103,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PackageCurationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PackageCurationCountAggregateOutputType> | number
-        }
-      }
-    }
-    PackageReviewPreview: {
-      payload: Prisma.$PackageReviewPreviewPayload<ExtArgs>
-      fields: Prisma.PackageReviewPreviewFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.PackageReviewPreviewFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageReviewPreviewPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.PackageReviewPreviewFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageReviewPreviewPayload>
-        }
-        findFirst: {
-          args: Prisma.PackageReviewPreviewFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageReviewPreviewPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.PackageReviewPreviewFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageReviewPreviewPayload>
-        }
-        findMany: {
-          args: Prisma.PackageReviewPreviewFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageReviewPreviewPayload>[]
-        }
-        create: {
-          args: Prisma.PackageReviewPreviewCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageReviewPreviewPayload>
-        }
-        createMany: {
-          args: Prisma.PackageReviewPreviewCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.PackageReviewPreviewCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageReviewPreviewPayload>[]
-        }
-        delete: {
-          args: Prisma.PackageReviewPreviewDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageReviewPreviewPayload>
-        }
-        update: {
-          args: Prisma.PackageReviewPreviewUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageReviewPreviewPayload>
-        }
-        deleteMany: {
-          args: Prisma.PackageReviewPreviewDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.PackageReviewPreviewUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.PackageReviewPreviewUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageReviewPreviewPayload>[]
-        }
-        upsert: {
-          args: Prisma.PackageReviewPreviewUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageReviewPreviewPayload>
-        }
-        aggregate: {
-          args: Prisma.PackageReviewPreviewAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePackageReviewPreview>
-        }
-        groupBy: {
-          args: Prisma.PackageReviewPreviewGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PackageReviewPreviewGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.PackageReviewPreviewCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PackageReviewPreviewCountAggregateOutputType> | number
         }
       }
     }
@@ -5976,23 +5451,6 @@ export const NdcSegmentsScalarFieldEnum = {
 export type NdcSegmentsScalarFieldEnum = (typeof NdcSegmentsScalarFieldEnum)[keyof typeof NdcSegmentsScalarFieldEnum]
 
 
-export const UcumUnitScalarFieldEnum = {
-  code: 'code',
-  dimension: 'dimension',
-  toBase: 'toBase'
-} as const
-
-export type UcumUnitScalarFieldEnum = (typeof UcumUnitScalarFieldEnum)[keyof typeof UcumUnitScalarFieldEnum]
-
-
-export const UcumUnitAliasScalarFieldEnum = {
-  alias: 'alias',
-  code: 'code'
-} as const
-
-export type UcumUnitAliasScalarFieldEnum = (typeof UcumUnitAliasScalarFieldEnum)[keyof typeof UcumUnitAliasScalarFieldEnum]
-
-
 export const PackageComponentScalarFieldEnum = {
   id: 'id',
   parentPackageId: 'parentPackageId',
@@ -6533,47 +5991,6 @@ export const ScdDosingMeasureScalarFieldEnum = {
 export type ScdDosingMeasureScalarFieldEnum = (typeof ScdDosingMeasureScalarFieldEnum)[keyof typeof ScdDosingMeasureScalarFieldEnum]
 
 
-export const PillImageLayoutScalarFieldEnum = {
-  setId: 'setId',
-  image: 'image',
-  imprint: 'imprint',
-  analyzerVersion: 'analyzerVersion',
-  status: 'status',
-  layout: 'layout',
-  error: 'error',
-  analyzedAt: 'analyzedAt'
-} as const
-
-export type PillImageLayoutScalarFieldEnum = (typeof PillImageLayoutScalarFieldEnum)[keyof typeof PillImageLayoutScalarFieldEnum]
-
-
-export const PillPhotoScalarFieldEnum = {
-  ndc: 'ndc',
-  part: 'part',
-  setId: 'setId',
-  image: 'image',
-  checkedAt: 'checkedAt'
-} as const
-
-export type PillPhotoScalarFieldEnum = (typeof PillPhotoScalarFieldEnum)[keyof typeof PillPhotoScalarFieldEnum]
-
-
-export const UniiSubstanceScalarFieldEnum = {
-  unii: 'unii',
-  name: 'name',
-  formula: 'formula',
-  mw: 'mw',
-  moietyUnii: 'moietyUnii',
-  moietyName: 'moietyName',
-  moietyCount: 'moietyCount',
-  notFound: 'notFound',
-  raw: 'raw',
-  fetchedAt: 'fetchedAt'
-} as const
-
-export type UniiSubstanceScalarFieldEnum = (typeof UniiSubstanceScalarFieldEnum)[keyof typeof UniiSubstanceScalarFieldEnum]
-
-
 export const PharmClassRuleScalarFieldEnum = {
   id: 'id',
   scopeId: 'scopeId',
@@ -6592,26 +6009,6 @@ export const PharmClassRuleScalarFieldEnum = {
 export type PharmClassRuleScalarFieldEnum = (typeof PharmClassRuleScalarFieldEnum)[keyof typeof PharmClassRuleScalarFieldEnum]
 
 
-export const CmsCrosswalkRowScalarFieldEnum = {
-  ndc11: 'ndc11',
-  hcpcs: 'hcpcs',
-  file: 'file',
-  descriptor: 'descriptor',
-  labelerName: 'labelerName',
-  drugName: 'drugName',
-  hcpcsDosage: 'hcpcsDosage',
-  pkgSize: 'pkgSize',
-  pkgQty: 'pkgQty',
-  billUnits: 'billUnits',
-  billUnitsPkg: 'billUnitsPkg',
-  quarter: 'quarter',
-  sourceUrl: 'sourceUrl',
-  fetchedAt: 'fetchedAt'
-} as const
-
-export type CmsCrosswalkRowScalarFieldEnum = (typeof CmsCrosswalkRowScalarFieldEnum)[keyof typeof CmsCrosswalkRowScalarFieldEnum]
-
-
 export const PackageCurationScalarFieldEnum = {
   ndc: 'ndc',
   baseline: 'baseline',
@@ -6628,20 +6025,6 @@ export const PackageCurationScalarFieldEnum = {
 } as const
 
 export type PackageCurationScalarFieldEnum = (typeof PackageCurationScalarFieldEnum)[keyof typeof PackageCurationScalarFieldEnum]
-
-
-export const PackageReviewPreviewScalarFieldEnum = {
-  token: 'token',
-  ndc: 'ndc',
-  sourceRevision: 'sourceRevision',
-  baseline: 'baseline',
-  overrides: 'overrides',
-  review: 'review',
-  evidence: 'evidence',
-  expiresAt: 'expiresAt'
-} as const
-
-export type PackageReviewPreviewScalarFieldEnum = (typeof PackageReviewPreviewScalarFieldEnum)[keyof typeof PackageReviewPreviewScalarFieldEnum]
 
 
 export const ProductFormScalarFieldEnum = {
@@ -7319,8 +6702,6 @@ export type GlobalOmitConfig = {
   identifierNamespace?: Prisma.IdentifierNamespaceOmit
   externalIdentifier?: Prisma.ExternalIdentifierOmit
   ndcSegments?: Prisma.NdcSegmentsOmit
-  ucumUnit?: Prisma.UcumUnitOmit
-  ucumUnitAlias?: Prisma.UcumUnitAliasOmit
   packageComponent?: Prisma.PackageComponentOmit
   productIngredient?: Prisma.ProductIngredientOmit
   relationshipType?: Prisma.RelationshipTypeOmit
@@ -7353,13 +6734,8 @@ export type GlobalOmitConfig = {
   buildPlanFinding?: Prisma.BuildPlanFindingOmit
   openComponent?: Prisma.OpenComponentOmit
   scdDosingMeasure?: Prisma.ScdDosingMeasureOmit
-  pillImageLayout?: Prisma.PillImageLayoutOmit
-  pillPhoto?: Prisma.PillPhotoOmit
-  uniiSubstance?: Prisma.UniiSubstanceOmit
   pharmClassRule?: Prisma.PharmClassRuleOmit
-  cmsCrosswalkRow?: Prisma.CmsCrosswalkRowOmit
   packageCuration?: Prisma.PackageCurationOmit
-  packageReviewPreview?: Prisma.PackageReviewPreviewOmit
   productForm?: Prisma.ProductFormOmit
   productFormIngredient?: Prisma.ProductFormIngredientOmit
   productFormStrength?: Prisma.ProductFormStrengthOmit

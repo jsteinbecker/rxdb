@@ -310,3 +310,28 @@ test('a bulk vial listed IV groups under IV, not "route not stated"', () => {
 	const prep = vialPrepVariants([listedPkg(['INTRAVENOUS'])]);
 	assert.deepEqual(prep.status === 'stated' && prep.groups.map((g) => g.route), ['IV']);
 });
+
+test('variants: different vial sizes are different containers, not a split', () => {
+	// Pip/tazo bulk vials: 13.5 g takes 51 mL, 40.5 g takes 152 mL, both to 225 mg/mL.
+	const small = (id: string) => pkg(id, [row(51, 225, { vialMassMg: 13500 })]);
+	const large = (id: string) => pkg(id, [row(152, 225, { vialMassMg: 40500 })]);
+	const group = stated([small('a'), small('b'), large('c')]).groups[0];
+	assert.equal(group.status, 'unanimous');
+	assert.deepEqual(
+		group.variants.map((v) => [v.step.vialMassMg, v.step.diluentMl, v.ndcs, v.of]),
+		[
+			[13500, 51, ['a', 'b'], 2],
+			[40500, 152, ['c'], 1]
+		]
+	);
+	assert.ok(group.differs.every((d) => !d.diluentMl && !d.concentration && !d.diluents));
+});
+
+test('variants: two labels for one vial size still split', () => {
+	const group = stated([
+		pkg('a', [row(51, 225, { vialMassMg: 13500 })]),
+		pkg('b', [row(152, 225, { vialMassMg: 13500 })])
+	]).groups[0];
+	assert.equal(group.status, 'split');
+	assert.equal(group.differs[1].diluentMl, true);
+});

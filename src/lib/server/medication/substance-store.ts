@@ -1,10 +1,10 @@
 /**
- * A cached view of GSRS substances by UNII, and the moieties, molecular-weight
+ * An in-memory cache of GSRS substances by UNII (nothing is stored in the
+ * database; GSRS is asked again after a restart), and the moieties, molecular-weight
  * factors and salt formulas derived from them.
  *
  * @module
  */
-import type { PrismaClient } from '../../../generated/client';
 import type { MoietyFactor } from '../../labels/spl-strength-checks';
 import { conversionFactor } from '../../medication/strength-conversion';
 import {
@@ -34,19 +34,31 @@ export type CachedSubstance = {
 	raw?: unknown;
 };
 
-/** The two table operations the cache needs, so tests need no database. */
+/** The two cache operations lookups need, so tests can supply their own. */
 export type SubstanceTable = {
 	find: (unii: string) => Promise<CachedSubstance | null>;
 	save: (row: CachedSubstance & { raw: unknown }) => Promise<void>;
 };
 
-export const prismaSubstanceTable = (db: PrismaClient): SubstanceTable => ({
-	find: (unii) => db.uniiSubstance.findUnique({ where: { unii } }),
-	save: async ({ raw, ...row }) => {
-		const data = { ...row, raw: (raw ?? null) as never };
-		await db.uniiSubstance.upsert({ where: { unii: row.unii }, create: data, update: data });
+/** Most substances kept in memory; the oldest entry is dropped beyond this. */
+const MAX_CACHED = 5000;
+const cache = new Map<string, CachedSubstance>();
+
+/** The process-wide substance cache. */
+export const substanceTable = (): SubstanceTable => ({
+	find: async (unii) => cache.get(unii) ?? null,
+	save: async (row) => {
+		cache.delete(row.unii);
+		cache.set(row.unii, row);
+		if (cache.size > MAX_CACHED) cache.delete(cache.keys().next().value!);
 	}
 });
+
+/** Names of the substances cached so far, by name, for type-ahead lists. */
+export const cachedSubstanceNames = (): { unii: string; name: string }[] =>
+	[...cache.values()]
+		.flatMap((row) => (!row.notFound && row.name ? [{ unii: row.unii, name: row.name }] : []))
+		.sort((a, b) => a.name.localeCompare(b.name));
 
 export const isFresh = (row: CachedSubstance, now: number) =>
 	now - row.fetchedAt.getTime() < (row.notFound ? NOT_FOUND_TTL_MS : SUBSTANCE_TTL_MS);

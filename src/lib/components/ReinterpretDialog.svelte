@@ -7,6 +7,10 @@ incorrect, incomplete or too broad (saying what is wrong), and direct the scrape
 preferred DailyMed SPL set id, the rows that apply to this package — before its
 sources are fetched again and read anew.
 
+The reloaded result is held in this tab's sessionStorage, not the database: reopening
+the dialog after a page reload resumes the pending preview until it is confirmed,
+cancelled or expires (the server rejects a sealed preview after 30 minutes).
+
 Usage:
 ```svelte
 <ReinterpretDialog bind:this={reinterpret} {item} />
@@ -69,6 +73,22 @@ Later: reinterpret.open()
       const overrideCount = $derived(Object.values(overrides).filter((v) => v.trim()).length);
 
       let editingRevision: number | undefined;
+      const storageKey = $derived(`rxdb:reinterpret-preview:${item.ndc}`);
+
+      function storedPreview(): Preview | null {
+            try {
+                  const raw = sessionStorage.getItem(storageKey);
+                  const saved = raw ? (JSON.parse(raw) as Preview & { revision: number }) : null;
+                  return saved && saved.revision === item.editRevision ? saved : null;
+            } catch {
+                  return null;
+            }
+      }
+
+      function forgetPreview() {
+            sessionStorage.removeItem(storageKey);
+      }
+
       export function open() {
             editingRevision = item.editRevision;
             marks = Object.fromEntries(REVIEW_FIELDS.map((f) => [f.key, defaultMark(asPackage, f)]));
@@ -80,6 +100,11 @@ Later: reinterpret.open()
             preview = null;
             message = null;
             step = 'review';
+            const saved = storedPreview();
+            if (saved) {
+                  preview = saved;
+                  step = 'preview';
+            } else forgetPreview();
             dialog.showModal();
       }
 
@@ -119,6 +144,7 @@ Later: reinterpret.open()
             busy = false;
             if (result.type === 'success' && result.data?.preview) {
                   preview = result.data.preview as Preview;
+                  sessionStorage.setItem(storageKey, JSON.stringify({...preview, revision: editingRevision}));
                   step = 'preview';
             } else {
                   message =
@@ -132,6 +158,7 @@ Later: reinterpret.open()
             busy = true;
             const result = await post('apply', {token: preview.token});
             busy = false;
+            if (result.type === 'success' || result.type === 'failure') forgetPreview();
             if (result.type === 'success') {
                   dialog.close();
                   await invalidateAll();
@@ -390,7 +417,7 @@ Later: reinterpret.open()
             </div>
             <footer>
                   {#if message}<p class="error">{message}</p>{/if}
-                  <button type="button" onclick={() => (step = 'review')}>← Adjust</button>
+                  <button type="button" onclick={() => { forgetPreview(); step = 'review'; }}>← Adjust</button>
                   <button type="button" class="primary" disabled={busy || !changedCount} onclick={confirm}>
                         {busy ? 'Saving…' : 'Confirm & save'}
                   </button>

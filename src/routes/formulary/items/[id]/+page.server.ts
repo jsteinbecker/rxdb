@@ -94,7 +94,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		{ doseForm: string | null; list: PillAppearance[]; photos: (PillPhotoRef | null)[] }
 	> = {};
 	const ndcs = packages.map((row) => row.ndc);
-	const stored = await storedPillPhotos(prisma, ndcs);
+	const stored = storedPillPhotos(ndcs);
 	// Photos saved by hand in development win over everything else.
 	const saved = dev ? await localPillPhotos(ndcs) : new Map<string, Map<number, PillPhotoRef>>();
 	const targets: PillImageTarget[] = [];
@@ -135,9 +135,9 @@ export const load: PageServerLoad = async ({ params }) => {
 	}
 	// Photos nobody has measured are measured after this response, for next time.
 	const layouts: Record<string, PillImageLayout> = Object.fromEntries(
-		await loadPillImageLayouts(prisma, targets)
+		loadPillImageLayouts(targets)
 	);
-	queuePillImages(prisma, await unmeasured(prisma, targets));
+	queuePillImages(unmeasured(targets));
 	// Display-time pharm-class rules; the snapshots themselves stay as sourced.
 	const snapshotNdcs = [...snapshots.keys()];
 	const resolved = await withLocalConcepts(
@@ -150,12 +150,13 @@ export const load: PageServerLoad = async ({ params }) => {
 		)
 	);
 	const summaryItems = new Map(snapshotNdcs.map((ndc, index) => [ndc, resolved[index]]));
+	// A page load never waits on the CMS download; billing appears once it is in memory.
 	const billing = await cmsBilling(
-		prisma,
 		packages.map((row) => ({
 			ndc: row.ndc,
 			doseForm: row.doseForm ?? snapshots.get(row.ndc)?.item.doseForm ?? null
-		}))
+		})),
+		{ wait: false }
 	);
 	// Every vial preparation the packages' labels state, and where they differ.
 	const vialPrep = vialPrepVariants(
