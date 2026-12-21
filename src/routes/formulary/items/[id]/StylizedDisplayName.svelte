@@ -59,7 +59,9 @@ Usage:
 {/each}
 
 <style>
-      .numerator, .denominator {display: inline-block;font-size: 0.6em;line-height: 1;white-space: nowrap;}
-      .numerator {width: 0;vertical-align: 0.55em;}
-      .denominator {vertical-align: -0.15em;border-top: 1px solid currentColor;}
+      /* Same legibility rules as MgPerMl: a 10px floor, semibold, a bar of at
+         least 1px that overhangs the unit text slightly. */
+      .numerator, .denominator {display: inline-block;font-size: max(0.6em, 10px);font-weight: 600;letter-spacing: 0.02em;line-height: 1.05;white-space: nowrap;}
+      .numerator {width: 0;margin-inline-start: 0.2em;vertical-align: 0.6em;}
+      .denominator {vertical-align: -0.2em;padding-inline: 0.12em;border-top: max(1px, 0.08em) solid currentColor;padding-top: 0.06em;}
 </style>
