@@ -5,13 +5,19 @@
 `[id]` is the compound's slug (`cefazolin-2-g-in-50-ml`); a legacy UUID redirects to it, and an
 action that renames the compound redirects to the new slug.
 
-Edits one compound: its route, component lines (`CompoundLineRow`, `AddComponentPanel`),
-what each line may be filled from (`ConstituentPin`), vial combinations, vial preparation
-(`VialPreparation`) and the final concentrations. Each line keeps dose = concentration ×
-volume; with an explicit total and one diluent, the diluent is made up to the total and
-typing the diluent's volume moves the total instead. Lines offer the formulary's standard
-values (drug + route standard/alternative concentration, label concentration, bag volume)
-as chips. Posts to `?/add`, `?/pin`, `?/saveLines`,
+Edits one compound as a tight spreadsheet-like grid (`CompoundLineRow` per line): row number,
+component, concentration, dose, volume, final concentration and the vial configuration in use.
+A faded trailing row, live only in its first cell, opens `AddComponentPanel` to add the next
+component ("/" from anywhere does too). Every edit recalculates what it can: each line keeps
+dose = concentration × volume, a dose or volume typed with no concentration takes the drug +
+route's standard concentration, the single diluent is made up to an explicit total (typing the
+diluent's volume moves the total instead), and the total and final concentrations follow.
+Calculated cells are tinted and marked "ƒ" (see the legend), and any cell a calculation just
+changed flashes. Cells offer the formulary's standard values as chips while focused. Below the
+grid, `VialConfigs` lays out every vial configuration per line with its preparation, so any
+can be compared and switched to; then the pull list, what each line may be filled from
+(`ConstituentPin`, under its row) and label reconstitution consensus (`VialPreparation`).
+Posts to `?/add`, `?/pin`, `?/saveLines`,
 `?/remove`, `?/setSaved`, `?/setRoute`, `?/setVials`, `?/adoptVialPrep`, `?/clearVialPrep`
 and `?/delete`.
 -->
@@ -25,7 +31,7 @@ and `?/delete`.
   import AddComponentPanel from '#lib/components/AddComponentPanel.svelte';
   import CompoundLineRow from '#lib/components/CompoundLineRow.svelte';
   import ConstituentPin from '#lib/components/ConstituentPin.svelte';
-  import FinalConcentrations from '#lib/components/FinalConcentrations.svelte';
+  import VialConfigs from '#lib/components/VialConfigs.svelte';
   import QuantityField from '#lib/components/QuantityField.svelte';
   import VialPreparation from '#lib/components/VialPreparation.svelte';
   import {
@@ -46,6 +52,8 @@ and `?/delete`.
   import { formatNdc } from '#lib/catalog/ndc.ts';
   import { parseRational } from '#lib/medication/rational.ts';
   import { readable, vialCombinations, type Combination } from '#lib/compounds/generic-components.ts';
+  import { fillFromStandards } from '#lib/compounds/compound-configs.ts';
+  import type { Standard } from '#lib/compounds/compound-builder.ts';
 
   let { data, form }: PageProps = $props();
 
@@ -182,28 +190,89 @@ and `?/delete`.
   }
 
   const serial = (value: Rational | null) => (value ? serializeRational(value) : '');
-  /** Per line, the field the builder last solved; null when every value was typed. */
-  let calculated = $state<Record<string, Field | null>>({});
+  /** Per line, the fields the builder worked out; empty when every value was typed. */
+  let calculated = $state<Record<string, Field[]>>({});
   /** Before any edit this visit, a line with all three values reads as conc and dose typed, volume worked out. */
-  const calculatedFor = (line: Line): Field | null =>
+  const calculatedFor = (line: Line): Field[] =>
     line.slotId in calculated
       ? calculated[line.slotId]
       : line.role === 'active' && line.conc && line.dose && line.volume
-        ? 'volume'
-        : null;
+        ? ['volume']
+        : [];
+
+  /** The formulary's standard values per line, parsed. */
+  const standardsBySlot = $derived(
+    new Map<string, Standard[]>(
+      compound.lines.map((line) => [
+        line.slotId,
+        (line.standards ?? []).flatMap((entry) => {
+          const value = parseRational(entry.value);
+          return value ? [{ ...entry, value }] : [];
+        })
+      ])
+    )
+  );
+
+  /**
+   * Cells that just changed because of a calculation, so they can flash. Every
+   * calculated cell's value is snapshotted; one that differs from the last
+   * snapshot, and that the user did not just type into, flashes for a moment.
+   */
+  type FlashCell = Field | 'final' | 'total';
+  let flashing = $state<Record<string, FlashCell[]>>({});
+  let lastTyped: string | null = null;
+  let snapshot = new Map<string, string>();
+  const calculatedCells = $derived(
+    new Map(
+      lines.flatMap((line) => {
+        const row = rows.find((entry) => entry.slotId === line.slotId);
+        const cells: [string, string][] = (['conc', 'dose', 'volume'] as const).map((field) => [
+          `${line.slotId}:${field}`,
+          serial(line[field])
+        ]);
+        cells.push([`${line.slotId}:final`, serial(row?.amount ?? null)]);
+        return cells;
+      }).concat([['total', serial(sum)]])
+    )
+  );
+  const timers = new Map<string, ReturnType<typeof setTimeout>>();
+  $effect(() => {
+    const now = calculatedCells;
+    const changed = [...now].filter(([key, value]) => snapshot.has(key) && snapshot.get(key) !== value && key !== lastTyped);
+    snapshot = now;
+    lastTyped = null;
+    if (!changed.length) return;
+    const next = { ...flashing };
+    for (const [key] of changed) {
+      const [slotId, cell] = (key.includes(':') ? key.split(':') : ['total', 'total']) as [string, FlashCell];
+      next[slotId] = [...new Set([...(next[slotId] ?? []), cell])];
+      clearTimeout(timers.get(key));
+      timers.set(
+        key,
+        setTimeout(() => {
+          flashing = { ...flashing, [slotId]: (flashing[slotId] ?? []).filter((entry) => entry !== cell) };
+        }, 1600)
+      );
+    }
+    flashing = next;
+  });
   /** Whether the edit was taken; false when it cannot be held exactly, so the box restores. */
   function commit(slotId: string, field: Field, value: Rational | null): boolean {
     const at = lines.findIndex((line) => line.slotId === slotId);
     if (at < 0 || locked) return false;
     const prev = lines[at];
-    const next = applyEdit(prev, field, value);
+    let next = applyEdit(prev, field, value);
     if (!next) return false;
-    // The field just typed is the user's; the one that moved with it is calculated.
-    const solved = (['conc', 'dose', 'volume'] as const).find(
+    lastTyped = `${slotId}:${field}`;
+    // A dose or volume with no concentration yet takes the formulary's standard one.
+    const filled = field !== 'conc' ? fillFromStandards(next, standardsBySlot.get(slotId) ?? []) : null;
+    if (filled) next = filled;
+    // The field just typed is the user's; whatever moved with it is calculated.
+    const moved = (['conc', 'dose', 'volume'] as const).filter(
       (key) => key !== field && serial(prev[key]) !== serial(next[key])
     );
-    if (solved) calculated = { ...calculated, [slotId]: solved };
-    else if (calculatedFor(prev) === field) calculated = { ...calculated, [slotId]: null };
+    const kept = calculatedFor(prev).filter((key) => key !== field && !moved.includes(key) && next[key]);
+    calculated = { ...calculated, [slotId]: [...new Set([...moved, ...kept])] };
     const edited = lines.map((line, index) => (index === at ? next : line));
     if (prev.role === 'diluent') {
       // The diluent was typed: an explicit total follows it instead of undoing it.
@@ -218,7 +287,7 @@ and `?/delete`.
   function rebalance(next: Line[]): Line[] {
     const balanced = balanceDiluent(next, total);
     const moved = balanced.find((line, index) => line !== next[index]);
-    if (moved) calculated = { ...calculated, [moved.slotId]: 'volume' };
+    if (moved) calculated = { ...calculated, [moved.slotId]: ['volume'] };
     return balanced;
   }
 
@@ -233,6 +302,34 @@ and `?/delete`.
     lines = rebalance(lines);
     save();
     return true;
+  }
+
+  /** What VialConfigs shows: every active line with a dose and somewhere to pull it from. */
+  const configEntries = $derived(
+    lines.flatMap((line) => {
+      const configs = proposals.get(line.slotId) ?? [];
+      if (line.role !== 'active' || !line.dose || !configs.length) return [];
+      const prep = data.vialPrep.find((entry) => entry.slotIds.includes(line.slotId));
+      const labelSteps = prep && prep.consensus.status !== 'not-needed' ? prep.consensus.steps : [];
+      const steps = prep?.adopted ? [prep.adopted.step] : labelSteps;
+      return [
+        {
+          slotId: line.slotId,
+          label: line.label,
+          doseUnit: line.doseUnit,
+          dose: line.dose,
+          configs,
+          chosen: chosenIndex(line.slotId),
+          steps,
+          stepSource: prep?.adopted ? ('adopted' as const) : steps.length ? ('labels' as const) : null,
+          packages: Object.fromEntries((vialsBySlot.get(line.slotId) ?? []).map((vial) => [vial.packageId, { title: vial.title, ndc: vial.ndc }]))
+        }
+      ];
+    })
+  );
+
+  function showConfigs(slotId: string) {
+    document.getElementById(`configs-${slotId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   function remove(slotId: string) {
@@ -335,15 +432,6 @@ and `?/delete`.
     {/snippet}
   </DetailHeader>
 
-  {#if pickerOpen && !locked}
-    <AddComponentPanel
-      candidates={data.candidates}
-      used={compound.lines.flatMap((line) => line.packageIds)}
-      route={compound.route}
-      unplaced={data.unplaced}
-      onclose={() => (pickerOpen = false)}
-    />
-  {/if}
 
   <!-- Hidden helpers: one form saves every line, one removes a component. -->
   <form
@@ -373,87 +461,120 @@ and `?/delete`.
     <input bind:this={removeSlot} type="hidden" name="slotId" />
   </form>
 
-  {#if !compound.lines.length}
-    <p class="empty">
-      No components yet. Search above for a drug, then enter its dose; the builder proposes which vials to pull.
-    </p>
-  {:else}
-    <section class="card" aria-labelledby="components-heading">
-      <header class="card-head">
-        <h2 id="components-heading">Components</h2>
-        <span>{plural(lines.length, 'line')} · {locked ? 'finalized, read-only' : 'changes save automatically'}</span>
-      </header>
-      <div class="table" role="table" aria-labelledby="components-heading">
-        <div class="cols" role="row">
-          <span role="columnheader">Component</span>
-          <span role="columnheader">Concentration</span>
-          <span role="columnheader">Dose</span>
-          <span role="columnheader">Volume</span>
-          <span role="columnheader"><span class="sr-only">Options</span></span>
-        </div>
-        {#each lines as line (line.slotId)}
-          {@const stored = compound.lines.find((entry) => entry.slotId === line.slotId)}
-          <CompoundLineRow
-            {line}
-            {locked}
-            menuOpen={menuFor === line.slotId}
-            oncommit={(field, value) => commit(line.slotId, field, value)}
-            ontoggleMenu={() => (menuFor = menuFor === line.slotId ? null : line.slotId)}
-            onremove={() => remove(line.slotId)}
-            vialCount={new Set((vialsBySlot.get(line.slotId) ?? []).map((vial) => `${vial.amount.n}/${vial.amount.d}`)).size}
-            proposals={proposals.get(line.slotId) ?? []}
-            chosen={chosenIndex(line.slotId)}
-            calculated={calculatedFor(line)}
-            onchoose={(index) => choose(line.slotId, index)}
-            standards={locked ? [] : (stored?.standards ?? []).flatMap((entry) => {
-              const value = parseRational(entry.value);
-              return value ? [{ ...entry, value }] : [];
-            })}
-            dosableHref={stored?.component ? resolve('/formulary/dosables/[id]', { id: stored.component.slug }) : null}
-          />
-          {#if stored?.component && stored.pinOptions.length}
-            <ConstituentPin
-              slotId={line.slotId}
-              label={stored.label}
-              options={stored.pinOptions}
-              formularyItemId={stored.formularyItemId}
-              restriction={stored.restriction}
-              {locked}
-            />
-          {/if}
-        {/each}
-        <div class="totals" role="row">
-          <span class="summary" role="cell">
-            {sum ? `${formatRational(sum)} ${VOLUME_UNIT} from components` : 'Enter volumes to total them'}
-          </span>
-          <span class="total-cell" role="cell">
-            <span class="caption">Total volume</span>
-            {#if locked}
-              <strong>{total ? formatRational(total) : sum ? formatRational(sum) : '—'} {VOLUME_UNIT}</strong>
-            {:else}
-              <span class="total-entry affix">
-                <QuantityField
-                  bind:value={totalText}
-                  unit={VOLUME_UNIT}
-                  variant="field"
-                  showUnit={false}
-                  exclusiveMin
-                  min={0}
-                  ariaLabel="Total volume"
-                  placeholder={sum ? formatRational(sum) : '0'}
-                  oncommit={(quantity) =>
-                    !quantity && totalText.trim()
-                      ? (totalText = total ? formatRational(total) : '')
-                      : commitTotal(quantity?.rational ?? null) ||
-                        (totalText = total ? formatRational(total) : '')}
-                />
-                <span class="unit" aria-hidden="true">{VOLUME_UNIT}</span>
-              </span>
-            {/if}
-          </span>
-        </div>
+  <section class="sheet" aria-labelledby="components-heading">
+    <header class="sheet-head">
+      <h2 id="components-heading">Components</h2>
+      <span>{plural(lines.length, 'line')} · {locked ? 'finalized, read-only' : 'changes save automatically'}</span>
+      <span class="legend" aria-label="Legend">
+        <span class="key typed">12</span> typed
+        <span class="key calc"><i>ƒ</i>12</span> calculated
+        <span class="key flash">12</span> just recalculated
+      </span>
+    </header>
+    <div class="grid" role="table" aria-labelledby="components-heading">
+      <div class="cols" role="row">
+        <span role="columnheader"><span class="sr-only">Row</span></span>
+        <span role="columnheader">Component</span>
+        <span role="columnheader">Conc</span>
+        <span role="columnheader">Dose</span>
+        <span role="columnheader">Volume</span>
+        <span role="columnheader">Final conc</span>
+        <span role="columnheader">Vials</span>
+        <span role="columnheader"><span class="sr-only">Options</span></span>
       </div>
-    </section>
+      {#each lines as line, index (line.slotId)}
+        {@const stored = compound.lines.find((entry) => entry.slotId === line.slotId)}
+        <CompoundLineRow
+          {line}
+          index={index + 1}
+          {locked}
+          menuOpen={menuFor === line.slotId}
+          oncommit={(field, value) => commit(line.slotId, field, value)}
+          ontoggleMenu={() => (menuFor = menuFor === line.slotId ? null : line.slotId)}
+          onremove={() => remove(line.slotId)}
+          final={rows.find((row) => row.slotId === line.slotId) ?? null}
+          vialCount={new Set((vialsBySlot.get(line.slotId) ?? []).map((vial) => `${vial.amount.n}/${vial.amount.d}`)).size}
+          configs={proposals.get(line.slotId) ?? []}
+          chosen={chosenIndex(line.slotId)}
+          onshowConfigs={() => showConfigs(line.slotId)}
+          calculated={[...calculatedFor(line), 'final' as const]}
+          flashing={(flashing[line.slotId] ?? []).filter((cell) => cell !== 'total')}
+          standards={locked ? [] : (standardsBySlot.get(line.slotId) ?? [])}
+          dosableHref={stored?.component ? resolve('/formulary/dosables/[id]', { id: stored.component.slug }) : null}
+        />
+        {#if stored?.component && stored.pinOptions.length}
+          <div class="pin-row" role="row">
+            <span role="cell"></span>
+            <span role="cell">
+              <ConstituentPin
+                slotId={line.slotId}
+                label={stored.label}
+                options={stored.pinOptions}
+                formularyItemId={stored.formularyItemId}
+                restriction={stored.restriction}
+                {locked}
+              />
+            </span>
+          </div>
+        {/if}
+      {/each}
+      {#if !locked}
+        <div class="add-row" class:open={pickerOpen} role="row">
+          <span class="num" role="cell">{lines.length + 1}</span>
+          <span role="cell" class="add-cell">
+            <button type="button" onclick={() => (pickerOpen = !pickerOpen)} aria-expanded={pickerOpen}>
+              {pickerOpen ? '× Done adding' : '+ Add component…'}<kbd>/</kbd>
+            </button>
+          </span>
+        </div>
+        {#if pickerOpen}
+          <div class="picker">
+            <AddComponentPanel
+              candidates={data.candidates}
+              used={compound.lines.flatMap((line) => line.packageIds)}
+              route={compound.route}
+              unplaced={data.unplaced}
+              onclose={() => (pickerOpen = false)}
+            />
+          </div>
+        {/if}
+      {/if}
+      <div class="totals" role="row">
+        <span class="summary" role="cell">
+          {sum ? `${formatRational(sum)} ${VOLUME_UNIT} from components` : lines.length ? 'Enter volumes to total them' : 'No components yet'}
+        </span>
+        <span class="total-cell" class:calc={!total} class:flash={(flashing.total ?? []).length > 0} role="cell">
+          <span class="caption">Total</span>
+          {#if !total && sum}<i class="mark" aria-hidden="true">ƒ</i>{/if}
+          {#if locked}
+            <strong>{total ? formatRational(total) : sum ? formatRational(sum) : '—'} {VOLUME_UNIT}</strong>
+          {:else}
+            <span class="total-entry">
+              <QuantityField
+                bind:value={totalText}
+                unit={VOLUME_UNIT}
+                variant="field"
+                showUnit={false}
+                exclusiveMin
+                min={0}
+                ariaLabel="Total volume{total ? '' : ' (calculated as the sum)'}"
+                placeholder={sum ? formatRational(sum) : ''}
+                oncommit={(quantity) =>
+                  !quantity && totalText.trim()
+                    ? (totalText = total ? formatRational(total) : '')
+                    : commitTotal(quantity?.rational ?? null) ||
+                      (totalText = total ? formatRational(total) : '')}
+              />
+              <span class="unit" aria-hidden="true">{VOLUME_UNIT}</span>
+            </span>
+          {/if}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  {#if lines.length}
+    <VialConfigs entries={configEntries} {locked} onchoose={choose} />
 
     {#if pullList.length}
       <section class="card pull" aria-labelledby="pull-heading">
@@ -478,8 +599,6 @@ and `?/delete`.
     {/if}
 
     <VialPreparation items={data.vialPrep} {locked} route={compound.route} />
-
-    <FinalConcentrations {rows} />
   {/if}
 </main>
 
@@ -492,7 +611,6 @@ and `?/delete`.
     color: #5c6777;
   }
   .card {
-    --compound-cols: minmax(14rem, 1.6fr) minmax(10rem, 1fr) minmax(9rem, 1fr) minmax(9rem, 1fr) 3rem;
     margin: 1rem 0;
     border: 1px solid #dfe3ec;
     border-left: 4px solid #4b45a8;
@@ -541,21 +659,6 @@ and `?/delete`.
     margin: 0;
     padding: 0.5rem 1rem 0.7rem;
   }
-  .affix {
-    position: relative;
-  }
-  .affix :global(input) {
-    padding-right: 2.6rem !important;
-  }
-  /* The typeset value is drawn over the input; keep it clear of the unit too. */
-  .affix :global(.overlay) {
-    padding-right: 2.6rem;
-  }
-  .affix .unit {
-    position: absolute;
-    right: 0.6rem;
-    pointer-events: none;
-  }
   .route select.unset {
     border-color: #c0392b;
   }
@@ -580,73 +683,12 @@ and `?/delete`.
     color: #7a8494;
     font-size: 0.9rem;
   }
-  .cols {
-    display: grid;
-    grid-template-columns: var(--compound-cols);
-  }
-  .cols > span {
-    padding: 0.55rem 1rem;
-    border-left: 1px solid #e3e7ee;
-    color: #6b7585;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .cols > span:first-child {
-    border-left: 0;
-  }
-  .totals {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.8rem 1rem;
-    border-top: 1px solid #e3e7ee;
-    background: #f1f1f8;
-    border-radius: 0 0 10px 6px;
-  }
-  .summary {
-    color: #6b7585;
-    font-size: 0.85rem;
-  }
-  .total-cell {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .total-cell .caption {
-    color: #4b45a8;
-  }
-  .total-entry {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-  .totals :global(.entry) {
-    min-width: 6rem;
-    height: 2.4rem;
-  }
-  .totals :global(input) {
-    text-align: right;
-    border: 1px solid #c9d1dc;
-    border-radius: 8px;
-    background: #fff;
-    padding: 0 0.6rem;
-    font-size: 1.05rem;
-    font-variant-numeric: tabular-nums;
-  }
   .sr-only {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
-  }
-  @media (max-width: 720px) {
-    .cols {
-      display: none;
-    }
   }
   .caption {
     color: #5c6777;
@@ -697,5 +739,216 @@ and `?/delete`.
   }
   .menu button:hover {
     background: #fbeeee;
+  }
+  /* The component grid: a tight, spreadsheet-like sheet. */
+  .sheet {
+    --compound-cols: 2rem minmax(13rem, 2fr) minmax(7.5rem, 1fr) minmax(7rem, 1fr) minmax(6.5rem, 1fr) minmax(7rem, 1fr) minmax(8rem, 1.2fr) 1.8rem;
+    --grid-line: #dde2ea;
+    margin: 0.75rem 0;
+  }
+  .sheet-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 0.3rem;
+  }
+  .sheet-head h2 {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2a2f3a;
+  }
+  .sheet-head > span {
+    color: #8a93a2;
+    font-size: 0.75rem;
+  }
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-left: auto;
+  }
+  .key {
+    position: relative;
+    display: inline-block;
+    min-width: 1.6rem;
+    margin-left: 0.4rem;
+    padding: 0 0.25rem;
+    border: 1px solid var(--grid-line);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.68rem;
+    text-align: right;
+    background: #fff;
+  }
+  .key.calc {
+    background: #eef6f4;
+    color: #1f6f60;
+  }
+  .key.calc i,
+  .mark {
+    position: absolute;
+    top: 0;
+    left: 2px;
+    color: #2f8f7b;
+    font-size: 0.58rem;
+    font-weight: 700;
+  }
+  .key.flash {
+    background: #fff1b8;
+    border-color: #e0b400;
+  }
+  .grid {
+    border-top: 1px solid var(--grid-line);
+    border-left: 1px solid var(--grid-line);
+    background: #fff;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: var(--compound-cols);
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #f3f5f8;
+  }
+  .cols > span {
+    padding: 0.2rem 0.35rem;
+    border-right: 1px solid var(--grid-line);
+    border-bottom: 1px solid var(--grid-line);
+    color: #6b7585;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pin-row {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    border-bottom: 1px solid var(--grid-line);
+    border-right: 1px solid var(--grid-line);
+    font-size: 0.78rem;
+  }
+  .pin-row > span:first-child {
+    background: #f3f5f8;
+    border-right: 1px solid var(--grid-line);
+  }
+  .pin-row > span:last-child {
+    padding: 0.1rem 0.35rem;
+  }
+  /* The trailing row: faded, only its first cell live, for adding the next component. */
+  .add-row {
+    display: grid;
+    grid-template-columns: var(--compound-cols);
+    opacity: 0.55;
+    transition: opacity 0.12s;
+  }
+  .add-row:hover,
+  .add-row:focus-within,
+  .add-row.open {
+    opacity: 1;
+  }
+  .add-row .num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.9rem;
+    background: #f3f5f8;
+    border-right: 1px solid var(--grid-line);
+    border-bottom: 1px solid var(--grid-line);
+    color: #8a93a2;
+    font-size: 0.7rem;
+  }
+  .add-cell {
+    border-right: 1px solid var(--grid-line);
+    border-bottom: 1px dashed #c3cad6;
+  }
+  .add-cell button {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: 100%;
+    height: 100%;
+    padding: 0 0.35rem;
+    border: 0;
+    background: transparent;
+    color: #4b45a8;
+    font: inherit;
+    font-size: 0.82rem;
+    font-style: italic;
+    text-align: left;
+    cursor: pointer;
+  }
+  .add-cell kbd {
+    margin-left: auto;
+    padding: 0 0.25rem;
+    border: 1px solid #c9d1dc;
+    border-radius: 3px;
+    color: #8a93a2;
+    font-size: 0.65rem;
+    font-style: normal;
+  }
+  .picker {
+    padding: 0.3rem;
+    border-right: 1px solid var(--grid-line);
+    border-bottom: 1px solid var(--grid-line);
+    background: #fafbfc;
+  }
+  .totals {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    height: 2rem;
+    padding: 0 0 0 0.35rem;
+    border-right: 1px solid var(--grid-line);
+    border-bottom: 1px solid var(--grid-line);
+    background: #f3f5f8;
+    font-size: 0.78rem;
+  }
+  .summary {
+    color: #6b7585;
+  }
+  .total-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    align-self: stretch;
+    min-width: 11rem;
+    padding: 0 0.35rem;
+    border-left: 1px solid var(--grid-line);
+    background: #fff;
+  }
+  .total-cell.calc {
+    background: #eef6f4;
+  }
+  .total-cell.calc :global(.overlay),
+  .total-cell.calc :global(input::placeholder) {
+    color: #1f6f60;
+    opacity: 1;
+  }
+  .total-cell:focus-within {
+    outline: 2px solid #4b45a8;
+    outline-offset: -2px;
+  }
+  .total-cell.flash {
+    animation: recalculated 1.6s ease-out;
+  }
+  @keyframes recalculated {
+    0%,
+    25% {
+      background: #fff1b8;
+    }
+  }
+  .total-cell .caption {
+    color: #4b45a8;
+  }
+  .total-entry {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.25rem;
+    align-self: stretch;
   }
 </style>
