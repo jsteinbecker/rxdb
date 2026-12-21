@@ -72,18 +72,8 @@ export const ModelName = {
   Source: 'Source',
   IngestionRun: 'IngestionRun',
   SourceRecord: 'SourceRecord',
-  PropertyDefinition: 'PropertyDefinition',
-  FactAssertion: 'FactAssertion',
-  ResolutionPolicy: 'ResolutionPolicy',
-  ResolutionRun: 'ResolutionRun',
-  PropertyValue: 'PropertyValue',
   EntityMapping: 'EntityMapping',
   ReviewItem: 'ReviewItem',
-  Derivation: 'Derivation',
-  DerivationInput: 'DerivationInput',
-  DerivationDirty: 'DerivationDirty',
-  PropertyGroupIndex: 'PropertyGroupIndex',
-  PackageCatalogProjection: 'PackageCatalogProjection',
   CatalogView: 'CatalogView',
   CatalogViewLevel: 'CatalogViewLevel',
   CompoundingTerm: 'CompoundingTerm',
@@ -416,119 +406,6 @@ export const SourceRecordScalarFieldEnum = {
 export type SourceRecordScalarFieldEnum = (typeof SourceRecordScalarFieldEnum)[keyof typeof SourceRecordScalarFieldEnum]
 
 
-export const PropertyDefinitionScalarFieldEnum = {
-  id: 'id',
-  key: 'key',
-  majorVersion: 'majorVersion',
-  appliesTo: 'appliesTo',
-  valueType: 'valueType',
-  cardinality: 'cardinality',
-  unitDimension: 'unitDimension',
-  codeSystem: 'codeSystem',
-  refEntityType: 'refEntityType',
-  isGroupable: 'isGroupable',
-  isFilterable: 'isFilterable',
-  isSortable: 'isSortable',
-  isDerived: 'isDerived',
-  reviewOnChange: 'reviewOnChange',
-  displayConfig: 'displayConfig',
-  validationSchema: 'validationSchema',
-  deprecatedAt: 'deprecatedAt',
-  replacedById: 'replacedById'
-} as const
-
-export type PropertyDefinitionScalarFieldEnum = (typeof PropertyDefinitionScalarFieldEnum)[keyof typeof PropertyDefinitionScalarFieldEnum]
-
-
-export const FactAssertionScalarFieldEnum = {
-  id: 'id',
-  sourceRecordId: 'sourceRecordId',
-  source: 'source',
-  scopeId: 'scopeId',
-  entityId: 'entityId',
-  propertyId: 'propertyId',
-  ordinal: 'ordinal',
-  textValue: 'textValue',
-  codeValue: 'codeValue',
-  numberValue: 'numberValue',
-  unitCode: 'unitCode',
-  ratWhole: 'ratWhole',
-  ratNum: 'ratNum',
-  ratDen: 'ratDen',
-  booleanValue: 'booleanValue',
-  dateValue: 'dateValue',
-  refEntityId: 'refEntityId',
-  jsonValue: 'jsonValue',
-  isNullAssertion: 'isNullAssertion',
-  confidence: 'confidence',
-  validFrom: 'validFrom',
-  validTo: 'validTo',
-  assertedBy: 'assertedBy',
-  justification: 'justification',
-  parserVersion: 'parserVersion',
-  recordedAt: 'recordedAt',
-  retractedAt: 'retractedAt'
-} as const
-
-export type FactAssertionScalarFieldEnum = (typeof FactAssertionScalarFieldEnum)[keyof typeof FactAssertionScalarFieldEnum]
-
-
-export const ResolutionPolicyScalarFieldEnum = {
-  id: 'id',
-  propertyId: 'propertyId',
-  scopeId: 'scopeId',
-  sourceRank: 'sourceRank',
-  tieBreak: 'tieBreak',
-  conflictAction: 'conflictAction',
-  version: 'version',
-  validFrom: 'validFrom',
-  validTo: 'validTo'
-} as const
-
-export type ResolutionPolicyScalarFieldEnum = (typeof ResolutionPolicyScalarFieldEnum)[keyof typeof ResolutionPolicyScalarFieldEnum]
-
-
-export const ResolutionRunScalarFieldEnum = {
-  id: 'id',
-  triggeredById: 'triggeredById',
-  startedAt: 'startedAt',
-  completedAt: 'completedAt',
-  status: 'status'
-} as const
-
-export type ResolutionRunScalarFieldEnum = (typeof ResolutionRunScalarFieldEnum)[keyof typeof ResolutionRunScalarFieldEnum]
-
-
-export const PropertyValueScalarFieldEnum = {
-  id: 'id',
-  scopeId: 'scopeId',
-  entityId: 'entityId',
-  propertyId: 'propertyId',
-  ordinal: 'ordinal',
-  textValue: 'textValue',
-  codeValue: 'codeValue',
-  numberValue: 'numberValue',
-  unitCode: 'unitCode',
-  ratWhole: 'ratWhole',
-  ratNum: 'ratNum',
-  ratDen: 'ratDen',
-  booleanValue: 'booleanValue',
-  dateValue: 'dateValue',
-  refEntityId: 'refEntityId',
-  jsonValue: 'jsonValue',
-  resolutionState: 'resolutionState',
-  winningAssertionId: 'winningAssertionId',
-  policyId: 'policyId',
-  resolutionRunId: 'resolutionRunId',
-  validFrom: 'validFrom',
-  validTo: 'validTo',
-  recordedAt: 'recordedAt',
-  supersededAt: 'supersededAt'
-} as const
-
-export type PropertyValueScalarFieldEnum = (typeof PropertyValueScalarFieldEnum)[keyof typeof PropertyValueScalarFieldEnum]
-
-
 export const EntityMappingScalarFieldEnum = {
   id: 'id',
   subjectEntityId: 'subjectEntityId',
@@ -559,11 +436,7 @@ export const ReviewItemScalarFieldEnum = {
   kind: 'kind',
   severity: 'severity',
   entityId: 'entityId',
-  propertyId: 'propertyId',
   mappingId: 'mappingId',
-  oldValueId: 'oldValueId',
-  newValueId: 'newValueId',
-  resolutionRunId: 'resolutionRunId',
   status: 'status',
   resolvedBy: 'resolvedBy',
   resolvedAt: 'resolvedAt',
@@ -572,76 +445,6 @@ export const ReviewItemScalarFieldEnum = {
 } as const
 
 export type ReviewItemScalarFieldEnum = (typeof ReviewItemScalarFieldEnum)[keyof typeof ReviewItemScalarFieldEnum]
-
-
-export const DerivationScalarFieldEnum = {
-  id: 'id',
-  outputPropertyId: 'outputPropertyId',
-  implementation: 'implementation',
-  version: 'version',
-  active: 'active'
-} as const
-
-export type DerivationScalarFieldEnum = (typeof DerivationScalarFieldEnum)[keyof typeof DerivationScalarFieldEnum]
-
-
-export const DerivationInputScalarFieldEnum = {
-  derivationId: 'derivationId',
-  inputPropertyId: 'inputPropertyId'
-} as const
-
-export type DerivationInputScalarFieldEnum = (typeof DerivationInputScalarFieldEnum)[keyof typeof DerivationInputScalarFieldEnum]
-
-
-export const DerivationDirtyScalarFieldEnum = {
-  entityId: 'entityId',
-  propertyId: 'propertyId',
-  scopeId: 'scopeId',
-  markedAt: 'markedAt'
-} as const
-
-export type DerivationDirtyScalarFieldEnum = (typeof DerivationDirtyScalarFieldEnum)[keyof typeof DerivationDirtyScalarFieldEnum]
-
-
-export const PropertyGroupIndexScalarFieldEnum = {
-  scopeId: 'scopeId',
-  entityId: 'entityId',
-  propertyId: 'propertyId',
-  ordinal: 'ordinal',
-  groupKey: 'groupKey',
-  displayValue: 'displayValue',
-  sortMag: 'sortMag',
-  sortUom: 'sortUom',
-  resolutionRunId: 'resolutionRunId'
-} as const
-
-export type PropertyGroupIndexScalarFieldEnum = (typeof PropertyGroupIndexScalarFieldEnum)[keyof typeof PropertyGroupIndexScalarFieldEnum]
-
-
-export const PackageCatalogProjectionScalarFieldEnum = {
-  scopeId: 'scopeId',
-  packageId: 'packageId',
-  active: 'active',
-  ndc11: 'ndc11',
-  gtin: 'gtin',
-  ingredientSetPrecise: 'ingredientSetPrecise',
-  ingredientSetMoiety: 'ingredientSetMoiety',
-  route: 'route',
-  doseForm: 'doseForm',
-  containerType: 'containerType',
-  fillVolumeMag: 'fillVolumeMag',
-  fillVolumeUom: 'fillVolumeUom',
-  strengthMag: 'strengthMag',
-  strengthUom: 'strengthUom',
-  strengthDisplay: 'strengthDisplay',
-  labelerId: 'labelerId',
-  onFormulary: 'onFormulary',
-  tags: 'tags',
-  resolutionRunId: 'resolutionRunId',
-  refreshedAt: 'refreshedAt'
-} as const
-
-export type PackageCatalogProjectionScalarFieldEnum = (typeof PackageCatalogProjectionScalarFieldEnum)[keyof typeof PackageCatalogProjectionScalarFieldEnum]
 
 
 export const CatalogViewScalarFieldEnum = {

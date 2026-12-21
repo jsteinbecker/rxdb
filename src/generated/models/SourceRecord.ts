@@ -197,7 +197,6 @@ export type SourceRecordWhereInput = {
   ingestionRun?: Prisma.XOR<Prisma.IngestionRunScalarRelationFilter, Prisma.IngestionRunWhereInput>
   externalIdentifiers?: Prisma.ExternalIdentifierListRelationFilter
   entityRelationships?: Prisma.EntityRelationshipListRelationFilter
-  factAssertions?: Prisma.FactAssertionListRelationFilter
   entityMappings?: Prisma.EntityMappingListRelationFilter
   containerSpecs?: Prisma.ContainerSpecListRelationFilter
   compoundingRules?: Prisma.CompoundingRuleListRelationFilter
@@ -215,7 +214,6 @@ export type SourceRecordOrderByWithRelationInput = {
   ingestionRun?: Prisma.IngestionRunOrderByWithRelationInput
   externalIdentifiers?: Prisma.ExternalIdentifierOrderByRelationAggregateInput
   entityRelationships?: Prisma.EntityRelationshipOrderByRelationAggregateInput
-  factAssertions?: Prisma.FactAssertionOrderByRelationAggregateInput
   entityMappings?: Prisma.EntityMappingOrderByRelationAggregateInput
   containerSpecs?: Prisma.ContainerSpecOrderByRelationAggregateInput
   compoundingRules?: Prisma.CompoundingRuleOrderByRelationAggregateInput
@@ -237,7 +235,6 @@ export type SourceRecordWhereUniqueInput = Prisma.AtLeast<{
   ingestionRun?: Prisma.XOR<Prisma.IngestionRunScalarRelationFilter, Prisma.IngestionRunWhereInput>
   externalIdentifiers?: Prisma.ExternalIdentifierListRelationFilter
   entityRelationships?: Prisma.EntityRelationshipListRelationFilter
-  factAssertions?: Prisma.FactAssertionListRelationFilter
   entityMappings?: Prisma.EntityMappingListRelationFilter
   containerSpecs?: Prisma.ContainerSpecListRelationFilter
   compoundingRules?: Prisma.CompoundingRuleListRelationFilter
@@ -280,7 +277,6 @@ export type SourceRecordCreateInput = {
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutSourceRecordInput
@@ -297,7 +293,6 @@ export type SourceRecordUncheckedCreateInput = {
   payloadHash: runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -314,7 +309,6 @@ export type SourceRecordUpdateInput = {
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutSourceRecordNestedInput
@@ -331,7 +325,6 @@ export type SourceRecordUncheckedUpdateInput = {
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -493,22 +486,6 @@ export type BytesFieldUpdateOperationsInput = {
   set?: runtime.Bytes
 }
 
-export type SourceRecordCreateNestedOneWithoutFactAssertionsInput = {
-  create?: Prisma.XOR<Prisma.SourceRecordCreateWithoutFactAssertionsInput, Prisma.SourceRecordUncheckedCreateWithoutFactAssertionsInput>
-  connectOrCreate?: Prisma.SourceRecordCreateOrConnectWithoutFactAssertionsInput
-  connect?: Prisma.SourceRecordWhereUniqueInput
-}
-
-export type SourceRecordUpdateOneWithoutFactAssertionsNestedInput = {
-  create?: Prisma.XOR<Prisma.SourceRecordCreateWithoutFactAssertionsInput, Prisma.SourceRecordUncheckedCreateWithoutFactAssertionsInput>
-  connectOrCreate?: Prisma.SourceRecordCreateOrConnectWithoutFactAssertionsInput
-  upsert?: Prisma.SourceRecordUpsertWithoutFactAssertionsInput
-  disconnect?: Prisma.SourceRecordWhereInput | boolean
-  delete?: Prisma.SourceRecordWhereInput | boolean
-  connect?: Prisma.SourceRecordWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.SourceRecordUpdateToOneWithWhereWithoutFactAssertionsInput, Prisma.SourceRecordUpdateWithoutFactAssertionsInput>, Prisma.SourceRecordUncheckedUpdateWithoutFactAssertionsInput>
-}
-
 export type SourceRecordCreateNestedOneWithoutEntityMappingsInput = {
   create?: Prisma.XOR<Prisma.SourceRecordCreateWithoutEntityMappingsInput, Prisma.SourceRecordUncheckedCreateWithoutEntityMappingsInput>
   connectOrCreate?: Prisma.SourceRecordCreateOrConnectWithoutEntityMappingsInput
@@ -582,7 +559,6 @@ export type SourceRecordCreateWithoutExternalIdentifiersInput = {
   payloadHash: runtime.Bytes
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutSourceRecordInput
@@ -598,7 +574,6 @@ export type SourceRecordUncheckedCreateWithoutExternalIdentifiersInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -630,7 +605,6 @@ export type SourceRecordUpdateWithoutExternalIdentifiersInput = {
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutSourceRecordNestedInput
@@ -646,7 +620,6 @@ export type SourceRecordUncheckedUpdateWithoutExternalIdentifiersInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -662,7 +635,6 @@ export type SourceRecordCreateWithoutEntityRelationshipsInput = {
   payloadHash: runtime.Bytes
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutSourceRecordInput
@@ -678,7 +650,6 @@ export type SourceRecordUncheckedCreateWithoutEntityRelationshipsInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash: runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -710,7 +681,6 @@ export type SourceRecordUpdateWithoutEntityRelationshipsInput = {
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutSourceRecordNestedInput
@@ -726,7 +696,6 @@ export type SourceRecordUncheckedUpdateWithoutEntityRelationshipsInput = {
   payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -742,7 +711,6 @@ export type SourceRecordCreateWithoutIngestionRunInput = {
   payloadHash: runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutSourceRecordInput
@@ -758,7 +726,6 @@ export type SourceRecordUncheckedCreateWithoutIngestionRunInput = {
   payloadHash: runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -804,86 +771,6 @@ export type SourceRecordScalarWhereInput = {
   payloadHash?: Prisma.BytesFilter<"SourceRecord"> | runtime.Bytes
 }
 
-export type SourceRecordCreateWithoutFactAssertionsInput = {
-  id?: string
-  sourceNativeId: string
-  sourceUrl?: string | null
-  observedAt?: Date | string
-  payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  payloadHash: runtime.Bytes
-  ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
-  externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
-  entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
-  entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
-  containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutSourceRecordInput
-  compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutSourceRecordInput
-  stabilityStudies?: Prisma.StabilityStudyCreateNestedManyWithoutSourceRecordInput
-}
-
-export type SourceRecordUncheckedCreateWithoutFactAssertionsInput = {
-  id?: string
-  ingestionRunId: string
-  sourceNativeId: string
-  sourceUrl?: string | null
-  observedAt?: Date | string
-  payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  payloadHash: runtime.Bytes
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
-  entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
-  entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
-  containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutSourceRecordInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutSourceRecordInput
-  stabilityStudies?: Prisma.StabilityStudyUncheckedCreateNestedManyWithoutSourceRecordInput
-}
-
-export type SourceRecordCreateOrConnectWithoutFactAssertionsInput = {
-  where: Prisma.SourceRecordWhereUniqueInput
-  create: Prisma.XOR<Prisma.SourceRecordCreateWithoutFactAssertionsInput, Prisma.SourceRecordUncheckedCreateWithoutFactAssertionsInput>
-}
-
-export type SourceRecordUpsertWithoutFactAssertionsInput = {
-  update: Prisma.XOR<Prisma.SourceRecordUpdateWithoutFactAssertionsInput, Prisma.SourceRecordUncheckedUpdateWithoutFactAssertionsInput>
-  create: Prisma.XOR<Prisma.SourceRecordCreateWithoutFactAssertionsInput, Prisma.SourceRecordUncheckedCreateWithoutFactAssertionsInput>
-  where?: Prisma.SourceRecordWhereInput
-}
-
-export type SourceRecordUpdateToOneWithWhereWithoutFactAssertionsInput = {
-  where?: Prisma.SourceRecordWhereInput
-  data: Prisma.XOR<Prisma.SourceRecordUpdateWithoutFactAssertionsInput, Prisma.SourceRecordUncheckedUpdateWithoutFactAssertionsInput>
-}
-
-export type SourceRecordUpdateWithoutFactAssertionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceNativeId?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
-  entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
-  entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
-  containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutSourceRecordNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutSourceRecordNestedInput
-  stabilityStudies?: Prisma.StabilityStudyUpdateManyWithoutSourceRecordNestedInput
-}
-
-export type SourceRecordUncheckedUpdateWithoutFactAssertionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ingestionRunId?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceNativeId?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  observedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  payload?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
-  entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
-  entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
-  containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutSourceRecordNestedInput
-  compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutSourceRecordNestedInput
-  stabilityStudies?: Prisma.StabilityStudyUncheckedUpdateManyWithoutSourceRecordNestedInput
-}
-
 export type SourceRecordCreateWithoutEntityMappingsInput = {
   id?: string
   sourceNativeId: string
@@ -894,7 +781,6 @@ export type SourceRecordCreateWithoutEntityMappingsInput = {
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutSourceRecordInput
   stabilityStudies?: Prisma.StabilityStudyCreateNestedManyWithoutSourceRecordInput
@@ -910,7 +796,6 @@ export type SourceRecordUncheckedCreateWithoutEntityMappingsInput = {
   payloadHash: runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutSourceRecordInput
   stabilityStudies?: Prisma.StabilityStudyUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -942,7 +827,6 @@ export type SourceRecordUpdateWithoutEntityMappingsInput = {
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutSourceRecordNestedInput
   stabilityStudies?: Prisma.StabilityStudyUpdateManyWithoutSourceRecordNestedInput
@@ -958,7 +842,6 @@ export type SourceRecordUncheckedUpdateWithoutEntityMappingsInput = {
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutSourceRecordNestedInput
   stabilityStudies?: Prisma.StabilityStudyUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -974,7 +857,6 @@ export type SourceRecordCreateWithoutContainerSpecsInput = {
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutSourceRecordInput
   stabilityStudies?: Prisma.StabilityStudyCreateNestedManyWithoutSourceRecordInput
@@ -990,7 +872,6 @@ export type SourceRecordUncheckedCreateWithoutContainerSpecsInput = {
   payloadHash: runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutSourceRecordInput
   stabilityStudies?: Prisma.StabilityStudyUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -1022,7 +903,6 @@ export type SourceRecordUpdateWithoutContainerSpecsInput = {
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutSourceRecordNestedInput
   stabilityStudies?: Prisma.StabilityStudyUpdateManyWithoutSourceRecordNestedInput
@@ -1038,7 +918,6 @@ export type SourceRecordUncheckedUpdateWithoutContainerSpecsInput = {
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutSourceRecordNestedInput
   stabilityStudies?: Prisma.StabilityStudyUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -1054,7 +933,6 @@ export type SourceRecordCreateWithoutCompoundingRulesInput = {
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutSourceRecordInput
   stabilityStudies?: Prisma.StabilityStudyCreateNestedManyWithoutSourceRecordInput
@@ -1070,7 +948,6 @@ export type SourceRecordUncheckedCreateWithoutCompoundingRulesInput = {
   payloadHash: runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutSourceRecordInput
   stabilityStudies?: Prisma.StabilityStudyUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -1102,7 +979,6 @@ export type SourceRecordUpdateWithoutCompoundingRulesInput = {
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutSourceRecordNestedInput
   stabilityStudies?: Prisma.StabilityStudyUpdateManyWithoutSourceRecordNestedInput
@@ -1118,7 +994,6 @@ export type SourceRecordUncheckedUpdateWithoutCompoundingRulesInput = {
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutSourceRecordNestedInput
   stabilityStudies?: Prisma.StabilityStudyUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -1134,7 +1009,6 @@ export type SourceRecordCreateWithoutStabilityStudiesInput = {
   ingestionRun: Prisma.IngestionRunCreateNestedOneWithoutSourceRecordsInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleCreateNestedManyWithoutSourceRecordInput
@@ -1150,7 +1024,6 @@ export type SourceRecordUncheckedCreateWithoutStabilityStudiesInput = {
   payloadHash: runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutSourceRecordInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutSourceRecordInput
-  factAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutSourceRecordInput
   entityMappings?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSourceRecordInput
   containerSpecs?: Prisma.ContainerSpecUncheckedCreateNestedManyWithoutSourceRecordInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedCreateNestedManyWithoutSourceRecordInput
@@ -1182,7 +1055,6 @@ export type SourceRecordUpdateWithoutStabilityStudiesInput = {
   ingestionRun?: Prisma.IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutSourceRecordNestedInput
@@ -1198,7 +1070,6 @@ export type SourceRecordUncheckedUpdateWithoutStabilityStudiesInput = {
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -1222,7 +1093,6 @@ export type SourceRecordUpdateWithoutIngestionRunInput = {
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUpdateManyWithoutSourceRecordNestedInput
@@ -1238,7 +1108,6 @@ export type SourceRecordUncheckedUpdateWithoutIngestionRunInput = {
   payloadHash?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityRelationships?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutSourceRecordNestedInput
-  factAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutSourceRecordNestedInput
   entityMappings?: Prisma.EntityMappingUncheckedUpdateManyWithoutSourceRecordNestedInput
   containerSpecs?: Prisma.ContainerSpecUncheckedUpdateManyWithoutSourceRecordNestedInput
   compoundingRules?: Prisma.CompoundingRuleUncheckedUpdateManyWithoutSourceRecordNestedInput
@@ -1262,7 +1131,6 @@ export type SourceRecordUncheckedUpdateManyWithoutIngestionRunInput = {
 export type SourceRecordCountOutputType = {
   externalIdentifiers: number
   entityRelationships: number
-  factAssertions: number
   entityMappings: number
   containerSpecs: number
   compoundingRules: number
@@ -1272,7 +1140,6 @@ export type SourceRecordCountOutputType = {
 export type SourceRecordCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   externalIdentifiers?: boolean | SourceRecordCountOutputTypeCountExternalIdentifiersArgs
   entityRelationships?: boolean | SourceRecordCountOutputTypeCountEntityRelationshipsArgs
-  factAssertions?: boolean | SourceRecordCountOutputTypeCountFactAssertionsArgs
   entityMappings?: boolean | SourceRecordCountOutputTypeCountEntityMappingsArgs
   containerSpecs?: boolean | SourceRecordCountOutputTypeCountContainerSpecsArgs
   compoundingRules?: boolean | SourceRecordCountOutputTypeCountCompoundingRulesArgs
@@ -1301,13 +1168,6 @@ export type SourceRecordCountOutputTypeCountExternalIdentifiersArgs<ExtArgs exte
  */
 export type SourceRecordCountOutputTypeCountEntityRelationshipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EntityRelationshipWhereInput
-}
-
-/**
- * SourceRecordCountOutputType without action
- */
-export type SourceRecordCountOutputTypeCountFactAssertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FactAssertionWhereInput
 }
 
 /**
@@ -1350,7 +1210,6 @@ export type SourceRecordSelect<ExtArgs extends runtime.Types.Extensions.Internal
   ingestionRun?: boolean | Prisma.IngestionRunDefaultArgs<ExtArgs>
   externalIdentifiers?: boolean | Prisma.SourceRecord$externalIdentifiersArgs<ExtArgs>
   entityRelationships?: boolean | Prisma.SourceRecord$entityRelationshipsArgs<ExtArgs>
-  factAssertions?: boolean | Prisma.SourceRecord$factAssertionsArgs<ExtArgs>
   entityMappings?: boolean | Prisma.SourceRecord$entityMappingsArgs<ExtArgs>
   containerSpecs?: boolean | Prisma.SourceRecord$containerSpecsArgs<ExtArgs>
   compoundingRules?: boolean | Prisma.SourceRecord$compoundingRulesArgs<ExtArgs>
@@ -1395,7 +1254,6 @@ export type SourceRecordInclude<ExtArgs extends runtime.Types.Extensions.Interna
   ingestionRun?: boolean | Prisma.IngestionRunDefaultArgs<ExtArgs>
   externalIdentifiers?: boolean | Prisma.SourceRecord$externalIdentifiersArgs<ExtArgs>
   entityRelationships?: boolean | Prisma.SourceRecord$entityRelationshipsArgs<ExtArgs>
-  factAssertions?: boolean | Prisma.SourceRecord$factAssertionsArgs<ExtArgs>
   entityMappings?: boolean | Prisma.SourceRecord$entityMappingsArgs<ExtArgs>
   containerSpecs?: boolean | Prisma.SourceRecord$containerSpecsArgs<ExtArgs>
   compoundingRules?: boolean | Prisma.SourceRecord$compoundingRulesArgs<ExtArgs>
@@ -1418,7 +1276,6 @@ export type $SourceRecordPayload<ExtArgs extends runtime.Types.Extensions.Intern
     ingestionRun: Prisma.$IngestionRunPayload<ExtArgs>
     externalIdentifiers: Prisma.$ExternalIdentifierPayload<ExtArgs>[]
     entityRelationships: Prisma.$EntityRelationshipPayload<ExtArgs>[]
-    factAssertions: Prisma.$FactAssertionPayload<ExtArgs>[]
     entityMappings: Prisma.$EntityMappingPayload<ExtArgs>[]
     containerSpecs: Prisma.$ContainerSpecPayload<ExtArgs>[]
     compoundingRules: Prisma.$CompoundingRulePayload<ExtArgs>[]
@@ -1829,7 +1686,6 @@ export interface Prisma__SourceRecordClient<T, Null = never, ExtArgs extends run
   ingestionRun<T extends Prisma.IngestionRunDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IngestionRunDefaultArgs<ExtArgs>>): Prisma.Prisma__IngestionRunClient<runtime.Types.Result.GetResult<Prisma.$IngestionRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   externalIdentifiers<T extends Prisma.SourceRecord$externalIdentifiersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceRecord$externalIdentifiersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExternalIdentifierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   entityRelationships<T extends Prisma.SourceRecord$entityRelationshipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceRecord$entityRelationshipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityRelationshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  factAssertions<T extends Prisma.SourceRecord$factAssertionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceRecord$factAssertionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FactAssertionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   entityMappings<T extends Prisma.SourceRecord$entityMappingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceRecord$entityMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   containerSpecs<T extends Prisma.SourceRecord$containerSpecsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceRecord$containerSpecsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContainerSpecPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   compoundingRules<T extends Prisma.SourceRecord$compoundingRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SourceRecord$compoundingRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompoundingRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2316,30 +2172,6 @@ export type SourceRecord$entityRelationshipsArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.EntityRelationshipScalarFieldEnum | Prisma.EntityRelationshipScalarFieldEnum[]
-}
-
-/**
- * SourceRecord.factAssertions
- */
-export type SourceRecord$factAssertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the FactAssertion
-   */
-  select?: Prisma.FactAssertionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the FactAssertion
-   */
-  omit?: Prisma.FactAssertionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.FactAssertionInclude<ExtArgs> | null
-  where?: Prisma.FactAssertionWhereInput
-  orderBy?: Prisma.FactAssertionOrderByWithRelationInput | Prisma.FactAssertionOrderByWithRelationInput[]
-  cursor?: Prisma.FactAssertionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.FactAssertionScalarFieldEnum | Prisma.FactAssertionScalarFieldEnum[]
 }
 
 /**

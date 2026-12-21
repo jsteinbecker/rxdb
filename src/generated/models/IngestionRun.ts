@@ -202,7 +202,6 @@ export type IngestionRunWhereInput = {
   mappingsFirstSeen?: Prisma.EntityMappingListRelationFilter
   mappingsLastSeen?: Prisma.EntityMappingListRelationFilter
   sourceRecords?: Prisma.SourceRecordListRelationFilter
-  resolutionRuns?: Prisma.ResolutionRunListRelationFilter
 }
 
 export type IngestionRunOrderByWithRelationInput = {
@@ -217,7 +216,6 @@ export type IngestionRunOrderByWithRelationInput = {
   mappingsFirstSeen?: Prisma.EntityMappingOrderByRelationAggregateInput
   mappingsLastSeen?: Prisma.EntityMappingOrderByRelationAggregateInput
   sourceRecords?: Prisma.SourceRecordOrderByRelationAggregateInput
-  resolutionRuns?: Prisma.ResolutionRunOrderByRelationAggregateInput
 }
 
 export type IngestionRunWhereUniqueInput = Prisma.AtLeast<{
@@ -235,7 +233,6 @@ export type IngestionRunWhereUniqueInput = Prisma.AtLeast<{
   mappingsFirstSeen?: Prisma.EntityMappingListRelationFilter
   mappingsLastSeen?: Prisma.EntityMappingListRelationFilter
   sourceRecords?: Prisma.SourceRecordListRelationFilter
-  resolutionRuns?: Prisma.ResolutionRunListRelationFilter
 }, "id">
 
 export type IngestionRunOrderByWithAggregationInput = {
@@ -275,7 +272,6 @@ export type IngestionRunCreateInput = {
   mappingsFirstSeen?: Prisma.EntityMappingCreateNestedManyWithoutFirstSeenRunInput
   mappingsLastSeen?: Prisma.EntityMappingCreateNestedManyWithoutLastSeenRunInput
   sourceRecords?: Prisma.SourceRecordCreateNestedManyWithoutIngestionRunInput
-  resolutionRuns?: Prisma.ResolutionRunCreateNestedManyWithoutTriggeredByInput
 }
 
 export type IngestionRunUncheckedCreateInput = {
@@ -289,7 +285,6 @@ export type IngestionRunUncheckedCreateInput = {
   mappingsFirstSeen?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutFirstSeenRunInput
   mappingsLastSeen?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutLastSeenRunInput
   sourceRecords?: Prisma.SourceRecordUncheckedCreateNestedManyWithoutIngestionRunInput
-  resolutionRuns?: Prisma.ResolutionRunUncheckedCreateNestedManyWithoutTriggeredByInput
 }
 
 export type IngestionRunUpdateInput = {
@@ -303,7 +298,6 @@ export type IngestionRunUpdateInput = {
   mappingsFirstSeen?: Prisma.EntityMappingUpdateManyWithoutFirstSeenRunNestedInput
   mappingsLastSeen?: Prisma.EntityMappingUpdateManyWithoutLastSeenRunNestedInput
   sourceRecords?: Prisma.SourceRecordUpdateManyWithoutIngestionRunNestedInput
-  resolutionRuns?: Prisma.ResolutionRunUpdateManyWithoutTriggeredByNestedInput
 }
 
 export type IngestionRunUncheckedUpdateInput = {
@@ -317,7 +311,6 @@ export type IngestionRunUncheckedUpdateInput = {
   mappingsFirstSeen?: Prisma.EntityMappingUncheckedUpdateManyWithoutFirstSeenRunNestedInput
   mappingsLastSeen?: Prisma.EntityMappingUncheckedUpdateManyWithoutLastSeenRunNestedInput
   sourceRecords?: Prisma.SourceRecordUncheckedUpdateManyWithoutIngestionRunNestedInput
-  resolutionRuns?: Prisma.ResolutionRunUncheckedUpdateManyWithoutTriggeredByNestedInput
 }
 
 export type IngestionRunCreateManyInput = {
@@ -455,22 +448,6 @@ export type IngestionRunUpdateOneRequiredWithoutSourceRecordsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.IngestionRunUpdateToOneWithWhereWithoutSourceRecordsInput, Prisma.IngestionRunUpdateWithoutSourceRecordsInput>, Prisma.IngestionRunUncheckedUpdateWithoutSourceRecordsInput>
 }
 
-export type IngestionRunCreateNestedOneWithoutResolutionRunsInput = {
-  create?: Prisma.XOR<Prisma.IngestionRunCreateWithoutResolutionRunsInput, Prisma.IngestionRunUncheckedCreateWithoutResolutionRunsInput>
-  connectOrCreate?: Prisma.IngestionRunCreateOrConnectWithoutResolutionRunsInput
-  connect?: Prisma.IngestionRunWhereUniqueInput
-}
-
-export type IngestionRunUpdateOneWithoutResolutionRunsNestedInput = {
-  create?: Prisma.XOR<Prisma.IngestionRunCreateWithoutResolutionRunsInput, Prisma.IngestionRunUncheckedCreateWithoutResolutionRunsInput>
-  connectOrCreate?: Prisma.IngestionRunCreateOrConnectWithoutResolutionRunsInput
-  upsert?: Prisma.IngestionRunUpsertWithoutResolutionRunsInput
-  disconnect?: Prisma.IngestionRunWhereInput | boolean
-  delete?: Prisma.IngestionRunWhereInput | boolean
-  connect?: Prisma.IngestionRunWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.IngestionRunUpdateToOneWithWhereWithoutResolutionRunsInput, Prisma.IngestionRunUpdateWithoutResolutionRunsInput>, Prisma.IngestionRunUncheckedUpdateWithoutResolutionRunsInput>
-}
-
 export type IngestionRunCreateNestedOneWithoutMappingsFirstSeenInput = {
   create?: Prisma.XOR<Prisma.IngestionRunCreateWithoutMappingsFirstSeenInput, Prisma.IngestionRunUncheckedCreateWithoutMappingsFirstSeenInput>
   connectOrCreate?: Prisma.IngestionRunCreateOrConnectWithoutMappingsFirstSeenInput
@@ -513,7 +490,6 @@ export type IngestionRunCreateWithoutSourceRefInput = {
   mappingsFirstSeen?: Prisma.EntityMappingCreateNestedManyWithoutFirstSeenRunInput
   mappingsLastSeen?: Prisma.EntityMappingCreateNestedManyWithoutLastSeenRunInput
   sourceRecords?: Prisma.SourceRecordCreateNestedManyWithoutIngestionRunInput
-  resolutionRuns?: Prisma.ResolutionRunCreateNestedManyWithoutTriggeredByInput
 }
 
 export type IngestionRunUncheckedCreateWithoutSourceRefInput = {
@@ -526,7 +502,6 @@ export type IngestionRunUncheckedCreateWithoutSourceRefInput = {
   mappingsFirstSeen?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutFirstSeenRunInput
   mappingsLastSeen?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutLastSeenRunInput
   sourceRecords?: Prisma.SourceRecordUncheckedCreateNestedManyWithoutIngestionRunInput
-  resolutionRuns?: Prisma.ResolutionRunUncheckedCreateNestedManyWithoutTriggeredByInput
 }
 
 export type IngestionRunCreateOrConnectWithoutSourceRefInput = {
@@ -578,7 +553,6 @@ export type IngestionRunCreateWithoutSourceRecordsInput = {
   sourceRef: Prisma.SourceCreateNestedOneWithoutIngestionRunsInput
   mappingsFirstSeen?: Prisma.EntityMappingCreateNestedManyWithoutFirstSeenRunInput
   mappingsLastSeen?: Prisma.EntityMappingCreateNestedManyWithoutLastSeenRunInput
-  resolutionRuns?: Prisma.ResolutionRunCreateNestedManyWithoutTriggeredByInput
 }
 
 export type IngestionRunUncheckedCreateWithoutSourceRecordsInput = {
@@ -591,7 +565,6 @@ export type IngestionRunUncheckedCreateWithoutSourceRecordsInput = {
   status?: string
   mappingsFirstSeen?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutFirstSeenRunInput
   mappingsLastSeen?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutLastSeenRunInput
-  resolutionRuns?: Prisma.ResolutionRunUncheckedCreateNestedManyWithoutTriggeredByInput
 }
 
 export type IngestionRunCreateOrConnectWithoutSourceRecordsInput = {
@@ -620,7 +593,6 @@ export type IngestionRunUpdateWithoutSourceRecordsInput = {
   sourceRef?: Prisma.SourceUpdateOneRequiredWithoutIngestionRunsNestedInput
   mappingsFirstSeen?: Prisma.EntityMappingUpdateManyWithoutFirstSeenRunNestedInput
   mappingsLastSeen?: Prisma.EntityMappingUpdateManyWithoutLastSeenRunNestedInput
-  resolutionRuns?: Prisma.ResolutionRunUpdateManyWithoutTriggeredByNestedInput
 }
 
 export type IngestionRunUncheckedUpdateWithoutSourceRecordsInput = {
@@ -633,75 +605,6 @@ export type IngestionRunUncheckedUpdateWithoutSourceRecordsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   mappingsFirstSeen?: Prisma.EntityMappingUncheckedUpdateManyWithoutFirstSeenRunNestedInput
   mappingsLastSeen?: Prisma.EntityMappingUncheckedUpdateManyWithoutLastSeenRunNestedInput
-  resolutionRuns?: Prisma.ResolutionRunUncheckedUpdateManyWithoutTriggeredByNestedInput
-}
-
-export type IngestionRunCreateWithoutResolutionRunsInput = {
-  id?: string
-  sourceRelease?: string | null
-  parserVersion: string
-  startedAt?: Date | string
-  completedAt?: Date | string | null
-  status?: string
-  sourceRef: Prisma.SourceCreateNestedOneWithoutIngestionRunsInput
-  mappingsFirstSeen?: Prisma.EntityMappingCreateNestedManyWithoutFirstSeenRunInput
-  mappingsLastSeen?: Prisma.EntityMappingCreateNestedManyWithoutLastSeenRunInput
-  sourceRecords?: Prisma.SourceRecordCreateNestedManyWithoutIngestionRunInput
-}
-
-export type IngestionRunUncheckedCreateWithoutResolutionRunsInput = {
-  id?: string
-  source: string
-  sourceRelease?: string | null
-  parserVersion: string
-  startedAt?: Date | string
-  completedAt?: Date | string | null
-  status?: string
-  mappingsFirstSeen?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutFirstSeenRunInput
-  mappingsLastSeen?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutLastSeenRunInput
-  sourceRecords?: Prisma.SourceRecordUncheckedCreateNestedManyWithoutIngestionRunInput
-}
-
-export type IngestionRunCreateOrConnectWithoutResolutionRunsInput = {
-  where: Prisma.IngestionRunWhereUniqueInput
-  create: Prisma.XOR<Prisma.IngestionRunCreateWithoutResolutionRunsInput, Prisma.IngestionRunUncheckedCreateWithoutResolutionRunsInput>
-}
-
-export type IngestionRunUpsertWithoutResolutionRunsInput = {
-  update: Prisma.XOR<Prisma.IngestionRunUpdateWithoutResolutionRunsInput, Prisma.IngestionRunUncheckedUpdateWithoutResolutionRunsInput>
-  create: Prisma.XOR<Prisma.IngestionRunCreateWithoutResolutionRunsInput, Prisma.IngestionRunUncheckedCreateWithoutResolutionRunsInput>
-  where?: Prisma.IngestionRunWhereInput
-}
-
-export type IngestionRunUpdateToOneWithWhereWithoutResolutionRunsInput = {
-  where?: Prisma.IngestionRunWhereInput
-  data: Prisma.XOR<Prisma.IngestionRunUpdateWithoutResolutionRunsInput, Prisma.IngestionRunUncheckedUpdateWithoutResolutionRunsInput>
-}
-
-export type IngestionRunUpdateWithoutResolutionRunsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceRelease?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parserVersion?: Prisma.StringFieldUpdateOperationsInput | string
-  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceRef?: Prisma.SourceUpdateOneRequiredWithoutIngestionRunsNestedInput
-  mappingsFirstSeen?: Prisma.EntityMappingUpdateManyWithoutFirstSeenRunNestedInput
-  mappingsLastSeen?: Prisma.EntityMappingUpdateManyWithoutLastSeenRunNestedInput
-  sourceRecords?: Prisma.SourceRecordUpdateManyWithoutIngestionRunNestedInput
-}
-
-export type IngestionRunUncheckedUpdateWithoutResolutionRunsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  source?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceRelease?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  parserVersion?: Prisma.StringFieldUpdateOperationsInput | string
-  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  mappingsFirstSeen?: Prisma.EntityMappingUncheckedUpdateManyWithoutFirstSeenRunNestedInput
-  mappingsLastSeen?: Prisma.EntityMappingUncheckedUpdateManyWithoutLastSeenRunNestedInput
-  sourceRecords?: Prisma.SourceRecordUncheckedUpdateManyWithoutIngestionRunNestedInput
 }
 
 export type IngestionRunCreateWithoutMappingsFirstSeenInput = {
@@ -714,7 +617,6 @@ export type IngestionRunCreateWithoutMappingsFirstSeenInput = {
   sourceRef: Prisma.SourceCreateNestedOneWithoutIngestionRunsInput
   mappingsLastSeen?: Prisma.EntityMappingCreateNestedManyWithoutLastSeenRunInput
   sourceRecords?: Prisma.SourceRecordCreateNestedManyWithoutIngestionRunInput
-  resolutionRuns?: Prisma.ResolutionRunCreateNestedManyWithoutTriggeredByInput
 }
 
 export type IngestionRunUncheckedCreateWithoutMappingsFirstSeenInput = {
@@ -727,7 +629,6 @@ export type IngestionRunUncheckedCreateWithoutMappingsFirstSeenInput = {
   status?: string
   mappingsLastSeen?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutLastSeenRunInput
   sourceRecords?: Prisma.SourceRecordUncheckedCreateNestedManyWithoutIngestionRunInput
-  resolutionRuns?: Prisma.ResolutionRunUncheckedCreateNestedManyWithoutTriggeredByInput
 }
 
 export type IngestionRunCreateOrConnectWithoutMappingsFirstSeenInput = {
@@ -745,7 +646,6 @@ export type IngestionRunCreateWithoutMappingsLastSeenInput = {
   sourceRef: Prisma.SourceCreateNestedOneWithoutIngestionRunsInput
   mappingsFirstSeen?: Prisma.EntityMappingCreateNestedManyWithoutFirstSeenRunInput
   sourceRecords?: Prisma.SourceRecordCreateNestedManyWithoutIngestionRunInput
-  resolutionRuns?: Prisma.ResolutionRunCreateNestedManyWithoutTriggeredByInput
 }
 
 export type IngestionRunUncheckedCreateWithoutMappingsLastSeenInput = {
@@ -758,7 +658,6 @@ export type IngestionRunUncheckedCreateWithoutMappingsLastSeenInput = {
   status?: string
   mappingsFirstSeen?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutFirstSeenRunInput
   sourceRecords?: Prisma.SourceRecordUncheckedCreateNestedManyWithoutIngestionRunInput
-  resolutionRuns?: Prisma.ResolutionRunUncheckedCreateNestedManyWithoutTriggeredByInput
 }
 
 export type IngestionRunCreateOrConnectWithoutMappingsLastSeenInput = {
@@ -787,7 +686,6 @@ export type IngestionRunUpdateWithoutMappingsFirstSeenInput = {
   sourceRef?: Prisma.SourceUpdateOneRequiredWithoutIngestionRunsNestedInput
   mappingsLastSeen?: Prisma.EntityMappingUpdateManyWithoutLastSeenRunNestedInput
   sourceRecords?: Prisma.SourceRecordUpdateManyWithoutIngestionRunNestedInput
-  resolutionRuns?: Prisma.ResolutionRunUpdateManyWithoutTriggeredByNestedInput
 }
 
 export type IngestionRunUncheckedUpdateWithoutMappingsFirstSeenInput = {
@@ -800,7 +698,6 @@ export type IngestionRunUncheckedUpdateWithoutMappingsFirstSeenInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   mappingsLastSeen?: Prisma.EntityMappingUncheckedUpdateManyWithoutLastSeenRunNestedInput
   sourceRecords?: Prisma.SourceRecordUncheckedUpdateManyWithoutIngestionRunNestedInput
-  resolutionRuns?: Prisma.ResolutionRunUncheckedUpdateManyWithoutTriggeredByNestedInput
 }
 
 export type IngestionRunUpsertWithoutMappingsLastSeenInput = {
@@ -824,7 +721,6 @@ export type IngestionRunUpdateWithoutMappingsLastSeenInput = {
   sourceRef?: Prisma.SourceUpdateOneRequiredWithoutIngestionRunsNestedInput
   mappingsFirstSeen?: Prisma.EntityMappingUpdateManyWithoutFirstSeenRunNestedInput
   sourceRecords?: Prisma.SourceRecordUpdateManyWithoutIngestionRunNestedInput
-  resolutionRuns?: Prisma.ResolutionRunUpdateManyWithoutTriggeredByNestedInput
 }
 
 export type IngestionRunUncheckedUpdateWithoutMappingsLastSeenInput = {
@@ -837,7 +733,6 @@ export type IngestionRunUncheckedUpdateWithoutMappingsLastSeenInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   mappingsFirstSeen?: Prisma.EntityMappingUncheckedUpdateManyWithoutFirstSeenRunNestedInput
   sourceRecords?: Prisma.SourceRecordUncheckedUpdateManyWithoutIngestionRunNestedInput
-  resolutionRuns?: Prisma.ResolutionRunUncheckedUpdateManyWithoutTriggeredByNestedInput
 }
 
 export type IngestionRunCreateManySourceRefInput = {
@@ -859,7 +754,6 @@ export type IngestionRunUpdateWithoutSourceRefInput = {
   mappingsFirstSeen?: Prisma.EntityMappingUpdateManyWithoutFirstSeenRunNestedInput
   mappingsLastSeen?: Prisma.EntityMappingUpdateManyWithoutLastSeenRunNestedInput
   sourceRecords?: Prisma.SourceRecordUpdateManyWithoutIngestionRunNestedInput
-  resolutionRuns?: Prisma.ResolutionRunUpdateManyWithoutTriggeredByNestedInput
 }
 
 export type IngestionRunUncheckedUpdateWithoutSourceRefInput = {
@@ -872,7 +766,6 @@ export type IngestionRunUncheckedUpdateWithoutSourceRefInput = {
   mappingsFirstSeen?: Prisma.EntityMappingUncheckedUpdateManyWithoutFirstSeenRunNestedInput
   mappingsLastSeen?: Prisma.EntityMappingUncheckedUpdateManyWithoutLastSeenRunNestedInput
   sourceRecords?: Prisma.SourceRecordUncheckedUpdateManyWithoutIngestionRunNestedInput
-  resolutionRuns?: Prisma.ResolutionRunUncheckedUpdateManyWithoutTriggeredByNestedInput
 }
 
 export type IngestionRunUncheckedUpdateManyWithoutSourceRefInput = {
@@ -893,14 +786,12 @@ export type IngestionRunCountOutputType = {
   mappingsFirstSeen: number
   mappingsLastSeen: number
   sourceRecords: number
-  resolutionRuns: number
 }
 
 export type IngestionRunCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   mappingsFirstSeen?: boolean | IngestionRunCountOutputTypeCountMappingsFirstSeenArgs
   mappingsLastSeen?: boolean | IngestionRunCountOutputTypeCountMappingsLastSeenArgs
   sourceRecords?: boolean | IngestionRunCountOutputTypeCountSourceRecordsArgs
-  resolutionRuns?: boolean | IngestionRunCountOutputTypeCountResolutionRunsArgs
 }
 
 /**
@@ -934,13 +825,6 @@ export type IngestionRunCountOutputTypeCountSourceRecordsArgs<ExtArgs extends ru
   where?: Prisma.SourceRecordWhereInput
 }
 
-/**
- * IngestionRunCountOutputType without action
- */
-export type IngestionRunCountOutputTypeCountResolutionRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ResolutionRunWhereInput
-}
-
 
 export type IngestionRunSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -954,7 +838,6 @@ export type IngestionRunSelect<ExtArgs extends runtime.Types.Extensions.Internal
   mappingsFirstSeen?: boolean | Prisma.IngestionRun$mappingsFirstSeenArgs<ExtArgs>
   mappingsLastSeen?: boolean | Prisma.IngestionRun$mappingsLastSeenArgs<ExtArgs>
   sourceRecords?: boolean | Prisma.IngestionRun$sourceRecordsArgs<ExtArgs>
-  resolutionRuns?: boolean | Prisma.IngestionRun$resolutionRunsArgs<ExtArgs>
   _count?: boolean | Prisma.IngestionRunCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ingestionRun"]>
 
@@ -996,7 +879,6 @@ export type IngestionRunInclude<ExtArgs extends runtime.Types.Extensions.Interna
   mappingsFirstSeen?: boolean | Prisma.IngestionRun$mappingsFirstSeenArgs<ExtArgs>
   mappingsLastSeen?: boolean | Prisma.IngestionRun$mappingsLastSeenArgs<ExtArgs>
   sourceRecords?: boolean | Prisma.IngestionRun$sourceRecordsArgs<ExtArgs>
-  resolutionRuns?: boolean | Prisma.IngestionRun$resolutionRunsArgs<ExtArgs>
   _count?: boolean | Prisma.IngestionRunCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type IngestionRunIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1013,7 +895,6 @@ export type $IngestionRunPayload<ExtArgs extends runtime.Types.Extensions.Intern
     mappingsFirstSeen: Prisma.$EntityMappingPayload<ExtArgs>[]
     mappingsLastSeen: Prisma.$EntityMappingPayload<ExtArgs>[]
     sourceRecords: Prisma.$SourceRecordPayload<ExtArgs>[]
-    resolutionRuns: Prisma.$ResolutionRunPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1421,7 +1302,6 @@ export interface Prisma__IngestionRunClient<T, Null = never, ExtArgs extends run
   mappingsFirstSeen<T extends Prisma.IngestionRun$mappingsFirstSeenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IngestionRun$mappingsFirstSeenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   mappingsLastSeen<T extends Prisma.IngestionRun$mappingsLastSeenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IngestionRun$mappingsLastSeenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sourceRecords<T extends Prisma.IngestionRun$sourceRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IngestionRun$sourceRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SourceRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  resolutionRuns<T extends Prisma.IngestionRun$resolutionRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IngestionRun$resolutionRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResolutionRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1928,30 +1808,6 @@ export type IngestionRun$sourceRecordsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.SourceRecordScalarFieldEnum | Prisma.SourceRecordScalarFieldEnum[]
-}
-
-/**
- * IngestionRun.resolutionRuns
- */
-export type IngestionRun$resolutionRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ResolutionRun
-   */
-  select?: Prisma.ResolutionRunSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ResolutionRun
-   */
-  omit?: Prisma.ResolutionRunOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ResolutionRunInclude<ExtArgs> | null
-  where?: Prisma.ResolutionRunWhereInput
-  orderBy?: Prisma.ResolutionRunOrderByWithRelationInput | Prisma.ResolutionRunOrderByWithRelationInput[]
-  cursor?: Prisma.ResolutionRunWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ResolutionRunScalarFieldEnum | Prisma.ResolutionRunScalarFieldEnum[]
 }
 
 /**

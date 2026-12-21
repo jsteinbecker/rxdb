@@ -194,10 +194,6 @@ export type EntityWhereInput = {
   mergedFrom?: Prisma.EntityListRelationFilter
   relationshipsFrom?: Prisma.EntityRelationshipListRelationFilter
   relationshipsTo?: Prisma.EntityRelationshipListRelationFilter
-  assertions?: Prisma.FactAssertionListRelationFilter
-  referencedByAssertions?: Prisma.FactAssertionListRelationFilter
-  values?: Prisma.PropertyValueListRelationFilter
-  referencedByValues?: Prisma.PropertyValueListRelationFilter
   mappingsAsSubject?: Prisma.EntityMappingListRelationFilter
   mappingsAsObject?: Prisma.EntityMappingListRelationFilter
   labeler?: Prisma.XOR<Prisma.LabelerNullableScalarRelationFilter, Prisma.LabelerWhereInput> | null
@@ -208,8 +204,6 @@ export type EntityWhereInput = {
   formularyItem?: Prisma.XOR<Prisma.FormularyItemNullableScalarRelationFilter, Prisma.FormularyItemWhereInput> | null
   externalIdentifiers?: Prisma.ExternalIdentifierListRelationFilter
   reviewItems?: Prisma.ReviewItemListRelationFilter
-  derivationDirties?: Prisma.DerivationDirtyListRelationFilter
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexListRelationFilter
   compoundingTerms?: Prisma.CompoundingTermListRelationFilter
   productForm?: Prisma.XOR<Prisma.ProductFormNullableScalarRelationFilter, Prisma.ProductFormWhereInput> | null
 }
@@ -225,10 +219,6 @@ export type EntityOrderByWithRelationInput = {
   mergedFrom?: Prisma.EntityOrderByRelationAggregateInput
   relationshipsFrom?: Prisma.EntityRelationshipOrderByRelationAggregateInput
   relationshipsTo?: Prisma.EntityRelationshipOrderByRelationAggregateInput
-  assertions?: Prisma.FactAssertionOrderByRelationAggregateInput
-  referencedByAssertions?: Prisma.FactAssertionOrderByRelationAggregateInput
-  values?: Prisma.PropertyValueOrderByRelationAggregateInput
-  referencedByValues?: Prisma.PropertyValueOrderByRelationAggregateInput
   mappingsAsSubject?: Prisma.EntityMappingOrderByRelationAggregateInput
   mappingsAsObject?: Prisma.EntityMappingOrderByRelationAggregateInput
   labeler?: Prisma.LabelerOrderByWithRelationInput
@@ -239,8 +229,6 @@ export type EntityOrderByWithRelationInput = {
   formularyItem?: Prisma.FormularyItemOrderByWithRelationInput
   externalIdentifiers?: Prisma.ExternalIdentifierOrderByRelationAggregateInput
   reviewItems?: Prisma.ReviewItemOrderByRelationAggregateInput
-  derivationDirties?: Prisma.DerivationDirtyOrderByRelationAggregateInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexOrderByRelationAggregateInput
   compoundingTerms?: Prisma.CompoundingTermOrderByRelationAggregateInput
   productForm?: Prisma.ProductFormOrderByWithRelationInput
 }
@@ -260,10 +248,6 @@ export type EntityWhereUniqueInput = Prisma.AtLeast<{
   mergedFrom?: Prisma.EntityListRelationFilter
   relationshipsFrom?: Prisma.EntityRelationshipListRelationFilter
   relationshipsTo?: Prisma.EntityRelationshipListRelationFilter
-  assertions?: Prisma.FactAssertionListRelationFilter
-  referencedByAssertions?: Prisma.FactAssertionListRelationFilter
-  values?: Prisma.PropertyValueListRelationFilter
-  referencedByValues?: Prisma.PropertyValueListRelationFilter
   mappingsAsSubject?: Prisma.EntityMappingListRelationFilter
   mappingsAsObject?: Prisma.EntityMappingListRelationFilter
   labeler?: Prisma.XOR<Prisma.LabelerNullableScalarRelationFilter, Prisma.LabelerWhereInput> | null
@@ -274,8 +258,6 @@ export type EntityWhereUniqueInput = Prisma.AtLeast<{
   formularyItem?: Prisma.XOR<Prisma.FormularyItemNullableScalarRelationFilter, Prisma.FormularyItemWhereInput> | null
   externalIdentifiers?: Prisma.ExternalIdentifierListRelationFilter
   reviewItems?: Prisma.ReviewItemListRelationFilter
-  derivationDirties?: Prisma.DerivationDirtyListRelationFilter
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexListRelationFilter
   compoundingTerms?: Prisma.CompoundingTermListRelationFilter
   productForm?: Prisma.XOR<Prisma.ProductFormNullableScalarRelationFilter, Prisma.ProductFormWhereInput> | null
 }, "id" | "id_type">
@@ -314,10 +296,6 @@ export type EntityCreateInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -328,8 +306,6 @@ export type EntityCreateInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -344,10 +320,6 @@ export type EntityUncheckedCreateInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -358,8 +330,6 @@ export type EntityUncheckedCreateInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -374,10 +344,6 @@ export type EntityUpdateInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -388,8 +354,6 @@ export type EntityUpdateInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -404,10 +368,6 @@ export type EntityUncheckedUpdateInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -418,8 +378,6 @@ export type EntityUncheckedUpdateInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -698,66 +656,6 @@ export type EntityUpdateOneRequiredWithoutRelationshipsToNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EntityUpdateToOneWithWhereWithoutRelationshipsToInput, Prisma.EntityUpdateWithoutRelationshipsToInput>, Prisma.EntityUncheckedUpdateWithoutRelationshipsToInput>
 }
 
-export type EntityCreateNestedOneWithoutAssertionsInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutAssertionsInput, Prisma.EntityUncheckedCreateWithoutAssertionsInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutAssertionsInput
-  connect?: Prisma.EntityWhereUniqueInput
-}
-
-export type EntityCreateNestedOneWithoutReferencedByAssertionsInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutReferencedByAssertionsInput, Prisma.EntityUncheckedCreateWithoutReferencedByAssertionsInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutReferencedByAssertionsInput
-  connect?: Prisma.EntityWhereUniqueInput
-}
-
-export type EntityUpdateOneRequiredWithoutAssertionsNestedInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutAssertionsInput, Prisma.EntityUncheckedCreateWithoutAssertionsInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutAssertionsInput
-  upsert?: Prisma.EntityUpsertWithoutAssertionsInput
-  connect?: Prisma.EntityWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.EntityUpdateToOneWithWhereWithoutAssertionsInput, Prisma.EntityUpdateWithoutAssertionsInput>, Prisma.EntityUncheckedUpdateWithoutAssertionsInput>
-}
-
-export type EntityUpdateOneWithoutReferencedByAssertionsNestedInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutReferencedByAssertionsInput, Prisma.EntityUncheckedCreateWithoutReferencedByAssertionsInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutReferencedByAssertionsInput
-  upsert?: Prisma.EntityUpsertWithoutReferencedByAssertionsInput
-  disconnect?: Prisma.EntityWhereInput | boolean
-  delete?: Prisma.EntityWhereInput | boolean
-  connect?: Prisma.EntityWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.EntityUpdateToOneWithWhereWithoutReferencedByAssertionsInput, Prisma.EntityUpdateWithoutReferencedByAssertionsInput>, Prisma.EntityUncheckedUpdateWithoutReferencedByAssertionsInput>
-}
-
-export type EntityCreateNestedOneWithoutValuesInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutValuesInput, Prisma.EntityUncheckedCreateWithoutValuesInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutValuesInput
-  connect?: Prisma.EntityWhereUniqueInput
-}
-
-export type EntityCreateNestedOneWithoutReferencedByValuesInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutReferencedByValuesInput, Prisma.EntityUncheckedCreateWithoutReferencedByValuesInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutReferencedByValuesInput
-  connect?: Prisma.EntityWhereUniqueInput
-}
-
-export type EntityUpdateOneRequiredWithoutValuesNestedInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutValuesInput, Prisma.EntityUncheckedCreateWithoutValuesInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutValuesInput
-  upsert?: Prisma.EntityUpsertWithoutValuesInput
-  connect?: Prisma.EntityWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.EntityUpdateToOneWithWhereWithoutValuesInput, Prisma.EntityUpdateWithoutValuesInput>, Prisma.EntityUncheckedUpdateWithoutValuesInput>
-}
-
-export type EntityUpdateOneWithoutReferencedByValuesNestedInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutReferencedByValuesInput, Prisma.EntityUncheckedCreateWithoutReferencedByValuesInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutReferencedByValuesInput
-  upsert?: Prisma.EntityUpsertWithoutReferencedByValuesInput
-  disconnect?: Prisma.EntityWhereInput | boolean
-  delete?: Prisma.EntityWhereInput | boolean
-  connect?: Prisma.EntityWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.EntityUpdateToOneWithWhereWithoutReferencedByValuesInput, Prisma.EntityUpdateWithoutReferencedByValuesInput>, Prisma.EntityUncheckedUpdateWithoutReferencedByValuesInput>
-}
-
 export type EntityCreateNestedOneWithoutMappingsAsSubjectInput = {
   create?: Prisma.XOR<Prisma.EntityCreateWithoutMappingsAsSubjectInput, Prisma.EntityUncheckedCreateWithoutMappingsAsSubjectInput>
   connectOrCreate?: Prisma.EntityCreateOrConnectWithoutMappingsAsSubjectInput
@@ -802,34 +700,6 @@ export type EntityUpdateOneWithoutReviewItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EntityUpdateToOneWithWhereWithoutReviewItemsInput, Prisma.EntityUpdateWithoutReviewItemsInput>, Prisma.EntityUncheckedUpdateWithoutReviewItemsInput>
 }
 
-export type EntityCreateNestedOneWithoutDerivationDirtiesInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutDerivationDirtiesInput, Prisma.EntityUncheckedCreateWithoutDerivationDirtiesInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutDerivationDirtiesInput
-  connect?: Prisma.EntityWhereUniqueInput
-}
-
-export type EntityUpdateOneRequiredWithoutDerivationDirtiesNestedInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutDerivationDirtiesInput, Prisma.EntityUncheckedCreateWithoutDerivationDirtiesInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutDerivationDirtiesInput
-  upsert?: Prisma.EntityUpsertWithoutDerivationDirtiesInput
-  connect?: Prisma.EntityWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.EntityUpdateToOneWithWhereWithoutDerivationDirtiesInput, Prisma.EntityUpdateWithoutDerivationDirtiesInput>, Prisma.EntityUncheckedUpdateWithoutDerivationDirtiesInput>
-}
-
-export type EntityCreateNestedOneWithoutPropertyGroupIndexesInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutPropertyGroupIndexesInput, Prisma.EntityUncheckedCreateWithoutPropertyGroupIndexesInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutPropertyGroupIndexesInput
-  connect?: Prisma.EntityWhereUniqueInput
-}
-
-export type EntityUpdateOneRequiredWithoutPropertyGroupIndexesNestedInput = {
-  create?: Prisma.XOR<Prisma.EntityCreateWithoutPropertyGroupIndexesInput, Prisma.EntityUncheckedCreateWithoutPropertyGroupIndexesInput>
-  connectOrCreate?: Prisma.EntityCreateOrConnectWithoutPropertyGroupIndexesInput
-  upsert?: Prisma.EntityUpsertWithoutPropertyGroupIndexesInput
-  connect?: Prisma.EntityWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.EntityUpdateToOneWithWhereWithoutPropertyGroupIndexesInput, Prisma.EntityUpdateWithoutPropertyGroupIndexesInput>, Prisma.EntityUncheckedUpdateWithoutPropertyGroupIndexesInput>
-}
-
 export type EntityCreateNestedOneWithoutCompoundingTermsInput = {
   create?: Prisma.XOR<Prisma.EntityCreateWithoutCompoundingTermsInput, Prisma.EntityUncheckedCreateWithoutCompoundingTermsInput>
   connectOrCreate?: Prisma.EntityCreateOrConnectWithoutCompoundingTermsInput
@@ -869,10 +739,6 @@ export type EntityCreateWithoutMergedFromInput = {
   mergedIntoEntity?: Prisma.EntityCreateNestedOneWithoutMergedFromInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -883,8 +749,6 @@ export type EntityCreateWithoutMergedFromInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -898,10 +762,6 @@ export type EntityUncheckedCreateWithoutMergedFromInput = {
   retiredAt?: Date | string | null
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -912,8 +772,6 @@ export type EntityUncheckedCreateWithoutMergedFromInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -932,10 +790,6 @@ export type EntityCreateWithoutMergedIntoEntityInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -946,8 +800,6 @@ export type EntityCreateWithoutMergedIntoEntityInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -961,10 +813,6 @@ export type EntityUncheckedCreateWithoutMergedIntoEntityInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -975,8 +823,6 @@ export type EntityUncheckedCreateWithoutMergedIntoEntityInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -1011,10 +857,6 @@ export type EntityUpdateWithoutMergedFromInput = {
   mergedIntoEntity?: Prisma.EntityUpdateOneWithoutMergedFromNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -1025,8 +867,6 @@ export type EntityUpdateWithoutMergedFromInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -1040,10 +880,6 @@ export type EntityUncheckedUpdateWithoutMergedFromInput = {
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -1054,8 +890,6 @@ export type EntityUncheckedUpdateWithoutMergedFromInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -1098,10 +932,6 @@ export type EntityCreateWithoutLabelerInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   ingredient?: Prisma.IngredientCreateNestedOneWithoutEntityInput
@@ -1111,8 +941,6 @@ export type EntityCreateWithoutLabelerInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -1127,10 +955,6 @@ export type EntityUncheckedCreateWithoutLabelerInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   ingredient?: Prisma.IngredientUncheckedCreateNestedOneWithoutEntityInput
@@ -1140,8 +964,6 @@ export type EntityUncheckedCreateWithoutLabelerInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -1172,10 +994,6 @@ export type EntityUpdateWithoutLabelerInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   ingredient?: Prisma.IngredientUpdateOneWithoutEntityNestedInput
@@ -1185,8 +1003,6 @@ export type EntityUpdateWithoutLabelerInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -1201,10 +1017,6 @@ export type EntityUncheckedUpdateWithoutLabelerInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   ingredient?: Prisma.IngredientUncheckedUpdateOneWithoutEntityNestedInput
@@ -1214,8 +1026,6 @@ export type EntityUncheckedUpdateWithoutLabelerInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -1230,10 +1040,6 @@ export type EntityCreateWithoutIngredientInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -1243,8 +1049,6 @@ export type EntityCreateWithoutIngredientInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -1259,10 +1063,6 @@ export type EntityUncheckedCreateWithoutIngredientInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -1272,8 +1072,6 @@ export type EntityUncheckedCreateWithoutIngredientInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -1304,10 +1102,6 @@ export type EntityUpdateWithoutIngredientInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -1317,8 +1111,6 @@ export type EntityUpdateWithoutIngredientInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -1333,10 +1125,6 @@ export type EntityUncheckedUpdateWithoutIngredientInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -1346,8 +1134,6 @@ export type EntityUncheckedUpdateWithoutIngredientInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -1362,10 +1148,6 @@ export type EntityCreateWithoutProductInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -1375,8 +1157,6 @@ export type EntityCreateWithoutProductInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -1391,10 +1171,6 @@ export type EntityUncheckedCreateWithoutProductInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -1404,8 +1180,6 @@ export type EntityUncheckedCreateWithoutProductInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -1436,10 +1210,6 @@ export type EntityUpdateWithoutProductInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -1449,8 +1219,6 @@ export type EntityUpdateWithoutProductInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -1465,10 +1233,6 @@ export type EntityUncheckedUpdateWithoutProductInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -1478,8 +1242,6 @@ export type EntityUncheckedUpdateWithoutProductInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -1494,10 +1256,6 @@ export type EntityCreateWithoutClinicalDrugInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -1507,8 +1265,6 @@ export type EntityCreateWithoutClinicalDrugInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -1523,10 +1279,6 @@ export type EntityUncheckedCreateWithoutClinicalDrugInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -1536,8 +1288,6 @@ export type EntityUncheckedCreateWithoutClinicalDrugInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -1568,10 +1318,6 @@ export type EntityUpdateWithoutClinicalDrugInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -1581,8 +1327,6 @@ export type EntityUpdateWithoutClinicalDrugInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -1597,10 +1341,6 @@ export type EntityUncheckedUpdateWithoutClinicalDrugInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -1610,8 +1350,6 @@ export type EntityUncheckedUpdateWithoutClinicalDrugInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -1626,10 +1364,6 @@ export type EntityCreateWithoutPackageInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -1639,8 +1373,6 @@ export type EntityCreateWithoutPackageInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -1655,10 +1387,6 @@ export type EntityUncheckedCreateWithoutPackageInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -1668,8 +1396,6 @@ export type EntityUncheckedCreateWithoutPackageInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -1700,10 +1426,6 @@ export type EntityUpdateWithoutPackageInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -1713,8 +1435,6 @@ export type EntityUpdateWithoutPackageInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -1729,10 +1449,6 @@ export type EntityUncheckedUpdateWithoutPackageInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -1742,8 +1458,6 @@ export type EntityUncheckedUpdateWithoutPackageInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -1758,10 +1472,6 @@ export type EntityCreateWithoutFormularyItemInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -1771,8 +1481,6 @@ export type EntityCreateWithoutFormularyItemInput = {
   package?: Prisma.PackageCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -1787,10 +1495,6 @@ export type EntityUncheckedCreateWithoutFormularyItemInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -1800,8 +1504,6 @@ export type EntityUncheckedCreateWithoutFormularyItemInput = {
   package?: Prisma.PackageUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -1832,10 +1534,6 @@ export type EntityUpdateWithoutFormularyItemInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -1845,8 +1543,6 @@ export type EntityUpdateWithoutFormularyItemInput = {
   package?: Prisma.PackageUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -1861,10 +1557,6 @@ export type EntityUncheckedUpdateWithoutFormularyItemInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -1874,8 +1566,6 @@ export type EntityUncheckedUpdateWithoutFormularyItemInput = {
   package?: Prisma.PackageUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -1890,10 +1580,6 @@ export type EntityCreateWithoutExternalIdentifiersInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -1903,8 +1589,6 @@ export type EntityCreateWithoutExternalIdentifiersInput = {
   package?: Prisma.PackageCreateNestedOneWithoutEntityInput
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -1919,10 +1603,6 @@ export type EntityUncheckedCreateWithoutExternalIdentifiersInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -1932,8 +1612,6 @@ export type EntityUncheckedCreateWithoutExternalIdentifiersInput = {
   package?: Prisma.PackageUncheckedCreateNestedOneWithoutEntityInput
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -1964,10 +1642,6 @@ export type EntityUpdateWithoutExternalIdentifiersInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -1977,8 +1651,6 @@ export type EntityUpdateWithoutExternalIdentifiersInput = {
   package?: Prisma.PackageUpdateOneWithoutEntityNestedInput
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -1993,10 +1665,6 @@ export type EntityUncheckedUpdateWithoutExternalIdentifiersInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -2006,8 +1674,6 @@ export type EntityUncheckedUpdateWithoutExternalIdentifiersInput = {
   package?: Prisma.PackageUncheckedUpdateOneWithoutEntityNestedInput
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -2021,10 +1687,6 @@ export type EntityCreateWithoutRelationshipsFromInput = {
   mergedIntoEntity?: Prisma.EntityCreateNestedOneWithoutMergedFromInput
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -2035,8 +1697,6 @@ export type EntityCreateWithoutRelationshipsFromInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -2050,10 +1710,6 @@ export type EntityUncheckedCreateWithoutRelationshipsFromInput = {
   retiredAt?: Date | string | null
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -2064,8 +1720,6 @@ export type EntityUncheckedCreateWithoutRelationshipsFromInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -2084,10 +1738,6 @@ export type EntityCreateWithoutRelationshipsToInput = {
   mergedIntoEntity?: Prisma.EntityCreateNestedOneWithoutMergedFromInput
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -2098,8 +1748,6 @@ export type EntityCreateWithoutRelationshipsToInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -2113,10 +1761,6 @@ export type EntityUncheckedCreateWithoutRelationshipsToInput = {
   retiredAt?: Date | string | null
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -2127,8 +1771,6 @@ export type EntityUncheckedCreateWithoutRelationshipsToInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -2158,10 +1800,6 @@ export type EntityUpdateWithoutRelationshipsFromInput = {
   mergedIntoEntity?: Prisma.EntityUpdateOneWithoutMergedFromNestedInput
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -2172,8 +1810,6 @@ export type EntityUpdateWithoutRelationshipsFromInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -2187,10 +1823,6 @@ export type EntityUncheckedUpdateWithoutRelationshipsFromInput = {
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -2201,8 +1833,6 @@ export type EntityUncheckedUpdateWithoutRelationshipsFromInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -2227,10 +1857,6 @@ export type EntityUpdateWithoutRelationshipsToInput = {
   mergedIntoEntity?: Prisma.EntityUpdateOneWithoutMergedFromNestedInput
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -2241,8 +1867,6 @@ export type EntityUpdateWithoutRelationshipsToInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -2256,10 +1880,6 @@ export type EntityUncheckedUpdateWithoutRelationshipsToInput = {
   retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -2270,536 +1890,6 @@ export type EntityUncheckedUpdateWithoutRelationshipsToInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityCreateWithoutAssertionsInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedIntoEntity?: Prisma.EntityCreateNestedOneWithoutMergedFromInput
-  mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
-}
-
-export type EntityUncheckedCreateWithoutAssertionsInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  mergedInto?: string | null
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientUncheckedCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductUncheckedCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageUncheckedCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
-}
-
-export type EntityCreateOrConnectWithoutAssertionsInput = {
-  where: Prisma.EntityWhereUniqueInput
-  create: Prisma.XOR<Prisma.EntityCreateWithoutAssertionsInput, Prisma.EntityUncheckedCreateWithoutAssertionsInput>
-}
-
-export type EntityCreateWithoutReferencedByAssertionsInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedIntoEntity?: Prisma.EntityCreateNestedOneWithoutMergedFromInput
-  mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
-}
-
-export type EntityUncheckedCreateWithoutReferencedByAssertionsInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  mergedInto?: string | null
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientUncheckedCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductUncheckedCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageUncheckedCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
-}
-
-export type EntityCreateOrConnectWithoutReferencedByAssertionsInput = {
-  where: Prisma.EntityWhereUniqueInput
-  create: Prisma.XOR<Prisma.EntityCreateWithoutReferencedByAssertionsInput, Prisma.EntityUncheckedCreateWithoutReferencedByAssertionsInput>
-}
-
-export type EntityUpsertWithoutAssertionsInput = {
-  update: Prisma.XOR<Prisma.EntityUpdateWithoutAssertionsInput, Prisma.EntityUncheckedUpdateWithoutAssertionsInput>
-  create: Prisma.XOR<Prisma.EntityCreateWithoutAssertionsInput, Prisma.EntityUncheckedCreateWithoutAssertionsInput>
-  where?: Prisma.EntityWhereInput
-}
-
-export type EntityUpdateToOneWithWhereWithoutAssertionsInput = {
-  where?: Prisma.EntityWhereInput
-  data: Prisma.XOR<Prisma.EntityUpdateWithoutAssertionsInput, Prisma.EntityUncheckedUpdateWithoutAssertionsInput>
-}
-
-export type EntityUpdateWithoutAssertionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedIntoEntity?: Prisma.EntityUpdateOneWithoutMergedFromNestedInput
-  mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityUncheckedUpdateWithoutAssertionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  mergedInto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUncheckedUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUncheckedUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUncheckedUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityUpsertWithoutReferencedByAssertionsInput = {
-  update: Prisma.XOR<Prisma.EntityUpdateWithoutReferencedByAssertionsInput, Prisma.EntityUncheckedUpdateWithoutReferencedByAssertionsInput>
-  create: Prisma.XOR<Prisma.EntityCreateWithoutReferencedByAssertionsInput, Prisma.EntityUncheckedCreateWithoutReferencedByAssertionsInput>
-  where?: Prisma.EntityWhereInput
-}
-
-export type EntityUpdateToOneWithWhereWithoutReferencedByAssertionsInput = {
-  where?: Prisma.EntityWhereInput
-  data: Prisma.XOR<Prisma.EntityUpdateWithoutReferencedByAssertionsInput, Prisma.EntityUncheckedUpdateWithoutReferencedByAssertionsInput>
-}
-
-export type EntityUpdateWithoutReferencedByAssertionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedIntoEntity?: Prisma.EntityUpdateOneWithoutMergedFromNestedInput
-  mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityUncheckedUpdateWithoutReferencedByAssertionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  mergedInto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUncheckedUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUncheckedUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUncheckedUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityCreateWithoutValuesInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedIntoEntity?: Prisma.EntityCreateNestedOneWithoutMergedFromInput
-  mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
-}
-
-export type EntityUncheckedCreateWithoutValuesInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  mergedInto?: string | null
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientUncheckedCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductUncheckedCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageUncheckedCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
-}
-
-export type EntityCreateOrConnectWithoutValuesInput = {
-  where: Prisma.EntityWhereUniqueInput
-  create: Prisma.XOR<Prisma.EntityCreateWithoutValuesInput, Prisma.EntityUncheckedCreateWithoutValuesInput>
-}
-
-export type EntityCreateWithoutReferencedByValuesInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedIntoEntity?: Prisma.EntityCreateNestedOneWithoutMergedFromInput
-  mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
-}
-
-export type EntityUncheckedCreateWithoutReferencedByValuesInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  mergedInto?: string | null
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientUncheckedCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductUncheckedCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageUncheckedCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
-}
-
-export type EntityCreateOrConnectWithoutReferencedByValuesInput = {
-  where: Prisma.EntityWhereUniqueInput
-  create: Prisma.XOR<Prisma.EntityCreateWithoutReferencedByValuesInput, Prisma.EntityUncheckedCreateWithoutReferencedByValuesInput>
-}
-
-export type EntityUpsertWithoutValuesInput = {
-  update: Prisma.XOR<Prisma.EntityUpdateWithoutValuesInput, Prisma.EntityUncheckedUpdateWithoutValuesInput>
-  create: Prisma.XOR<Prisma.EntityCreateWithoutValuesInput, Prisma.EntityUncheckedCreateWithoutValuesInput>
-  where?: Prisma.EntityWhereInput
-}
-
-export type EntityUpdateToOneWithWhereWithoutValuesInput = {
-  where?: Prisma.EntityWhereInput
-  data: Prisma.XOR<Prisma.EntityUpdateWithoutValuesInput, Prisma.EntityUncheckedUpdateWithoutValuesInput>
-}
-
-export type EntityUpdateWithoutValuesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedIntoEntity?: Prisma.EntityUpdateOneWithoutMergedFromNestedInput
-  mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityUncheckedUpdateWithoutValuesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  mergedInto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUncheckedUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUncheckedUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUncheckedUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityUpsertWithoutReferencedByValuesInput = {
-  update: Prisma.XOR<Prisma.EntityUpdateWithoutReferencedByValuesInput, Prisma.EntityUncheckedUpdateWithoutReferencedByValuesInput>
-  create: Prisma.XOR<Prisma.EntityCreateWithoutReferencedByValuesInput, Prisma.EntityUncheckedCreateWithoutReferencedByValuesInput>
-  where?: Prisma.EntityWhereInput
-}
-
-export type EntityUpdateToOneWithWhereWithoutReferencedByValuesInput = {
-  where?: Prisma.EntityWhereInput
-  data: Prisma.XOR<Prisma.EntityUpdateWithoutReferencedByValuesInput, Prisma.EntityUncheckedUpdateWithoutReferencedByValuesInput>
-}
-
-export type EntityUpdateWithoutReferencedByValuesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedIntoEntity?: Prisma.EntityUpdateOneWithoutMergedFromNestedInput
-  mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityUncheckedUpdateWithoutReferencedByValuesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  mergedInto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUncheckedUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUncheckedUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUncheckedUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -2814,10 +1904,6 @@ export type EntityCreateWithoutMappingsAsSubjectInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
   ingredient?: Prisma.IngredientCreateNestedOneWithoutEntityInput
@@ -2827,8 +1913,6 @@ export type EntityCreateWithoutMappingsAsSubjectInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -2843,10 +1927,6 @@ export type EntityUncheckedCreateWithoutMappingsAsSubjectInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
   ingredient?: Prisma.IngredientUncheckedCreateNestedOneWithoutEntityInput
@@ -2856,8 +1936,6 @@ export type EntityUncheckedCreateWithoutMappingsAsSubjectInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -2877,10 +1955,6 @@ export type EntityCreateWithoutMappingsAsObjectInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
   ingredient?: Prisma.IngredientCreateNestedOneWithoutEntityInput
@@ -2890,8 +1964,6 @@ export type EntityCreateWithoutMappingsAsObjectInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -2906,10 +1978,6 @@ export type EntityUncheckedCreateWithoutMappingsAsObjectInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
   ingredient?: Prisma.IngredientUncheckedCreateNestedOneWithoutEntityInput
@@ -2919,8 +1987,6 @@ export type EntityUncheckedCreateWithoutMappingsAsObjectInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -2951,10 +2017,6 @@ export type EntityUpdateWithoutMappingsAsSubjectInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
   ingredient?: Prisma.IngredientUpdateOneWithoutEntityNestedInput
@@ -2964,8 +2026,6 @@ export type EntityUpdateWithoutMappingsAsSubjectInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -2980,10 +2040,6 @@ export type EntityUncheckedUpdateWithoutMappingsAsSubjectInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
   ingredient?: Prisma.IngredientUncheckedUpdateOneWithoutEntityNestedInput
@@ -2993,8 +2049,6 @@ export type EntityUncheckedUpdateWithoutMappingsAsSubjectInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -3020,10 +2074,6 @@ export type EntityUpdateWithoutMappingsAsObjectInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
   ingredient?: Prisma.IngredientUpdateOneWithoutEntityNestedInput
@@ -3033,8 +2083,6 @@ export type EntityUpdateWithoutMappingsAsObjectInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -3049,10 +2097,6 @@ export type EntityUncheckedUpdateWithoutMappingsAsObjectInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
   ingredient?: Prisma.IngredientUncheckedUpdateOneWithoutEntityNestedInput
@@ -3062,8 +2106,6 @@ export type EntityUncheckedUpdateWithoutMappingsAsObjectInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -3078,10 +2120,6 @@ export type EntityCreateWithoutReviewItemsInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -3091,8 +2129,6 @@ export type EntityCreateWithoutReviewItemsInput = {
   package?: Prisma.PackageCreateNestedOneWithoutEntityInput
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
@@ -3107,10 +2143,6 @@ export type EntityUncheckedCreateWithoutReviewItemsInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -3120,8 +2152,6 @@ export type EntityUncheckedCreateWithoutReviewItemsInput = {
   package?: Prisma.PackageUncheckedCreateNestedOneWithoutEntityInput
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
@@ -3152,10 +2182,6 @@ export type EntityUpdateWithoutReviewItemsInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -3165,8 +2191,6 @@ export type EntityUpdateWithoutReviewItemsInput = {
   package?: Prisma.PackageUpdateOneWithoutEntityNestedInput
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -3181,10 +2205,6 @@ export type EntityUncheckedUpdateWithoutReviewItemsInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -3194,272 +2214,6 @@ export type EntityUncheckedUpdateWithoutReviewItemsInput = {
   package?: Prisma.PackageUncheckedUpdateOneWithoutEntityNestedInput
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityCreateWithoutDerivationDirtiesInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedIntoEntity?: Prisma.EntityCreateNestedOneWithoutMergedFromInput
-  mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
-}
-
-export type EntityUncheckedCreateWithoutDerivationDirtiesInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  mergedInto?: string | null
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientUncheckedCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductUncheckedCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageUncheckedCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
-}
-
-export type EntityCreateOrConnectWithoutDerivationDirtiesInput = {
-  where: Prisma.EntityWhereUniqueInput
-  create: Prisma.XOR<Prisma.EntityCreateWithoutDerivationDirtiesInput, Prisma.EntityUncheckedCreateWithoutDerivationDirtiesInput>
-}
-
-export type EntityUpsertWithoutDerivationDirtiesInput = {
-  update: Prisma.XOR<Prisma.EntityUpdateWithoutDerivationDirtiesInput, Prisma.EntityUncheckedUpdateWithoutDerivationDirtiesInput>
-  create: Prisma.XOR<Prisma.EntityCreateWithoutDerivationDirtiesInput, Prisma.EntityUncheckedCreateWithoutDerivationDirtiesInput>
-  where?: Prisma.EntityWhereInput
-}
-
-export type EntityUpdateToOneWithWhereWithoutDerivationDirtiesInput = {
-  where?: Prisma.EntityWhereInput
-  data: Prisma.XOR<Prisma.EntityUpdateWithoutDerivationDirtiesInput, Prisma.EntityUncheckedUpdateWithoutDerivationDirtiesInput>
-}
-
-export type EntityUpdateWithoutDerivationDirtiesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedIntoEntity?: Prisma.EntityUpdateOneWithoutMergedFromNestedInput
-  mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityUncheckedUpdateWithoutDerivationDirtiesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  mergedInto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUncheckedUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUncheckedUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUncheckedUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityCreateWithoutPropertyGroupIndexesInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedIntoEntity?: Prisma.EntityCreateNestedOneWithoutMergedFromInput
-  mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
-}
-
-export type EntityUncheckedCreateWithoutPropertyGroupIndexesInput = {
-  id?: string
-  type: $Enums.EntityType
-  status?: string
-  mergedInto?: string | null
-  createdAt?: Date | string
-  retiredAt?: Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
-  labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
-  ingredient?: Prisma.IngredientUncheckedCreateNestedOneWithoutEntityInput
-  product?: Prisma.ProductUncheckedCreateNestedOneWithoutEntityInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedCreateNestedOneWithoutEntityInput
-  package?: Prisma.PackageUncheckedCreateNestedOneWithoutEntityInput
-  formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
-  reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
-  productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
-}
-
-export type EntityCreateOrConnectWithoutPropertyGroupIndexesInput = {
-  where: Prisma.EntityWhereUniqueInput
-  create: Prisma.XOR<Prisma.EntityCreateWithoutPropertyGroupIndexesInput, Prisma.EntityUncheckedCreateWithoutPropertyGroupIndexesInput>
-}
-
-export type EntityUpsertWithoutPropertyGroupIndexesInput = {
-  update: Prisma.XOR<Prisma.EntityUpdateWithoutPropertyGroupIndexesInput, Prisma.EntityUncheckedUpdateWithoutPropertyGroupIndexesInput>
-  create: Prisma.XOR<Prisma.EntityCreateWithoutPropertyGroupIndexesInput, Prisma.EntityUncheckedCreateWithoutPropertyGroupIndexesInput>
-  where?: Prisma.EntityWhereInput
-}
-
-export type EntityUpdateToOneWithWhereWithoutPropertyGroupIndexesInput = {
-  where?: Prisma.EntityWhereInput
-  data: Prisma.XOR<Prisma.EntityUpdateWithoutPropertyGroupIndexesInput, Prisma.EntityUncheckedUpdateWithoutPropertyGroupIndexesInput>
-}
-
-export type EntityUpdateWithoutPropertyGroupIndexesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedIntoEntity?: Prisma.EntityUpdateOneWithoutMergedFromNestedInput
-  mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
-  productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
-}
-
-export type EntityUncheckedUpdateWithoutPropertyGroupIndexesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEntityTypeFieldUpdateOperationsInput | $Enums.EntityType
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  mergedInto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
-  relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
-  relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
-  mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
-  mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
-  labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
-  ingredient?: Prisma.IngredientUncheckedUpdateOneWithoutEntityNestedInput
-  product?: Prisma.ProductUncheckedUpdateOneWithoutEntityNestedInput
-  clinicalDrug?: Prisma.ClinicalDrugUncheckedUpdateOneWithoutEntityNestedInput
-  package?: Prisma.PackageUncheckedUpdateOneWithoutEntityNestedInput
-  formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
-  externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
-  reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -3474,10 +2228,6 @@ export type EntityCreateWithoutCompoundingTermsInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -3488,8 +2238,6 @@ export type EntityCreateWithoutCompoundingTermsInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   productForm?: Prisma.ProductFormCreateNestedOneWithoutEntityInput
 }
 
@@ -3503,10 +2251,6 @@ export type EntityUncheckedCreateWithoutCompoundingTermsInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -3517,8 +2261,6 @@ export type EntityUncheckedCreateWithoutCompoundingTermsInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   productForm?: Prisma.ProductFormUncheckedCreateNestedOneWithoutEntityInput
 }
 
@@ -3548,10 +2290,6 @@ export type EntityUpdateWithoutCompoundingTermsInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -3562,8 +2300,6 @@ export type EntityUpdateWithoutCompoundingTermsInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
 
@@ -3577,10 +2313,6 @@ export type EntityUncheckedUpdateWithoutCompoundingTermsInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -3591,8 +2323,6 @@ export type EntityUncheckedUpdateWithoutCompoundingTermsInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
 
@@ -3606,10 +2336,6 @@ export type EntityCreateWithoutProductFormInput = {
   mergedFrom?: Prisma.EntityCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerCreateNestedOneWithoutEntityInput
@@ -3620,8 +2346,6 @@ export type EntityCreateWithoutProductFormInput = {
   formularyItem?: Prisma.FormularyItemCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermCreateNestedManyWithoutRefEntityInput
 }
 
@@ -3635,10 +2359,6 @@ export type EntityUncheckedCreateWithoutProductFormInput = {
   mergedFrom?: Prisma.EntityUncheckedCreateNestedManyWithoutMergedIntoEntityInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutFromEntityInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedCreateNestedManyWithoutToEntityInput
-  assertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutEntityInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedCreateNestedManyWithoutRefEntityInput
-  values?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutEntityInput
-  referencedByValues?: Prisma.PropertyValueUncheckedCreateNestedManyWithoutRefEntityInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutSubjectEntityInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedCreateNestedManyWithoutObjectEntityInput
   labeler?: Prisma.LabelerUncheckedCreateNestedOneWithoutEntityInput
@@ -3649,8 +2369,6 @@ export type EntityUncheckedCreateWithoutProductFormInput = {
   formularyItem?: Prisma.FormularyItemUncheckedCreateNestedOneWithoutEntityInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutEntityInput
   reviewItems?: Prisma.ReviewItemUncheckedCreateNestedManyWithoutEntityInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedCreateNestedManyWithoutEntityInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedCreateNestedManyWithoutEntityInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedCreateNestedManyWithoutRefEntityInput
 }
 
@@ -3680,10 +2398,6 @@ export type EntityUpdateWithoutProductFormInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -3694,8 +2408,6 @@ export type EntityUpdateWithoutProductFormInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
 }
 
@@ -3709,10 +2421,6 @@ export type EntityUncheckedUpdateWithoutProductFormInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -3723,8 +2431,6 @@ export type EntityUncheckedUpdateWithoutProductFormInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
 }
 
@@ -3745,10 +2451,6 @@ export type EntityUpdateWithoutMergedIntoEntityInput = {
   mergedFrom?: Prisma.EntityUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUpdateOneWithoutEntityNestedInput
@@ -3759,8 +2461,6 @@ export type EntityUpdateWithoutMergedIntoEntityInput = {
   formularyItem?: Prisma.FormularyItemUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUpdateOneWithoutEntityNestedInput
 }
@@ -3774,10 +2474,6 @@ export type EntityUncheckedUpdateWithoutMergedIntoEntityInput = {
   mergedFrom?: Prisma.EntityUncheckedUpdateManyWithoutMergedIntoEntityNestedInput
   relationshipsFrom?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutFromEntityNestedInput
   relationshipsTo?: Prisma.EntityRelationshipUncheckedUpdateManyWithoutToEntityNestedInput
-  assertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByAssertions?: Prisma.FactAssertionUncheckedUpdateManyWithoutRefEntityNestedInput
-  values?: Prisma.PropertyValueUncheckedUpdateManyWithoutEntityNestedInput
-  referencedByValues?: Prisma.PropertyValueUncheckedUpdateManyWithoutRefEntityNestedInput
   mappingsAsSubject?: Prisma.EntityMappingUncheckedUpdateManyWithoutSubjectEntityNestedInput
   mappingsAsObject?: Prisma.EntityMappingUncheckedUpdateManyWithoutObjectEntityNestedInput
   labeler?: Prisma.LabelerUncheckedUpdateOneWithoutEntityNestedInput
@@ -3788,8 +2484,6 @@ export type EntityUncheckedUpdateWithoutMergedIntoEntityInput = {
   formularyItem?: Prisma.FormularyItemUncheckedUpdateOneWithoutEntityNestedInput
   externalIdentifiers?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutEntityNestedInput
   reviewItems?: Prisma.ReviewItemUncheckedUpdateManyWithoutEntityNestedInput
-  derivationDirties?: Prisma.DerivationDirtyUncheckedUpdateManyWithoutEntityNestedInput
-  propertyGroupIndexes?: Prisma.PropertyGroupIndexUncheckedUpdateManyWithoutEntityNestedInput
   compoundingTerms?: Prisma.CompoundingTermUncheckedUpdateManyWithoutRefEntityNestedInput
   productForm?: Prisma.ProductFormUncheckedUpdateOneWithoutEntityNestedInput
 }
@@ -3811,16 +2505,10 @@ export type EntityCountOutputType = {
   mergedFrom: number
   relationshipsFrom: number
   relationshipsTo: number
-  assertions: number
-  referencedByAssertions: number
-  values: number
-  referencedByValues: number
   mappingsAsSubject: number
   mappingsAsObject: number
   externalIdentifiers: number
   reviewItems: number
-  derivationDirties: number
-  propertyGroupIndexes: number
   compoundingTerms: number
 }
 
@@ -3828,16 +2516,10 @@ export type EntityCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   mergedFrom?: boolean | EntityCountOutputTypeCountMergedFromArgs
   relationshipsFrom?: boolean | EntityCountOutputTypeCountRelationshipsFromArgs
   relationshipsTo?: boolean | EntityCountOutputTypeCountRelationshipsToArgs
-  assertions?: boolean | EntityCountOutputTypeCountAssertionsArgs
-  referencedByAssertions?: boolean | EntityCountOutputTypeCountReferencedByAssertionsArgs
-  values?: boolean | EntityCountOutputTypeCountValuesArgs
-  referencedByValues?: boolean | EntityCountOutputTypeCountReferencedByValuesArgs
   mappingsAsSubject?: boolean | EntityCountOutputTypeCountMappingsAsSubjectArgs
   mappingsAsObject?: boolean | EntityCountOutputTypeCountMappingsAsObjectArgs
   externalIdentifiers?: boolean | EntityCountOutputTypeCountExternalIdentifiersArgs
   reviewItems?: boolean | EntityCountOutputTypeCountReviewItemsArgs
-  derivationDirties?: boolean | EntityCountOutputTypeCountDerivationDirtiesArgs
-  propertyGroupIndexes?: boolean | EntityCountOutputTypeCountPropertyGroupIndexesArgs
   compoundingTerms?: boolean | EntityCountOutputTypeCountCompoundingTermsArgs
 }
 
@@ -3875,34 +2557,6 @@ export type EntityCountOutputTypeCountRelationshipsToArgs<ExtArgs extends runtim
 /**
  * EntityCountOutputType without action
  */
-export type EntityCountOutputTypeCountAssertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FactAssertionWhereInput
-}
-
-/**
- * EntityCountOutputType without action
- */
-export type EntityCountOutputTypeCountReferencedByAssertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FactAssertionWhereInput
-}
-
-/**
- * EntityCountOutputType without action
- */
-export type EntityCountOutputTypeCountValuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PropertyValueWhereInput
-}
-
-/**
- * EntityCountOutputType without action
- */
-export type EntityCountOutputTypeCountReferencedByValuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PropertyValueWhereInput
-}
-
-/**
- * EntityCountOutputType without action
- */
 export type EntityCountOutputTypeCountMappingsAsSubjectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EntityMappingWhereInput
 }
@@ -3931,20 +2585,6 @@ export type EntityCountOutputTypeCountReviewItemsArgs<ExtArgs extends runtime.Ty
 /**
  * EntityCountOutputType without action
  */
-export type EntityCountOutputTypeCountDerivationDirtiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.DerivationDirtyWhereInput
-}
-
-/**
- * EntityCountOutputType without action
- */
-export type EntityCountOutputTypeCountPropertyGroupIndexesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PropertyGroupIndexWhereInput
-}
-
-/**
- * EntityCountOutputType without action
- */
 export type EntityCountOutputTypeCountCompoundingTermsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CompoundingTermWhereInput
 }
@@ -3961,10 +2601,6 @@ export type EntitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   mergedFrom?: boolean | Prisma.Entity$mergedFromArgs<ExtArgs>
   relationshipsFrom?: boolean | Prisma.Entity$relationshipsFromArgs<ExtArgs>
   relationshipsTo?: boolean | Prisma.Entity$relationshipsToArgs<ExtArgs>
-  assertions?: boolean | Prisma.Entity$assertionsArgs<ExtArgs>
-  referencedByAssertions?: boolean | Prisma.Entity$referencedByAssertionsArgs<ExtArgs>
-  values?: boolean | Prisma.Entity$valuesArgs<ExtArgs>
-  referencedByValues?: boolean | Prisma.Entity$referencedByValuesArgs<ExtArgs>
   mappingsAsSubject?: boolean | Prisma.Entity$mappingsAsSubjectArgs<ExtArgs>
   mappingsAsObject?: boolean | Prisma.Entity$mappingsAsObjectArgs<ExtArgs>
   labeler?: boolean | Prisma.Entity$labelerArgs<ExtArgs>
@@ -3975,8 +2611,6 @@ export type EntitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   formularyItem?: boolean | Prisma.Entity$formularyItemArgs<ExtArgs>
   externalIdentifiers?: boolean | Prisma.Entity$externalIdentifiersArgs<ExtArgs>
   reviewItems?: boolean | Prisma.Entity$reviewItemsArgs<ExtArgs>
-  derivationDirties?: boolean | Prisma.Entity$derivationDirtiesArgs<ExtArgs>
-  propertyGroupIndexes?: boolean | Prisma.Entity$propertyGroupIndexesArgs<ExtArgs>
   compoundingTerms?: boolean | Prisma.Entity$compoundingTermsArgs<ExtArgs>
   productForm?: boolean | Prisma.Entity$productFormArgs<ExtArgs>
   _count?: boolean | Prisma.EntityCountOutputTypeDefaultArgs<ExtArgs>
@@ -4017,10 +2651,6 @@ export type EntityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   mergedFrom?: boolean | Prisma.Entity$mergedFromArgs<ExtArgs>
   relationshipsFrom?: boolean | Prisma.Entity$relationshipsFromArgs<ExtArgs>
   relationshipsTo?: boolean | Prisma.Entity$relationshipsToArgs<ExtArgs>
-  assertions?: boolean | Prisma.Entity$assertionsArgs<ExtArgs>
-  referencedByAssertions?: boolean | Prisma.Entity$referencedByAssertionsArgs<ExtArgs>
-  values?: boolean | Prisma.Entity$valuesArgs<ExtArgs>
-  referencedByValues?: boolean | Prisma.Entity$referencedByValuesArgs<ExtArgs>
   mappingsAsSubject?: boolean | Prisma.Entity$mappingsAsSubjectArgs<ExtArgs>
   mappingsAsObject?: boolean | Prisma.Entity$mappingsAsObjectArgs<ExtArgs>
   labeler?: boolean | Prisma.Entity$labelerArgs<ExtArgs>
@@ -4031,8 +2661,6 @@ export type EntityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   formularyItem?: boolean | Prisma.Entity$formularyItemArgs<ExtArgs>
   externalIdentifiers?: boolean | Prisma.Entity$externalIdentifiersArgs<ExtArgs>
   reviewItems?: boolean | Prisma.Entity$reviewItemsArgs<ExtArgs>
-  derivationDirties?: boolean | Prisma.Entity$derivationDirtiesArgs<ExtArgs>
-  propertyGroupIndexes?: boolean | Prisma.Entity$propertyGroupIndexesArgs<ExtArgs>
   compoundingTerms?: boolean | Prisma.Entity$compoundingTermsArgs<ExtArgs>
   productForm?: boolean | Prisma.Entity$productFormArgs<ExtArgs>
   _count?: boolean | Prisma.EntityCountOutputTypeDefaultArgs<ExtArgs>
@@ -4051,10 +2679,6 @@ export type $EntityPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     mergedFrom: Prisma.$EntityPayload<ExtArgs>[]
     relationshipsFrom: Prisma.$EntityRelationshipPayload<ExtArgs>[]
     relationshipsTo: Prisma.$EntityRelationshipPayload<ExtArgs>[]
-    assertions: Prisma.$FactAssertionPayload<ExtArgs>[]
-    referencedByAssertions: Prisma.$FactAssertionPayload<ExtArgs>[]
-    values: Prisma.$PropertyValuePayload<ExtArgs>[]
-    referencedByValues: Prisma.$PropertyValuePayload<ExtArgs>[]
     mappingsAsSubject: Prisma.$EntityMappingPayload<ExtArgs>[]
     mappingsAsObject: Prisma.$EntityMappingPayload<ExtArgs>[]
     labeler: Prisma.$LabelerPayload<ExtArgs> | null
@@ -4065,8 +2689,6 @@ export type $EntityPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     formularyItem: Prisma.$FormularyItemPayload<ExtArgs> | null
     externalIdentifiers: Prisma.$ExternalIdentifierPayload<ExtArgs>[]
     reviewItems: Prisma.$ReviewItemPayload<ExtArgs>[]
-    derivationDirties: Prisma.$DerivationDirtyPayload<ExtArgs>[]
-    propertyGroupIndexes: Prisma.$PropertyGroupIndexPayload<ExtArgs>[]
     compoundingTerms: Prisma.$CompoundingTermPayload<ExtArgs>[]
     productForm: Prisma.$ProductFormPayload<ExtArgs> | null
   }
@@ -4475,10 +3097,6 @@ export interface Prisma__EntityClient<T, Null = never, ExtArgs extends runtime.T
   mergedFrom<T extends Prisma.Entity$mergedFromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$mergedFromArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   relationshipsFrom<T extends Prisma.Entity$relationshipsFromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$relationshipsFromArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityRelationshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   relationshipsTo<T extends Prisma.Entity$relationshipsToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$relationshipsToArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityRelationshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  assertions<T extends Prisma.Entity$assertionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$assertionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FactAssertionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  referencedByAssertions<T extends Prisma.Entity$referencedByAssertionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$referencedByAssertionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FactAssertionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  values<T extends Prisma.Entity$valuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$valuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyValuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  referencedByValues<T extends Prisma.Entity$referencedByValuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$referencedByValuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyValuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   mappingsAsSubject<T extends Prisma.Entity$mappingsAsSubjectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$mappingsAsSubjectArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   mappingsAsObject<T extends Prisma.Entity$mappingsAsObjectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$mappingsAsObjectArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntityMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   labeler<T extends Prisma.Entity$labelerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$labelerArgs<ExtArgs>>): Prisma.Prisma__LabelerClient<runtime.Types.Result.GetResult<Prisma.$LabelerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -4489,8 +3107,6 @@ export interface Prisma__EntityClient<T, Null = never, ExtArgs extends runtime.T
   formularyItem<T extends Prisma.Entity$formularyItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$formularyItemArgs<ExtArgs>>): Prisma.Prisma__FormularyItemClient<runtime.Types.Result.GetResult<Prisma.$FormularyItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   externalIdentifiers<T extends Prisma.Entity$externalIdentifiersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$externalIdentifiersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExternalIdentifierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewItems<T extends Prisma.Entity$reviewItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$reviewItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  derivationDirties<T extends Prisma.Entity$derivationDirtiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$derivationDirtiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DerivationDirtyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  propertyGroupIndexes<T extends Prisma.Entity$propertyGroupIndexesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$propertyGroupIndexesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyGroupIndexPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   compoundingTerms<T extends Prisma.Entity$compoundingTermsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$compoundingTermsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompoundingTermPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   productForm<T extends Prisma.Entity$productFormArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Entity$productFormArgs<ExtArgs>>): Prisma.Prisma__ProductFormClient<runtime.Types.Result.GetResult<Prisma.$ProductFormPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
@@ -5020,102 +3636,6 @@ export type Entity$relationshipsToArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * Entity.assertions
- */
-export type Entity$assertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the FactAssertion
-   */
-  select?: Prisma.FactAssertionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the FactAssertion
-   */
-  omit?: Prisma.FactAssertionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.FactAssertionInclude<ExtArgs> | null
-  where?: Prisma.FactAssertionWhereInput
-  orderBy?: Prisma.FactAssertionOrderByWithRelationInput | Prisma.FactAssertionOrderByWithRelationInput[]
-  cursor?: Prisma.FactAssertionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.FactAssertionScalarFieldEnum | Prisma.FactAssertionScalarFieldEnum[]
-}
-
-/**
- * Entity.referencedByAssertions
- */
-export type Entity$referencedByAssertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the FactAssertion
-   */
-  select?: Prisma.FactAssertionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the FactAssertion
-   */
-  omit?: Prisma.FactAssertionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.FactAssertionInclude<ExtArgs> | null
-  where?: Prisma.FactAssertionWhereInput
-  orderBy?: Prisma.FactAssertionOrderByWithRelationInput | Prisma.FactAssertionOrderByWithRelationInput[]
-  cursor?: Prisma.FactAssertionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.FactAssertionScalarFieldEnum | Prisma.FactAssertionScalarFieldEnum[]
-}
-
-/**
- * Entity.values
- */
-export type Entity$valuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PropertyValue
-   */
-  select?: Prisma.PropertyValueSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PropertyValue
-   */
-  omit?: Prisma.PropertyValueOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PropertyValueInclude<ExtArgs> | null
-  where?: Prisma.PropertyValueWhereInput
-  orderBy?: Prisma.PropertyValueOrderByWithRelationInput | Prisma.PropertyValueOrderByWithRelationInput[]
-  cursor?: Prisma.PropertyValueWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PropertyValueScalarFieldEnum | Prisma.PropertyValueScalarFieldEnum[]
-}
-
-/**
- * Entity.referencedByValues
- */
-export type Entity$referencedByValuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PropertyValue
-   */
-  select?: Prisma.PropertyValueSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PropertyValue
-   */
-  omit?: Prisma.PropertyValueOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PropertyValueInclude<ExtArgs> | null
-  where?: Prisma.PropertyValueWhereInput
-  orderBy?: Prisma.PropertyValueOrderByWithRelationInput | Prisma.PropertyValueOrderByWithRelationInput[]
-  cursor?: Prisma.PropertyValueWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PropertyValueScalarFieldEnum | Prisma.PropertyValueScalarFieldEnum[]
-}
-
-/**
  * Entity.mappingsAsSubject
  */
 export type Entity$mappingsAsSubjectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5323,54 +3843,6 @@ export type Entity$reviewItemsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.ReviewItemScalarFieldEnum | Prisma.ReviewItemScalarFieldEnum[]
-}
-
-/**
- * Entity.derivationDirties
- */
-export type Entity$derivationDirtiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the DerivationDirty
-   */
-  select?: Prisma.DerivationDirtySelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the DerivationDirty
-   */
-  omit?: Prisma.DerivationDirtyOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.DerivationDirtyInclude<ExtArgs> | null
-  where?: Prisma.DerivationDirtyWhereInput
-  orderBy?: Prisma.DerivationDirtyOrderByWithRelationInput | Prisma.DerivationDirtyOrderByWithRelationInput[]
-  cursor?: Prisma.DerivationDirtyWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.DerivationDirtyScalarFieldEnum | Prisma.DerivationDirtyScalarFieldEnum[]
-}
-
-/**
- * Entity.propertyGroupIndexes
- */
-export type Entity$propertyGroupIndexesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PropertyGroupIndex
-   */
-  select?: Prisma.PropertyGroupIndexSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PropertyGroupIndex
-   */
-  omit?: Prisma.PropertyGroupIndexOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PropertyGroupIndexInclude<ExtArgs> | null
-  where?: Prisma.PropertyGroupIndexWhereInput
-  orderBy?: Prisma.PropertyGroupIndexOrderByWithRelationInput | Prisma.PropertyGroupIndexOrderByWithRelationInput[]
-  cursor?: Prisma.PropertyGroupIndexWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PropertyGroupIndexScalarFieldEnum | Prisma.PropertyGroupIndexScalarFieldEnum[]
 }
 
 /**
