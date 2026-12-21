@@ -8,4 +8,4 @@
  *
  * @module
  */
-export const LABEL_PARSER_REVISION = 3;
+export const LABEL_PARSER_REVISION = 4;

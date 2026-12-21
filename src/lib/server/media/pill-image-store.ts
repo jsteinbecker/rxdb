@@ -1,17 +1,15 @@
 /**
- * Measured imprint layouts, stored.
+ * Measured imprint layouts, kept in memory.
  *
  * Measuring a label photo means a DailyMed fetch, a decode and a few dozen OCR
- * calls — a second or two — so it is done once per photo and kept in
- * `pill_image_layout`. Page loads only read; a photo nobody has measured yet is
- * queued in the background and appears on a later load. `scripts/
- * analyze-pill-images.ts` measures everything up front.
+ * calls — a second or two — so it is done once per photo per server process and
+ * kept in memory (not the database). Page loads only read; a photo nobody has
+ * measured yet is queued in the background and appears on a later load.
  *
  * @module
  */
 import { loggedFetch } from '../infrastructure/log';
 import sharp from 'sharp';
-import { Prisma, type PrismaClient } from '../../../generated/client';
 import { guessIln } from '../../imprints/spl-to-iln';
 import { toSplAppearance } from '../../imprints/iln-render';
 import {
@@ -28,7 +26,14 @@ import { analyzePillImage } from './pill-image-analyze';
 import { readLocalPhoto } from './local-pill-photos';
 import { tesseractAvailable, tesseractReader } from './pill-image-ocr';
 
-type Db = Pick<PrismaClient, 'pillImageLayout'>;
+type LayoutRow = {
+	imprint: string;
+	analyzerVersion: number;
+	status: string;
+	layout: PillImageLayout | null;
+};
+/** Outcomes so far, by `pillImageKey`. */
+const measured = new Map<string, LayoutRow>();
 
 /** A photo to measure, and what the label says should be in it. */
 export interface PillImageTarget {
@@ -69,52 +74,35 @@ export function pillImageTarget(
  * analyzer, against the imprint the label states now, and confident enough to
  * beat the notation's guess.
  */
-export async function loadPillImageLayouts(
-	db: Db,
-	targets: PillImageTarget[]
-): Promise<Map<string, PillImageLayout>> {
-	if (!targets.length) return new Map();
-	const rows = await db.pillImageLayout.findMany({
-		where: {
-			OR: targets.map((t) => ({ setId: t.setId, image: t.image })),
-			analyzerVersion: PILL_IMAGE_ANALYZER_VERSION,
-			status: 'measured'
-		}
-	});
-	const imprintOf = new Map(targets.map((t) => [pillImageKey(t.setId, t.image), t.imprint]));
+export function loadPillImageLayouts(targets: PillImageTarget[]): Map<string, PillImageLayout> {
 	const out = new Map<string, PillImageLayout>();
-	for (const row of rows) {
-		const key = pillImageKey(row.setId, row.image);
-		const layout = row.layout as PillImageLayout | null;
-		if (!layout || imprintOf.get(key) !== row.imprint) continue;
-		if (layout.confidence >= MIN_LAYOUT_CONFIDENCE) out.set(key, layout);
+	for (const t of targets) {
+		const key = pillImageKey(t.setId, t.image);
+		const row = measured.get(key);
+		if (
+			!row?.layout ||
+			row.status !== 'measured' ||
+			row.analyzerVersion !== PILL_IMAGE_ANALYZER_VERSION ||
+			row.imprint !== t.imprint
+		)
+			continue;
+		if (row.layout.confidence >= MIN_LAYOUT_CONFIDENCE) out.set(key, row.layout);
 	}
 	return out;
 }
 
-/** Targets with no current row: never measured, an older analyzer, or a changed imprint. */
-export async function unmeasured(db: Db, targets: PillImageTarget[]): Promise<PillImageTarget[]> {
-	if (!targets.length) return [];
-	const rows = await db.pillImageLayout.findMany({
-		where: { OR: targets.map((t) => ({ setId: t.setId, image: t.image })) },
-		select: { setId: true, image: true, imprint: true, analyzerVersion: true }
+/** Targets with no current outcome: never measured, an older analyzer, or a changed imprint. */
+export function unmeasured(targets: PillImageTarget[]): PillImageTarget[] {
+	return targets.filter((t) => {
+		const row = measured.get(pillImageKey(t.setId, t.image));
+		return !row || row.analyzerVersion !== PILL_IMAGE_ANALYZER_VERSION || row.imprint !== t.imprint;
 	});
-	const current = new Set(
-		rows
-			.filter((row) => row.analyzerVersion === PILL_IMAGE_ANALYZER_VERSION)
-			.map((row) => `${pillImageKey(row.setId, row.image)}\n${row.imprint}`)
-	);
-	return targets.filter((t) => !current.has(`${pillImageKey(t.setId, t.image)}\n${t.imprint}`));
 }
 
-/** Fetch, decode and measure one photo, and store the outcome whatever it is. */
-export async function measurePillImage(
-	db: Db,
-	target: PillImageTarget
-): Promise<PillImageLayout | null> {
+/** Fetch, decode and measure one photo, and remember the outcome whatever it is. */
+export async function measurePillImage(target: PillImageTarget): Promise<PillImageLayout | null> {
 	let status = 'failed';
 	let layout: PillImageLayout | null = null;
-	let error: string | null = null;
 	try {
 		const bytes =
 			target.setId === LOCAL_SET_ID ? await readLocalPhoto(target.image) : await download(target);
@@ -134,20 +122,13 @@ export async function measurePillImage(
 		);
 		status = layout ? 'measured' : 'no-pill';
 	} catch (caught) {
-		error = caught instanceof Error ? caught.message : String(caught);
+		console.warn('pill image measurement failed', target.setId, target.image, caught);
 	}
-	const row = {
+	measured.set(pillImageKey(target.setId, target.image), {
 		imprint: target.imprint,
 		analyzerVersion: PILL_IMAGE_ANALYZER_VERSION,
 		status,
-		layout: layout ? (layout as unknown as Prisma.InputJsonValue) : Prisma.DbNull,
-		error,
-		analyzedAt: new Date()
-	};
-	await db.pillImageLayout.upsert({
-		where: { setId_image: { setId: target.setId, image: target.image } },
-		create: { setId: target.setId, image: target.image, ...row },
-		update: row
+		layout
 	});
 	return layout;
 }
@@ -162,7 +143,7 @@ async function download(photo: PillPhotoRef): Promise<Buffer> {
 // ── Background queue ─────────────────────────────────────────────────────────
 
 const queued = new Set<string>();
-const pending: { db: Db; target: PillImageTarget }[] = [];
+const pending: PillImageTarget[] = [];
 let running = false;
 
 /**
@@ -170,20 +151,20 @@ let running = false;
  * never wait on DailyMed or tesseract, and a formulary page can name dozens
  * of photos at once.
  */
-export function queuePillImages(db: Db, targets: PillImageTarget[]): void {
+export function queuePillImages(targets: PillImageTarget[]): void {
 	for (const target of targets) {
 		const key = pillImageKey(target.setId, target.image);
 		if (queued.has(key)) continue;
 		queued.add(key);
-		pending.push({ db, target });
+		pending.push(target);
 	}
 	if (running) return;
 	running = true;
 	void (async () => {
 		while (pending.length) {
-			const { db, target } = pending.shift()!;
+			const target = pending.shift()!;
 			try {
-				await measurePillImage(db, target);
+				await measurePillImage(target);
 			} catch (caught) {
 				console.warn('pill image measurement failed', target.setId, target.image, caught);
 			}
