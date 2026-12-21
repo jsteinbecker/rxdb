@@ -17,11 +17,11 @@ import {
 } from '../../catalog/package-state';
 import { mergePackage } from '../../catalog/effective-package';
 import { CATALOG_VERSION, snapshotPackage, type PackageSnapshot } from './cache';
-import { attachLabels, detachLabel, type LabelDb } from './label-store';
+import { attachLabels, detachLabel } from './label-store';
 
 type Db = Pick<Prisma.TransactionClient, '$queryRaw' | 'packageCuration'>;
 /** Writers also store label sections, so they need the label tables. */
-type WriteDb = Db & LabelDb;
+type WriteDb = Db;
 export type PackageState = Omit<PackageCuration, 'baseline' | 'overrides' | 'review'> & {
 	baseline: ExternalPackage;
 	overrides: PackageOverrides;
@@ -86,12 +86,11 @@ export async function loadPackageStates(
     FROM package_curation WHERE ndc = ANY(${ndcs}::text[])`
 		: await db.packageCuration.findMany({ where: { ndc: { in: ndcs } } });
 	const states = rows.map(decode);
-	// Baselines store label sections by hash (label-store.ts); put the text back.
-	if (!withoutLabel)
-		await attachLabels(
-			db,
-			states.map((state) => state.baseline)
-		);
+	// Baselines store no label text (label-store.ts); fetch it back, except
+	// inside a transaction (a client without $transaction), which must never
+	// wait on the network and rewrites the baseline without its text anyway.
+	if (!withoutLabel && '$transaction' in db)
+		await attachLabels(states.map((state) => state.baseline));
 	return new Map(states.map((state) => [state.ndc, state]));
 }
 
@@ -129,7 +128,7 @@ export async function writeProviderBaseline(
 		previous &&
 		(previous.baselineVersion !== CATALOG_VERSION ||
 			!samePackageValue(previous.baseline, baseline));
-	const stored = json(await detachLabel(db, baseline));
+	const stored = json(await detachLabel(baseline));
 	const row = await db.packageCuration.upsert({
 		where: { ndc: item.ndc },
 		create: {
@@ -168,7 +167,7 @@ export async function writePackageDecisions(
 		data: {
 			overrides: json(changes.overrides),
 			review: json(changes.review ?? state.review),
-			baseline: json(await detachLabel(db, changes.baseline ?? state.baseline)),
+			baseline: json(await detachLabel(changes.baseline ?? state.baseline)),
 			initialized: true,
 			unknownKeys: changes.baseline ? [] : state.unknownKeys,
 			...(changes.baseline

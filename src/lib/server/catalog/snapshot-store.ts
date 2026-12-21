@@ -87,10 +87,10 @@ export async function latestCacheRecords(
       WHERE r.id = ANY(${missing}::uuid[]) AND r.payload ->> 'version' = ${CATALOG_VERSION}`;
 		for (const row of rows) fetched.set(row.id, row.payload);
 	}
-	// Snapshots store label sections by hash (label-store.ts); put the text back.
-	if (!withoutLabel)
+	// Snapshots store no label text (label-store.ts); fetch it back, except
+	// inside a transaction, which must never wait on the network.
+	if (!withoutLabel && '$transaction' in db)
 		await attachLabels(
-			db,
 			[...fetched.values()].map((payload) => (payload as Partial<PackageSnapshot> | null)?.item)
 		);
 	return [
@@ -377,11 +377,11 @@ async function latestRecords(db: Db, evidence: SourcePayload[]) {
  */
 const isRaw = (source: string) => source !== CACHE_SOURCE && !source.startsWith('user-');
 
-/** A cache snapshot keeps its label sections in spl_label, by hash. */
+/** A cache snapshot stores its label without the text, which is fetched on read. */
 async function storedForm(db: Db, item: SourcePayload): Promise<SourcePayload> {
 	const payload = item.payload as Partial<PackageSnapshot> | null;
 	if (item.source !== CACHE_SOURCE || !payload?.item?.details?.label) return item;
-	return { ...item, payload: { ...payload, item: await detachLabel(db, payload.item) } };
+	return { ...item, payload: { ...payload, item: await detachLabel(payload.item) } };
 }
 
 /** Record provenance inside the transaction supplied by staging or catalog promotion. */

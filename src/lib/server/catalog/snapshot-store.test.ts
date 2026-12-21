@@ -46,8 +46,6 @@ test('staging stores evidence and snapshots without promoting catalog identities
 		]
 	});
 	const records: { sourceUrl: string; payload?: unknown; payloadHash?: Uint8Array }[] = [];
-	const labels: { hash: Uint8Array }[] = [];
-	const sections: { labelHash: Uint8Array; position: number; text: string }[] = [];
 	const finished: string[] = [];
 	let transactions = 0;
 	const tx = {
@@ -66,22 +64,6 @@ test('staging stores evidence and snapshots without promoting catalog identities
 			})
 		},
 		source: { upsert: async () => ({}) },
-		splLabel: {
-			createMany: async ({ data }: { data: { hash: Uint8Array }[] }) => {
-				// skipDuplicates: the baseline and the snapshot carry the same label.
-				const fresh = data.filter(
-					(row) => !labels.some((label) => Buffer.from(label.hash).equals(row.hash))
-				);
-				labels.push(...fresh);
-				return { count: fresh.length };
-			}
-		},
-		splLabelSection: {
-			createMany: async ({ data }: { data: typeof sections }) => {
-				sections.push(...data);
-				return { count: data.length };
-			}
-		},
 		ingestionRun: {
 			create: async () => ({ id: randomUUID() }),
 			update: async ({ where }: { where: { id: string } }) => {
@@ -113,18 +95,15 @@ test('staging stores evidence and snapshots without promoting catalog identities
 	assert.equal(stored.item.splXml, null);
 	assert.deepEqual(stored.item.evidence, []);
 	assert.deepEqual(stored.item.propertyOverrides, item.propertyOverrides);
-	// The snapshot keeps its label sections by hash, stored once in spl_label.
+	// The snapshot keeps no label text, only the set ids to fetch it by.
 	const storedLabel = stored.item.details?.label as unknown as {
-		sectionsHash: string;
+		setId: string | null;
+		xmlSetId: string | null;
 		sections?: unknown;
 	};
 	assert.equal(storedLabel.sections, undefined);
-	assert.equal(labels.length, 1);
-	assert.equal(Buffer.from(labels[0].hash).toString('hex'), storedLabel.sectionsHash);
-	assert.deepEqual(
-		sections.map((section) => section.text),
-		item.details!.label!.sections.map((section) => section.text)
-	);
+	assert.equal(storedLabel.setId, item.details!.label!.setId);
+	assert.ok('xmlSetId' in storedLabel);
 	// Staging must not strip raw evidence from the caller's package.
 	assert.equal(item.splXml, '<document/>');
 	assert.equal(item.evidence.length, 2);
