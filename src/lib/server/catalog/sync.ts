@@ -1,3 +1,4 @@
+import { parseSettings } from '#lib/formulary/settings.ts';
 /**
  * Search and load orchestration: read-through collection shared by search and
  * package detail, staged concept trees, and promoting a staged node into the
@@ -416,7 +417,17 @@ export async function loadStagedNode(
 	if (unstored.length) await stageCollection(prisma, [], unstored);
 	jobNote(`${packages.length} of ${ndcs.length} packages returned by sources`);
 	jobStage('Linking packages to the formulary');
-	const result = await loadToFormulary(prisma, scope.id, target, concept, packages, set?.name);
+	const result = await loadToFormulary(
+		prisma,
+		scope.id,
+		target,
+		concept,
+		packages,
+		set?.name,
+		parseSettings(scope.settings).importMasks
+	);
+	const masked = result.packagesSkipped.filter((skip) => skip.reason.startsWith('mask: ')).length;
+	if (masked) jobNote(`${masked} package${masked === 1 ? '' : 's'} kept out by import masks`);
 	jobStage('Checking package eligibility');
 	await refreshPackageEligibility(prisma, packages);
 	if (typeof result.packagesLinked === 'number')

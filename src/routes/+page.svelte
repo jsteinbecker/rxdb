@@ -8,6 +8,8 @@ formulary. Form and Strength filter chips are capped and summarized by `FacetChi
 broad search can't flood the page. The search and expanded rows survive a trip to a detail page and back.
 Products RxNorm lacks (compounding kits such as FIRST-Lansoprazole) come from an openFDA
 name search, are marked "Not in RxNorm", and link to their NDC page for a local concept.
+After an add, the notice counts packages skipped as ineligible apart from those kept out by
+the formulary's import masks (`/settings/masks`).
 -->
 <script lang="ts">
 	import { watchJobs } from "#lib/client/jobs-watch.ts";
@@ -448,9 +450,13 @@ name search, are marked "Not in RxNorm", and link to their NDC page for a local 
 				};
 				return;
 			}
-			const skipped = payload.packagesSkipped.length
-				? ` · ${payload.packagesSkipped.length} ineligible skipped`
-				: '';
+			const masked = payload.packagesSkipped.filter((skip: { reason: string }) =>
+				skip.reason.startsWith('mask: ')
+			).length;
+			const ineligible = payload.packagesSkipped.length - masked;
+			const skipped =
+				(ineligible ? ` · ${ineligible} ineligible skipped` : '') +
+				(masked ? ` · ${masked} masked by import rules` : '');
 			notices[key] = {
 				ok: true,
 				text: `${payload.created ? 'Added to' : 'Updated in'} ${payload.scope.name} · ${payload.packagesLinked} package${payload.packagesLinked === 1 ? '' : 's'} linked${skipped}`
