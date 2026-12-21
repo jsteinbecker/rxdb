@@ -13,6 +13,7 @@ import type { PrismaClient } from '../../../generated/client';
 import type { LocalConceptView } from '../../curation/local-concept-view';
 import type { ExternalPackage, RxConcept } from '../../catalog/types';
 import { exclusionReason } from '../../catalog/package-facts';
+import { matchingMask, maskReason, type ImportMask } from '../../formulary/import-masks';
 import { persistCollection } from '../catalog/entity-store';
 import { seedBrands } from './brand-tag-store';
 import { localConceptsByRxcui } from '../curation/local-concept-view';
@@ -80,11 +81,13 @@ export async function loadToFormulary(
 	target: LoadTarget,
 	concept: RxConcept | null,
 	packages: ExternalPackage[],
-	setName?: string
+	setName?: string,
+	masks: ImportMask[] = []
 ): Promise<LoadResult> {
 	const skipped: { ndc: string; reason: string }[] = [];
 	const eligible = packages.filter((item) => {
-		const reason = exclusionReason(item);
+		const mask = matchingMask(item, masks);
+		const reason = exclusionReason(item) ?? (mask ? maskReason(mask) : null);
 		if (reason) skipped.push({ ndc: item.ndc, reason });
 		return !reason;
 	});

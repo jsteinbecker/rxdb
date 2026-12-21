@@ -18,6 +18,7 @@ import {
 } from './hierarchy';
 import { type EquivalenceGroup, parseEquivalenceGroups } from './equivalence';
 import { DEFAULT_NAMING, parseNaming, type CompoundNaming } from '../compounds/compound-naming';
+import { parseImportMasks, type ImportMask } from './import-masks';
 import { parseStrengthStyles, withEquivalentForms, type StrengthStyleRule } from '../medication/strength-style';
 
 export type ExpandDepth = 'none' | 'first' | 'all';
@@ -59,6 +60,8 @@ export type FormularySettings = {
 	strengthStyles: StrengthStyleRule[];
 	/** Rules that build each compound's name from its components. */
 	compoundNaming: CompoundNaming;
+	/** Rules that keep matching packages out when a product is loaded; see `import-masks.ts`. */
+	importMasks: ImportMask[];
 };
 
 export const DEFAULT_SETTINGS: FormularySettings = {
@@ -72,7 +75,8 @@ export const DEFAULT_SETTINGS: FormularySettings = {
 	uniformImprintSize: false,
 	equivalenceGroups: [],
 	strengthStyles: [],
-	compoundNaming: DEFAULT_NAMING
+	compoundNaming: DEFAULT_NAMING,
+	importMasks: []
 };
 
 export function parseComboDoseDisplay(value: unknown): ComboDoseDisplay | null {
@@ -150,6 +154,7 @@ export function parseSettings(value: unknown): FormularySettings {
 		equivalenceGroups,
 		strengthStyles: withEquivalentForms(parseStrengthStyles(raw.strengthStyles), equivalenceGroups),
 		compoundNaming: parseNaming(raw.compoundNaming),
+		importMasks: parseImportMasks(raw.importMasks),
 		comboDoseDisplay: Object.fromEntries(
 			Object.entries(
 				raw.comboDoseDisplay && typeof raw.comboDoseDisplay === 'object' ? raw.comboDoseDisplay : {}
