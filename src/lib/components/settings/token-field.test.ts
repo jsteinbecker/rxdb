@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { segment, tokenAt, unknownTokens } from './token-field.ts';
+import { hasToken, segment, tokenAt, toggleOptional, unknownTokens } from './token-field.ts';
 
 const join = (value: string, options = {}) =>
 	segment(value, options)
@@ -19,7 +19,8 @@ test('a token becomes a chip only once its closing delimiter is typed', () => {
 		kind: 'token',
 		text: '{dose}',
 		name: 'dose',
-		known: true
+		known: true,
+		optional: false
 	});
 });
 
@@ -52,4 +53,19 @@ test('tokenAt finds the whole token beside the caret', () => {
 	assert.deepEqual(tokenAt('a {dose} b', 8, 'before'), [2, 8]);
 	assert.deepEqual(tokenAt('a {dose} b', 2, 'after'), [2, 8]);
 	assert.equal(tokenAt('a {dose} b', 5, 'before'), null);
+});
+
+test('a leading * marks a token optional and is part of the token', () => {
+	const chip = segment('{a} *{dose}').find((p) => p.kind === 'token' && p.name === 'dose');
+	assert.deepEqual(chip, { kind: 'token', text: '*{dose}', name: 'dose', known: true, optional: true });
+	assert.deepEqual(tokenAt('a *{dose}', 9, 'before'), [2, 9]);
+	assert.deepEqual(tokenAt('a *{dose}', 2, 'after'), [2, 9]);
+});
+
+test('toggleOptional flips the * on every copy of a token', () => {
+	assert.equal(toggleOptional('{a} {dose}', 'dose'), '{a} *{dose}');
+	assert.equal(toggleOptional('{a} *{dose}', 'dose'), '{a} {dose}');
+	assert.equal(toggleOptional('*{a} {a}', 'a'), '*{a} *{a}');
+	assert.ok(hasToken('x *{dose}', 'dose'));
+	assert.ok(!hasToken('x {dosex}', 'dose'));
 });

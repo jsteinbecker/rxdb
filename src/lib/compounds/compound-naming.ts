@@ -3,8 +3,10 @@ import { formatRational, type Rational } from '../medication/rational';
 
 /**
  * How a compound's name is built from its components. Templates use `{token}`
- * placeholders; text in `[brackets]` is kept only when every token inside it
- * has a value, so "[ in {diluents}]" disappears until a diluent is added.
+ * placeholders; a token written `*{token}` is optional: while it is empty it is
+ * blanked along with the text joining it to the token before it, so
+ * "{actives} in *{diluents}" reads "vancomycin" until a diluent is added.
+ * (Older `[ in {diluents}]` sections are converted on load and still filled.)
  */
 export type CompoundNaming = {
   /** Whole name. Tokens: {actives}, {diluents}, {total}. */
@@ -24,9 +26,9 @@ export type NameCase = 'as-is' | 'upper' | 'lower' | 'title';
 export const NAME_CASES: NameCase[] = ['as-is', 'upper', 'lower', 'title'];
 
 export const DEFAULT_NAMING: CompoundNaming = {
-  template: '{actives}[ in {diluents}]',
-  active: '{ingredient}[ {dose}]',
-  diluent: '{ingredient}[ {volume}]',
+  template: '{actives} in *{diluents}',
+  active: '{ingredient} *{dose}',
+  diluent: '{ingredient} *{volume}',
   joiner: ' / ',
   letterCase: 'as-is',
   untitled: 'New compound'
@@ -37,10 +39,15 @@ export const MAX_NAME = 120;
 const text = (value: unknown, fallback: string, max = 200) =>
   typeof value === 'string' && value.length <= max ? value : fallback;
 
+/** Rewrite old `[text {token}]` sections (one token, at the end) as `text *{token}`. */
+export function migrateSections(template: string): string {
+  return template.replace(/\[([^[\]{}]*)\{(\w+)\}\]/g, (_, lead: string, key: string) => `${lead}*{${key}}`);
+}
+
 export function parseNaming(value: unknown): CompoundNaming {
   const raw = value && typeof value === 'object' ? (value as Record<string, unknown>) : {};
   const nonBlank = (value: unknown, fallback: string) => {
-    const parsed = text(value, fallback);
+    const parsed = migrateSections(text(value, fallback));
     return parsed.trim() ? parsed : fallback;
   };
   return {
@@ -55,14 +62,38 @@ export function parseNaming(value: unknown): CompoundNaming {
   };
 }
 
-/** Fill `{token}`s; a `[section]` with any empty token inside is dropped whole. */
+/**
+ * Fill `{token}`s. An empty optional `*{token}` is dropped with the text between it and
+ * the token before it (or, when it comes first, the text up to the token after it).
+ * A legacy `[section]` with any empty token inside is dropped whole.
+ */
 export function fillTemplate(template: string, values: Record<string, string>): string {
-  const fill = (part: string) => part.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '');
-  const empty = (part: string) =>
-    [...part.matchAll(/\{(\w+)\}/g)].some(([, key]) => !values[key]?.trim());
-  return template
-    .replace(/\[([^[\]]*)\]/g, (_, section: string) => (empty(section) ? '' : fill(section)))
-    .replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '');
+  const isEmpty = (key: string) => !values[key]?.trim();
+  const fill = (part: string) => part.replace(/\*?\{(\w+)\}/g, (_, key: string) => values[key] ?? '');
+  const sectioned = template.replace(/\[([^[\]]*)\]/g, (_, section: string) =>
+    [...section.matchAll(/\{(\w+)\}/g)].some(([, key]) => isEmpty(key)) ? '' : section
+  );
+  // Alternate literal text and tokens: parts[0] text, then [mark, key, text] triples.
+  const parts = sectioned.split(/(\*?)\{(\w+)\}/);
+  const texts = [parts[0]];
+  const tokens: { optional: boolean; key: string }[] = [];
+  for (let i = 1; i < parts.length; i += 3) {
+    tokens.push({ optional: parts[i] === '*', key: parts[i + 1] });
+    texts.push(parts[i + 2]);
+  }
+  const keepText = texts.map(() => true);
+  const keepToken = tokens.map((token) => !(token.optional && isEmpty(token.key)));
+  keepToken.forEach((kept, i) => {
+    if (kept) return;
+    if (i > 0) keepText[i] = false;
+    else if (tokens.length > 1) keepText[1] = false;
+  });
+  let out = keepText[0] ? texts[0] : '';
+  tokens.forEach((token, i) => {
+    if (keepToken[i]) out += values[token.key] ?? '';
+    if (keepText[i + 1]) out += texts[i + 1];
+  });
+  return fill(out);
 }
 
 export interface NamedComponent {

@@ -1,6 +1,6 @@
 /**
  * Parsing and editing helpers for `TokenField`: splits a token template such as
- * `"{ingredient}[ {dose}]"` into display segments, and finds whole tokens around the
+ * `"{ingredient} *{dose}"` into display segments (a leading `*` marks a token optional), and finds whole tokens around the
  * caret so the field can insert, skip and delete them as single units.
  */
 
@@ -27,7 +27,7 @@ export type SpaceMarks =
 export type Segment =
 	| { kind: 'text'; text: string }
 	| { kind: 'space'; text: string }
-	| { kind: 'token'; text: string; name: string; known: boolean }
+	| { kind: 'token'; text: string; name: string; known: boolean; optional: boolean }
 	| { kind: 'group'; text: string };
 
 export interface SegmentOptions {
@@ -43,9 +43,37 @@ export interface SegmentOptions {
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** The regex for a whole, stylistically correct token: delimiter, word characters, delimiter. */
+/** Prefix that marks a token optional: blanked, with the text joining it, when its value is empty. */
+export const OPTIONAL_MARK = '*';
+
+/**
+ * The regex for a whole, stylistically correct token: an optional `*`, delimiter, word
+ * characters, delimiter. Group 1 is the `*` (or empty), group 2 the name.
+ */
 export function tokenPattern(delimiters: readonly [string, string] = ['{', '}']): RegExp {
-	return new RegExp(`${escape(delimiters[0])}(\\w+)${escape(delimiters[1])}`, 'g');
+	return new RegExp(`(${escape(OPTIONAL_MARK)}?)${escape(delimiters[0])}(\\w+)${escape(delimiters[1])}`, 'g');
+}
+
+/** Whether `name` appears in `value` as a token. */
+export function hasToken(value: string, name: string, delimiters: readonly [string, string] = ['{', '}']): boolean {
+	return [...value.matchAll(tokenPattern(delimiters))].some((match) => match[2] === name);
+}
+
+/**
+ * Toggle the optional `*` on every `name` token in `value`: if any is required they all
+ * become optional, otherwise they all become required.
+ */
+export function toggleOptional(
+	value: string,
+	name: string,
+	delimiters: readonly [string, string] = ['{', '}']
+): string {
+	const matches = [...value.matchAll(tokenPattern(delimiters))].filter((match) => match[2] === name);
+	const makeOptional = matches.some((match) => !match[1]);
+	const bare = `${delimiters[0]}${name}${delimiters[1]}`;
+	return value.replace(tokenPattern(delimiters), (whole, _mark: string, found: string) =>
+		found === name ? (makeOptional ? OPTIONAL_MARK : '') + bare : whole
+	);
 }
 
 /** Split `value` into the segments the field's overlay draws, in order; joined they equal `value`. */
@@ -93,8 +121,9 @@ export function segment(value: string, options: SegmentOptions = {}): Segment[] 
 		out.push({
 			kind: 'token',
 			text: match[0],
-			name: match[1],
-			known: known.length === 0 || known.includes(match[1])
+			name: match[2],
+			known: known.length === 0 || known.includes(match[2]),
+			optional: match[1] === OPTIONAL_MARK
 		});
 		cursor = match.index + match[0].length;
 	}
@@ -126,6 +155,6 @@ export function unknownTokens(
 	delimiters: readonly [string, string] = ['{', '}']
 ): string[] {
 	if (known.length === 0) return [];
-	const names = [...value.matchAll(tokenPattern(delimiters))].map((match) => match[1]);
+	const names = [...value.matchAll(tokenPattern(delimiters))].map((match) => match[2]);
 	return [...new Set(names.filter((name) => !known.includes(name)))];
 }
