@@ -3,10 +3,10 @@
 Settings editor for import masks: rules that keep matching packages out when a product is loaded.
 
 Lists each mask with its conditions in words, an on/off switch, Edit and remove. “Add mask”
-opens a builder where each condition picks a package property (dose form, container, packaging
-text, labeler, container volume or mass, units per container, containers per package,
-multi-dose), an operator and a value; a mask matches only when all its conditions hold. Text
-fields suggest the formulary's own dose forms. Posts JSON to `?/saveMask`, and to
+opens a builder (`MaskConditionsEditor`) where each condition picks a package property, an
+operator and a value; a mask matches only when all its conditions hold. Each mask shows the
+items it is limited to, linked, or “Every item”. Masks added here apply to every item; ones
+limited to items are made on those items' pages, and editing one here keeps its items. Posts JSON to `?/saveMask`, and to
 `?/toggleMask` and `?/deleteMask`.
 
 Usage:
@@ -17,16 +17,12 @@ Usage:
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { Button } from '#lib/components/ui/index.ts';
-	import {
-		describeMask,
-		MASK_FIELDS,
-		NUMBER_OPS,
-		TEXT_OPS,
-		type ImportMask,
-		type MaskField
-	} from '#lib/formulary/import-masks.ts';
-
-	type Draft = { field: MaskField; op: string; value: string };
+	import { describeMask, type ImportMask } from '#lib/formulary/import-masks.ts';
+	import MaskConditionsEditor, {
+		blankDraft,
+		toDraft,
+		type MaskDraft
+	} from './MaskConditionsEditor.svelte';
 
 	interface Props {
 		/** The saved masks, in order. */
@@ -38,37 +34,28 @@ Usage:
 	}
 	let { masks, doseForms, message = null }: Props = $props();
 
-	const typeOf = (field: MaskField) => MASK_FIELDS.find((entry) => entry.field === field)!.type;
-	const defaultOp = (field: MaskField) =>
-		typeOf(field) === 'number' ? 'gt' : typeOf(field) === 'boolean' ? 'is' : 'contains';
-	const blank = (): Draft => ({ field: 'doseForm', op: 'contains', value: '' });
 
 	let formOpen = $state(false);
 	let editingId = $state<string | null>(null);
 	let name = $state('');
-	let conditions = $state<Draft[]>([blank()]);
+	let conditions = $state<MaskDraft[]>([blankDraft()]);
 	let saving = $state(false);
+	/** Items the mask being edited applies to, kept as they are on save. */
+	let editingItems = $state<ImportMask['items']>([]);
 
 	function edit(mask: ImportMask) {
 		editingId = mask.id;
 		name = mask.name;
-		conditions = mask.conditions.map((condition) => ({
-			field: condition.field,
-			op: condition.op,
-			value: String(condition.value)
-		}));
+		conditions = mask.conditions.map(toDraft);
+		editingItems = mask.items;
 		formOpen = true;
 	}
 	function reset() {
 		editingId = null;
 		name = '';
-		conditions = [blank()];
+		conditions = [blankDraft()];
+		editingItems = [];
 		formOpen = false;
-	}
-	function setField(draft: Draft, field: MaskField) {
-		draft.field = field;
-		draft.op = defaultOp(field);
-		draft.value = typeOf(field) === 'boolean' ? 'true' : '';
 	}
 
 	const payload = $derived(
@@ -76,7 +63,8 @@ Usage:
 			id: editingId ?? crypto.randomUUID(),
 			name,
 			enabled: masks.find((mask) => mask.id === editingId)?.enabled ?? true,
-			conditions
+			conditions,
+			items: editingItems
 		})
 	);
 	const complete = $derived(
@@ -91,6 +79,14 @@ Usage:
 				<div class="text">
 					<span class="name">{mask.name}</span>
 					<span class="rule">{describeMask(mask)}</span>
+					<span class="rule">
+						{#if mask.items.length}
+							Only on
+							{#each mask.items as item, index (item.id)}{index ? ', ' : ''}<a href="/formulary/items/{item.id}">{item.name}</a>{/each}
+						{:else}
+							Every item
+						{/if}
+					</span>
 				</div>
 				<form method="POST" action="?/toggleMask" use:enhance>
 					<input type="hidden" name="id" value={mask.id} />
@@ -144,57 +140,7 @@ Usage:
 			<span class="field-help">Shown as the reason a package was skipped.</span>
 		</label>
 
-		<fieldset>
-			<legend class="field-label">Skip a package when all of these hold</legend>
-			{#each conditions as draft, index (index)}
-				{@const type = typeOf(draft.field)}
-				<div class="condition">
-					<select
-						aria-label="Property"
-						value={draft.field}
-						onchange={(event) => setField(draft, event.currentTarget.value as MaskField)}
-					>
-						{#each MASK_FIELDS as option (option.field)}
-							<option value={option.field}>{option.label}</option>
-						{/each}
-					</select>
-					{#if type === 'boolean'}
-						<select aria-label="Value" bind:value={draft.value}>
-							<option value="true">is yes</option>
-							<option value="false">is no</option>
-						</select>
-					{:else}
-						<select aria-label="Operator" bind:value={draft.op}>
-							{#each type === 'number' ? NUMBER_OPS : TEXT_OPS as option (option.op)}
-								<option value={option.op}>{option.label}</option>
-							{/each}
-						</select>
-						{#if type === 'number'}
-							<input aria-label="Value" type="number" min="0" step="any" bind:value={draft.value} />
-							<span class="unit">{MASK_FIELDS.find((entry) => entry.field === draft.field)?.unit ?? ''}</span>
-						{:else}
-							<input
-								aria-label="Value"
-								bind:value={draft.value}
-								list={draft.field === 'doseForm' ? 'mask-dose-forms' : undefined}
-								placeholder={draft.field === 'container' ? 'BAG' : draft.field === 'packaging' ? 'PHARMACY BULK' : ''}
-							/>
-						{/if}
-					{/if}
-					<button
-						class="icon"
-						type="button"
-						aria-label="Remove condition"
-						disabled={conditions.length === 1}
-						onclick={() => conditions.splice(index, 1)}>×</button
-					>
-				</div>
-			{/each}
-			<button class="link" type="button" onclick={() => conditions.push(blank())}>+ Add condition</button>
-		</fieldset>
-		<datalist id="mask-dose-forms">
-			{#each doseForms as form (form)}<option value={form}></option>{/each}
-		</datalist>
+		<MaskConditionsEditor bind:conditions {doseForms} />
 
 		<div class="actions">
 			<button class="link" type="button" onclick={reset}>Cancel</button>
@@ -234,8 +180,7 @@ Usage:
 		font-weight: var(--weight-bold);
 	}
 	.rule,
-	.empty,
-	.unit {
+	.empty {
 		color: var(--color-ink-faint);
 		font-size: var(--text-sm);
 	}
@@ -245,23 +190,6 @@ Usage:
 		padding: var(--space-4);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-md, 6px);
-	}
-	fieldset {
-		border: 0;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-2);
-		justify-items: start;
-	}
-	.condition {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-	}
-	.condition input[type='number'] {
-		width: 7rem;
 	}
 	.actions {
 		display: flex;

@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
 	describeMask,
+	maskSuggestions,
+	masksFor,
 	matchingMask,
 	maskValue,
 	parseImportMasks,
@@ -13,7 +15,8 @@ import { parseSettings } from './settings';
 const pkg = (over: Partial<MaskInput> = {}): MaskInput => ({
 	doseForm: 'INJECTION, SOLUTION',
 	description: '1000 mL in 1 BAG',
-	labelerName: 'Baxter',
+	labeler: 'Baxter',
+	titles: [],
 	isMultiDose: false,
 	size: { kind: 'volume', value: 1, unit: 'L', container: 'BAG', packQty: 1 },
 	...over
@@ -23,6 +26,7 @@ const mask = (conditions: ImportMask['conditions'], over: Partial<ImportMask> = 
 	name: 'Big bags',
 	enabled: true,
 	conditions,
+	items: [],
 	...over
 });
 
@@ -84,4 +88,56 @@ test('stored masks parse defensively and survive settings parsing', () => {
 	assert.equal(parseSettings({ importMasks: parsed }).importMasks.length, 2);
 	assert.deepEqual(parseSettings({}).importMasks, []);
 	assert.equal(describeMask(parsed[1]), 'Containers per package ≥ 25');
+});
+
+test('item masks act only on their items; masks naming none act on all', () => {
+	const own = mask([{ field: 'massMg', op: 'eq', value: 40500 }], {
+		id: 'pt',
+		items: [{ id: 'pip-tazo', name: 'Pip-tazo' }]
+	});
+	const all = mask([{ field: 'addVantage', op: 'is', value: true }], { id: 'av' });
+	assert.deepEqual(masksFor([own, all], 'pip-tazo').map((m) => m.id), ['pt', 'av']);
+	assert.deepEqual(masksFor([own, all], 'nafcillin').map((m) => m.id), ['av']);
+});
+
+test('the three examples: bulk vial mass, solution forms, ADD-Vantage', () => {
+	const bulk = pkg({
+		doseForm: 'INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION',
+		description: '1 VIAL in 1 CARTON > 40.5 g in 1 VIAL',
+		size: { kind: 'mass', value: 40.5, unit: 'g', container: 'VIAL', packQty: 1 }
+	});
+	const vial = pkg({
+		doseForm: 'INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION',
+		description: '10 VIAL in 1 CARTON > 4.5 g in 1 VIAL',
+		size: { kind: 'mass', value: 4.5, unit: 'g', container: 'VIAL', packQty: 10 }
+	});
+	const noBulk = mask([{ field: 'massMg', op: 'eq', value: 40500 }]);
+	assert.ok(matchingMask(bulk, [noBulk]));
+	assert.equal(matchingMask(vial, [noBulk]), null);
+
+	const solution = mask([{ field: 'doseForm', op: 'is', value: 'Injection, Solution' }]);
+	assert.ok(matchingMask(pkg(), [solution]));
+	assert.equal(matchingMask(vial, [solution]), null);
+
+	const addVantage = mask([{ field: 'addVantage', op: 'is', value: true }]);
+	assert.ok(matchingMask(pkg({ titles: ['Cefazolin in ADD-Vantage vial'] }), [addVantage]));
+	assert.ok(matchingMask(pkg({ description: '25 VIAL in 1 TRAY (ADD-VANTAGE)' }), [addVantage]));
+	assert.equal(matchingMask(vial, [addVantage]), null);
+
+	const suggestions = maskSuggestions([bulk, vial]);
+	const bulkChip = suggestions.find((s) => s.label === '40.5 g vial');
+	assert.deepEqual(bulkChip && [bulkChip.condition, bulkChip.count], [
+		{ field: 'massMg', op: 'eq', value: 40500 },
+		1
+	]);
+	assert.ok(suggestions.some((s) => s.label === 'Packs of 10'));
+	assert.equal(describeMask(noBulk), 'Container mass = 40.5 g');
+});
+
+test('stored items survive parsing', () => {
+	const [parsed] = parseImportMasks([
+		{ id: 'a', name: 'x', conditions: [{ field: 'addVantage', op: 'is', value: 'true' }], items: [{ id: 'i1', name: 'Naf 1 g' }, { bad: 1 }] }
+	]);
+	assert.deepEqual(parsed.items, [{ id: 'i1', name: 'Naf 1 g' }]);
+	assert.deepEqual(parsed.conditions, [{ field: 'addVantage', op: 'is', value: true }]);
 });
