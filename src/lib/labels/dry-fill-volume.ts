@@ -648,13 +648,20 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 			// to the 1 g vial … and 6.6 mL to the 2 g vial" pairs 6.6 mL with 2 g.
 			const ownDestination = DESTINATION_VIAL_MASS.exec(own);
 			if (ownDestination) mass = [ownDestination[1], ownDestination[2]];
-			if (!mass) for (const found of before.matchAll(VIAL_MASS)) mass = [found[1], found[2]];
+			// A parenthetical right after the previous volume is that volume's
+			// vial, not this one's: in "51mL (for 13.5 g bottle) and 152 mL (for
+			// 40.5 bottle)" the 13.5 g sits in the 152 mL pair's `before`.
+			const ownBefore =
+				index > 0 && TRAILING_VIAL_MASS.test(before)
+					? before.replace(/^\s*\([^)]*\)/, '')
+					: before;
+			if (!mass) for (const found of ownBefore.matchAll(VIAL_MASS)) mass = [found[1], found[2]];
 			if (!mass) {
 				// The last one before the volume: a carton panel states its own
 				// vial ("equivalent to 2 grams per vial … Add 14.8 mL"), and a
 				// shared label runs several panels together.
 				const leading = [
-					...before.matchAll(
+					...ownBefore.matchAll(
 						/([\d.]+)\s*-?\s*(mcg|ug|mg|gm|grams?|g)\s*(?:single[- ]dose\s+|per\s+)?(?:vial|bottle)/gi
 					)
 				].pop();

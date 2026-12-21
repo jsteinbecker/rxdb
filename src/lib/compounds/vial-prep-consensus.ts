@@ -136,11 +136,19 @@ function mergeStep(rows: ProseReconstitution[]): ConsensusStep {
 	};
 }
 
-/** Both vial rows, or bottle rows of the same constituted volume. */
+/** Vial masses that may be the same vial: equal within tolerance, or one unstated. */
+const sameMass = (a: number | null, b: number | null) => a === null || b === null || near(a, b);
+
+/**
+ * Vial rows for the same vial size (a row naming no mass fits any), or bottle
+ * rows of the same constituted volume. A 13.5 g and a 40.5 g bulk vial take
+ * different diluent volumes and are different containers.
+ */
 const sameContainer = (a: ProseReconstitution, b: ProseReconstitution) =>
 	!!a.bottle === !!b.bottle &&
-	(!a.bottle ||
-		(a.finalVolumeMl != null && b.finalVolumeMl != null && near(a.finalVolumeMl, b.finalVolumeMl)));
+	(a.bottle
+		? a.finalVolumeMl != null && b.finalVolumeMl != null && near(a.finalVolumeMl, b.finalVolumeMl)
+		: sameMass(a.vialMassMg, b.vialMassMg));
 
 /** Whether a label instruction applies to `route`; one naming no route applies to all. */
 const forRoute = (row: ProseReconstitution, route: ReconstitutionRoute | null) =>
@@ -223,7 +231,7 @@ export function parseAdoptedVialPrep(value: unknown): AdoptedVialPrep | null {
 export interface VialPrepVariant {
 	step: ConsensusStep;
 	ndcs: string[];
-	/** Labels stating any step for this route and container (vial, or this bottle size). */
+	/** Labels stating any step for this route and container (this vial size, or this bottle size). */
 	of: number;
 }
 
@@ -318,17 +326,22 @@ export function vialPrepVariants(packages: readonly VialPrepPackage[]): VialPrep
 			.sort(
 				(a, b) =>
 					(a.step.bottleMl ?? 0) - (b.step.bottleMl ?? 0) ||
+					(a.step.vialMassMg ?? 0) - (b.step.vialMassMg ?? 0) ||
 					b.ndcs.length - a.ndcs.length ||
 					a.step.diluentMl - b.step.diluentMl
 			);
-		const topFor = (step: ConsensusStep) => variants.find((v) => size(v.step) === size(step))!.step;
+		const topFor = (step: ConsensusStep) => variants.find((v) => sameSize(v.step, step))!.step;
 		const voters = new Set(clusters.flatMap((c) => c.ndcs)).size;
 		// Agreement is judged among the labels stating a step for the same
 		// container: an 80 mL and a 150 mL bottle take different water and do
-		// not disagree, as two labels for one vial size would.
-		const size = (step: ConsensusStep) => step.bottleMl ?? 'vial';
+		// not disagree, nor do a 13.5 g and a 40.5 g vial, as two labels for one
+		// vial size would.
+		const sameSize = (a: ConsensusStep, b: ConsensusStep) =>
+			(a.bottleMl ?? null) === null && (b.bottleMl ?? null) === null
+				? sameMass(a.vialMassMg, b.vialMassMg)
+				: a.bottleMl != null && b.bottleMl != null && near(a.bottleMl, b.bottleMl);
 		const votersFor = (step: ConsensusStep) =>
-			new Set(clusters.filter((c) => size(mergeStep(c.rows)) === size(step)).flatMap((c) => c.ndcs))
+			new Set(clusters.filter((c) => sameSize(mergeStep(c.rows), step)).flatMap((c) => c.ndcs))
 				.size;
 		for (const variant of variants) variant.of = votersFor(variant.step);
 		const agreed = (v: VialPrepVariant) => v.ndcs.length === v.of;
