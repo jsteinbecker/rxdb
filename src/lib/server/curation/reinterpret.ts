@@ -4,12 +4,11 @@
  * @module
  */
 import { randomUUID } from 'node:crypto';
-import type { Prisma } from '../../../generated/client';
 import {
 	gsrsMoieties,
 	gsrsMoietyFactor,
 	gsrsSalt,
-	prismaSubstanceTable
+	substanceTable
 } from '../medication/substance-store';
 import * as env from '$app/env/private';
 import { prisma } from '#lib/server/infrastructure/database.ts';
@@ -32,9 +31,19 @@ import {
 } from '../catalog/package-state-store';
 import { commitPackageChanges } from './package-corrections';
 import { refreshPackageEligibility } from '../catalog/entity-store';
+import { seal, unseal } from './preview-seal';
 
 const PREVIEW_TTL_MS = 30 * 60 * 1000;
-const json = (value: unknown) => JSON.parse(JSON.stringify(value)) as Prisma.InputJsonValue;
+
+/** What the browser holds (sealed) between preview and apply. */
+type SealedPreview = {
+	ndc: string;
+	sourceRevision: number;
+	baseline: ExternalPackage;
+	overrides: PackageOverrides;
+	review: PackageReview;
+	evidence: SourcePayload[];
+};
 
 export async function previewReinterpret(
 	ndc: string,
@@ -53,9 +62,9 @@ export async function previewReinterpret(
 		avoid: splDoubted && current.splSetId ? [current.splSetId] : []
 	};
 	const [fresh] = await enrichPackages([ndc], env.OPENFDA_API_KEY, new Map([[ndc, preference]]), {
-		moietiesOf: gsrsMoieties(prismaSubstanceTable(prisma)),
-		moietyFactorOf: gsrsMoietyFactor(prismaSubstanceTable(prisma)),
-		saltOf: gsrsSalt(prismaSubstanceTable(prisma))
+		moietiesOf: gsrsMoieties(substanceTable()),
+		moietyFactorOf: gsrsMoietyFactor(substanceTable()),
+		saltOf: gsrsSalt(substanceTable())
 	});
 	if (!fresh) throw new Error('The sources returned nothing for this NDC.');
 	const { item: merged, rows } = reviewPackage(current, fresh, request);
@@ -81,50 +90,43 @@ export async function previewReinterpret(
 			}
 		}
 	];
-	await prisma.packageReviewPreview.deleteMany({ where: { expiresAt: { lt: new Date() } } });
-	const preview = await prisma.packageReviewPreview.create({
-		data: {
-			token: randomUUID(),
+	const token = seal(
+		{
 			ndc,
 			sourceRevision: state.revision,
-			baseline: json(baseline),
-			overrides: json(merged.propertyOverrides ?? {}),
-			review: json(review),
-			evidence: json(evidence),
-			expiresAt: new Date(Date.now() + PREVIEW_TTL_MS)
-		}
-	});
+			baseline,
+			overrides: merged.propertyOverrides ?? {},
+			review,
+			evidence
+		} satisfies SealedPreview,
+		PREVIEW_TTL_MS
+	);
 	return {
-		token: preview.token,
+		token,
 		rows,
 		splSetId: { before: current.splSetId, after: merged.splSetId },
 		providerErrors: fresh.providerErrors ?? []
 	};
 }
 
+/**
+ * Commits a preview the browser held. The sealed token proves the server made it
+ * and that it has not expired; the revision check makes it single-use, since
+ * committing it bumps the package revision.
+ */
 export async function applyReinterpret(ndc: string, token: string) {
-	if (!/^[0-9a-f-]{36}$/i.test(token)) return false;
-	const preview = await prisma.packageReviewPreview.findUnique({ where: { token } });
-	if (!preview || preview.ndc !== ndc || preview.expiresAt.getTime() < Date.now()) return false;
-	const changed = await commitPackageChanges(
-		prisma,
-		[
-			{
-				ndc,
-				expectedRevision: preview.sourceRevision,
-				baseline: preview.baseline as unknown as ExternalPackage,
-				overrides: preview.overrides as PackageOverrides,
-				review: preview.review as PackageReview,
-				evidence: preview.evidence as unknown as SourcePayload[]
-			}
-		],
-		async (tx) => {
-			const deleted = await tx.packageReviewPreview.deleteMany({
-				where: { token, expiresAt: { gt: new Date() } }
-			});
-			if (deleted.count !== 1) throw new Error('This preview expired or was already applied.');
+	const preview = unseal<SealedPreview>(token);
+	if (!preview || preview.ndc !== ndc) return false;
+	const changed = await commitPackageChanges(prisma, [
+		{
+			ndc,
+			expectedRevision: preview.sourceRevision,
+			baseline: preview.baseline,
+			overrides: preview.overrides,
+			review: preview.review,
+			evidence: preview.evidence
 		}
-	);
+	]);
 	await refreshPackageEligibility(prisma, changed);
 	return true;
 }

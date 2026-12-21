@@ -65,8 +65,6 @@ export const ModelName = {
   FormularyItemPackage: 'FormularyItemPackage',
   IdentifierNamespace: 'IdentifierNamespace',
   ExternalIdentifier: 'ExternalIdentifier',
-  UcumUnit: 'UcumUnit',
-  UcumUnitAlias: 'UcumUnitAlias',
   PackageComponent: 'PackageComponent',
   ProductIngredient: 'ProductIngredient',
   RelationshipType: 'RelationshipType',
@@ -109,13 +107,8 @@ export const ModelName = {
   BuildPlanFinding: 'BuildPlanFinding',
   OpenComponent: 'OpenComponent',
   ScdDosingMeasure: 'ScdDosingMeasure',
-  PillImageLayout: 'PillImageLayout',
-  PillPhoto: 'PillPhoto',
-  UniiSubstance: 'UniiSubstance',
   PharmClassRule: 'PharmClassRule',
-  CmsCrosswalkRow: 'CmsCrosswalkRow',
   PackageCuration: 'PackageCuration',
-  PackageReviewPreview: 'PackageReviewPreview',
   ProductForm: 'ProductForm',
   ProductFormIngredient: 'ProductFormIngredient',
   ProductFormStrength: 'ProductFormStrength',
@@ -328,23 +321,6 @@ export const ExternalIdentifierScalarFieldEnum = {
 } as const
 
 export type ExternalIdentifierScalarFieldEnum = (typeof ExternalIdentifierScalarFieldEnum)[keyof typeof ExternalIdentifierScalarFieldEnum]
-
-
-export const UcumUnitScalarFieldEnum = {
-  code: 'code',
-  dimension: 'dimension',
-  toBase: 'toBase'
-} as const
-
-export type UcumUnitScalarFieldEnum = (typeof UcumUnitScalarFieldEnum)[keyof typeof UcumUnitScalarFieldEnum]
-
-
-export const UcumUnitAliasScalarFieldEnum = {
-  alias: 'alias',
-  code: 'code'
-} as const
-
-export type UcumUnitAliasScalarFieldEnum = (typeof UcumUnitAliasScalarFieldEnum)[keyof typeof UcumUnitAliasScalarFieldEnum]
 
 
 export const PackageComponentScalarFieldEnum = {
@@ -1074,47 +1050,6 @@ export const ScdDosingMeasureScalarFieldEnum = {
 export type ScdDosingMeasureScalarFieldEnum = (typeof ScdDosingMeasureScalarFieldEnum)[keyof typeof ScdDosingMeasureScalarFieldEnum]
 
 
-export const PillImageLayoutScalarFieldEnum = {
-  setId: 'setId',
-  image: 'image',
-  imprint: 'imprint',
-  analyzerVersion: 'analyzerVersion',
-  status: 'status',
-  layout: 'layout',
-  error: 'error',
-  analyzedAt: 'analyzedAt'
-} as const
-
-export type PillImageLayoutScalarFieldEnum = (typeof PillImageLayoutScalarFieldEnum)[keyof typeof PillImageLayoutScalarFieldEnum]
-
-
-export const PillPhotoScalarFieldEnum = {
-  ndc: 'ndc',
-  part: 'part',
-  setId: 'setId',
-  image: 'image',
-  checkedAt: 'checkedAt'
-} as const
-
-export type PillPhotoScalarFieldEnum = (typeof PillPhotoScalarFieldEnum)[keyof typeof PillPhotoScalarFieldEnum]
-
-
-export const UniiSubstanceScalarFieldEnum = {
-  unii: 'unii',
-  name: 'name',
-  formula: 'formula',
-  mw: 'mw',
-  moietyUnii: 'moietyUnii',
-  moietyName: 'moietyName',
-  moietyCount: 'moietyCount',
-  notFound: 'notFound',
-  raw: 'raw',
-  fetchedAt: 'fetchedAt'
-} as const
-
-export type UniiSubstanceScalarFieldEnum = (typeof UniiSubstanceScalarFieldEnum)[keyof typeof UniiSubstanceScalarFieldEnum]
-
-
 export const PharmClassRuleScalarFieldEnum = {
   id: 'id',
   scopeId: 'scopeId',
@@ -1133,26 +1068,6 @@ export const PharmClassRuleScalarFieldEnum = {
 export type PharmClassRuleScalarFieldEnum = (typeof PharmClassRuleScalarFieldEnum)[keyof typeof PharmClassRuleScalarFieldEnum]
 
 
-export const CmsCrosswalkRowScalarFieldEnum = {
-  ndc11: 'ndc11',
-  hcpcs: 'hcpcs',
-  file: 'file',
-  descriptor: 'descriptor',
-  labelerName: 'labelerName',
-  drugName: 'drugName',
-  hcpcsDosage: 'hcpcsDosage',
-  pkgSize: 'pkgSize',
-  pkgQty: 'pkgQty',
-  billUnits: 'billUnits',
-  billUnitsPkg: 'billUnitsPkg',
-  quarter: 'quarter',
-  sourceUrl: 'sourceUrl',
-  fetchedAt: 'fetchedAt'
-} as const
-
-export type CmsCrosswalkRowScalarFieldEnum = (typeof CmsCrosswalkRowScalarFieldEnum)[keyof typeof CmsCrosswalkRowScalarFieldEnum]
-
-
 export const PackageCurationScalarFieldEnum = {
   ndc: 'ndc',
   baseline: 'baseline',
@@ -1169,20 +1084,6 @@ export const PackageCurationScalarFieldEnum = {
 } as const
 
 export type PackageCurationScalarFieldEnum = (typeof PackageCurationScalarFieldEnum)[keyof typeof PackageCurationScalarFieldEnum]
-
-
-export const PackageReviewPreviewScalarFieldEnum = {
-  token: 'token',
-  ndc: 'ndc',
-  sourceRevision: 'sourceRevision',
-  baseline: 'baseline',
-  overrides: 'overrides',
-  review: 'review',
-  evidence: 'evidence',
-  expiresAt: 'expiresAt'
-} as const
-
-export type PackageReviewPreviewScalarFieldEnum = (typeof PackageReviewPreviewScalarFieldEnum)[keyof typeof PackageReviewPreviewScalarFieldEnum]
 
 
 export const ProductFormScalarFieldEnum = {

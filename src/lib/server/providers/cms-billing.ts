@@ -1,7 +1,7 @@
 /**
  * The CMS Medicare Part B NDC–HCPCS crosswalk (its ASP, OPPS, AWP and PrEP
- * files): kept at the newest quarter CMS has published, and read for each NDC's
- * billing formats. Parsing lives in `catalog/cms-billing.ts`.
+ * files): held in memory at the newest quarter CMS has published (never stored
+ * in the database), and read for each NDC's billing formats. Parsing lives in `catalog/cms-billing.ts`.
  *
  * @module
  */
@@ -10,7 +10,6 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import type { PrismaClient } from '../../../generated/client';
 import {
 	billingFormat,
 	crosswalkFileOf,
@@ -32,6 +31,8 @@ const HEADERS = { 'User-Agent': 'Mozilla/5.0 (formulary CMS crosswalk sync)' };
 const RECHECK_MS = 24 * 60 * 60 * 1000;
 
 let checkedAt = 0;
+/** The loaded quarter: its source URL and rows by NDC-11. */
+let loaded: { url: string; quarter: string; byNdc: Map<string, CrosswalkRow[]> } | null = null;
 let inFlight: Promise<void> | null = null;
 
 async function unzipCsvs(zip: ArrayBuffer) {
@@ -51,13 +52,12 @@ async function unzipCsvs(zip: ArrayBuffer) {
 	}
 }
 
-async function syncCrosswalk(db: PrismaClient) {
+async function syncCrosswalk() {
 	const page = await fetch(PAGE, { headers: HEADERS });
 	if (!page.ok) throw new Error(`CMS pricing page returned ${page.status}`);
 	const url = latestCrosswalkUrl(await page.text());
 	if (!url) throw new Error('No NDC–HCPCS crosswalk is linked on the CMS pricing page.');
-	const current = await db.cmsCrosswalkRow.findFirst({ select: { sourceUrl: true } });
-	if (current?.sourceUrl === url) return;
+	if (loaded?.url === url) return;
 	const zip = await fetch(url, { headers: HEADERS });
 	if (!zip.ok) throw new Error(`CMS crosswalk download returned ${zip.status}`);
 	const files = await unzipCsvs(await zip.arrayBuffer());
@@ -72,26 +72,20 @@ async function syncCrosswalk(db: PrismaClient) {
 			if (!held || FILE_RANK[row.file] < FILE_RANK[held.file]) rows.set(key, row);
 		}
 	if (!rows.size) throw new Error(`The ${quarter} crosswalk had no NDC rows.`);
-	const data = [...rows.values()].map((row) => ({ ...row, quarter, sourceUrl: url }));
-	await db.$transaction(
-		async (tx) => {
-			await tx.cmsCrosswalkRow.deleteMany({});
-			for (let i = 0; i < data.length; i += 5000)
-				await tx.cmsCrosswalkRow.createMany({ data: data.slice(i, i + 5000) });
-		},
-		{ timeout: 120_000 }
-	);
-	log.info(`CMS crosswalk: loaded ${data.length} rows for ${quarter}`);
+	const byNdc = new Map<string, CrosswalkRow[]>();
+	for (const row of rows.values()) byNdc.set(row.ndc11, [...(byNdc.get(row.ndc11) ?? []), row]);
+	loaded = { url, quarter, byNdc };
+	log.info(`CMS crosswalk: loaded ${rows.size} rows for ${quarter}`);
 }
 
 /**
- * Bring the stored crosswalk to the newest quarter CMS has published, at most
+ * Bring the in-memory crosswalk to the newest quarter CMS has published, at most
  * once a day. A failure leaves the last quarter in place and is only logged, so
  * an unreachable cms.gov never blocks adding or refreshing an item.
  */
-export async function ensureCrosswalk(db: PrismaClient, { force = false } = {}) {
+export async function ensureCrosswalk({ force = false } = {}) {
 	if (!force && Date.now() - checkedAt < RECHECK_MS) return;
-	inFlight ??= syncCrosswalk(db)
+	inFlight ??= syncCrosswalk()
 		.then(() => {
 			checkedAt = Date.now();
 		})
@@ -104,22 +98,31 @@ export async function ensureCrosswalk(db: PrismaClient, { force = false } = {}) 
 	await inFlight;
 }
 
-/** CMS billing formats by NDC, best file first; NDCs CMS doesn't list are absent. */
+/**
+ * CMS billing formats by NDC, best file first; NDCs CMS doesn't list are absent.
+ * When this process has not fetched the crosswalk yet, `wait` loads it first;
+ * otherwise the load starts in the background and this answers empty.
+ */
 export async function cmsBilling(
-	db: PrismaClient,
-	packages: { ndc: string; doseForm: string | null }[]
+	packages: { ndc: string; doseForm: string | null }[],
+	{ wait = true } = {}
 ): Promise<Map<string, CmsBillingFormat[]>> {
-	const forms = new Map(packages.map((item) => [item.ndc, item.doseForm]));
-	const rows = forms.size
-		? await db.cmsCrosswalkRow.findMany({ where: { ndc11: { in: [...forms.keys()] } } })
-		: [];
 	const out = new Map<string, CmsBillingFormat[]>();
-	for (const row of rows) {
-		const list = out.get(row.ndc11) ?? [];
-		list.push(billingFormat(row as CrosswalkRow, forms.get(row.ndc11) ?? null, row.quarter));
-		out.set(row.ndc11, list);
+	if (!packages.length) return out;
+	if (!loaded) {
+		const loading = ensureCrosswalk();
+		if (wait) await loading;
 	}
-	for (const list of out.values())
-		list.sort((a, b) => FILE_RANK[a.file] - FILE_RANK[b.file] || a.hcpcs.localeCompare(b.hcpcs));
+	if (!loaded) return out;
+	for (const { ndc, doseForm } of packages) {
+		const rows = loaded.byNdc.get(ndc);
+		if (!rows) continue;
+		out.set(
+			ndc,
+			rows
+				.map((row) => billingFormat(row, doseForm, loaded!.quarter))
+				.sort((a, b) => FILE_RANK[a.file] - FILE_RANK[b.file] || a.hcpcs.localeCompare(b.hcpcs))
+		);
+	}
 	return out;
 }
