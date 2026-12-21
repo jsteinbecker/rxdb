@@ -94,16 +94,6 @@ export type ExternalIdentifier = Prisma.ExternalIdentifierModel
  */
 export type NdcSegments = Prisma.NdcSegmentsModel
 /**
- * Model UcumUnit
- * 
- */
-export type UcumUnit = Prisma.UcumUnitModel
-/**
- * Model UcumUnitAlias
- * 
- */
-export type UcumUnitAlias = Prisma.UcumUnitAliasModel
-/**
  * Model PackageComponent
  * 
  */
@@ -315,49 +305,15 @@ export type OpenComponent = Prisma.OpenComponentModel
  */
 export type ScdDosingMeasure = Prisma.ScdDosingMeasureModel
 /**
- * Model PillImageLayout
- * Where a label photo (`SPLIMAGE`) shows each imprint section, measured by
- * `pill-image-analyze`. Keyed by the label's set ID and the photo's file
- * name; `analyzerVersion` lets a better analyzer re-measure old rows.
- */
-export type PillImageLayout = Prisma.PillImageLayoutModel
-/**
- * Model PillPhoto
- * Which photo shows a package's pill, looked up when its label names none:
- * the label re-read, then NLM's C3PI archive. `part` is the appearance's
- * position in the package (a kit's parts look different). A row with no
- * image records that nothing was found, and is looked up again later.
- */
-export type PillPhoto = Prisma.PillPhotoModel
-/**
- * Model UniiSubstance
- * What FDA's GSRS says about one UNII: the molecular weight and active moiety
- * the ingredient correction wizard converts strengths with. `mw` is null for
- * substances without a structure (proteins, mixtures); `notFound` caches a
- * UNII GSRS does not know. `raw` is the trimmed response the row was read from.
- */
-export type UniiSubstance = Prisma.UniiSubstanceModel
-/**
  * Model PharmClassRule
  * 
  */
 export type PharmClassRule = Prisma.PharmClassRuleModel
 /**
- * Model CmsCrosswalkRow
- * A row of the CMS quarterly NDC–HCPCS crosswalk for Medicare Part B (ASP, OPPS, AWP, PrEP files).
- * Replaced whole when a newer quarter is published; see `cms-billing.ts`.
- */
-export type CmsCrosswalkRow = Prisma.CmsCrosswalkRowModel
-/**
  * Model PackageCuration
  * Durable provider baseline and user decisions, independent of enrichment cache versions.
  */
 export type PackageCuration = Prisma.PackageCurationModel
-/**
- * Model PackageReviewPreview
- * Review previews survive process changes and apply only to the revision they reviewed.
- */
-export type PackageReviewPreview = Prisma.PackageReviewPreviewModel
 /**
  * Model ProductForm
  * One base-ingredient set in one label dose form ("cefepime | injection, powder, for solution").

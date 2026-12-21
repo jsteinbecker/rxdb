@@ -47,6 +47,7 @@ import { pillImageKey, type PillMedia } from '#lib/imprints/pill-image-layout.ts
 import { measuredToIln } from '#lib/imprints/measured-to-iln.ts';
 import { guessIln } from '#lib/imprints/spl-to-iln.ts';
 import { toSplAppearance } from '#lib/imprints/iln-render.ts';
+import { cachedSubstanceNames } from '#lib/server/medication/substance-store.ts';
 
 /**
  * The packaging facts of the product's other packages (the same labeler and
@@ -163,15 +164,8 @@ async function localConceptEditorFor(
 					select: { evidenceSetId: true, evidenceVersion: true, evidenceNdc: true, note: true }
 				})
 			: null,
-		// Type-ahead names are a convenience: a failure leaves only the label's own.
-		prisma.uniiSubstance
-			.findMany({
-				where: { notFound: false, name: { not: null } },
-				select: { unii: true, name: true },
-				orderBy: { name: 'asc' },
-				take: 5000
-			})
-			.catch(() => [])
+		// Type-ahead names are a convenience: the substances looked up this run.
+		cachedSubstanceNames()
 	]);
 	const existing: { id: string; code: string; input: LocalConceptInput } | null =
 		local && stored
@@ -259,14 +253,14 @@ async function pillMediaFor(
 ): Promise<PillMedia> {
 	const appearances = item.details?.spl?.appearances ?? [];
 	if (!appearances.length) return { photos: [], layouts: {}, ilns: [] };
-	const photos = await resolvePillPhotos(prisma, item.ndc, item.splSetId, appearances, {
+	const photos = await resolvePillPhotos(item.ndc, item.splSetId, appearances, {
 		local: dev
 	});
 	const targets = appearances.flatMap(
 		(appearance, index) => pillImageTarget(photos[index], appearance, item.doseForm) ?? []
 	);
-	queuePillImages(prisma, await unmeasured(prisma, targets));
-	const layouts = await loadPillImageLayouts(prisma, targets);
+	queuePillImages(unmeasured(targets));
+	const layouts = loadPillImageLayouts(targets);
 	const ilns = appearances.map((appearance, index) => {
 		const photo = photos[index];
 		const layout = photo && layouts.get(pillImageKey(photo.setId, photo.image));
