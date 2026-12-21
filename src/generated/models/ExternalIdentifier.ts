@@ -235,7 +235,6 @@ export type ExternalIdentifierWhereInput = {
   derivedFrom?: Prisma.XOR<Prisma.ExternalIdentifierNullableScalarRelationFilter, Prisma.ExternalIdentifierWhereInput> | null
   derivatives?: Prisma.ExternalIdentifierListRelationFilter
   sourceRecord?: Prisma.XOR<Prisma.SourceRecordNullableScalarRelationFilter, Prisma.SourceRecordWhereInput> | null
-  ndcSegments?: Prisma.NdcSegmentsListRelationFilter
 }
 
 export type ExternalIdentifierOrderByWithRelationInput = {
@@ -255,7 +254,6 @@ export type ExternalIdentifierOrderByWithRelationInput = {
   derivedFrom?: Prisma.ExternalIdentifierOrderByWithRelationInput
   derivatives?: Prisma.ExternalIdentifierOrderByRelationAggregateInput
   sourceRecord?: Prisma.SourceRecordOrderByWithRelationInput
-  ndcSegments?: Prisma.NdcSegmentsOrderByRelationAggregateInput
 }
 
 export type ExternalIdentifierWhereUniqueInput = Prisma.AtLeast<{
@@ -278,7 +276,6 @@ export type ExternalIdentifierWhereUniqueInput = Prisma.AtLeast<{
   derivedFrom?: Prisma.XOR<Prisma.ExternalIdentifierNullableScalarRelationFilter, Prisma.ExternalIdentifierWhereInput> | null
   derivatives?: Prisma.ExternalIdentifierListRelationFilter
   sourceRecord?: Prisma.XOR<Prisma.SourceRecordNullableScalarRelationFilter, Prisma.SourceRecordWhereInput> | null
-  ndcSegments?: Prisma.NdcSegmentsListRelationFilter
 }, "id">
 
 export type ExternalIdentifierOrderByWithAggregationInput = {
@@ -328,7 +325,6 @@ export type ExternalIdentifierCreateInput = {
   derivedFrom?: Prisma.ExternalIdentifierCreateNestedOneWithoutDerivativesInput
   derivatives?: Prisma.ExternalIdentifierCreateNestedManyWithoutDerivedFromInput
   sourceRecord?: Prisma.SourceRecordCreateNestedOneWithoutExternalIdentifiersInput
-  ndcSegments?: Prisma.NdcSegmentsCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierUncheckedCreateInput = {
@@ -344,7 +340,6 @@ export type ExternalIdentifierUncheckedCreateInput = {
   validTo?: Date | string | null
   sourceRecordId?: string | null
   derivatives?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutDerivedFromInput
-  ndcSegments?: Prisma.NdcSegmentsUncheckedCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierUpdateInput = {
@@ -360,7 +355,6 @@ export type ExternalIdentifierUpdateInput = {
   derivedFrom?: Prisma.ExternalIdentifierUpdateOneWithoutDerivativesNestedInput
   derivatives?: Prisma.ExternalIdentifierUpdateManyWithoutDerivedFromNestedInput
   sourceRecord?: Prisma.SourceRecordUpdateOneWithoutExternalIdentifiersNestedInput
-  ndcSegments?: Prisma.NdcSegmentsUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierUncheckedUpdateInput = {
@@ -376,7 +370,6 @@ export type ExternalIdentifierUncheckedUpdateInput = {
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sourceRecordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   derivatives?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutDerivedFromNestedInput
-  ndcSegments?: Prisma.NdcSegmentsUncheckedUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierCreateManyInput = {
@@ -472,11 +465,6 @@ export type ExternalIdentifierMinOrderByAggregateInput = {
   validFrom?: Prisma.SortOrder
   validTo?: Prisma.SortOrder
   sourceRecordId?: Prisma.SortOrder
-}
-
-export type ExternalIdentifierScalarRelationFilter = {
-  is?: Prisma.ExternalIdentifierWhereInput
-  isNot?: Prisma.ExternalIdentifierWhereInput
 }
 
 export type ExternalIdentifierCreateNestedManyWithoutEntityInput = {
@@ -621,20 +609,6 @@ export type ExternalIdentifierUncheckedUpdateManyWithoutDerivedFromNestedInput =
   deleteMany?: Prisma.ExternalIdentifierScalarWhereInput | Prisma.ExternalIdentifierScalarWhereInput[]
 }
 
-export type ExternalIdentifierCreateNestedOneWithoutNdcSegmentsInput = {
-  create?: Prisma.XOR<Prisma.ExternalIdentifierCreateWithoutNdcSegmentsInput, Prisma.ExternalIdentifierUncheckedCreateWithoutNdcSegmentsInput>
-  connectOrCreate?: Prisma.ExternalIdentifierCreateOrConnectWithoutNdcSegmentsInput
-  connect?: Prisma.ExternalIdentifierWhereUniqueInput
-}
-
-export type ExternalIdentifierUpdateOneRequiredWithoutNdcSegmentsNestedInput = {
-  create?: Prisma.XOR<Prisma.ExternalIdentifierCreateWithoutNdcSegmentsInput, Prisma.ExternalIdentifierUncheckedCreateWithoutNdcSegmentsInput>
-  connectOrCreate?: Prisma.ExternalIdentifierCreateOrConnectWithoutNdcSegmentsInput
-  upsert?: Prisma.ExternalIdentifierUpsertWithoutNdcSegmentsInput
-  connect?: Prisma.ExternalIdentifierWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ExternalIdentifierUpdateToOneWithWhereWithoutNdcSegmentsInput, Prisma.ExternalIdentifierUpdateWithoutNdcSegmentsInput>, Prisma.ExternalIdentifierUncheckedUpdateWithoutNdcSegmentsInput>
-}
-
 export type ExternalIdentifierCreateNestedManyWithoutSourceRecordInput = {
   create?: Prisma.XOR<Prisma.ExternalIdentifierCreateWithoutSourceRecordInput, Prisma.ExternalIdentifierUncheckedCreateWithoutSourceRecordInput> | Prisma.ExternalIdentifierCreateWithoutSourceRecordInput[] | Prisma.ExternalIdentifierUncheckedCreateWithoutSourceRecordInput[]
   connectOrCreate?: Prisma.ExternalIdentifierCreateOrConnectWithoutSourceRecordInput | Prisma.ExternalIdentifierCreateOrConnectWithoutSourceRecordInput[]
@@ -689,7 +663,6 @@ export type ExternalIdentifierCreateWithoutEntityInput = {
   derivedFrom?: Prisma.ExternalIdentifierCreateNestedOneWithoutDerivativesInput
   derivatives?: Prisma.ExternalIdentifierCreateNestedManyWithoutDerivedFromInput
   sourceRecord?: Prisma.SourceRecordCreateNestedOneWithoutExternalIdentifiersInput
-  ndcSegments?: Prisma.NdcSegmentsCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierUncheckedCreateWithoutEntityInput = {
@@ -704,7 +677,6 @@ export type ExternalIdentifierUncheckedCreateWithoutEntityInput = {
   validTo?: Date | string | null
   sourceRecordId?: string | null
   derivatives?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutDerivedFromInput
-  ndcSegments?: Prisma.NdcSegmentsUncheckedCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierCreateOrConnectWithoutEntityInput = {
@@ -762,7 +734,6 @@ export type ExternalIdentifierCreateWithoutIdentifierNamespaceInput = {
   derivedFrom?: Prisma.ExternalIdentifierCreateNestedOneWithoutDerivativesInput
   derivatives?: Prisma.ExternalIdentifierCreateNestedManyWithoutDerivedFromInput
   sourceRecord?: Prisma.SourceRecordCreateNestedOneWithoutExternalIdentifiersInput
-  ndcSegments?: Prisma.NdcSegmentsCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierUncheckedCreateWithoutIdentifierNamespaceInput = {
@@ -777,7 +748,6 @@ export type ExternalIdentifierUncheckedCreateWithoutIdentifierNamespaceInput = {
   validTo?: Date | string | null
   sourceRecordId?: string | null
   derivatives?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutDerivedFromInput
-  ndcSegments?: Prisma.NdcSegmentsUncheckedCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierCreateOrConnectWithoutIdentifierNamespaceInput = {
@@ -818,7 +788,6 @@ export type ExternalIdentifierCreateWithoutDerivativesInput = {
   identifierNamespace: Prisma.IdentifierNamespaceCreateNestedOneWithoutExternalIdentifiersInput
   derivedFrom?: Prisma.ExternalIdentifierCreateNestedOneWithoutDerivativesInput
   sourceRecord?: Prisma.SourceRecordCreateNestedOneWithoutExternalIdentifiersInput
-  ndcSegments?: Prisma.NdcSegmentsCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierUncheckedCreateWithoutDerivativesInput = {
@@ -833,7 +802,6 @@ export type ExternalIdentifierUncheckedCreateWithoutDerivativesInput = {
   validFrom?: Date | string
   validTo?: Date | string | null
   sourceRecordId?: string | null
-  ndcSegments?: Prisma.NdcSegmentsUncheckedCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierCreateOrConnectWithoutDerivativesInput = {
@@ -853,7 +821,6 @@ export type ExternalIdentifierCreateWithoutDerivedFromInput = {
   identifierNamespace: Prisma.IdentifierNamespaceCreateNestedOneWithoutExternalIdentifiersInput
   derivatives?: Prisma.ExternalIdentifierCreateNestedManyWithoutDerivedFromInput
   sourceRecord?: Prisma.SourceRecordCreateNestedOneWithoutExternalIdentifiersInput
-  ndcSegments?: Prisma.NdcSegmentsCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierUncheckedCreateWithoutDerivedFromInput = {
@@ -868,7 +835,6 @@ export type ExternalIdentifierUncheckedCreateWithoutDerivedFromInput = {
   validTo?: Date | string | null
   sourceRecordId?: string | null
   derivatives?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutDerivedFromInput
-  ndcSegments?: Prisma.NdcSegmentsUncheckedCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierCreateOrConnectWithoutDerivedFromInput = {
@@ -904,7 +870,6 @@ export type ExternalIdentifierUpdateWithoutDerivativesInput = {
   identifierNamespace?: Prisma.IdentifierNamespaceUpdateOneRequiredWithoutExternalIdentifiersNestedInput
   derivedFrom?: Prisma.ExternalIdentifierUpdateOneWithoutDerivativesNestedInput
   sourceRecord?: Prisma.SourceRecordUpdateOneWithoutExternalIdentifiersNestedInput
-  ndcSegments?: Prisma.NdcSegmentsUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierUncheckedUpdateWithoutDerivativesInput = {
@@ -919,7 +884,6 @@ export type ExternalIdentifierUncheckedUpdateWithoutDerivativesInput = {
   validFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sourceRecordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ndcSegments?: Prisma.NdcSegmentsUncheckedUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierUpsertWithWhereUniqueWithoutDerivedFromInput = {
@@ -938,82 +902,6 @@ export type ExternalIdentifierUpdateManyWithWhereWithoutDerivedFromInput = {
   data: Prisma.XOR<Prisma.ExternalIdentifierUpdateManyMutationInput, Prisma.ExternalIdentifierUncheckedUpdateManyWithoutDerivedFromInput>
 }
 
-export type ExternalIdentifierCreateWithoutNdcSegmentsInput = {
-  id?: string
-  value: string
-  normalizedValue: string
-  derivationRule?: string | null
-  isPrimary?: boolean
-  validFrom?: Date | string
-  validTo?: Date | string | null
-  entity: Prisma.EntityCreateNestedOneWithoutExternalIdentifiersInput
-  identifierNamespace: Prisma.IdentifierNamespaceCreateNestedOneWithoutExternalIdentifiersInput
-  derivedFrom?: Prisma.ExternalIdentifierCreateNestedOneWithoutDerivativesInput
-  derivatives?: Prisma.ExternalIdentifierCreateNestedManyWithoutDerivedFromInput
-  sourceRecord?: Prisma.SourceRecordCreateNestedOneWithoutExternalIdentifiersInput
-}
-
-export type ExternalIdentifierUncheckedCreateWithoutNdcSegmentsInput = {
-  id?: string
-  entityId: string
-  namespace: string
-  value: string
-  normalizedValue: string
-  derivedFromId?: string | null
-  derivationRule?: string | null
-  isPrimary?: boolean
-  validFrom?: Date | string
-  validTo?: Date | string | null
-  sourceRecordId?: string | null
-  derivatives?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutDerivedFromInput
-}
-
-export type ExternalIdentifierCreateOrConnectWithoutNdcSegmentsInput = {
-  where: Prisma.ExternalIdentifierWhereUniqueInput
-  create: Prisma.XOR<Prisma.ExternalIdentifierCreateWithoutNdcSegmentsInput, Prisma.ExternalIdentifierUncheckedCreateWithoutNdcSegmentsInput>
-}
-
-export type ExternalIdentifierUpsertWithoutNdcSegmentsInput = {
-  update: Prisma.XOR<Prisma.ExternalIdentifierUpdateWithoutNdcSegmentsInput, Prisma.ExternalIdentifierUncheckedUpdateWithoutNdcSegmentsInput>
-  create: Prisma.XOR<Prisma.ExternalIdentifierCreateWithoutNdcSegmentsInput, Prisma.ExternalIdentifierUncheckedCreateWithoutNdcSegmentsInput>
-  where?: Prisma.ExternalIdentifierWhereInput
-}
-
-export type ExternalIdentifierUpdateToOneWithWhereWithoutNdcSegmentsInput = {
-  where?: Prisma.ExternalIdentifierWhereInput
-  data: Prisma.XOR<Prisma.ExternalIdentifierUpdateWithoutNdcSegmentsInput, Prisma.ExternalIdentifierUncheckedUpdateWithoutNdcSegmentsInput>
-}
-
-export type ExternalIdentifierUpdateWithoutNdcSegmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  value?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedValue?: Prisma.StringFieldUpdateOperationsInput | string
-  derivationRule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  validFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  entity?: Prisma.EntityUpdateOneRequiredWithoutExternalIdentifiersNestedInput
-  identifierNamespace?: Prisma.IdentifierNamespaceUpdateOneRequiredWithoutExternalIdentifiersNestedInput
-  derivedFrom?: Prisma.ExternalIdentifierUpdateOneWithoutDerivativesNestedInput
-  derivatives?: Prisma.ExternalIdentifierUpdateManyWithoutDerivedFromNestedInput
-  sourceRecord?: Prisma.SourceRecordUpdateOneWithoutExternalIdentifiersNestedInput
-}
-
-export type ExternalIdentifierUncheckedUpdateWithoutNdcSegmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  entityId?: Prisma.StringFieldUpdateOperationsInput | string
-  namespace?: Prisma.StringFieldUpdateOperationsInput | string
-  value?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedValue?: Prisma.StringFieldUpdateOperationsInput | string
-  derivedFromId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  derivationRule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  validFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  sourceRecordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  derivatives?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutDerivedFromNestedInput
-}
-
 export type ExternalIdentifierCreateWithoutSourceRecordInput = {
   id?: string
   value: string
@@ -1026,7 +914,6 @@ export type ExternalIdentifierCreateWithoutSourceRecordInput = {
   identifierNamespace: Prisma.IdentifierNamespaceCreateNestedOneWithoutExternalIdentifiersInput
   derivedFrom?: Prisma.ExternalIdentifierCreateNestedOneWithoutDerivativesInput
   derivatives?: Prisma.ExternalIdentifierCreateNestedManyWithoutDerivedFromInput
-  ndcSegments?: Prisma.NdcSegmentsCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierUncheckedCreateWithoutSourceRecordInput = {
@@ -1041,7 +928,6 @@ export type ExternalIdentifierUncheckedCreateWithoutSourceRecordInput = {
   validFrom?: Date | string
   validTo?: Date | string | null
   derivatives?: Prisma.ExternalIdentifierUncheckedCreateNestedManyWithoutDerivedFromInput
-  ndcSegments?: Prisma.NdcSegmentsUncheckedCreateNestedManyWithoutIdentifierInput
 }
 
 export type ExternalIdentifierCreateOrConnectWithoutSourceRecordInput = {
@@ -1095,7 +981,6 @@ export type ExternalIdentifierUpdateWithoutEntityInput = {
   derivedFrom?: Prisma.ExternalIdentifierUpdateOneWithoutDerivativesNestedInput
   derivatives?: Prisma.ExternalIdentifierUpdateManyWithoutDerivedFromNestedInput
   sourceRecord?: Prisma.SourceRecordUpdateOneWithoutExternalIdentifiersNestedInput
-  ndcSegments?: Prisma.NdcSegmentsUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierUncheckedUpdateWithoutEntityInput = {
@@ -1110,7 +995,6 @@ export type ExternalIdentifierUncheckedUpdateWithoutEntityInput = {
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sourceRecordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   derivatives?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutDerivedFromNestedInput
-  ndcSegments?: Prisma.NdcSegmentsUncheckedUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierUncheckedUpdateManyWithoutEntityInput = {
@@ -1151,7 +1035,6 @@ export type ExternalIdentifierUpdateWithoutIdentifierNamespaceInput = {
   derivedFrom?: Prisma.ExternalIdentifierUpdateOneWithoutDerivativesNestedInput
   derivatives?: Prisma.ExternalIdentifierUpdateManyWithoutDerivedFromNestedInput
   sourceRecord?: Prisma.SourceRecordUpdateOneWithoutExternalIdentifiersNestedInput
-  ndcSegments?: Prisma.NdcSegmentsUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierUncheckedUpdateWithoutIdentifierNamespaceInput = {
@@ -1166,7 +1049,6 @@ export type ExternalIdentifierUncheckedUpdateWithoutIdentifierNamespaceInput = {
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sourceRecordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   derivatives?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutDerivedFromNestedInput
-  ndcSegments?: Prisma.NdcSegmentsUncheckedUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierUncheckedUpdateManyWithoutIdentifierNamespaceInput = {
@@ -1207,7 +1089,6 @@ export type ExternalIdentifierUpdateWithoutDerivedFromInput = {
   identifierNamespace?: Prisma.IdentifierNamespaceUpdateOneRequiredWithoutExternalIdentifiersNestedInput
   derivatives?: Prisma.ExternalIdentifierUpdateManyWithoutDerivedFromNestedInput
   sourceRecord?: Prisma.SourceRecordUpdateOneWithoutExternalIdentifiersNestedInput
-  ndcSegments?: Prisma.NdcSegmentsUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierUncheckedUpdateWithoutDerivedFromInput = {
@@ -1222,7 +1103,6 @@ export type ExternalIdentifierUncheckedUpdateWithoutDerivedFromInput = {
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sourceRecordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   derivatives?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutDerivedFromNestedInput
-  ndcSegments?: Prisma.NdcSegmentsUncheckedUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierUncheckedUpdateManyWithoutDerivedFromInput = {
@@ -1263,7 +1143,6 @@ export type ExternalIdentifierUpdateWithoutSourceRecordInput = {
   identifierNamespace?: Prisma.IdentifierNamespaceUpdateOneRequiredWithoutExternalIdentifiersNestedInput
   derivedFrom?: Prisma.ExternalIdentifierUpdateOneWithoutDerivativesNestedInput
   derivatives?: Prisma.ExternalIdentifierUpdateManyWithoutDerivedFromNestedInput
-  ndcSegments?: Prisma.NdcSegmentsUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierUncheckedUpdateWithoutSourceRecordInput = {
@@ -1278,7 +1157,6 @@ export type ExternalIdentifierUncheckedUpdateWithoutSourceRecordInput = {
   validFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   derivatives?: Prisma.ExternalIdentifierUncheckedUpdateManyWithoutDerivedFromNestedInput
-  ndcSegments?: Prisma.NdcSegmentsUncheckedUpdateManyWithoutIdentifierNestedInput
 }
 
 export type ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordInput = {
@@ -1301,12 +1179,10 @@ export type ExternalIdentifierUncheckedUpdateManyWithoutSourceRecordInput = {
 
 export type ExternalIdentifierCountOutputType = {
   derivatives: number
-  ndcSegments: number
 }
 
 export type ExternalIdentifierCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   derivatives?: boolean | ExternalIdentifierCountOutputTypeCountDerivativesArgs
-  ndcSegments?: boolean | ExternalIdentifierCountOutputTypeCountNdcSegmentsArgs
 }
 
 /**
@@ -1324,13 +1200,6 @@ export type ExternalIdentifierCountOutputTypeDefaultArgs<ExtArgs extends runtime
  */
 export type ExternalIdentifierCountOutputTypeCountDerivativesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ExternalIdentifierWhereInput
-}
-
-/**
- * ExternalIdentifierCountOutputType without action
- */
-export type ExternalIdentifierCountOutputTypeCountNdcSegmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.NdcSegmentsWhereInput
 }
 
 
@@ -1351,7 +1220,6 @@ export type ExternalIdentifierSelect<ExtArgs extends runtime.Types.Extensions.In
   derivedFrom?: boolean | Prisma.ExternalIdentifier$derivedFromArgs<ExtArgs>
   derivatives?: boolean | Prisma.ExternalIdentifier$derivativesArgs<ExtArgs>
   sourceRecord?: boolean | Prisma.ExternalIdentifier$sourceRecordArgs<ExtArgs>
-  ndcSegments?: boolean | Prisma.ExternalIdentifier$ndcSegmentsArgs<ExtArgs>
   _count?: boolean | Prisma.ExternalIdentifierCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["externalIdentifier"]>
 
@@ -1412,7 +1280,6 @@ export type ExternalIdentifierInclude<ExtArgs extends runtime.Types.Extensions.I
   derivedFrom?: boolean | Prisma.ExternalIdentifier$derivedFromArgs<ExtArgs>
   derivatives?: boolean | Prisma.ExternalIdentifier$derivativesArgs<ExtArgs>
   sourceRecord?: boolean | Prisma.ExternalIdentifier$sourceRecordArgs<ExtArgs>
-  ndcSegments?: boolean | Prisma.ExternalIdentifier$ndcSegmentsArgs<ExtArgs>
   _count?: boolean | Prisma.ExternalIdentifierCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ExternalIdentifierIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1436,7 +1303,6 @@ export type $ExternalIdentifierPayload<ExtArgs extends runtime.Types.Extensions.
     derivedFrom: Prisma.$ExternalIdentifierPayload<ExtArgs> | null
     derivatives: Prisma.$ExternalIdentifierPayload<ExtArgs>[]
     sourceRecord: Prisma.$SourceRecordPayload<ExtArgs> | null
-    ndcSegments: Prisma.$NdcSegmentsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1849,7 +1715,6 @@ export interface Prisma__ExternalIdentifierClient<T, Null = never, ExtArgs exten
   derivedFrom<T extends Prisma.ExternalIdentifier$derivedFromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExternalIdentifier$derivedFromArgs<ExtArgs>>): Prisma.Prisma__ExternalIdentifierClient<runtime.Types.Result.GetResult<Prisma.$ExternalIdentifierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   derivatives<T extends Prisma.ExternalIdentifier$derivativesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExternalIdentifier$derivativesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExternalIdentifierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sourceRecord<T extends Prisma.ExternalIdentifier$sourceRecordArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExternalIdentifier$sourceRecordArgs<ExtArgs>>): Prisma.Prisma__SourceRecordClient<runtime.Types.Result.GetResult<Prisma.$SourceRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  ndcSegments<T extends Prisma.ExternalIdentifier$ndcSegmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExternalIdentifier$ndcSegmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NdcSegmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2350,30 +2215,6 @@ export type ExternalIdentifier$sourceRecordArgs<ExtArgs extends runtime.Types.Ex
    */
   include?: Prisma.SourceRecordInclude<ExtArgs> | null
   where?: Prisma.SourceRecordWhereInput
-}
-
-/**
- * ExternalIdentifier.ndcSegments
- */
-export type ExternalIdentifier$ndcSegmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the NdcSegments
-   */
-  select?: Prisma.NdcSegmentsSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the NdcSegments
-   */
-  omit?: Prisma.NdcSegmentsOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.NdcSegmentsInclude<ExtArgs> | null
-  where?: Prisma.NdcSegmentsWhereInput
-  orderBy?: Prisma.NdcSegmentsOrderByWithRelationInput | Prisma.NdcSegmentsOrderByWithRelationInput[]
-  cursor?: Prisma.NdcSegmentsWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.NdcSegmentsScalarFieldEnum | Prisma.NdcSegmentsScalarFieldEnum[]
 }
 
 /**

@@ -65,7 +65,6 @@ export const ModelName = {
   FormularyItemPackage: 'FormularyItemPackage',
   IdentifierNamespace: 'IdentifierNamespace',
   ExternalIdentifier: 'ExternalIdentifier',
-  NdcSegments: 'NdcSegments',
   PackageComponent: 'PackageComponent',
   ProductIngredient: 'ProductIngredient',
   RelationshipType: 'RelationshipType',
@@ -322,17 +321,6 @@ export const ExternalIdentifierScalarFieldEnum = {
 } as const
 
 export type ExternalIdentifierScalarFieldEnum = (typeof ExternalIdentifierScalarFieldEnum)[keyof typeof ExternalIdentifierScalarFieldEnum]
-
-
-export const NdcSegmentsScalarFieldEnum = {
-  identifierId: 'identifierId',
-  labelerCode: 'labelerCode',
-  productCode: 'productCode',
-  packageCode: 'packageCode',
-  configuration: 'configuration'
-} as const
-
-export type NdcSegmentsScalarFieldEnum = (typeof NdcSegmentsScalarFieldEnum)[keyof typeof NdcSegmentsScalarFieldEnum]
 
 
 export const PackageComponentScalarFieldEnum = {

@@ -460,24 +460,11 @@ model ExternalIdentifier {
       derivedFrom         ExternalIdentifier?  @relation("IdentifierDerivation", fields: [derivedFromId], references: [id])
       derivatives         ExternalIdentifier[] @relation("IdentifierDerivation")
       sourceRecord        SourceRecord?        @relation(fields: [sourceRecordId], references: [id])
-      ndcSegments         NdcSegments[]
 
       @@index([entityId])
       @@index([namespace, normalizedValue])
       @@index([normalizedValue])
       @@map("external_identifier")
-}
-
-model NdcSegments {
-      identifierId  String @id @map("identifier_id") @db.Uuid
-      labelerCode   String @map("labeler_code")
-      productCode   String @map("product_code")
-      packageCode   String @map("package_code")
-      configuration String
-
-      identifier ExternalIdentifier @relation(fields: [identifierId], references: [id])
-
-      @@map("ndc_segments")
 }
 
 // ---------------------------------------------------------------------
