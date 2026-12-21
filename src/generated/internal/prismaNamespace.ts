@@ -411,7 +411,6 @@ export const ModelName = {
   FormularyItemPackage: 'FormularyItemPackage',
   IdentifierNamespace: 'IdentifierNamespace',
   ExternalIdentifier: 'ExternalIdentifier',
-  NdcSegments: 'NdcSegments',
   PackageComponent: 'PackageComponent',
   ProductIngredient: 'ProductIngredient',
   RelationshipType: 'RelationshipType',
@@ -485,7 +484,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "scope" | "entity" | "labeler" | "ingredient" | "product" | "clinicalDrug" | "localConcept" | "localConceptIngredient" | "package" | "formularyItem" | "formularyItemBrand" | "formularyItemPackage" | "identifierNamespace" | "externalIdentifier" | "ndcSegments" | "packageComponent" | "productIngredient" | "relationshipType" | "entityRelationship" | "source" | "ingestionRun" | "sourceRecord" | "propertyDefinition" | "factAssertion" | "resolutionPolicy" | "resolutionRun" | "propertyValue" | "entityMapping" | "reviewItem" | "derivation" | "derivationInput" | "derivationDirty" | "propertyGroupIndex" | "packageCatalogProjection" | "catalogView" | "catalogViewLevel" | "compoundingTerm" | "termMembership" | "containerSpec" | "compoundingRule" | "budRegulatoryLimit" | "stabilityStudy" | "stabilityCell" | "componentInUseLimit" | "preparationSpec" | "preparationIngredient" | "compoundFormula" | "formulaSlot" | "slotCandidate" | "componentCost" | "componentAvailability" | "optimizerProfile" | "buildPlan" | "buildPlanLine" | "buildPlanFinding" | "openComponent" | "scdDosingMeasure" | "pharmClassRule" | "packageCuration" | "productForm" | "productFormIngredient" | "productFormStrength" | "productFormPackage" | "productFormRoute" | "productFormRoutePrep" | "productFormRouteOverride" | "splLabel" | "splLabelSection" | "dosableComponent" | "dosableComponentIngredient" | "dosableComponentItem" | "formulaSlotPackageRestriction" | "formulaSlotPackage"
+    modelProps: "scope" | "entity" | "labeler" | "ingredient" | "product" | "clinicalDrug" | "localConcept" | "localConceptIngredient" | "package" | "formularyItem" | "formularyItemBrand" | "formularyItemPackage" | "identifierNamespace" | "externalIdentifier" | "packageComponent" | "productIngredient" | "relationshipType" | "entityRelationship" | "source" | "ingestionRun" | "sourceRecord" | "propertyDefinition" | "factAssertion" | "resolutionPolicy" | "resolutionRun" | "propertyValue" | "entityMapping" | "reviewItem" | "derivation" | "derivationInput" | "derivationDirty" | "propertyGroupIndex" | "packageCatalogProjection" | "catalogView" | "catalogViewLevel" | "compoundingTerm" | "termMembership" | "containerSpec" | "compoundingRule" | "budRegulatoryLimit" | "stabilityStudy" | "stabilityCell" | "componentInUseLimit" | "preparationSpec" | "preparationIngredient" | "compoundFormula" | "formulaSlot" | "slotCandidate" | "componentCost" | "componentAvailability" | "optimizerProfile" | "buildPlan" | "buildPlanLine" | "buildPlanFinding" | "openComponent" | "scdDosingMeasure" | "pharmClassRule" | "packageCuration" | "productForm" | "productFormIngredient" | "productFormStrength" | "productFormPackage" | "productFormRoute" | "productFormRoutePrep" | "productFormRouteOverride" | "splLabel" | "splLabelSection" | "dosableComponent" | "dosableComponentIngredient" | "dosableComponentItem" | "formulaSlotPackageRestriction" | "formulaSlotPackage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1522,80 +1521,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ExternalIdentifierCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ExternalIdentifierCountAggregateOutputType> | number
-        }
-      }
-    }
-    NdcSegments: {
-      payload: Prisma.$NdcSegmentsPayload<ExtArgs>
-      fields: Prisma.NdcSegmentsFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.NdcSegmentsFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NdcSegmentsPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.NdcSegmentsFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NdcSegmentsPayload>
-        }
-        findFirst: {
-          args: Prisma.NdcSegmentsFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NdcSegmentsPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.NdcSegmentsFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NdcSegmentsPayload>
-        }
-        findMany: {
-          args: Prisma.NdcSegmentsFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NdcSegmentsPayload>[]
-        }
-        create: {
-          args: Prisma.NdcSegmentsCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NdcSegmentsPayload>
-        }
-        createMany: {
-          args: Prisma.NdcSegmentsCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.NdcSegmentsCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NdcSegmentsPayload>[]
-        }
-        delete: {
-          args: Prisma.NdcSegmentsDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NdcSegmentsPayload>
-        }
-        update: {
-          args: Prisma.NdcSegmentsUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NdcSegmentsPayload>
-        }
-        deleteMany: {
-          args: Prisma.NdcSegmentsDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.NdcSegmentsUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.NdcSegmentsUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NdcSegmentsPayload>[]
-        }
-        upsert: {
-          args: Prisma.NdcSegmentsUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NdcSegmentsPayload>
-        }
-        aggregate: {
-          args: Prisma.NdcSegmentsAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateNdcSegments>
-        }
-        groupBy: {
-          args: Prisma.NdcSegmentsGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.NdcSegmentsGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.NdcSegmentsCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.NdcSegmentsCountAggregateOutputType> | number
         }
       }
     }
@@ -6115,17 +6040,6 @@ export const ExternalIdentifierScalarFieldEnum = {
 export type ExternalIdentifierScalarFieldEnum = (typeof ExternalIdentifierScalarFieldEnum)[keyof typeof ExternalIdentifierScalarFieldEnum]
 
 
-export const NdcSegmentsScalarFieldEnum = {
-  identifierId: 'identifierId',
-  labelerCode: 'labelerCode',
-  productCode: 'productCode',
-  packageCode: 'packageCode',
-  configuration: 'configuration'
-} as const
-
-export type NdcSegmentsScalarFieldEnum = (typeof NdcSegmentsScalarFieldEnum)[keyof typeof NdcSegmentsScalarFieldEnum]
-
-
 export const PackageComponentScalarFieldEnum = {
   id: 'id',
   parentPackageId: 'parentPackageId',
@@ -7582,7 +7496,6 @@ export type GlobalOmitConfig = {
   formularyItemPackage?: Prisma.FormularyItemPackageOmit
   identifierNamespace?: Prisma.IdentifierNamespaceOmit
   externalIdentifier?: Prisma.ExternalIdentifierOmit
-  ndcSegments?: Prisma.NdcSegmentsOmit
   packageComponent?: Prisma.PackageComponentOmit
   productIngredient?: Prisma.ProductIngredientOmit
   relationshipType?: Prisma.RelationshipTypeOmit
