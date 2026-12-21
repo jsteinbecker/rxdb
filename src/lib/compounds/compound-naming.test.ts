@@ -4,6 +4,7 @@ import {
   buildCompoundName,
   DEFAULT_NAMING,
   fillTemplate,
+  migrateSections,
   parseNaming,
   uniqueName,
   type NamedComponent
@@ -26,7 +27,19 @@ const saline: NamedComponent = {
   volume: { n: 250, d: 1 }
 };
 
-test('optional sections drop when a token inside is empty', () => {
+test('an empty optional token drops with the text joining it', () => {
+  assert.equal(fillTemplate('{a} in *{b}', { a: 'x', b: '' }), 'x');
+  assert.equal(fillTemplate('{a} in *{b}', { a: 'x', b: 'y' }), 'x in y');
+  assert.equal(fillTemplate('*{a} of {b}', { a: '', b: 'y' }), 'y');
+  assert.equal(fillTemplate('{a} {b}', { a: 'x', b: '' }), 'x ');
+});
+
+test('old [section] templates are migrated to * tokens', () => {
+  assert.equal(migrateSections('{actives}[ in {diluents}]'), '{actives} in *{diluents}');
+  assert.equal(migrateSections('{a}[ {b} and {c}]'), '{a}[ {b} and {c}]');
+});
+
+test('legacy sections still drop when a token inside is empty', () => {
   assert.equal(fillTemplate('{a}[ in {b}]', { a: 'x', b: '' }), 'x');
   assert.equal(fillTemplate('{a}[ in {b}]', { a: 'x', b: 'y' }), 'x in y');
 });

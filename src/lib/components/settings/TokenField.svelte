@@ -2,20 +2,27 @@
 @component
 A settings text field for token templates: typed tokens turn into chips and the allowed tokens sit under it as clickable inserts.
 
-The value stays a plain string (`"{ingredient}[ {dose}]"`) in a real `<input>` (or `<textarea>`
+The value stays a plain string (`"{ingredient} *{dose}"`) in a real `<input>` (or `<textarea>`
 with `multiline`), so form posts, undo, autofill and IME work as usual. A mirror layer behind
 the transparent text draws the styling:
 
 - A token becomes a chip the moment its closing delimiter is typed; the chip shows only the
   name, with the delimiters hidden (they still take their width, so the caret stays aligned). Tokens not in `tokens`
   show as red dashed chips and, unless `allowUnknown`, make the field invalid on submit.
+- A `*` in front of a token (`*{dose}`) marks it optional; optional chips are amber instead of
+  blue, with the `*` shown on the chip. What "optional" does is up to the caller's template
+  filler (compound naming blanks the token and the text joining it when it is empty).
 - Optional-section delimiters (`groups`, e.g. `[` `]`) are tinted so sections read at a glance.
-- `spaces` draws faint under-brackets beneath spaces: `'edges'` marks only the easy-to-miss ones
-  (leading, trailing, doubled), `'all'` marks every space (for joiners and separators).
+- Spaces are drawn wider than normal (the same `word-spacing` on the input and the mirror, so the
+  caret stays aligned). `spaces` also marks them with a dot and under-bracket: `'edges'` marks
+  only the easy-to-miss ones (leading, trailing, doubled), `'all'` marks every space.
+- Chips never change the text's width (no bold, shadow instead of padding), so the caret sits
+  exactly where the mirror draws the text.
 - Whole tokens act as one character: Backspace or Delete removes the token, and the arrow
   keys step over it.
 - Clicking a palette chip inserts that token at the caret (replacing any selection) and keeps
-  focus in the field. `palette="none"` hides the chips; leaving `tokens` empty gives a plain
+  focus in the field. If the token is already in the field, the click instead toggles its `*`
+  (optional on or off, for every copy of it); palette chips for tokens already used show that state. `palette="none"` hides the chips; leaving `tokens` empty gives a plain
   field that still shows space marks.
 
 Pair it with a `.field` label; pass `id` and point the label's `for` at it, since the input
@@ -31,14 +38,22 @@ Usage:
 	name="active"
 	bind:value={naming.active}
 	tokens={[{ name: 'ingredient', description: 'Ingredient names' }, { name: 'dose' }]}
-	groups={['[', ']']}
-	spaces="edges"
+	spaces="all"
 	required
 />
 ```
 -->
 <script lang="ts">
-	import { segment, tokenAt, unknownTokens, type SpaceMarks, type TokenOption } from './token-field.ts';
+	import {
+		hasToken,
+		segment,
+		tokenAt,
+		tokenPattern,
+		toggleOptional,
+		unknownTokens,
+		type SpaceMarks,
+		type TokenOption
+	} from './token-field.ts';
 
 	interface Props {
 		/** The template text, tokens written out, e.g. `"{actives}[ in {diluents}]"`. Bindable. */
@@ -47,13 +62,13 @@ Usage:
 		name?: string;
 		/** Id of the input, for a `<label for>`. */
 		id?: string;
-		/** Tokens the field accepts; each is a palette chip and a "known" chip in the text. Empty for a plain field. @default [] */
+		/** Tokens the field accepts; each is a palette chip (insert, or toggle `*` optional once used) and a "known" chip in the text. Empty for a plain field. @default [] */
 		tokens?: TokenOption[];
 		/** Opening and closing token delimiters. @default ['{', '}'] */
 		delimiters?: readonly [string, string];
 		/** Optional-section delimiters to tint, e.g. `['[', ']']`, or null for none. @default null */
 		groups?: readonly [string, string] | null;
-		/** Which spaces get faint under-brackets: `'none'`, `'edges'` (leading, trailing, doubled) or `'all'`. @default 'none' */
+		/** Which spaces get a dot and under-bracket: `'none'`, `'edges'` (leading, trailing, doubled) or `'all'`. Spaces are drawn wide either way. @default 'none' */
 		spaces?: SpaceMarks;
 		/** Use a growing `<textarea>` instead of a one-line input. @default false */
 		multiline?: boolean;
@@ -140,10 +155,34 @@ Usage:
 		requestAnimationFrame(syncScroll);
 	}
 
+	/** How each used token appears: absent, required, or optional (any copy marked `*`). */
+	const usage = $derived.by(() => {
+		const state = new Map<string, 'required' | 'optional'>();
+		for (const match of (value ?? '').matchAll(tokenPattern(delimiters)))
+			if (state.get(match[2]) !== 'optional') state.set(match[2], match[1] ? 'optional' : 'required');
+		return state;
+	});
+
+	/** Insert the token at the caret, or toggle its `*` if the field already has it. */
 	function insert(token: TokenOption) {
 		if (!field || disabled || readonly) return;
 		field.focus();
-		splice(field.selectionStart ?? value.length, field.selectionEnd ?? value.length, wrap(token.name));
+		const current = value ?? '';
+		if (!hasToken(current, token.name, delimiters)) {
+			splice(field.selectionStart ?? current.length, field.selectionEnd ?? current.length, wrap(token.name));
+			return;
+		}
+		const caret = field.selectionStart ?? current.length;
+		const next = toggleOptional(current, token.name, delimiters);
+		if (maxlength !== undefined && next.length > maxlength) return;
+		// Keep the caret beside the same text: shift it by the marks added or removed before it.
+		const shift = toggleOptional(current.slice(0, caret), token.name, delimiters).length - caret;
+		value = next;
+		field.value = next;
+		const at = Math.max(0, Math.min(next.length, caret + shift));
+		field.setSelectionRange(at, at);
+		oninput?.(next);
+		requestAnimationFrame(syncScroll);
 	}
 
 	function onkeydown(event: KeyboardEvent) {
@@ -180,8 +219,9 @@ Usage:
 		<div class="mirror" bind:this={mirror} aria-hidden="true">
 			{#each segments as part, index (index)}
 				{#if part.kind === 'token'}
-					<span class="chip" class:unknown={!part.known}
-						><span class="delim">{delimiters[0]}</span>{part.name}<span class="delim">{delimiters[1]}</span></span
+					<span class="chip" class:unknown={!part.known} class:optional={part.optional}
+						>{#if part.optional}<span class="mark">*</span>{/if}<span class="delim">{delimiters[0]}</span
+						>{part.name}<span class="delim">{delimiters[1]}</span></span
 					>
 				{:else if part.kind === 'space'}
 					<span class="space">{" "}</span>
@@ -238,15 +278,24 @@ Usage:
 		<div class="palette" role="group" aria-label="{paletteLabel} a token">
 			<span class="palette-label">{paletteLabel}</span>
 			{#each tokens as token (token.name)}
+				{@const used = usage.get(token.name)}
 				<button
 					type="button"
 					class="insert"
-					title={token.description}
+					class:used
+					class:optional={used === 'optional'}
+					aria-pressed={used ? used === 'optional' : undefined}
+					title={[
+						token.description,
+						used ? `Click to make ${used === 'optional' ? 'required' : 'optional (*)'}` : undefined
+					]
+						.filter(Boolean)
+						.join(' · ')}
 					{disabled}
 					onmousedown={(event) => event.preventDefault()}
 					onclick={() => insert(token)}
 				>
-					{token.label ?? token.name}
+					{used === 'optional' ? '*' : ''}{token.label ?? token.name}
 				</button>
 			{/each}
 		</div>
@@ -294,6 +343,8 @@ Usage:
 		border: 0;
 		font: inherit;
 		letter-spacing: normal;
+		/* Wide spaces, identical on both layers so the caret still lines up. */
+		word-spacing: 0.4em;
 		line-height: 1.5;
 		tab-size: 4;
 	}
@@ -340,7 +391,17 @@ Usage:
 			0 0 0 2px var(--color-accent-soft),
 			0 0 0 3px color-mix(in srgb, var(--color-accent) 35%, transparent);
 		color: var(--color-accent-strong);
-		font-weight: var(--weight-medium);
+	}
+	/* Optional (`*{token}`) chips: amber, with the * kept visible as the chip's lead. */
+	.chip.optional {
+		background: var(--color-warning-bg);
+		box-shadow:
+			0 0 0 2px var(--color-warning-bg),
+			0 0 0 3px color-mix(in srgb, var(--color-warning-ink) 40%, transparent);
+		color: var(--color-warning-ink);
+	}
+	.chip .mark {
+		opacity: 0.75;
 	}
 	/* Braces stay in the text (so the caret lines up) but are invisible; they read as the chip's padding. */
 	.chip .delim {
@@ -357,24 +418,33 @@ Usage:
 	}
 	.group {
 		color: var(--color-accent);
-		font-weight: var(--weight-bold);
-		opacity: 0.7;
 	}
 	.space {
 		position: relative;
 	}
-	/* A faint ⎵ under-bracket that keeps the space's own width. */
+	/* A centred dot plus a ⎵ under-bracket, drawn inside the (widened) space's own width. */
+	.space::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 3px;
+		height: 3px;
+		margin: -1px 0 0 -1.5px;
+		border-radius: 50%;
+		background: var(--color-ink-muted);
+	}
 	.space::after {
 		content: '';
 		position: absolute;
-		left: -0.5px;
-		right: -0.5px;
-		bottom: 0.1em;
+		left: 1px;
+		right: 1px;
+		bottom: 0.15em;
 		height: 0.3em;
 		border: 1px solid var(--color-ink-muted);
 		border-top: 0;
-		border-radius: 0 0 1px 1px;
-		opacity: 0.55;
+		border-radius: 0 0 2px 2px;
+		opacity: 0.7;
 	}
 	.palette {
 		display: flex;
@@ -399,6 +469,15 @@ Usage:
 	.insert::before {
 		content: '+ ';
 		opacity: 0.6;
+	}
+	/* Already in the field: the chip toggles optional instead of inserting. */
+	.insert.used::before {
+		content: '⇄ ';
+	}
+	.insert.optional {
+		border-color: color-mix(in srgb, var(--color-warning-ink) 40%, transparent);
+		background: var(--color-warning-bg);
+		color: var(--color-warning-ink);
 	}
 	.insert:hover:not(:disabled) {
 		border-color: var(--color-accent);

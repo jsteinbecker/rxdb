@@ -3,8 +3,8 @@
 `/settings/naming`: the rules compounds are named by as their components are added.
 
 Edits the name template, each active and diluent's pattern, the joiner, letter case and the
-untitled name in `TokenField`s (tokens as chips with click-to-insert, faint marks under
-significant spaces), with a live preview of sample compounds. Saving renames every draft compound.
+untitled name in `TokenField`s (tokens as chips with click-to-insert or click-to-toggle
+optional `*`, wide marked spaces), with a live preview of sample compounds. Saving renames every draft compound.
 Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 -->
 <script lang="ts">
@@ -58,7 +58,6 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 		{ name: 'volume', description: 'Volume in mL' }
 	];
 	const DILUENT_TOKENS = ACTIVE_TOKENS.filter((token) => token.name !== 'dose');
-	const GROUPS = ['[', ']'] as const;
 	const SAMPLE_LABELS = ['Active with diluent', 'Two actives', 'No components yet'];
 	const previews = $derived(
 		SAMPLES.map((sample) =>
@@ -85,7 +84,9 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 		{#snippet description()}
 			<p>
 				Compounds are named from their components as they are added. Click a token under a pattern, or type it
-				as <code>{'{token}'}</code>, for values; text in <code>[brackets]</code> is left out when a token inside it is empty.
+				as <code>{'{token}'}</code>, for values. Put <code>*</code> in front (<code>{'*{dose}'}</code>), or click a token
+				that is already in the pattern, to make it optional: when it is empty it is left out along with the text
+				joining it to the token before it.
 				Saving renames every draft compound; saved compounds keep their names.
 			</p>
 		{/snippet}
@@ -102,15 +103,15 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 		<Card title="Patterns">
 			<div class="field">
 				<label class="field-label" for="naming-template">Name</label>
-				<TokenField id="naming-template" name="template" bind:value={naming.template} tokens={NAME_TOKENS} groups={GROUPS} spaces="edges" maxlength={200} required />
+				<TokenField id="naming-template" name="template" bind:value={naming.template} tokens={NAME_TOKENS} spaces="all" maxlength={200} required />
 			</div>
 			<div class="field">
 				<label class="field-label" for="naming-active">Each active</label>
-				<TokenField id="naming-active" name="active" bind:value={naming.active} tokens={ACTIVE_TOKENS} groups={GROUPS} spaces="edges" maxlength={200} required />
+				<TokenField id="naming-active" name="active" bind:value={naming.active} tokens={ACTIVE_TOKENS} spaces="all" maxlength={200} required />
 			</div>
 			<div class="field">
 				<label class="field-label" for="naming-diluent">Each diluent</label>
-				<TokenField id="naming-diluent" name="diluent" bind:value={naming.diluent} tokens={DILUENT_TOKENS} groups={GROUPS} spaces="edges" maxlength={200} required />
+				<TokenField id="naming-diluent" name="diluent" bind:value={naming.diluent} tokens={DILUENT_TOKENS} spaces="all" maxlength={200} required />
 			</div>
 		</Card>
 
