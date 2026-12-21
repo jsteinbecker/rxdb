@@ -114,6 +114,25 @@ function withUnclassified<T extends { key: string; title: string; text: string }
 	];
 }
 
+/**
+ * A label's sections: openFDA's text for each known section, with the SPL's
+ * structured blocks and its unclassified sections when the document was read.
+ */
+export function labelSections(
+	labelRow: Record<string, unknown>,
+	sectionBlocks: Partial<Record<string, LabelBlock[]>>,
+	extraSections: UnclassifiedSection[]
+) {
+	return withUnclassified(
+		LABEL_SECTIONS.flatMap(([key, title]) => {
+			const text = strings(labelRow[key]).join('\n\n').trim();
+			const blocks = sectionBlocks[key];
+			return text || blocks ? [{ key, title, text, ...(blocks ? { blocks } : {}) }] : [];
+		}),
+		extraSections
+	);
+}
+
 const strings = (value: unknown): string[] =>
 	Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 
@@ -926,14 +945,7 @@ export async function enrichPackages(
 						setId: labelRow.set_id ?? null,
 						siblingNdc: labelSiblingNdc ?? splSiblingNdc,
 						scope,
-						sections: withUnclassified(
-							LABEL_SECTIONS.flatMap(([key, title]) => {
-								const text = strings(labelRow[key]).join('\n\n').trim();
-								const blocks = sectionBlocks[key];
-								return text || blocks ? [{ key, title, text, ...(blocks ? { blocks } : {}) }] : [];
-							}),
-							extraSections
-						)
+						sections: labelSections(labelRow, sectionBlocks, extraSections)
 					}
 				: null,
 			spl: splHit
