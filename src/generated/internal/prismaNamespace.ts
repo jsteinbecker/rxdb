@@ -452,8 +452,6 @@ export const ModelName = {
   ProductFormRoute: 'ProductFormRoute',
   ProductFormRoutePrep: 'ProductFormRoutePrep',
   ProductFormRouteOverride: 'ProductFormRouteOverride',
-  SplLabel: 'SplLabel',
-  SplLabelSection: 'SplLabelSection',
   DosableComponent: 'DosableComponent',
   DosableComponentIngredient: 'DosableComponentIngredient',
   DosableComponentItem: 'DosableComponentItem',
@@ -474,7 +472,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "scope" | "entity" | "labeler" | "ingredient" | "product" | "clinicalDrug" | "localConcept" | "localConceptIngredient" | "package" | "formularyItem" | "formularyItemBrand" | "formularyItemPackage" | "identifierNamespace" | "externalIdentifier" | "packageComponent" | "productIngredient" | "relationshipType" | "entityRelationship" | "source" | "ingestionRun" | "sourceRecord" | "entityMapping" | "reviewItem" | "catalogView" | "catalogViewLevel" | "compoundingTerm" | "termMembership" | "containerSpec" | "compoundingRule" | "budRegulatoryLimit" | "stabilityStudy" | "stabilityCell" | "componentInUseLimit" | "preparationSpec" | "preparationIngredient" | "compoundFormula" | "formulaSlot" | "slotCandidate" | "componentCost" | "componentAvailability" | "optimizerProfile" | "buildPlan" | "buildPlanLine" | "buildPlanFinding" | "openComponent" | "scdDosingMeasure" | "pharmClassRule" | "packageCuration" | "productForm" | "productFormIngredient" | "productFormStrength" | "productFormPackage" | "productFormRoute" | "productFormRoutePrep" | "productFormRouteOverride" | "splLabel" | "splLabelSection" | "dosableComponent" | "dosableComponentIngredient" | "dosableComponentItem" | "formulaSlotPackageRestriction" | "formulaSlotPackage"
+    modelProps: "scope" | "entity" | "labeler" | "ingredient" | "product" | "clinicalDrug" | "localConcept" | "localConceptIngredient" | "package" | "formularyItem" | "formularyItemBrand" | "formularyItemPackage" | "identifierNamespace" | "externalIdentifier" | "packageComponent" | "productIngredient" | "relationshipType" | "entityRelationship" | "source" | "ingestionRun" | "sourceRecord" | "entityMapping" | "reviewItem" | "catalogView" | "catalogViewLevel" | "compoundingTerm" | "termMembership" | "containerSpec" | "compoundingRule" | "budRegulatoryLimit" | "stabilityStudy" | "stabilityCell" | "componentInUseLimit" | "preparationSpec" | "preparationIngredient" | "compoundFormula" | "formulaSlot" | "slotCandidate" | "componentCost" | "componentAvailability" | "optimizerProfile" | "buildPlan" | "buildPlanLine" | "buildPlanFinding" | "openComponent" | "scdDosingMeasure" | "pharmClassRule" | "packageCuration" | "productForm" | "productFormIngredient" | "productFormStrength" | "productFormPackage" | "productFormRoute" | "productFormRoutePrep" | "productFormRouteOverride" | "dosableComponent" | "dosableComponentIngredient" | "dosableComponentItem" | "formulaSlotPackageRestriction" | "formulaSlotPackage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4548,154 +4546,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    SplLabel: {
-      payload: Prisma.$SplLabelPayload<ExtArgs>
-      fields: Prisma.SplLabelFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.SplLabelFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.SplLabelFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelPayload>
-        }
-        findFirst: {
-          args: Prisma.SplLabelFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.SplLabelFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelPayload>
-        }
-        findMany: {
-          args: Prisma.SplLabelFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelPayload>[]
-        }
-        create: {
-          args: Prisma.SplLabelCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelPayload>
-        }
-        createMany: {
-          args: Prisma.SplLabelCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.SplLabelCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelPayload>[]
-        }
-        delete: {
-          args: Prisma.SplLabelDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelPayload>
-        }
-        update: {
-          args: Prisma.SplLabelUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelPayload>
-        }
-        deleteMany: {
-          args: Prisma.SplLabelDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.SplLabelUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.SplLabelUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelPayload>[]
-        }
-        upsert: {
-          args: Prisma.SplLabelUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelPayload>
-        }
-        aggregate: {
-          args: Prisma.SplLabelAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateSplLabel>
-        }
-        groupBy: {
-          args: Prisma.SplLabelGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SplLabelGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.SplLabelCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SplLabelCountAggregateOutputType> | number
-        }
-      }
-    }
-    SplLabelSection: {
-      payload: Prisma.$SplLabelSectionPayload<ExtArgs>
-      fields: Prisma.SplLabelSectionFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.SplLabelSectionFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelSectionPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.SplLabelSectionFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelSectionPayload>
-        }
-        findFirst: {
-          args: Prisma.SplLabelSectionFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelSectionPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.SplLabelSectionFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelSectionPayload>
-        }
-        findMany: {
-          args: Prisma.SplLabelSectionFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelSectionPayload>[]
-        }
-        create: {
-          args: Prisma.SplLabelSectionCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelSectionPayload>
-        }
-        createMany: {
-          args: Prisma.SplLabelSectionCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.SplLabelSectionCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelSectionPayload>[]
-        }
-        delete: {
-          args: Prisma.SplLabelSectionDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelSectionPayload>
-        }
-        update: {
-          args: Prisma.SplLabelSectionUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelSectionPayload>
-        }
-        deleteMany: {
-          args: Prisma.SplLabelSectionDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.SplLabelSectionUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.SplLabelSectionUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelSectionPayload>[]
-        }
-        upsert: {
-          args: Prisma.SplLabelSectionUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SplLabelSectionPayload>
-        }
-        aggregate: {
-          args: Prisma.SplLabelSectionAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateSplLabelSection>
-        }
-        groupBy: {
-          args: Prisma.SplLabelSectionGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SplLabelSectionGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.SplLabelSectionCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SplLabelSectionCountAggregateOutputType> | number
-        }
-      }
-    }
     DosableComponent: {
       payload: Prisma.$DosableComponentPayload<ExtArgs>
       fields: Prisma.DosableComponentFieldRefs
@@ -5952,29 +5802,6 @@ export const ProductFormRouteOverrideScalarFieldEnum = {
 export type ProductFormRouteOverrideScalarFieldEnum = (typeof ProductFormRouteOverrideScalarFieldEnum)[keyof typeof ProductFormRouteOverrideScalarFieldEnum]
 
 
-export const SplLabelScalarFieldEnum = {
-  hash: 'hash',
-  setId: 'setId',
-  version: 'version',
-  effectiveTime: 'effectiveTime',
-  createdAt: 'createdAt'
-} as const
-
-export type SplLabelScalarFieldEnum = (typeof SplLabelScalarFieldEnum)[keyof typeof SplLabelScalarFieldEnum]
-
-
-export const SplLabelSectionScalarFieldEnum = {
-  labelHash: 'labelHash',
-  position: 'position',
-  key: 'key',
-  title: 'title',
-  text: 'text',
-  blocks: 'blocks'
-} as const
-
-export type SplLabelSectionScalarFieldEnum = (typeof SplLabelSectionScalarFieldEnum)[keyof typeof SplLabelSectionScalarFieldEnum]
-
-
 export const DosableComponentScalarFieldEnum = {
   id: 'id',
   scopeId: 'scopeId',
@@ -6572,8 +6399,6 @@ export type GlobalOmitConfig = {
   productFormRoute?: Prisma.ProductFormRouteOmit
   productFormRoutePrep?: Prisma.ProductFormRoutePrepOmit
   productFormRouteOverride?: Prisma.ProductFormRouteOverrideOmit
-  splLabel?: Prisma.SplLabelOmit
-  splLabelSection?: Prisma.SplLabelSectionOmit
   dosableComponent?: Prisma.DosableComponentOmit
   dosableComponentIngredient?: Prisma.DosableComponentIngredientOmit
   dosableComponentItem?: Prisma.DosableComponentItemOmit

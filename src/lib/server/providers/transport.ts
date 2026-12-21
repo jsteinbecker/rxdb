@@ -146,6 +146,9 @@ export function setFdaApiKeys(keys: (string | undefined)[]) {
 	fdaKeyIndex = 0;
 }
 
+/** The openFDA key requests should start from, if any is registered. */
+export const currentFdaKey = (): string | undefined => fdaKeys[fdaKeyIndex];
+
 /** The OPENFDA_API_KEY* values of an env object, in name order. */
 export function fdaApiKeysFrom(env: Record<string, string | undefined>): string[] {
 	return Object.keys(env)

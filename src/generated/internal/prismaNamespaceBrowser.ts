@@ -106,8 +106,6 @@ export const ModelName = {
   ProductFormRoute: 'ProductFormRoute',
   ProductFormRoutePrep: 'ProductFormRoutePrep',
   ProductFormRouteOverride: 'ProductFormRouteOverride',
-  SplLabel: 'SplLabel',
-  SplLabelSection: 'SplLabelSection',
   DosableComponent: 'DosableComponent',
   DosableComponentIngredient: 'DosableComponentIngredient',
   DosableComponentItem: 'DosableComponentItem',
@@ -972,29 +970,6 @@ export const ProductFormRouteOverrideScalarFieldEnum = {
 } as const
 
 export type ProductFormRouteOverrideScalarFieldEnum = (typeof ProductFormRouteOverrideScalarFieldEnum)[keyof typeof ProductFormRouteOverrideScalarFieldEnum]
-
-
-export const SplLabelScalarFieldEnum = {
-  hash: 'hash',
-  setId: 'setId',
-  version: 'version',
-  effectiveTime: 'effectiveTime',
-  createdAt: 'createdAt'
-} as const
-
-export type SplLabelScalarFieldEnum = (typeof SplLabelScalarFieldEnum)[keyof typeof SplLabelScalarFieldEnum]
-
-
-export const SplLabelSectionScalarFieldEnum = {
-  labelHash: 'labelHash',
-  position: 'position',
-  key: 'key',
-  title: 'title',
-  text: 'text',
-  blocks: 'blocks'
-} as const
-
-export type SplLabelSectionScalarFieldEnum = (typeof SplLabelSectionScalarFieldEnum)[keyof typeof SplLabelSectionScalarFieldEnum]
 
 
 export const DosableComponentScalarFieldEnum = {

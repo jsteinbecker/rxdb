@@ -1,23 +1,27 @@
 /**
- * Label sections stored once. A package's `details.label.sections` is the full
- * label text, and the NDCs of one product (and every refresh of each) carry the
- * same text. On write the sections move to `spl_label` / `spl_label_section`,
- * keyed by a hash of their content, and the package JSON keeps only
- * `sectionsHash`. On read they are put back, so callers always see
- * `sections` and never the hash.
+ * Label text is not stored. A package's `details.label.sections` is the full
+ * label, ~95% of a snapshot; on write the sections are dropped and the label
+ * keeps its set ids, and on read they are fetched again from openFDA and
+ * DailyMed (label-fetch.ts) and kept in memory for a day. Callers always see
+ * `sections`; it is empty when the sources cannot be reached.
  *
  * @module
  */
 import { createHash } from 'node:crypto';
-import type { Prisma } from '../../../generated/client';
 import type { ExternalPackage } from '../../catalog/types';
+import { mapLimit } from '../providers/concurrency';
+import { fetchLabelSections } from './label-fetch';
 
 type Label = NonNullable<NonNullable<ExternalPackage['details']>['label']>;
 type Section = Label['sections'][number];
-/** A label as stored: everything but the sections, plus their hash. */
-type StoredLabel = Omit<Label, 'sections'> & { sectionsHash: string };
+/**
+ * A label as stored: everything but the sections, plus the SPL its blocks came
+ * from. Rows written before labels went live carry a `sectionsHash` instead.
+ */
+type StoredLabel = Omit<Label, 'sections'> & { xmlSetId?: string | null; sectionsHash?: string };
 
-export type LabelDb = Pick<Prisma.TransactionClient, '$queryRaw' | 'splLabel' | 'splLabelSection'>;
+/** How each label's sections are fetched; tests replace it. */
+export type LabelFetcher = (setId: string, xmlSetId: string | null) => Promise<Section[] | null>;
 
 /** JSON with object keys sorted, so equal values always serialize alike. */
 export function canonicalJson(value: unknown): string {
@@ -31,83 +35,84 @@ export function canonicalJson(value: unknown): string {
 export const sectionsHash = (sections: Section[]) =>
 	createHash('sha256').update(canonicalJson(sections)).digest();
 
-/** Content-addressed, so a hash's sections never change; cached by hash once read. */
-const sectionCache = new Map<string, Section[]>();
+const DAY_MS = 24 * 60 * 60 * 1000;
 const CACHE_LIMIT = 3_000;
-function remember(hash: string, sections: Section[]) {
-	sectionCache.delete(hash);
-	sectionCache.set(hash, sections);
+/** Labels fetched at once; DailyMed and openFDA both throttle. */
+const CONCURRENCY = 4;
+const sectionCache = new Map<string, { sections: Section[]; at: number }>();
+const inFlight = new Map<string, Promise<Section[] | null>>();
+
+function remember(key: string, sections: Section[]) {
+	sectionCache.delete(key);
+	sectionCache.set(key, { sections, at: Date.now() });
 	if (sectionCache.size > CACHE_LIMIT) sectionCache.delete(sectionCache.keys().next().value!);
 }
 
+/** Forget every fetched label (tests). */
+export function clearLabelCache() {
+	sectionCache.clear();
+	inFlight.clear();
+}
+
 /**
- * A copy of `item` whose label sections are stored in `spl_label` and replaced
- * by their hash. Items without sections come back unchanged.
+ * A copy of `item` whose label has no sections, only the set ids to fetch them
+ * by. `xmlSetId` is the SPL the package was read from (its `splSetId`).
  */
 export async function detachLabel<T extends Pick<ExternalPackage, 'details'>>(
-	db: LabelDb,
-	item: T
+	item: T & { splSetId?: string | null }
 ): Promise<T> {
 	const label = item.details?.label as (Label & { sectionsHash?: string }) | null | undefined;
 	if (!label || !Array.isArray(label.sections)) return item;
-	const { sections, ...rest } = label;
-	const hash = sectionsHash(sections);
-	// Always insert: a cached hash may come from a transaction that rolled back.
-	const created = await db.splLabel.createMany({
-		data: [
-			{
-				hash: new Uint8Array(hash),
-				setId: label.setId ?? null,
-				version: label.version ?? null,
-				effectiveTime: label.effectiveTime ?? null
-			}
-		],
-		skipDuplicates: true
-	});
-	if (created.count)
-		await db.splLabelSection.createMany({
-			data: sections.map((section, position) => ({
-				labelHash: new Uint8Array(hash),
-				position,
-				key: section.key,
-				title: section.title,
-				text: section.text,
-				blocks: (section.blocks ?? undefined) as Prisma.InputJsonValue | undefined
-			}))
-		});
-	const stored: StoredLabel = { ...rest, sectionsHash: hash.toString('hex') };
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	const { sections, sectionsHash: _legacy, ...rest } = label;
+	const stored: StoredLabel = { ...rest, xmlSetId: item.splSetId ?? label.setId ?? null };
 	return { ...item, details: { ...item.details!, label: stored as unknown as Label } };
 }
 
-/** Puts stored sections back on each item's label, in place. */
+/**
+ * Puts each item's label sections back, in place, fetching labels not seen in
+ * the last day. A label whose sources fail gets no sections and is asked for
+ * again next time.
+ */
 export async function attachLabels(
-	db: Pick<Prisma.TransactionClient, '$queryRaw'>,
-	items: (Pick<ExternalPackage, 'details'> | null | undefined)[]
+	items: (Pick<ExternalPackage, 'details'> | null | undefined)[],
+	fetch: LabelFetcher = fetchLabelSections
 ): Promise<void> {
 	const pending = items.flatMap((item) => {
-		const label = item?.details?.label as Partial<StoredLabel> | null | undefined;
-		return label?.sectionsHash ? [label as StoredLabel] : [];
+		const label = item?.details?.label as
+			(StoredLabel & { sections?: Section[] }) | null | undefined;
+		return label && !Array.isArray(label.sections) ? [label] : [];
 	});
 	if (!pending.length) return;
-	const missing = [
-		...new Set(pending.map((label) => label.sectionsHash).filter((hex) => !sectionCache.has(hex)))
+	const keyOf = (label: StoredLabel) =>
+		label.setId ? `${label.setId}|${label.xmlSetId ?? label.setId}` : null;
+	const now = Date.now();
+	const wanted = [
+		...new Set(
+			pending.flatMap((label) => {
+				const key = keyOf(label);
+				const hit = key ? sectionCache.get(key) : undefined;
+				return key && !(hit && now - hit.at < DAY_MS) ? [key] : [];
+			})
+		)
 	];
-	if (missing.length) {
-		const rows = await db.$queryRaw<
-			{ hash: string; key: string; title: string; text: string; blocks: Section['blocks'] | null }[]
-		>`
-      SELECT encode(label_hash, 'hex') AS hash, key, title, text, blocks
-      FROM spl_label_section
-      WHERE label_hash = ANY(${missing.map((hex) => Buffer.from(hex, 'hex'))}::bytea[])
-      ORDER BY label_hash, position`;
-		const byHash = new Map<string, Section[]>(missing.map((hex) => [hex, []]));
-		for (const { hash, blocks, ...section } of rows)
-			byHash.get(hash)!.push(blocks ? { ...section, blocks } : section);
-		for (const [hex, sections] of byHash) remember(hex, sections);
-	}
+	await mapLimit(wanted, CONCURRENCY, async (key) => {
+		let work = inFlight.get(key);
+		if (!work) {
+			const [setId, xmlSetId] = key.split('|');
+			work = fetch(setId, xmlSetId || null)
+				.catch(() => null)
+				.finally(() => inFlight.delete(key));
+			inFlight.set(key, work);
+		}
+		const sections = await work;
+		if (sections) remember(key, sections);
+	});
 	for (const label of pending) {
-		const restored = label as unknown as Label & { sectionsHash?: string };
-		restored.sections = sectionCache.get(label.sectionsHash) ?? [];
+		const key = keyOf(label);
+		const restored = label as unknown as Label & Partial<StoredLabel>;
+		restored.sections = (key && sectionCache.get(key)?.sections) || [];
 		delete restored.sectionsHash;
+		delete restored.xmlSetId;
 	}
 }

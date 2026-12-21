@@ -322,16 +322,6 @@ export type ProductFormRoutePrep = Prisma.ProductFormRoutePrepModel
  */
 export type ProductFormRouteOverride = Prisma.ProductFormRouteOverrideModel
 /**
- * Model SplLabel
- * One label's section text, stored once by content hash and referenced from package JSON as `details.label.sectionsHash`.
- */
-export type SplLabel = Prisma.SplLabelModel
-/**
- * Model SplLabelSection
- * 
- */
-export type SplLabelSection = Prisma.SplLabelSectionModel
-/**
  * Model DosableComponent
  * A drug (ingredient set, salts collapsed) given by one route, in a formulary scope:
  * <Ampicillin, IV>. Parents every formulary item whose packages carry that
