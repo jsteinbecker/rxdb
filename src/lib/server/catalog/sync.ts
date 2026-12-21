@@ -47,6 +47,8 @@ import {
 	stageCollection
 } from './snapshot-store';
 import { refreshPackageEligibility } from './entity-store';
+import { snapshotPackage, type PackageSnapshot } from './cache';
+import { retainedNdcs, storedNdcs } from './retention';
 import {
 	DEFAULT_FORMULARY,
 	defaultScope,
@@ -83,15 +85,54 @@ export type SyncSummary = {
 
 /** Read-through package collection shared by search and package detail. Fetched
  * data is staged as provenance; nothing enters the catalog until it is loaded. */
+/**
+ * Makes sure a package is stored before the user curates it: a package a page
+ * view only held in memory is fetched (if stale) and stored.
+ */
+export async function ensureStoredPackage(ndc: string) {
+	if ((await storedNdcs(prisma, [ndc])).has(ndc)) return;
+	await syncExternalPackages([ndc], { persist: true });
+}
+
+/** Packages fetched but not worth storing (retention.ts), by NDC, newest last. */
+const transient = new Map<string, PackageSnapshot>();
+const TRANSIENT_LIMIT = 5_000;
+
+function keepTransient(items: ExternalPackage[], now: Date) {
+	for (const item of items) {
+		transient.delete(item.ndc);
+		transient.set(item.ndc, snapshotPackage(item, now));
+		if (transient.size > TRANSIENT_LIMIT) transient.delete(transient.keys().next().value!);
+	}
+}
+
+/**
+ * Packages by NDC: fresh stored or in-memory snapshots, else fetched. Only
+ * formulary products' packages and already-curated ones are stored, unless
+ * `persist` asks to store them all (adding to a formulary, curating one);
+ * the rest stay in memory and are fetched again once stale.
+ */
 export async function syncExternalPackages(
 	ndcs: string[],
-	{ force = false, hints = {} }: { force?: boolean; hints?: PackageHints } = {}
+	{
+		force = false,
+		hints = {},
+		persist = false
+	}: { force?: boolean; hints?: PackageHints; persist?: boolean } = {}
 ) {
 	if (force) expireProviderResponses();
+	const now = new Date();
 	const packages = await collectPackages(
 		ndcs,
 		{
-			load: (ndcs) => loadPackageSnapshots(prisma, ndcs),
+			load: async (ndcs) => {
+				const stored = await loadPackageSnapshots(prisma, ndcs);
+				for (const ndc of ndcs) {
+					const held = transient.get(ndc);
+					if (held && !stored.has(ndc)) stored.set(ndc, held);
+				}
+				return stored;
+			},
 			loadOverrides: (ndcs) => latestPropertyOverrides(prisma, ndcs),
 			fetch: (ndcs) =>
 				enrichPackages(ndcs, env.OPENFDA_API_KEY2, undefined, {
@@ -100,13 +141,33 @@ export async function syncExternalPackages(
 					moietyFactorOf: gsrsMoietyFactor(substanceTable()),
 					saltOf: gsrsSalt(substanceTable())
 				}),
-			save: (items) => stageCollection(prisma, [], items)
+			save: async (items) => {
+				const kept = persist
+					? new Set(items.map((item) => item.ndc))
+					: await retainedNdcs(
+							prisma,
+							items.map((item) => item.ndc)
+						);
+				const stored = items.filter((item) => kept.has(item.ndc));
+				const passing = items.filter((item) => !kept.has(item.ndc));
+				keepTransient(passing, now);
+				for (const item of stored) transient.delete(item.ndc);
+				const saved = stored.length ? await stageCollection(prisma, [], stored) : [];
+				const byNdc = new Map([...saved, ...passing].map((item) => [item.ndc, item] as const));
+				return items.map((item) => byNdc.get(item.ndc) ?? item);
+			}
 		},
-		new Date(),
+		now,
 		{ force }
 	);
+	// Only stored packages have entities whose eligibility can be refreshed.
+	const storedNow = await storedNdcs(
+		prisma,
+		packages.map((item) => item.ndc)
+	);
+	const eligible = packages.filter((item) => storedNow.has(item.ndc));
 	// Marketing dates can cross midnight while otherwise fresh facts stay cached.
-	await refreshPackageEligibility(prisma, packages);
+	await refreshPackageEligibility(prisma, eligible);
 	return packages;
 }
 
@@ -346,6 +407,13 @@ export async function loadStagedNode(
 			`${set!.name}: reconstitution added to ${prepared.length} package${prepared.length === 1 ? '' : 's'}`
 		);
 	}
+	// Packages a search only held in memory are stored now that they join the formulary.
+	const held = await storedNdcs(
+		prisma,
+		packages.map((item) => item.ndc)
+	);
+	const unstored = packages.filter((item) => !held.has(item.ndc));
+	if (unstored.length) await stageCollection(prisma, [], unstored);
 	jobNote(`${packages.length} of ${ndcs.length} packages returned by sources`);
 	jobStage('Linking packages to the formulary');
 	const result = await loadToFormulary(prisma, scope.id, target, concept, packages, set?.name);
