@@ -9,7 +9,8 @@ Shows the item's stat tiles, identity, packages, `ItemSummary`, `IngredientScena
 and `ItemVialPrep`. Refreshes the item (`?/refresh`), removes it from the formulary after a confirm that
 names any compounds using it (`?/remove`, which returns to `/formulary/items`), and edits its name, release
 abbreviation and brands (`?/setName`, `?/setReleaseAbbreviation`, `?/addBrand`,
-`?/removeBrand`, `?/restoreBrand`).
+`?/removeBrand`, `?/restoreBrand`), and its import masks in `ItemImportMasks` (`?/saveMask`,
+`?/toggleMask`, `?/deleteMask`), which unlink the packages a mask matches.
 
 How strengths show is set on the item's dosable component (`/formulary/dosables/[id]`); the
 item inherits it (`dosableStrengthStyle`) unless the name editor sets an override for this item only.
@@ -19,6 +20,7 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
 <script lang="ts">
       import type { PageProps } from './$types';
       import ItemVialPrep from "./ItemVialPrep.svelte";
+      import ItemImportMasks from "./ItemImportMasks.svelte";
       import RxCui from '#lib/components/RxCui.svelte';
       import BrandedName from '#lib/components/BrandedName.svelte';
       import {formatNdc} from "#lib/catalog/ndc.ts";
@@ -41,6 +43,13 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
       import MgPerMl from '#lib/components/helpers/MgPerMl.svelte';
 
       let { data, form }: PageProps = $props();
+      const maskResult = $derived(
+            form && 'maskSaved' in form && form.maskSaved
+                  ? { saved: form.maskSaved }
+                  : form && 'maskMessage' in form && form.maskMessage
+                        ? { message: String(form.maskMessage) }
+                        : null
+      );
       let removing = $state(false);
       // Removal retires the item and end-dates its package links; compounds that name it keep
       // their reference (history is kept) but will point at a retired item, so say so first.
@@ -604,6 +613,21 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
             {/if}
             </section>
       {/if}
+
+      <section class="panel" aria-labelledby="masks-heading">
+            <div class="section-head"><h2 id="masks-heading">Import masks</h2></div>
+            {#await data.related}
+                  <ItemImportMasks itemId={data.item.formularyItemId} masks={data.masks} packages={data.maskInputs} result={maskResult} />
+            {:then relatedItems}
+                  <ItemImportMasks
+                        itemId={data.item.formularyItemId}
+                        masks={data.masks}
+                        packages={data.maskInputs}
+                        related={relatedItems?.items.map(({ id, name }) => ({ id, name })) ?? []}
+                        result={maskResult}
+                  />
+            {/await}
+      </section>
 
       {#if data.packages.length}
             {@const billed = data.packages.flatMap((pkg) => (data.cmsBilling[pkg.ndc] ?? []).map((bill) => ({pkg, bill})))}
