@@ -20,7 +20,36 @@ export type CompoundNaming = {
   letterCase: NameCase;
   /** Used while the compound has no components. */
   untitled: string;
+  /** Between the ingredients of one combination product ("piperacillin-tazobactam"). */
+  comboJoiner: string;
+  /** "40 mg" or "40mg". */
+  unitSpacing: UnitSpacing;
+  /** Units keep their standard case ("mg/mL") under UPPER or lower case, or follow it. */
+  unitCase: UnitCase;
+  /** A diluent's {volume}: the volume added, or the compound's final volume when known. */
+  volumeSource: VolumeSource;
+  gramLabel: GramLabel;
+  microgramLabel: MicrogramLabel;
+  /** Common diluents by name, or by their abbreviation (D5W, LR, NS…). */
+  diluentStyle: DiluentStyle;
+  /** How 0.9% sodium chloride is abbreviated. */
+  salineLabel: SalineLabel;
 };
+
+export type UnitSpacing = 'space' | 'none';
+export type UnitCase = 'standard' | 'follow';
+export type VolumeSource = 'added' | 'final';
+export type GramLabel = 'g' | 'gm' | 'gram';
+export type MicrogramLabel = 'mcg' | 'µg';
+export type DiluentStyle = 'name' | 'abbreviation';
+export type SalineLabel = 'NS' | '0.9% NaCl' | 'NaCl 0.9%';
+export const UNIT_SPACINGS: UnitSpacing[] = ['space', 'none'];
+export const UNIT_CASES: UnitCase[] = ['standard', 'follow'];
+export const VOLUME_SOURCES: VolumeSource[] = ['added', 'final'];
+export const GRAM_LABELS: GramLabel[] = ['g', 'gm', 'gram'];
+export const MICROGRAM_LABELS: MicrogramLabel[] = ['mcg', 'µg'];
+export const DILUENT_STYLES: DiluentStyle[] = ['name', 'abbreviation'];
+export const SALINE_LABELS: SalineLabel[] = ['NS', '0.9% NaCl', 'NaCl 0.9%'];
 
 export type NameCase = 'as-is' | 'upper' | 'lower' | 'title';
 export const NAME_CASES: NameCase[] = ['as-is', 'upper', 'lower', 'title'];
@@ -31,8 +60,19 @@ export const DEFAULT_NAMING: CompoundNaming = {
   diluent: '{ingredient} *{volume}',
   joiner: ' / ',
   letterCase: 'as-is',
-  untitled: 'New compound'
+  untitled: 'New compound',
+  comboJoiner: '-',
+  unitSpacing: 'space',
+  unitCase: 'standard',
+  volumeSource: 'added',
+  gramLabel: 'g',
+  microgramLabel: 'mcg',
+  diluentStyle: 'name',
+  salineLabel: 'NS'
 };
+
+/** Every naming field the settings form posts. */
+export const NAMING_KEYS = Object.keys(DEFAULT_NAMING) as (keyof CompoundNaming)[];
 
 export const MAX_NAME = 120;
 
@@ -50,6 +90,8 @@ export function parseNaming(value: unknown): CompoundNaming {
     const parsed = migrateSections(text(value, fallback));
     return parsed.trim() ? parsed : fallback;
   };
+  const pick = <T extends string>(value: unknown, options: T[], fallback: T): T =>
+    options.includes(value as T) ? (value as T) : fallback;
   return {
     template: nonBlank(raw.template, DEFAULT_NAMING.template),
     active: nonBlank(raw.active, DEFAULT_NAMING.active),
@@ -58,7 +100,15 @@ export function parseNaming(value: unknown): CompoundNaming {
     letterCase: NAME_CASES.includes(raw.letterCase as NameCase)
       ? (raw.letterCase as NameCase)
       : DEFAULT_NAMING.letterCase,
-    untitled: nonBlank(raw.untitled, DEFAULT_NAMING.untitled).trim().slice(0, MAX_NAME)
+    untitled: nonBlank(raw.untitled, DEFAULT_NAMING.untitled).trim().slice(0, MAX_NAME),
+    comboJoiner: text(raw.comboJoiner, DEFAULT_NAMING.comboJoiner, 20),
+    unitSpacing: pick(raw.unitSpacing, UNIT_SPACINGS, DEFAULT_NAMING.unitSpacing),
+    unitCase: pick(raw.unitCase, UNIT_CASES, DEFAULT_NAMING.unitCase),
+    volumeSource: pick(raw.volumeSource, VOLUME_SOURCES, DEFAULT_NAMING.volumeSource),
+    gramLabel: pick(raw.gramLabel, GRAM_LABELS, DEFAULT_NAMING.gramLabel),
+    microgramLabel: pick(raw.microgramLabel, MICROGRAM_LABELS, DEFAULT_NAMING.microgramLabel),
+    diluentStyle: pick(raw.diluentStyle, DILUENT_STYLES, DEFAULT_NAMING.diluentStyle),
+    salineLabel: pick(raw.salineLabel, SALINE_LABELS, DEFAULT_NAMING.salineLabel)
   };
 }
 
@@ -106,15 +156,78 @@ export interface NamedComponent {
   volume: Rational | null;
 }
 
-const amount = (value: Rational | null, unit: string) =>
-  value ? `${formatRational(value)} ${unit}` : '';
+// Unit labels and diluent abbreviations are fenced with these while the name is built,
+// so letter case can skip them; the fences are removed before the name is returned.
+const OPEN = '\uE000';
+const CLOSE = '\uE001';
+const fenced = (value: string) => `${OPEN}${value}${CLOSE}`;
+const FENCE = /\uE000([^\uE001]*)\uE001/;
 
-function applyCase(name: string, letterCase: NameCase) {
+/** A unit as the naming rules spell it: "g" → "gm", "mcg/mL" → "µg/mL". */
+export function unitLabel(unit: string, naming: CompoundNaming): string {
+  return unit
+    .split('/')
+    .map((part) =>
+      part === 'g' ? naming.gramLabel : /^(mcg|µg|ug)$/.test(part) ? naming.microgramLabel : part
+    )
+    .join('/');
+}
+
+const amount = (value: Rational | null, unit: string, naming: CompoundNaming) =>
+  value
+    ? `${formatRational(value)}${naming.unitSpacing === 'space' ? ' ' : ''}${fenced(unitLabel(unit, naming))}`
+    : '';
+
+const percent = (value: number) => `${Number(value.toFixed(3))}%`;
+
+/**
+ * The established abbreviation for a common diluent (D5W, LR, SWFI, NS, ½NS), or null.
+ * Strength comes from the line's concentration in mg/mL (÷ 10 gives %); dextrose and
+ * sodium chloride need it, since "sodium chloride" alone can be 0.9%, 0.45% or 3%.
+ */
+export function diluentAbbreviation(
+  ingredients: string[],
+  conc: Rational | null,
+  doseUnit: string,
+  salineLabel: SalineLabel
+): string | null {
+  const names = new Set(ingredients.map((name) => name.toLowerCase().trim()));
+  const has = (name: string) => names.has(name);
+  const pct = conc && conc.d && doseUnit === 'mg' ? conc.n / conc.d / 10 : null;
+  if ([...names].every((name) => /^(sterile )?water( for injection)?$/.test(name))) return 'SWFI';
+  const lactated = ['sodium chloride', 'sodium lactate', 'potassium chloride', 'calcium chloride'];
+  const dextrose = has('dextrose') || has('glucose');
+  if (lactated.every(has) && names.size === lactated.length + (dextrose ? 1 : 0))
+    return dextrose ? 'D5LR' : 'LR';
+  if (pct === null || names.size !== 1) return null;
+  if (dextrose) return `D${Number(pct.toFixed(1))}W`;
+  if (!has('sodium chloride')) return null;
+  if (Math.abs(pct - 0.9) < 1e-6)
+    return salineLabel === 'NS' ? 'NS' : salineLabel === '0.9% NaCl' ? '0.9% NaCl' : 'NaCl 0.9%';
+  if (Math.abs(pct - 0.45) < 1e-6 && salineLabel === 'NS') return '½NS';
+  return salineLabel === 'NaCl 0.9%' ? `NaCl ${percent(pct)}` : `${percent(pct)} NaCl`;
+}
+
+function caseText(name: string, letterCase: NameCase) {
   if (letterCase === 'upper') return name.toUpperCase();
   if (letterCase === 'lower') return name.toLowerCase();
   if (letterCase === 'title')
     return name.replace(/\p{L}[\p{L}']*/gu, (word) => word[0].toUpperCase() + word.slice(1).toLowerCase());
   return name;
+}
+
+/** Case the text outside fences; fenced units follow it only when `unitCase` is 'follow'. */
+function applyCase(name: string, letterCase: NameCase, naming: CompoundNaming) {
+  return name
+    .split(FENCE)
+    .map((part, i) =>
+      i % 2 === 0
+        ? caseText(part, letterCase)
+        : naming.unitCase === 'follow' && letterCase !== 'title'
+          ? caseText(part, letterCase)
+          : part
+    )
+    .join('');
 }
 
 /** The name the rules give these components, before making it unique. */
@@ -123,18 +236,29 @@ export function buildCompoundName(
   naming: CompoundNaming,
   total: Rational | null = null
 ): string {
+  const ingredientText = (component: NamedComponent) => {
+    if (component.role === 'diluent' && naming.diluentStyle === 'abbreviation') {
+      const short = diluentAbbreviation(component.ingredients, component.conc, component.doseUnit, naming.salineLabel);
+      if (short) return fenced(short);
+    }
+    // Title case reaches ingredient names only, so units stay "mg/mL".
+    return component.ingredients
+      .map((name) => (naming.letterCase === 'title' ? caseText(name, 'title') : name))
+      .join(naming.comboJoiner);
+  };
   const part = (role: Role) =>
     components
       .filter((component) => component.role === role && component.ingredients.length)
       .map((component) =>
         fillTemplate(role === 'active' ? naming.active : naming.diluent, {
-          // Title case reaches ingredient names only, so units stay "mg/mL".
-          ingredient: component.ingredients
-            .map((name) => (naming.letterCase === 'title' ? applyCase(name, 'title') : name))
-            .join(naming.joiner),
-          dose: role === 'active' ? amount(component.dose, component.doseUnit) : '',
-          conc: amount(component.conc, `${component.doseUnit}/${VOLUME_UNIT}`),
-          volume: amount(component.volume, VOLUME_UNIT)
+          ingredient: ingredientText(component),
+          dose: role === 'active' ? amount(component.dose, component.doseUnit, naming) : '',
+          conc: amount(component.conc, `${component.doseUnit}/${VOLUME_UNIT}`, naming),
+          volume: amount(
+            role === 'diluent' && naming.volumeSource === 'final' && total ? total : component.volume,
+            VOLUME_UNIT,
+            naming
+          )
         }).trim()
       )
       .filter(Boolean)
@@ -145,12 +269,12 @@ export function buildCompoundName(
   const name = fillTemplate(naming.template, {
     actives,
     diluents,
-    total: amount(total, VOLUME_UNIT)
+    total: amount(total, VOLUME_UNIT, naming)
   })
     .replace(/\s+/g, ' ')
     .trim();
-  const cased = naming.letterCase === 'title' ? name : applyCase(name, naming.letterCase);
-  return (cased || naming.untitled).slice(0, MAX_NAME).trim();
+  const cased = naming.letterCase === 'title' ? name : applyCase(name, naming.letterCase, naming);
+  return (cased.replace(new RegExp(FENCE, 'g'), '$1') || naming.untitled).slice(0, MAX_NAME).trim();
 }
 
 /** `base`, or `base (2)`, `base (3)`… — the first not in `taken`. */

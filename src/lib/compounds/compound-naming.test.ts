@@ -76,3 +76,37 @@ test('uniqueName suffixes collisions', () => {
   assert.equal(uniqueName('A', new Set()), 'A');
   assert.equal(uniqueName('A', new Set(['A', 'A (2)'])), 'A (3)');
 });
+
+const pip: NamedComponent = { role: 'active', ingredients: ['piperacillin'], doseUnit: 'g', conc: null, dose: { n: 4, d: 1 }, volume: null };
+const tazo: NamedComponent = { role: 'active', ingredients: ['tazobactam'], doseUnit: 'g', conc: null, dose: { n: 1, d: 1 }, volume: null };
+const zosyn: NamedComponent = { ...pip, ingredients: ['piperacillin', 'tazobactam'], dose: { n: 5, d: 1 } };
+const ns: NamedComponent = { ...saline, conc: { n: 9, d: 1 } };
+
+test('unit spacing, unit case and gram/microgram labels', () => {
+  const upper = parseNaming({ letterCase: 'upper', unitSpacing: 'none', active: '{ingredient} {conc}' });
+  assert.equal(buildCompoundName([{ ...vanc, ingredients: ['amoxicillin'] }], upper), 'AMOXICILLIN 50mg/mL');
+  assert.equal(
+    buildCompoundName([{ ...vanc, ingredients: ['amoxicillin'] }], { ...upper, unitCase: 'follow' }),
+    'AMOXICILLIN 50MG/ML'
+  );
+  assert.equal(buildCompoundName([pip], parseNaming({ gramLabel: 'gm' })), 'piperacillin 4 gm');
+  const fent = { ...vanc, ingredients: ['fentanyl'], doseUnit: 'mcg' };
+  assert.equal(buildCompoundName([fent], parseNaming({ microgramLabel: 'µg' })), 'fentanyl 1250 µg');
+});
+
+test('combination products and separate products join differently', () => {
+  const naming = parseNaming({ joiner: ' + ', unitSpacing: 'none', letterCase: 'title' });
+  assert.equal(buildCompoundName([zosyn], naming), 'Piperacillin-Tazobactam 5g');
+  assert.equal(buildCompoundName([pip, tazo], naming), 'Piperacillin 4g + Tazobactam 1g');
+});
+
+test('final volume and diluent abbreviations', () => {
+  const naming = parseNaming({ volumeSource: 'final', diluentStyle: 'abbreviation' });
+  assert.equal(buildCompoundName([vanc, ns], naming, { n: 275, d: 1 }), 'vancomycin 1250 mg in NS 275 mL');
+  assert.equal(buildCompoundName([vanc, ns], { ...naming, salineLabel: '0.9% NaCl', letterCase: 'upper' }), 'VANCOMYCIN 1250 mg IN 0.9% NaCl 250 mL');
+  const d5w = { ...saline, ingredients: ['dextrose'], conc: { n: 50, d: 1 } };
+  assert.equal(buildCompoundName([vanc, d5w], naming), 'vancomycin 1250 mg in D5W 250 mL');
+  const lr = { ...saline, ingredients: ['sodium chloride', 'sodium lactate', 'potassium chloride', 'calcium chloride'] };
+  assert.equal(buildCompoundName([vanc, lr], naming), 'vancomycin 1250 mg in LR 250 mL');
+  assert.equal(buildCompoundName([vanc, saline], naming), 'vancomycin 1250 mg in sodium chloride 250 mL');
+});
