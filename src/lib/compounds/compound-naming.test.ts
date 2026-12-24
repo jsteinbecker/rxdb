@@ -110,3 +110,13 @@ test('final volume and diluent abbreviations', () => {
   assert.equal(buildCompoundName([vanc, lr], naming), 'vancomycin 1250 mg in LR 250 mL');
   assert.equal(buildCompoundName([vanc, saline], naming), 'vancomycin 1250 mg in sodium chloride 250 mL');
 });
+
+test('fractional amounts as decimals, mixed numbers or typeset fractions', () => {
+  const combo = { ...zosyn, dose: { n: 9, d: 2 } };
+  const base = { letterCase: 'upper', unitSpacing: 'none', comboJoiner: '-' };
+  assert.equal(buildCompoundName([combo], parseNaming({ ...base, numberStyle: 'decimal' })), 'PIPERACILLIN-TAZOBACTAM 4.5g');
+  assert.equal(buildCompoundName([combo], parseNaming({ ...base, numberStyle: 'mixed' })), 'PIPERACILLIN-TAZOBACTAM 4 1/2g');
+  assert.equal(buildCompoundName([combo], parseNaming({ ...base, numberStyle: 'typeset' })), 'PIPERACILLIN-TAZOBACTAM 4½g');
+  assert.equal(buildCompoundName([{ ...combo, dose: { n: 37, d: 16 } }], parseNaming({ ...base, numberStyle: 'typeset' })), 'PIPERACILLIN-TAZOBACTAM 2⁵⁄₁₆g');
+  assert.equal(buildCompoundName([{ ...combo, dose: { n: 1, d: 3 } }], parseNaming({ ...base, numberStyle: 'decimal' })), 'PIPERACILLIN-TAZOBACTAM 0.333g');
+});
