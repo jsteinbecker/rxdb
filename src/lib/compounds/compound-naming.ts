@@ -34,7 +34,12 @@ export type CompoundNaming = {
   diluentStyle: DiluentStyle;
   /** How 0.9% sodium chloride is abbreviated. */
   salineLabel: SalineLabel;
+  /** Amounts that aren't whole: 4.5, 4 1/2, or 4½ (a typeset fraction). */
+  numberStyle: NumberStyle;
 };
+
+export type NumberStyle = 'decimal' | 'mixed' | 'typeset';
+export const NUMBER_STYLES: NumberStyle[] = ['decimal', 'mixed', 'typeset'];
 
 export type UnitSpacing = 'space' | 'none';
 export type UnitCase = 'standard' | 'follow';
@@ -68,7 +73,8 @@ export const DEFAULT_NAMING: CompoundNaming = {
   gramLabel: 'g',
   microgramLabel: 'mcg',
   diluentStyle: 'name',
-  salineLabel: 'NS'
+  salineLabel: 'NS',
+  numberStyle: 'mixed'
 };
 
 /** Every naming field the settings form posts. */
@@ -108,7 +114,8 @@ export function parseNaming(value: unknown): CompoundNaming {
     gramLabel: pick(raw.gramLabel, GRAM_LABELS, DEFAULT_NAMING.gramLabel),
     microgramLabel: pick(raw.microgramLabel, MICROGRAM_LABELS, DEFAULT_NAMING.microgramLabel),
     diluentStyle: pick(raw.diluentStyle, DILUENT_STYLES, DEFAULT_NAMING.diluentStyle),
-    salineLabel: pick(raw.salineLabel, SALINE_LABELS, DEFAULT_NAMING.salineLabel)
+    salineLabel: pick(raw.salineLabel, SALINE_LABELS, DEFAULT_NAMING.salineLabel),
+    numberStyle: pick(raw.numberStyle, NUMBER_STYLES, DEFAULT_NAMING.numberStyle)
   };
 }
 
@@ -173,9 +180,34 @@ export function unitLabel(unit: string, naming: CompoundNaming): string {
     .join('/');
 }
 
+const VULGAR: Record<string, string> = {
+  '1/2': '½', '1/3': '⅓', '2/3': '⅔', '1/4': '¼', '3/4': '¾', '1/5': '⅕', '2/5': '⅖', '3/5': '⅗',
+  '4/5': '⅘', '1/6': '⅙', '5/6': '⅚', '1/7': '⅐', '1/8': '⅛', '3/8': '⅜', '5/8': '⅝', '7/8': '⅞',
+  '1/9': '⅑', '1/10': '⅒'
+};
+const SUPER = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+const digits = (value: number, set: string) => String(value).replace(/\d/g, (d) => set[Number(d)]);
+
+/**
+ * An amount as the naming rules write numbers: "4.5" (up to 3 decimal places), "4 1/2",
+ * or "4½" — a single fraction character where Unicode has one, else ⁿ⁄ₘ digits, so the
+ * fraction reads as a fraction wherever the name is shown, in plain text.
+ */
+export function formatNumber(value: Rational, style: NumberStyle): string {
+  if (style === 'mixed' || value.d === 1) return formatRational(value);
+  if (style === 'decimal') return String(Number((value.n / value.d).toFixed(3)));
+  const sign = value.n < 0 ? '-' : '';
+  const n = Math.abs(value.n);
+  const whole = Math.floor(n / value.d);
+  const rem = n - whole * value.d;
+  const fraction = VULGAR[`${rem}/${value.d}`] ?? `${digits(rem, SUPER)}⁄${digits(value.d, SUB)}`;
+  return `${sign}${whole || ''}${fraction}`;
+}
+
 const amount = (value: Rational | null, unit: string, naming: CompoundNaming) =>
   value
-    ? `${formatRational(value)}${naming.unitSpacing === 'space' ? ' ' : ''}${fenced(unitLabel(unit, naming))}`
+    ? `${formatNumber(value, naming.numberStyle)}${naming.unitSpacing === 'space' ? ' ' : ''}${fenced(unitLabel(unit, naming))}`
     : '';
 
 const percent = (value: number) => `${Number(value.toFixed(3))}%`;
