@@ -13,12 +13,7 @@ export const actions: Actions = {
 		const naming = parseNaming(
 			form.get('reset') === 'true'
 				? DEFAULT_NAMING
-				: Object.fromEntries(
-						NAMING_KEYS.map((key) => [
-							key,
-							form.get(key)
-						])
-					)
+				: Object.fromEntries(NAMING_KEYS.map((key) => [key, form.get(key)]))
 		);
 		if (!naming.template.includes('{actives}') && !naming.template.includes('{diluents}'))
 			return fail(400, {
@@ -29,6 +24,5 @@ export const actions: Actions = {
 		await updateSettings((settings) => ({ ...settings, compoundNaming: naming }), null);
 		await refreshDraftNames(prisma, scope.id, naming);
 		return { section: 'naming', saved: true };
-	},
-
+	}
 };

@@ -1,5 +1,5 @@
-import { VOLUME_UNIT, type Role } from './compound-builder';
-import { formatRational, type Rational } from '../medication/rational';
+import {type Role, VOLUME_UNIT} from './compound-builder';
+import {formatRational, type Rational} from '../medication/rational';
 
 /**
  * How a compound's name is built from its components. Templates use `{token}`
