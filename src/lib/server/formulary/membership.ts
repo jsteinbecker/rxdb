@@ -13,7 +13,15 @@ import type { PrismaClient } from '../../../generated/client';
 import type { LocalConceptView } from '../../curation/local-concept-view';
 import type { ExternalPackage, RxConcept } from '../../catalog/types';
 import { exclusionReason } from '../../catalog/package-facts';
-import { matchingMask, maskReason, type ImportMask } from '../../formulary/import-masks';
+import {
+	maskInputOf,
+	maskInputOfRow,
+	masksFor,
+	matchingMask,
+	maskReason,
+	type ImportMask
+} from '../../formulary/import-masks';
+import { formularyRows } from './read';
 import { persistCollection } from '../catalog/entity-store';
 import { seedBrands } from './brand-tag-store';
 import { localConceptsByRxcui } from '../curation/local-concept-view';
@@ -86,8 +94,7 @@ export async function loadToFormulary(
 ): Promise<LoadResult> {
 	const skipped: { ndc: string; reason: string }[] = [];
 	const eligible = packages.filter((item) => {
-		const mask = matchingMask(item, masks);
-		const reason = exclusionReason(item) ?? (mask ? maskReason(mask) : null);
+		const reason = exclusionReason(item);
 		if (reason) skipped.push({ ndc: item.ndc, reason });
 		return !reason;
 	});
@@ -149,16 +156,43 @@ export async function loadToFormulary(
 				});
 				formularyItemId = entity.id;
 			}
-			const packageIds = eligible.length
+			// Masks are matched once the item is known, since most name the items they act on.
+			const itemMasks = masksFor(masks, formularyItemId);
+			const maskedNdcs = new Set<string>();
+			for (const item of eligible) {
+				const mask = matchingMask(maskInputOf(item), itemMasks);
+				if (mask) {
+					maskedNdcs.add(item.ndc);
+					skipped.push({ ndc: item.ndc, reason: maskReason(mask) });
+				}
+			}
+			const linkable = eligible.filter((item) => !maskedNdcs.has(item.ndc));
+			const packageIds = linkable.length
 				? await tx.externalIdentifier.findMany({
 						where: {
 							namespace: 'ndc11',
-							normalizedValue: { in: eligible.map((item) => item.ndc) },
+							normalizedValue: { in: linkable.map((item) => item.ndc) },
 							validTo: null
 						},
 						select: { entityId: true, normalizedValue: true }
 					})
 				: [];
+			// A refresh drops links a mask now matches.
+			if (maskedNdcs.size)
+				await tx.formularyItemPackage.updateMany({
+					where: {
+						formularyItemId,
+						validTo: null,
+						package: {
+							entity: {
+								externalIdentifiers: {
+									some: { namespace: 'ndc11', normalizedValue: { in: [...maskedNdcs] }, validTo: null }
+								}
+							}
+						}
+					},
+					data: { validTo: new Date() }
+				});
 			const linked = await tx.formularyItemPackage.findMany({
 				where: { formularyItemId, validTo: null },
 				select: { packageId: true, preferenceRank: true }
@@ -186,7 +220,7 @@ export async function loadToFormulary(
 						? []
 						: [eligible[0]?.brandName].flatMap((name) => (name ? [{ name }] : []))
 			);
-			for (const item of eligible) {
+			for (const item of linkable) {
 				if (!packageIds.some((row) => row.normalizedValue === item.ndc))
 					skipped.push({ ndc: item.ndc, reason: 'no-provider-evidence' });
 			}
@@ -404,6 +438,31 @@ export async function removeFromFormulary(
 		});
 		return { displayName: item.displayName, packagesUnlinked: count };
 	});
+}
+
+/**
+ * Unlink an item's current packages that its masks match, as a newly saved mask
+ * asks. Returns the NDCs unlinked.
+ */
+export async function applyItemMasks(
+	db: PrismaClient,
+	scopeId: string,
+	formularyItemId: string,
+	masks: ImportMask[],
+	localNames: Map<string, string> = new Map()
+): Promise<string[]> {
+	const itemMasks = masksFor(masks, formularyItemId);
+	if (!itemMasks.some((mask) => mask.enabled)) return [];
+	const rows = (await formularyRows(db, scopeId, localNames, { forItem: formularyItemId })).filter(
+		(row) => row.formularyItemId === formularyItemId
+	);
+	const masked = rows.filter((row) => matchingMask(maskInputOfRow(row), itemMasks));
+	if (!masked.length) return [];
+	await db.formularyItemPackage.updateMany({
+		where: { formularyItemId, validTo: null, packageId: { in: masked.map((row) => row.packageId) } },
+		data: { validTo: new Date() }
+	});
+	return masked.map((row) => row.ndc);
 }
 
 /** End-dates every current formulary link of one package, leaving its items in place. */

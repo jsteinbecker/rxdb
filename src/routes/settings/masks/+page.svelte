@@ -1,8 +1,8 @@
 <!--
 @component
-`/settings/masks`: import masks, rules that keep matching packages off the formulary on load.
+`/settings/masks`: every import mask, the rules that keep matching packages off formulary items.
 
-Explains how masks apply, then renders `ImportMaskRules` with the formulary's dose forms as
+Explains how masks apply (item masks are made on `/formulary/items/[id]`; ones added here act on every item), then renders `ImportMaskRules` with the formulary's dose forms as
 suggestions. Posts to `?/saveMask`, `?/toggleMask` and `?/deleteMask`.
 -->
 <script lang="ts">
@@ -18,14 +18,16 @@ suggestions. Posts to `?/saveMask`, `?/toggleMask` and `?/deleteMask`.
 <SettingsSection slug="masks">
 	{#snippet description()}
 		<p>
-			When a drug or package is added to the formulary, packages matching any mask that is on are
-			skipped, for example large-volume bags, pharmacy bulk packages or unit-dose packs of 100.
-			The add notice counts how many were masked.
+			Masks keep matching packages off formulary items, such as the 40.5 g pharmacy bulk vials of
+			piperacillin and tazobactam, or every ADD-Vantage vial and bag. Most masks belong to one item
+			or a few sibling items and are made on the item’s page, where you can pick from its own
+			packages and see what will be removed. Masks made here apply to every item.
 		</p>
 		<p>
-			Masks act on load only: packages already linked stay until removed. A property the sources
-			never gave, such as a size that couldn’t be read from the packaging text, never matches, so
-			a gap in the data doesn’t hide a package.
+			A mask acts each time an item is added or refreshed, and saving one on an item’s page
+			removes the packages it matches right away. A property the sources never gave, such as a
+			size the packaging text didn’t state, never matches, so a gap in the data doesn’t hide a
+			package.
 		</p>
 	{/snippet}
 	<Card title="Masks">

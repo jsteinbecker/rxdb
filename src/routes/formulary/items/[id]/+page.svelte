@@ -5,11 +5,15 @@
 `[id]` is the item's readable slug from its load origin (`rxcui-308182`, `ndc-00409488801`);
 a legacy UUID redirects to it.
 
-Shows the item's stat tiles, identity, packages, `ItemSummary`, `IngredientScenarios`
-and `ItemVialPrep`. Refreshes the item (`?/refresh`), removes it from the formulary after a confirm that
+Laid out like a Wikipedia article: `ItemSummary`, `IngredientScenarios` and `ItemVialPrep`
+run down the left, and a summary card (infobox) on the right holds the brand names, the
+item's vital facts (level, RxCUI, packages, loaded, formulary), release abbreviation and
+related items. The packages and billing tables run full width below.
+Refreshes the item (`?/refresh`), removes it from the formulary after a confirm that
 names any compounds using it (`?/remove`, which returns to `/formulary/items`), and edits its name, release
 abbreviation and brands (`?/setName`, `?/setReleaseAbbreviation`, `?/addBrand`,
-`?/removeBrand`, `?/restoreBrand`).
+`?/removeBrand`, `?/restoreBrand`), and its import masks in `ItemImportMasks` (`?/saveMask`,
+`?/toggleMask`, `?/deleteMask`), which unlink the packages a mask matches.
 
 How strengths show is set on the item's dosable component (`/formulary/dosables/[id]`); the
 item inherits it (`dosableStrengthStyle`) unless the name editor sets an override for this item only.
@@ -19,6 +23,7 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
 <script lang="ts">
       import type { PageProps } from './$types';
       import ItemVialPrep from "./ItemVialPrep.svelte";
+      import ItemImportMasks from "./ItemImportMasks.svelte";
       import RxCui from '#lib/components/RxCui.svelte';
       import BrandedName from '#lib/components/BrandedName.svelte';
       import {formatNdc} from "#lib/catalog/ndc.ts";
@@ -41,6 +46,13 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
       import MgPerMl from '#lib/components/helpers/MgPerMl.svelte';
 
       let { data, form }: PageProps = $props();
+      const maskResult = $derived(
+            form && 'maskSaved' in form && form.maskSaved
+                  ? { saved: form.maskSaved }
+                  : form && 'maskMessage' in form && form.maskMessage
+                        ? { message: String(form.maskMessage) }
+                        : null
+      );
       let removing = $state(false);
       // Removal retires the item and end-dates its package links; compounds that name it keep
       // their reference (history is kept) but will point at a retired item, so say so first.
@@ -286,36 +298,6 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
             <p class="notice" role="status">Refreshed · {plural(form.refreshed.packagesLinked, 'package')} linked.</p>
       {/if}
 
-      <!-- The record's vital signs as a row of tiles, like the dashboard's other views. -->
-      <dl class="stats">
-                  <div>
-                        <dt>Level</dt>
-                        <dd>
-                              <span class="level">{level}</span>
-                              {#if item.localConcept}
-                                    <span class="level local" title={item.localConcept.name}>{badgeText(item.localConcept)}</span>
-                              {/if}
-                        </dd>
-                  </div>
-                  <div>
-                        <dt>{item.target.kind === 'concept' ? 'RxCUI' : item.target.kind === 'set' ? 'Source' : 'NDC'}</dt>
-                        <dd class="mono">{#if item.target.kind === 'concept'}<RxCui rxcui={item.target.rxcui}/>{:else if item.target.kind === 'set'}openFDA set{:else}{formatNdc(item.target.ndc)}{/if}</dd>
-                  </div>
-                  <div>
-                        <dt>Packages</dt>
-                        <dd class="big">{item.packages}{#if item.excludedPackages}<sup
-                              title="Linked by the load but excluded from the catalog (veterinary or ineligible), so not listed below"
-                        >+{item.excludedPackages} excl.</sup>{/if}</dd>
-                  </div>
-                  <div>
-                        <dt>Loaded</dt>
-                        <dd>{new Date(item.loadedAt).toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'})}</dd>
-                  </div>
-                  <div>
-                        <dt>Formulary</dt>
-                        <dd>{data.scope.name}</dd>
-                  </div>
-      </dl>
 
       <div class="layout">
       <aside class="identity">
@@ -388,6 +370,37 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
                   </details>
             {/if}
       </section>
+
+      <!-- The record's vital signs as infobox rows under the brand band, like a Wikipedia summary card. -->
+      <dl class="stats field">
+                  <div>
+                        <dt>Level</dt>
+                        <dd>
+                              <span class="level">{level}</span>
+                              {#if item.localConcept}
+                                    <span class="level local" title={item.localConcept.name}>{badgeText(item.localConcept)}</span>
+                              {/if}
+                        </dd>
+                  </div>
+                  <div>
+                        <dt>{item.target.kind === 'concept' ? 'RxCUI' : item.target.kind === 'set' ? 'Source' : 'NDC'}</dt>
+                        <dd class="mono">{#if item.target.kind === 'concept'}<RxCui rxcui={item.target.rxcui}/>{:else if item.target.kind === 'set'}openFDA set{:else}{formatNdc(item.target.ndc)}{/if}</dd>
+                  </div>
+                  <div>
+                        <dt>Packages</dt>
+                        <dd class="big">{item.packages}{#if item.excludedPackages}<sup
+                              title="Linked by the load but excluded from the catalog (veterinary or ineligible), so not listed below"
+                        >+{item.excludedPackages} excl.</sup>{/if}</dd>
+                  </div>
+                  <div>
+                        <dt>Loaded</dt>
+                        <dd>{new Date(item.loadedAt).toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'})}</dd>
+                  </div>
+                  <div>
+                        <dt>Formulary</dt>
+                        <dd>{data.scope.name}</dd>
+                  </div>
+      </dl>
 
       {#if item.releasePeriod}
             <section class="field" aria-labelledby="release-heading">
@@ -605,6 +618,21 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
             </section>
       {/if}
 
+      <section class="panel" aria-labelledby="masks-heading">
+            <div class="section-head"><h2 id="masks-heading">Import masks</h2></div>
+            {#await data.related}
+                  <ItemImportMasks itemId={data.item.formularyItemId} masks={data.masks} packages={data.maskInputs} result={maskResult} />
+            {:then relatedItems}
+                  <ItemImportMasks
+                        itemId={data.item.formularyItemId}
+                        masks={data.masks}
+                        packages={data.maskInputs}
+                        related={relatedItems?.items.map(({ id, name }) => ({ id, name })) ?? []}
+                        result={maskResult}
+                  />
+            {/await}
+      </section>
+
       {#if data.packages.length}
             {@const billed = data.packages.flatMap((pkg) => (data.cmsBilling[pkg.ndc] ?? []).map((bill) => ({pkg, bill})))}
             <section aria-labelledby="cms-heading" class="cms panel">
@@ -776,38 +804,43 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
       }
 
       /* Stat tiles: one row of cards across the top, wrapping on narrow views. */
+      /* Infobox facts: label/value rows with hairline rules. */
       .stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-            gap: 0.75rem;
-            margin: 0 0 1.5rem;
-      }
-
-      .stats > div {
-            border: 1px solid var(--line);
-            border-radius: 0.75rem;
-            background: white;
-            padding: 0.75rem 1rem;
-            min-width: 0;
-      }
-
-      .stats dt {
-            color: var(--muted);
+            grid-template-columns: max-content minmax(0, 1fr);
+            margin: 0;
+            padding: 0.4rem 0.75rem;
             font-size: var(--text-xs);
       }
 
+      .stats > div {
+            display: contents;
+      }
+
+      .stats dt,
       .stats dd {
-            margin: 0.35rem 0 0;
-            font-size: 0.95rem;
+            padding: 0.25rem 0;
+            border-top: 1px solid var(--line);
+      }
+
+      .stats > div:first-child > * {
+            border-top: 0;
+      }
+
+      .stats dt {
+            padding-right: var(--space-3);
+            color: var(--ink);
+            font-weight: var(--weight-bold);
+      }
+
+      .stats dd {
+            margin: 0;
             font-variant-numeric: tabular-nums;
             overflow-wrap: anywhere;
       }
 
       .stats dd.big {
-            margin-top: 0.1rem;
-            font-size: var(--text-xl);
             font-weight: var(--weight-bold);
-            line-height: 1.2;
       }
 
       .stats sup {
@@ -865,25 +898,33 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
             color: #9a2a2a;
       }
 
+      /* Wikipedia-style: the article runs down the left, the summary card (infobox) sits right. */
       .layout {
             display: grid;
-            grid-template-columns: 18rem minmax(0, 1fr);
-            gap: 1.5rem;
+            grid-template-columns: minmax(0, 1fr) 18rem;
+            gap: var(--space-4) var(--space-6);
             align-items: start;
       }
 
+      .content {
+            grid-column: 1;
+            grid-row: 1;
+      }
+
       .identity {
+            grid-column: 2;
+            grid-row: 1;
             position: sticky;
-            top: calc(var(--sticky-top, 0px) + 1rem);
+            top: calc(var(--sticky-top, 0px) + var(--space-3));
             overflow: hidden;
-            border: 1px solid var(--line);
-            border-radius: 0.75rem;
-            background: white;
-            box-shadow: 0 1px 2px rgb(27 36 48 / 4%), 0 8px 24px -12px rgb(27 36 48 / 10%);
+            border: 1px solid var(--color-border-strong);
+            border-radius: var(--radius-sm);
+            background: var(--color-bg);
+            font-size: var(--text-sm);
       }
 
       .field {
-            padding: 0.9rem 1rem;
+            padding: 0.5rem 0.75rem;
             border-bottom: 1px solid #f0f3f6;
       }
 
@@ -904,22 +945,19 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
       .content,
       .records {
             display: grid;
-            gap: var(--space-6);
+            gap: var(--space-4);
             min-width: 0;
       }
 
       /* Packages and billing are wide tables: they run the page's full width under the overview. */
       .records {
-            margin-top: var(--space-6);
+            margin-top: var(--space-4);
       }
 
-      /* Every content section is a card of the same weight as the identity panel. */
+      /* Content sections are article blocks, not cards: a titled rule and the content. */
       .panel {
             margin: 0;
-            border: 1px solid var(--line);
-            border-radius: 0.75rem;
-            background: white;
-            padding: 1rem 1.25rem;
+            padding: 0;
             min-width: 0;
       }
 
@@ -937,8 +975,8 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
             align-items: baseline;
             gap: 0.25rem;
             margin: 0;
-            padding-bottom: 0.4rem;
-            border-bottom: 1px solid var(--line);
+            padding-bottom: 0.15rem;
+            border-bottom: 1px solid var(--color-border-strong);
       }
 
       .section-head h2 {
@@ -949,7 +987,13 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
       @media (max-width: 860px) {
             .layout {
                   grid-template-columns: minmax(0, 1fr);
-                  gap: 1.5rem;
+                  gap: var(--space-4);
+            }
+
+            .identity,
+            .content {
+                  grid-column: 1;
+                  grid-row: auto;
             }
 
             .identity {
@@ -1119,10 +1163,10 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
             margin: 0.4rem 0 0;
       }
 
-      /* Section titles match the detail template's (.detail-section-title). */
+      /* Section titles match the detail template's article headings (.detail-section-title). */
       h2 {
-            margin: 0 0 var(--space-3);
-            font-size: var(--text-sm);
+            margin: 0 0 var(--space-2);
+            font-size: 0.95rem;
             font-weight: var(--weight-bold);
             color: var(--color-ink);
       }
@@ -1204,7 +1248,7 @@ A sourced name for injectable glucose shows as dextrose (`dextroseName`), in the
                   radial-gradient(120% 140% at 0% 0%, rgb(84 128 196 / 28%), transparent 60%),
                   linear-gradient(160deg, #142033, #0b111b);
             color: #f4f7fb;
-            padding: 1.1rem 1rem 1.25rem;
+            padding: 0.75rem 0.75rem 0.85rem;
       }
 
       /* The page title, folded into the band once it scrolls away. */

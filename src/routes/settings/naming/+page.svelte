@@ -5,32 +5,34 @@
 Edits the name template, each active and diluent's pattern, the joiners between components and
 between a combination product's ingredients, letter case and the untitled name in `TokenField`s (tokens as chips with click-to-insert or click-to-toggle
 optional `*`, wide marked spaces), and the unit and diluent format: space before units, unit
-case under UPPER/lower case, added or final diluent volume, gram and microgram labels, and
+case under UPPER/lower case, fractional amounts as decimals, mixed numbers or typeset
+fractions (4.5, 4 1/2, 4½), added or final diluent volume, gram and microgram labels, and
 common diluents as abbreviations (D5W, LR, NS or 0.9% NaCl). Shows a live preview of sample compounds. Saving renames every draft compound.
 Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 -->
 <script lang="ts">
-      import type {PageProps} from './$types';
-      import {enhance} from '$app/forms';
-      import {untrack} from 'svelte';
-      import {Button, Card} from '#lib/components/ui/index.ts';
-      import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
-      import TokenField from '#lib/components/settings/TokenField.svelte';
-      import type {TokenOption} from '#lib/components/settings/token-field.ts';
-      import {
-            buildCompoundName,
-            type CompoundNaming,
-            DILUENT_STYLES,
-            GRAM_LABELS,
-            MICROGRAM_LABELS,
-            NAME_CASES,
-            SALINE_LABELS,
-            UNIT_CASES,
-            UNIT_SPACINGS,
-            VOLUME_SOURCES
-      } from '#lib/compounds/compound-naming.ts';
+	import type { PageProps } from './$types';
+	import { enhance } from '$app/forms';
+	import { untrack } from 'svelte';
+	import { Button, Card } from '#lib/components/ui/index.ts';
+	import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
+	import TokenField from '#lib/components/settings/TokenField.svelte';
+	import type { TokenOption } from '#lib/components/settings/token-field.ts';
+	import {
+		buildCompoundName,
+		DILUENT_STYLES,
+		GRAM_LABELS,
+		MICROGRAM_LABELS,
+		NAME_CASES,
+		NUMBER_STYLES,
+		SALINE_LABELS,
+		UNIT_CASES,
+		UNIT_SPACINGS,
+		VOLUME_SOURCES,
+		type CompoundNaming
+	} from '#lib/compounds/compound-naming.ts';
 
-      let { data, form }: PageProps = $props();
+	let { data, form }: PageProps = $props();
 
 	const initial = untrack(() => data);
 	let naming = $state<CompoundNaming>({ ...initial.settings.compoundNaming });
@@ -46,6 +48,11 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 		upper: 'UPPER CASE',
 		lower: 'lower case',
 		title: 'Title Case'
+	};
+	const NUMBER_LABELS: Record<string, string> = {
+		decimal: 'Decimal (4.5 g)',
+		mixed: 'Mixed number (4 1/2 g)',
+		typeset: 'Mixed number, typeset fraction (4½ g)'
 	};
 	const SPACING_LABELS: Record<string, string> = { space: '40 mg', none: '40mg' };
 	const UNIT_CASE_LABELS: Record<string, string> = {
@@ -188,6 +195,12 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 
 		<Card title="Units and diluents">
 			<div class="pair">
+				<label class="field">
+					<span class="field-label">Fractional amounts</span>
+					<select name="numberStyle" bind:value={naming.numberStyle}>
+						{#each NUMBER_STYLES as value (value)}<option {value}>{NUMBER_LABELS[value]}</option>{/each}
+					</select>
+				</label>
 				<label class="field">
 					<span class="field-label">Space before units</span>
 					<select name="unitSpacing" bind:value={naming.unitSpacing}>

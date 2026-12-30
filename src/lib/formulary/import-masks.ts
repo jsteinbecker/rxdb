@@ -1,10 +1,13 @@
 /**
- * Import masks: formulary rules that keep matching packages out when a product is
- * loaded. A mask is a list of conditions that must all hold; a package is masked
- * when any enabled mask matches it. A fact the sources never gave (no parsed
- * size, unknown multi-dose status) matches no condition, so a gap never masks.
+ * Import masks: rules that keep matching packages off a formulary item. A mask
+ * is a list of conditions that must all hold; a package is masked when any
+ * enabled mask that applies to its item matches it. A mask names the items it
+ * applies to (an SCD and its siblings), or none to apply to every item. A fact
+ * the sources never gave (no parsed size, unknown multi-dose status) matches no
+ * condition, so a gap never masks.
  *
- * Masks only act on load. Packages already linked stay until they are removed.
+ * Masks act on every load and refresh of an item, and saving an item's mask
+ * unlinks the packages it already matches.
  *
  * @module
  */
@@ -12,7 +15,7 @@ import { mgPer, mlPer } from '../medication/units';
 
 export type MaskTextField = 'doseForm' | 'container' | 'packaging' | 'labeler';
 export type MaskNumberField = 'volumeMl' | 'massMg' | 'count' | 'packQty';
-export type MaskBooleanField = 'multiDose';
+export type MaskBooleanField = 'multiDose' | 'addVantage';
 export type MaskField = MaskTextField | MaskNumberField | MaskBooleanField;
 
 export type MaskTextOp = 'is' | 'isNot' | 'contains' | 'notContains';
@@ -23,6 +26,9 @@ export type MaskCondition =
 	| { field: MaskNumberField; op: MaskNumberOp; value: number }
 	| { field: MaskBooleanField; op: 'is'; value: boolean };
 
+/** A formulary item a mask applies to; the name is kept for lists that don't load items. */
+export type MaskItem = { id: string; name: string };
+
 export type ImportMask = {
 	/** Stable key for editing and deleting. */
 	id: string;
@@ -31,13 +37,17 @@ export type ImportMask = {
 	enabled: boolean;
 	/** All must hold for the mask to match. */
 	conditions: MaskCondition[];
+	/** The items it applies to; empty applies to every item. */
+	items: MaskItem[];
 };
 
-/** The package facts a mask reads. `ExternalPackage` satisfies it. */
+/** The package facts a mask reads; see `maskInputOf` and `maskInputOfRow`. */
 export type MaskInput = {
 	doseForm: string | null;
 	description: string | null;
-	labelerName: string | null;
+	labeler: string | null;
+	/** Label and brand titles, read for system names such as ADD-Vantage. */
+	titles: (string | null)[];
 	isMultiDose: boolean | null;
 	size: {
 		kind: 'volume' | 'mass' | 'count';
@@ -62,8 +72,11 @@ export const MASK_FIELDS: {
 	{ field: 'massMg', label: 'Container mass', type: 'number', unit: 'mg' },
 	{ field: 'count', label: 'Units per container', type: 'number' },
 	{ field: 'packQty', label: 'Containers per package', type: 'number' },
-	{ field: 'multiDose', label: 'Multi-dose', type: 'boolean' }
+	{ field: 'multiDose', label: 'Multi-dose', type: 'boolean' },
+	{ field: 'addVantage', label: 'ADD-Vantage', type: 'boolean' }
 ];
+
+const ADD_VANTAGE = /\badd[\s-]?vantage\b/i;
 
 export const TEXT_OPS: { op: MaskTextOp; label: string }[] = [
 	{ op: 'is', label: 'is' },
@@ -93,7 +106,7 @@ export function maskValue(item: MaskInput, field: MaskField): string | number | 
 		case 'packaging':
 			return item.description;
 		case 'labeler':
-			return item.labelerName;
+			return item.labeler;
 		case 'volumeMl': {
 			const factor = size?.kind === 'volume' ? mlPer(size.unit) : null;
 			return factor === null || !size ? null : size.value * factor;
@@ -108,6 +121,8 @@ export function maskValue(item: MaskInput, field: MaskField): string | number | 
 			return size?.packQty ?? null;
 		case 'multiDose':
 			return item.isMultiDose;
+		case 'addVantage':
+			return [item.description, ...item.titles].some((text) => text && ADD_VANTAGE.test(text));
 	}
 }
 
@@ -137,7 +152,15 @@ export function conditionMatches(item: MaskInput, condition: MaskCondition): boo
 	}
 }
 
-/** The first enabled mask that matches the package, or null. */
+/** Whether a mask applies to the formulary item (always, for a mask naming no items). */
+export const appliesTo = (mask: ImportMask, formularyItemId: string | null) =>
+	mask.items.length === 0 || mask.items.some((item) => item.id === formularyItemId);
+
+/** The masks that act on one item. */
+export const masksFor = (masks: ImportMask[], formularyItemId: string) =>
+	masks.filter((mask) => appliesTo(mask, formularyItemId));
+
+/** The first enabled mask that matches the package, or null. Pass `masksFor` an item's masks. */
 export function matchingMask(item: MaskInput, masks: ImportMask[]): ImportMask | null {
 	return (
 		masks.find(
@@ -170,7 +193,7 @@ export function parseMaskCondition(value: unknown): MaskCondition | null {
 	}
 	if (type === 'boolean') {
 		const flag = raw.value === true || raw.value === 'true' ? true : raw.value === false || raw.value === 'false' ? false : null;
-		return flag === null ? null : { field: 'multiDose', op: 'is', value: flag };
+		return flag === null ? null : { field: raw.field as MaskBooleanField, op: 'is', value: flag };
 	}
 	return null;
 }
@@ -184,7 +207,15 @@ export function parseImportMask(value: unknown): ImportMask | null {
 		? raw.conditions.flatMap((entry) => parseMaskCondition(entry) ?? [])
 		: [];
 	if (!id || !name || !conditions.length) return null;
-	return { id, name, enabled: raw.enabled !== false, conditions };
+	const items = Array.isArray(raw.items)
+		? raw.items.flatMap((entry): MaskItem[] => {
+				const item = entry as Record<string, unknown> | null;
+				return item && typeof item.id === 'string' && item.id
+					? [{ id: item.id, name: typeof item.name === 'string' ? item.name : item.id }]
+					: [];
+			})
+		: [];
+	return { id, name, enabled: raw.enabled !== false, conditions, items };
 }
 
 export function parseImportMasks(value: unknown): ImportMask[] {
@@ -210,9 +241,87 @@ export function describeMask(mask: ImportMask): string {
 					: TEXT_OPS.find((entry) => entry.op === condition.op)!.label;
 			const value =
 				typeof condition.value === 'number'
-					? `${condition.value}${field.unit ? ` ${field.unit}` : ''}`
+					? formatAmount(condition.field, condition.value)
 					: `“${condition.value}”`;
 			return `${field.label} ${op} ${value}`;
 		})
 		.join(' and ');
+}
+
+/** "40.5 g", "250 mL", "1 L", "25": masses and volumes in the unit a person would write. */
+export function formatAmount(field: MaskField, value: number): string {
+	const round = (n: number) => String(Math.round(n * 1000) / 1000);
+	if (field === 'massMg') return value >= 1000 ? `${round(value / 1000)} g` : `${round(value)} mg`;
+	if (field === 'volumeMl') return value >= 1000 ? `${round(value / 1000)} L` : `${round(value)} mL`;
+	return round(value);
+}
+
+/** Mask input from a provider package. */
+export const maskInputOf = (item: {
+	doseForm: string | null;
+	description: string | null;
+	labelerName: string | null;
+	isMultiDose: boolean | null;
+	splTitle?: string | null;
+	brandName?: string | null;
+	size: MaskInput['size'];
+}): MaskInput => ({
+	doseForm: item.doseForm,
+	description: item.description,
+	labeler: item.labelerName,
+	isMultiDose: item.isMultiDose,
+	titles: [item.splTitle ?? null, item.brandName ?? null],
+	size: item.size
+});
+
+/** Mask input from a formulary row, as the item page holds them. */
+export const maskInputOfRow = (row: {
+	doseForm: string | null;
+	description: string | null;
+	labeler: string | null;
+	isMultiDose: boolean | null;
+	displayTitle?: string | null;
+	brandName?: string | null;
+	size: MaskInput['size'];
+}): MaskInput => ({
+	doseForm: row.doseForm,
+	description: row.description,
+	labeler: row.labeler,
+	isMultiDose: row.isMultiDose,
+	titles: [row.displayTitle ?? null, row.brandName ?? null],
+	size: row.size
+});
+
+/**
+ * Ready-made conditions drawn from an item's own packages, so a mask can be
+ * built by picking "40.5 g vial" or "Injection, Solution" instead of typing.
+ * Each lists how many of the packages it matches.
+ */
+export function maskSuggestions(
+	packages: MaskInput[]
+): { label: string; condition: MaskCondition; count: number }[] {
+	const out = new Map<string, { label: string; condition: MaskCondition; count: number }>();
+	const add = (label: string, condition: MaskCondition) => {
+		const key = JSON.stringify(condition);
+		const count = packages.filter((pkg) => conditionMatches(pkg, condition)).length;
+		if (count && !out.has(key)) out.set(key, { label, condition, count });
+	};
+	for (const pkg of packages) {
+		if (pkg.doseForm) add(pkg.doseForm, { field: 'doseForm', op: 'is', value: pkg.doseForm });
+		for (const field of ['massMg', 'volumeMl'] as const) {
+			const value = maskValue(pkg, field);
+			if (typeof value === 'number')
+				add(`${formatAmount(field, value)} ${pkg.size?.container.toLowerCase() ?? ''}`.trim(), {
+					field,
+					op: 'eq',
+					value
+				});
+		}
+		if (pkg.size?.container) add(pkg.size.container, { field: 'container', op: 'is', value: pkg.size.container });
+		if (pkg.size && pkg.size.packQty > 1)
+			add(`Packs of ${pkg.size.packQty}`, { field: 'packQty', op: 'eq', value: pkg.size.packQty });
+		if (maskValue(pkg, 'addVantage') === true) add('ADD-Vantage', { field: 'addVantage', op: 'is', value: true });
+		if (pkg.isMultiDose === true) add('Multi-dose', { field: 'multiDose', op: 'is', value: true });
+	}
+	return [...out.values()];
 }

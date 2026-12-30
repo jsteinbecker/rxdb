@@ -920,15 +920,104 @@
             border-top: 0;
       }
 
+      /* Article layout: every section flows down the left column; the package facts are the
+         summary card (infobox) floated in the right column across all rows, like Wikipedia. */
       .package-detail.cards {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: var(--space-4);
+            grid-template-columns: minmax(0, 1fr) 19rem;
+            gap: var(--space-4) var(--space-6);
             align-items: start;
       }
 
-      @media (max-width: 900px) {
+      .package-detail.cards > *,
+      .package-detail.cards > .wide,
+      .package-detail.cards > .detail-section.wide {
+            grid-column: 1;
+      }
+
+      .package-detail.cards > .detail-column {
+            display: contents;
+      }
+
+      .package-detail.cards .detail-section.infobox {
+            grid-column: 2;
+            grid-row: 1 / span 40;
+            position: sticky;
+            top: calc(var(--sticky-top, 0px) + var(--space-3));
+            --section-pad-x: var(--space-2);
+            --section-pad-y: var(--space-2);
+            padding: var(--section-pad-y) var(--section-pad-x);
+            border: 1px solid var(--color-border-strong);
+            border-radius: var(--radius-sm);
+            background: var(--color-bg);
+            font-size: var(--text-xs);
+      }
+
+      .package-detail.cards .detail-section.infobox > h4:first-child {
+            justify-content: center;
+            margin: 0 0 var(--space-2);
+            padding: 0.2rem 0;
+            border: 0;
+            border-radius: var(--radius-sm);
+            background: var(--color-accent-soft);
+            color: var(--color-ink);
+            font-size: var(--text-sm);
+      }
+
+      .package-detail .infobox-media {
+            display: grid;
+            justify-items: center;
+            gap: var(--space-1);
+            margin-bottom: var(--space-2);
+            padding-bottom: var(--space-2);
+            border-bottom: 1px solid var(--color-border);
+            text-align: center;
+      }
+
+      .package-detail .infobox-media .appearance-card {
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-1);
+            max-width: none;
+            padding: 0;
+            border: 0;
+      }
+
+      .package-detail .infobox-media .appearance-card figcaption {
+            font-size: var(--text-xs);
+            text-align: center;
+      }
+
+      .package-detail .infobox-media .pill-links {
+            justify-content: center;
+      }
+
+      .package-detail .infobox-media-edit {
+            margin: 0;
+            color: var(--color-ink-faint);
+            font-size: 0.68rem;
+      }
+
+      .package-detail.cards .infobox dl {
+            grid-template-columns: minmax(5.5rem, max-content) minmax(0, 1fr);
+            font-size: var(--text-xs);
+      }
+
+      .package-detail.cards .infobox dt {
+            font-weight: var(--weight-bold);
+            color: var(--color-ink);
+            line-height: calc(var(--text-xs) * 1.4);
+      }
+
+      @media (max-width: 1000px) {
             .package-detail.cards {
                   grid-template-columns: minmax(0, 1fr);
+            }
+
+            .package-detail.cards .detail-section.infobox {
+                  grid-column: 1;
+                  grid-row: auto;
+                  position: static;
+                  order: -1;
             }
       }
 
@@ -940,7 +1029,7 @@
 
       .package-detail.cards dd > .edit {
             position: absolute;
-            top: 0;
+            top: 0.2rem;
             right: 0;
             margin: 0;
       }
@@ -949,25 +1038,43 @@
             gap: var(--space-4);
       }
 
+      /* Section headings: the template's article-style title over a rule (detail.css).
+         Headings that aren't a section's first child (RxNorm's) get the title without the rule. */
       .package-detail.cards h4 {
-            margin: 0 0 var(--space-3);
+            margin: 0 0 var(--space-2);
             color: var(--color-ink);
-            font-size: var(--text-sm);
+            font-size: 0.95rem;
             font-weight: var(--weight-bold);
             letter-spacing: 0;
             text-transform: none;
       }
 
       .package-detail.cards dl {
-            grid-template-columns: minmax(7.5rem, max-content) minmax(0, 1fr);
-            gap: var(--space-2) var(--space-4);
+            grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+            gap: 0;
+            align-items: stretch;
             font-size: var(--text-sm);
             line-height: 1.4;
       }
 
+      .package-detail.cards dt,
+      .package-detail.cards dd {
+            padding-top: 0.2rem;
+            padding-bottom: 0.2rem;
+            border-top: 1px solid var(--color-border);
+      }
+
+      .package-detail.cards dl > dt:first-of-type,
+      .package-detail.cards dl > dt:first-of-type + dd {
+            padding-top: 0;
+            border-top: 0;
+      }
+
       .package-detail.cards dt {
+            padding-right: var(--space-4);
             color: var(--color-ink-muted);
-            font-size: inherit;
+            font-size: var(--text-xs);
+            line-height: calc(var(--text-sm) * 1.4);
             font-weight: var(--weight-regular);
             white-space: normal;
       }
@@ -982,8 +1089,8 @@
       .package-detail.cards dt.group,
 .package-detail.cards dd.group {
             margin-top: var(--space-2);
-            padding-top: var(--space-3);
-            border-top: 1px solid var(--color-border);
+            padding-top: var(--space-2);
+            border-top: 1px solid var(--color-border-strong);
       }
 
       .package-detail.cards a {
