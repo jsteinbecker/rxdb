@@ -2,8 +2,9 @@
 @component
 The header of a record (detail) page, in one pattern for every kind of record.
 
-Renders a small muted eyebrow (the record's kind and code), the title, one muted meta line
-(facts joined by dots), and the page's actions right-aligned on the title's row.
+Renders a compact page header: a small kind tag with the record's code, the title, one
+muted meta line (facts joined by dots), and the page's actions right-aligned, all above a
+hairline rule that separates it from the sections.
 `notices` render under the header, full width, for status banners.
 
 Usage:
@@ -52,7 +53,9 @@ Usage:
 		flex-wrap: wrap;
 		align-items: flex-start;
 		gap: var(--space-3) var(--space-6);
-		margin-bottom: var(--space-5);
+		margin-bottom: var(--space-3);
+		padding-bottom: var(--space-2);
+		border-bottom: 1px solid var(--color-border);
 	}
 
 	.text {
@@ -62,17 +65,23 @@ Usage:
 
 	.eyebrow {
 		display: flex;
+		align-items: center;
 		gap: var(--space-2);
 		margin: 0 0 var(--space-1);
 		color: var(--color-ink-faint);
-		font-size: var(--text-xs);
+		font-size: 0.68rem;
 		font-weight: var(--weight-medium);
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 	}
 
 	.code {
+		padding: 0.05rem 0.4rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sm);
+		background: var(--color-surface);
 		color: var(--color-ink-muted);
+		font-size: var(--text-xs);
 		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 		letter-spacing: 0;
 		text-transform: none;
@@ -81,7 +90,7 @@ Usage:
 	h1 {
 		margin: 0;
 		color: var(--color-ink);
-		font-size: var(--text-xl);
+		font-size: 1.3rem;
 		font-weight: var(--weight-bold);
 		line-height: 1.25;
 		letter-spacing: -0.01em;
@@ -90,7 +99,7 @@ Usage:
 	.meta {
 		display: flex;
 		flex-wrap: wrap;
-		margin: var(--space-2) 0 0;
+		margin: var(--space-1) 0 0;
 		color: var(--color-ink-muted);
 		font-size: var(--text-sm);
 		line-height: 1.5;
@@ -121,6 +130,6 @@ Usage:
 	.notices {
 		display: grid;
 		gap: var(--space-2);
-		margin: calc(-1 * var(--space-2)) 0 var(--space-5);
+		margin: 0 0 var(--space-3);
 	}
 </style>

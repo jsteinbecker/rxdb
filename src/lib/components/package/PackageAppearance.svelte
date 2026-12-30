@@ -104,16 +104,21 @@ Usage:
           margin: 0;
     }
 
+    /* Pill picture beside its description, so the card is one short row. */
     .appearance-card {
           display: flex;
-          flex-direction: column;
           align-items: center;
-          gap: 0.5rem;
+          gap: 0.85rem;
           margin: 0;
-          padding: 0.75rem;
-          max-width: 16rem;
-          border: 1px solid #e0e7f0;
-          border-radius: 8px;
+          padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+          max-width: 30rem;
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-md);
+    }
+
+    .appearance-card > :global(:first-child) {
+          flex: 0 0 auto;
+          max-width: 11rem;
     }
 
     .appearance-card.text-only {
@@ -122,13 +127,8 @@ Usage:
     }
 
     .appearance-card figcaption {
-          font-size: 0.85rem;
+          font-size: var(--text-sm);
           line-height: 1.35;
-          text-align: center;
-    }
-
-    .appearance-card.text-only figcaption {
-          text-align: left;
     }
 
     .pill-links {
@@ -136,8 +136,8 @@ Usage:
           flex-wrap: wrap;
           align-items: baseline;
           gap: 0.25rem 0.75rem;
-          font-size: 0.8rem;
-          color: var(--muted, #777);
+          font-size: var(--text-xs);
+          color: var(--color-ink-muted);
           margin: 0;
     }
 
