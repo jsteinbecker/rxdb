@@ -283,10 +283,10 @@ actions (`?/override`, `?/exclude`, `?/releaseQuarantine`, `?/setDosingMeasure`,
 <style>
       .back {
             display: inline-flex;
-            gap: 0.4rem;
-            margin-bottom: var(--space-4);
+            gap: 0.35rem;
+            margin-bottom: var(--space-2);
             color: var(--color-ink-muted);
-            font-size: var(--text-sm);
+            font-size: var(--text-xs);
             font-weight: var(--weight-medium);
             text-decoration: none;
       }

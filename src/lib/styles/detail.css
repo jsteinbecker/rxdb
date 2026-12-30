@@ -6,7 +6,7 @@
 .detail-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--space-4);
+	gap: var(--space-3);
 	align-items: start;
 }
 
@@ -17,7 +17,7 @@
 
 .detail-column {
 	display: grid;
-	gap: var(--space-4);
+	gap: var(--space-3);
 	align-content: start;
 	min-width: 0;
 }
@@ -29,42 +29,73 @@
 }
 
 .detail-section {
+	--section-pad-x: var(--space-4);
+	--section-pad-y: var(--space-3);
 	min-width: 0;
-	padding: var(--space-4) var(--space-5);
+	padding: var(--section-pad-y) var(--section-pad-x);
 	border: 1px solid var(--color-border);
-	border-radius: var(--radius-lg);
+	border-radius: var(--radius-md);
 	background: var(--color-surface);
+	box-shadow: 0 1px 2px rgb(24 33 47 / 0.04);
 }
 
-.detail-section-head {
+/* The heading is a slim strip across the panel's top edge, like a pro app's pane header. */
+.detail-section-head,
+.detail-section > h4:first-child {
 	display: flex;
-	align-items: baseline;
+	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-3);
-	margin-bottom: var(--space-3);
+	min-height: 2.25rem;
+	margin: calc(-1 * var(--section-pad-y)) calc(-1 * var(--section-pad-x)) var(--section-pad-y);
+	padding: var(--space-1) var(--section-pad-x);
+	border-bottom: 1px solid var(--color-border);
+	border-radius: var(--radius-md) var(--radius-md) 0 0;
+	background: var(--color-bg);
+}
+
+.detail-section-title,
+.detail-section > h4:first-child {
+	color: var(--color-ink-muted);
+	font-size: 0.7rem;
+	font-weight: var(--weight-bold);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 }
 
 .detail-section-title {
 	margin: 0;
-	color: var(--color-ink);
-	font-size: var(--text-sm);
-	font-weight: var(--weight-bold);
-	letter-spacing: 0;
-	text-transform: none;
 }
 
+/* Label/value rows read as a tight table: small muted labels, hairline row rules. */
 .fields {
 	display: grid;
-	grid-template-columns: minmax(7.5rem, max-content) minmax(0, 1fr);
-	gap: var(--space-2) var(--space-4);
-	align-items: baseline;
+	grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+	gap: 0;
+	/* Stretch (not baseline) so each row's rule lines up across both cells. */
+	align-items: stretch;
 	margin: 0;
 	font-size: var(--text-sm);
 	line-height: 1.4;
 }
 
+.fields > dt,
+.fields > dd {
+	padding: 0.35rem 0;
+	border-top: 1px solid var(--color-border);
+}
+
+.fields > dt:first-of-type,
+.fields > dt:first-of-type + dd {
+	border-top: 0;
+	padding-top: 0;
+}
+
 .fields > dt {
+	padding-right: var(--space-4);
 	color: var(--color-ink-muted);
+	font-size: var(--text-xs);
+	line-height: calc(var(--text-sm) * 1.4);
 	font-weight: var(--weight-regular);
 }
 

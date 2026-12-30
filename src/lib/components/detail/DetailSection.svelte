@@ -1,6 +1,6 @@
 <!--
 @component
-One section of a detail page: a card with a small heading and optional actions.
+One section of a detail page: a bordered panel with a slim uppercase header strip and optional actions.
 
 Sections sit in a `DetailGrid`; `wide` spans every column. Put label/value facts in a
 `Fields`.

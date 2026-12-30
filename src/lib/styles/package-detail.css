@@ -66,6 +66,11 @@
             flex: 0 0 100%;
       }
 
+      /* In a card the heading strip bleeds to the panel edges, so it is wider than 100%. */
+      .package-detail.cards .identification > h4 {
+            flex-basis: calc(100% + 2 * var(--section-pad-x));
+      }
+
       .package-detail .citations {
             border-top: 1px solid #e3e8ee;
             padding-top: 0.6rem;
@@ -922,7 +927,7 @@
 
       .package-detail.cards {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: var(--space-4);
+            gap: var(--space-3);
             align-items: start;
       }
 
@@ -940,34 +945,56 @@
 
       .package-detail.cards dd > .edit {
             position: absolute;
-            top: 0;
+            top: 0.35rem;
             right: 0;
             margin: 0;
       }
 
       .package-detail.cards .stack {
-            gap: var(--space-4);
+            gap: var(--space-3);
       }
 
+      /* Section headings: the template's slim header strip (detail.css). Headings that
+         aren't a section's first child (RxNorm's) keep the same small caps without the strip. */
       .package-detail.cards h4 {
-            margin: 0 0 var(--space-3);
-            color: var(--color-ink);
-            font-size: var(--text-sm);
+            margin: 0 0 var(--space-2);
+            color: var(--color-ink-muted);
+            font-size: 0.7rem;
             font-weight: var(--weight-bold);
-            letter-spacing: 0;
-            text-transform: none;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+      }
+
+      .package-detail.cards .detail-section > h4:first-child {
+            margin: calc(-1 * var(--section-pad-y)) calc(-1 * var(--section-pad-x)) var(--section-pad-y);
       }
 
       .package-detail.cards dl {
-            grid-template-columns: minmax(7.5rem, max-content) minmax(0, 1fr);
-            gap: var(--space-2) var(--space-4);
+            grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+            gap: 0;
+            align-items: stretch;
             font-size: var(--text-sm);
             line-height: 1.4;
       }
 
+      .package-detail.cards dt,
+      .package-detail.cards dd {
+            padding-top: 0.35rem;
+            padding-bottom: 0.35rem;
+            border-top: 1px solid var(--color-border);
+      }
+
+      .package-detail.cards dl > dt:first-of-type,
+      .package-detail.cards dl > dt:first-of-type + dd {
+            padding-top: 0;
+            border-top: 0;
+      }
+
       .package-detail.cards dt {
+            padding-right: var(--space-4);
             color: var(--color-ink-muted);
-            font-size: inherit;
+            font-size: var(--text-xs);
+            line-height: calc(var(--text-sm) * 1.4);
             font-weight: var(--weight-regular);
             white-space: normal;
       }
@@ -982,8 +1009,8 @@
       .package-detail.cards dt.group,
 .package-detail.cards dd.group {
             margin-top: var(--space-2);
-            padding-top: var(--space-3);
-            border-top: 1px solid var(--color-border);
+            padding-top: var(--space-2);
+            border-top: 1px solid var(--color-border-strong);
       }
 
       .package-detail.cards a {
