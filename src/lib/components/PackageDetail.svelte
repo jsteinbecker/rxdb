@@ -109,7 +109,7 @@ Usage:
             onstoplocalconcept?: () => void;
             /** Each appearance's photo and measured layout; may still be on its way. */
             pillMedia?: PillMedia | Promise<PillMedia>;
-            /** Lays sections out as matching cards on the detail page grid (the NDC page). @default false */
+            /** Lays the page out as an article (the NDC page): flowing sections on the left, and the package facts with the pill as a summary card (infobox) on the right. @default false */
             cards?: boolean;
             /** The page header already shows the NDC, brand, generic and labeler; don't repeat them. @default false */
             headerFacts?: boolean;
@@ -827,7 +827,7 @@ Usage:
             </p>
       {/if}
       <!-- What the package looks like comes first: it is how a pharmacist confirms they hold the right one. -->
-      {#if appearances.length}
+      {#if appearances.length && !cards}
       <section class:detail-section={cards} class="wide identification">
             <h4>Appearance{@render edit(
                   appearances.flatMap((_, i) => [
@@ -844,8 +844,24 @@ Usage:
       {/if}
 
       <div class="column" class:detail-column={cards}>
-      <section class:detail-section={cards}>
+      <!-- On the NDC page the package facts are the summary card (infobox), with the pill on top. -->
+      <section class:detail-section={cards} class:infobox={cards}>
             <h4>Package</h4>
+            {#if cards && appearances.length}
+                  <div class="infobox-media">
+                        <PackageAppearance {appearances} doseForm={item.doseForm} ndc={item.ndc} {pillMedia} {labelPhotoOf}/>
+                        <p class="infobox-media-edit">Appearance{@render edit(
+                  appearances.flatMap((_, i) => [
+                        ...['colors', 'shape', 'sizeMm', 'score', 'profile', 'imprint'].map(
+                              (field) => `details.spl.appearances.${i}.${field}`
+                        ),
+                        pillIlnKey(i)
+                  ]),
+                  'pill appearance',
+                  'spl'
+            )}</p>
+                  </div>
+            {/if}
             <dl>
                   {#if !headerFacts}
                   <dt class="key">NDC</dt>

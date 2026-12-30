@@ -53,8 +53,8 @@ Usage:
 		flex-wrap: wrap;
 		align-items: flex-start;
 		gap: var(--space-3) var(--space-6);
-		margin-bottom: var(--space-4);
-		padding-bottom: var(--space-4);
+		margin-bottom: var(--space-3);
+		padding-bottom: var(--space-2);
 		border-bottom: 1px solid var(--color-border);
 	}
 
@@ -130,6 +130,6 @@ Usage:
 	.notices {
 		display: grid;
 		gap: var(--space-2);
-		margin: 0 0 var(--space-4);
+		margin: 0 0 var(--space-3);
 	}
 </style>
