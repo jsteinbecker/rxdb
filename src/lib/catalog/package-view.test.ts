@@ -39,7 +39,9 @@ test('read precedence prefers snapshot facts, then SPL, linked product, and dire
 	assert.equal(view.facts.doseForm, 'CAPSULE');
 	assert.equal(view.facts.labelerName, 'Directory labeler');
 	assert.equal(view.facts.brandName, 'Example');
-	assert.equal(view.facts.isMultiDose, false);
+	// A fresh unknown must not resurrect a stale container classification.
+	assert.equal(view.facts.isMultiDose, null);
+	assert.equal(packageView(undefined, fallback).facts.isMultiDose, false);
 	assert.equal(packageView({ ...item, doseForm: 'POWDER' }, fallback).facts.doseForm, 'POWDER');
 	assert.equal(packageView(undefined, fallback).facts.doseForm, 'TABLET');
 });

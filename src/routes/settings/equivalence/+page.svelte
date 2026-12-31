@@ -6,13 +6,31 @@ Streams the formulary's current values, then renders `EquivalenceGroups` to add,
 remove groups. Posts to `?/saveGroup`, `?/saveGroups` and `?/deleteGroup`.
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import Bone from '#lib/components/loading/Bone.svelte';
-	import { Card } from '#lib/components/ui/index.ts';
-	import EquivalenceGroups from '#lib/components/EquivalenceGroups.svelte';
-	import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
+      import type {PageProps} from './$types';
+      import Bone from '#lib/components/loading/Bone.svelte';
+      import {Card} from '#lib/components/ui/index.ts';
+      import EquivalenceGroups from '#lib/components/EquivalenceGroups.svelte';
+      import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
 
-	let { data, form }: PageProps = $props();
+      let { data, form }: PageProps = $props();
+
+	// Each successful action streams fresh facets. Keep the editor and its
+	// selected attribute mounted while the next set is loading.
+	let facets = $state.raw<Awaited<PageProps['data']['facets']>>();
+	let loadFailed = $state(false);
+	$effect(() => {
+		let active = true;
+		loadFailed = false;
+		data.facets.then(
+			(next) => {
+				if (active) facets = next;
+			},
+			() => {
+				if (active) loadFailed = true;
+			}
+		);
+		return () => { active = false; };
+	});
 </script>
 
 <SettingsSection slug="equivalence">
@@ -27,16 +45,19 @@ remove groups. Posts to `?/saveGroup`, `?/saveGroups` and `?/deleteGroup`.
 		</p>
 	{/snippet}
 	<Card title="Groups">
-		{#await data.facets}
-			<div class="loading" aria-busy="true"><Bone h="2.25rem" /><Bone h="2.25rem" w="70%" /></div>
-		{:then facets}
+		{#if loadFailed}
+			<p role="alert">Could not load current formulary values. Reload the page to try again.</p>
+		{/if}
+		{#if facets}
 			<EquivalenceGroups
 				groups={data.settings.equivalenceGroups}
 				values={facets.dimensionValues}
 				message={form && 'message' in form ? form.message : null}
 				savedGroup={form && 'savedGroup' in form ? form.savedGroup : null}
 			/>
-		{/await}
+		{:else if !loadFailed}
+			<div class="loading" aria-busy="true"><Bone h="2.25rem" /><Bone h="2.25rem" w="70%" /></div>
+		{/if}
 	</Card>
 </SettingsSection>
 

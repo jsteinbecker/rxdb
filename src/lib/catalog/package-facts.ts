@@ -6,49 +6,44 @@
  *
  * @module
  */
+import {classifyMultiDose, parseUnitOfUse, restateUnitOfUse, type UnitOfUseSize} from './ndc-packaging';
+import {multiDoseFromLabel, suppliedSingleDose} from '../labels/label-multidose';
 import {
-	classifyMultiDose,
-	parseUnitOfUse,
-	restateUnitOfUse,
-	type UnitOfUseSize
-} from './ndc-packaging';
-import { multiDoseFromLabel } from '../labels/label-multidose';
-import {
-	ingredientMassMg,
-	isDryFillForm,
-	isOralDryFillForm,
-	isOralSolidForm,
-	parseIngredientMassMg
+    ingredientMassMg,
+    isDryFillForm,
+    isOralDryFillForm,
+    isOralSolidForm,
+    parseIngredientMassMg
 } from '../medication/ingredient-content';
-import type { KitComposition } from '../labels/kit-parts';
+import type {KitComposition} from '../labels/kit-parts';
 import {
-	dedupeProseReconstitutions,
-	fromBottleRows,
-	fromReconstitutionRows,
-	parseBottleProse,
-	parseReconstitutionProse,
-	type ProseReconstitution,
-	resolveBottleVolume,
-	type ResolvedDryFillVolume,
-	resolveDryFillVolume,
-	rowsForVial,
-	statedReconstitutedConcentrations,
-	withLabelConcentrations,
-	tableContextFromProse,
-	withInlineTableContext,
-	withTableContext,
-	withRowIds
+    dedupeProseReconstitutions,
+    fromBottleRows,
+    fromReconstitutionRows,
+    parseBottleProse,
+    parseReconstitutionProse,
+    type ProseReconstitution,
+    resolveBottleVolume,
+    type ResolvedDryFillVolume,
+    resolveDryFillVolume,
+    rowsForVial,
+    statedReconstitutedConcentrations,
+    tableContextFromProse,
+    withInlineTableContext,
+    withLabelConcentrations,
+    withRowIds,
+    withTableContext
 } from '../labels/dry-fill-volume';
-import { type LabelBlock, labelSectionBlocks } from '../labels/spl-sections';
+import {type LabelBlock, labelSectionBlocks} from '../labels/spl-sections';
 import {
-	bottleReconstitutionFromLabel,
-	parseConcentrationMgPerMl,
-	reconstitutionFromLabel
+    bottleReconstitutionFromLabel,
+    parseConcentrationMgPerMl,
+    reconstitutionFromLabel
 } from '../labels/reconstitution';
-import { rxNormStrengths } from '../labels/spl-strength-checks';
-import { mgPer, mlPer, toMg } from '../medication/units';
+import {rxNormStrengths} from '../labels/spl-strength-checks';
+import {mgPer, mlPer, toMg} from '../medication/units';
 
-import type { PackageFacts, UnitOfUseCorrection } from './types';
+import type {PackageFacts, UnitOfUseCorrection} from './types';
 
 /**
  * Sections read for preparation text only, paragraph by paragraph, because
@@ -113,6 +108,11 @@ export function parsePackageFacts(
 					: []
 		);
 	const splSections = splXml ? labelSectionBlocks(splXml) : {};
+	const supplyText = ['how_supplied', 'package_label_principal_display_panel']
+		.flatMap((key) => [
+			...(Array.isArray(label?.[key]) ? (label[key] as string[]) : []),
+			...prose(splSections[key] ?? [])
+		]).join('\n');
 	// Some labels put preparation steps only in a section otherwise about
 	// trials (an aztreonam label's Clinical Studies). Those sections are full of
 	// doses and regimens, so only their paragraphs that talk about constituting
@@ -281,7 +281,10 @@ export function parsePackageFacts(
 		unitOfUseCorrection,
 		isMultiDose:
 			classifyMultiDose(description ?? '', doseForm ?? '') ??
-			(text ? multiDoseFromLabel(text, ndc) : null),
+			(text && !/TABLET|CAPSULE|FOR SUSPENSION/i.test(doseForm ?? '')
+				? multiDoseFromLabel(text, ndc) ??
+					suppliedSingleDose(supplyText, ndc, normalizedSize?.container ?? '')
+				: null),
 		isDryFill,
 		reconstitution: oralSolid ? [] : volumeRows,
 		resolvedVolume: oralSolid

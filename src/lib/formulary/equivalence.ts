@@ -127,6 +127,45 @@ export function memberMatches(member: string, value: string): boolean {
 		: equivalenceKey(member) === equivalenceKey(value);
 }
 
+/** Keep source offsets so captures retain units, case and decimal punctuation. */
+function tokens(text: string) {
+	return Array.from(text.matchAll(/[\p{L}\p{N}µ%]+(?:\.\d+)?/gu)).flatMap((match) =>
+		equivalenceWords(match[0]).map((word) => ({
+			word, start: match.index!, end: match.index! + match[0].length
+		}))
+	);
+}
+
+export function validTemplate(display: string, members: string[]) {
+	const slots = display.split('*').length;
+	return slots === 1 || members.every((member) => member.split('*').length === slots);
+}
+
+/** Match the whole label so a shorter bottle pattern cannot swallow a qualifier. */
+export function templateRule(member: string, display: string) {
+	const parts = member.split('*').map((part) => tokens(part).map(({ word }) => word));
+	return (value: string) => {
+		const words = tokens(value);
+		const captures: string[] = [];
+		let at = 0;
+		for (const [i, part] of parts.entries()) {
+			const start = at;
+			const last = words.length - part.length;
+			if (i === parts.length - 1) at = last;
+			if (at < start) return;
+			while (at <= last && !part.every((word, j) => words[at + j].word === word)) {
+				if (!i) return;
+				at++;
+			}
+			if (at > last) return;
+			if (i) captures.push(at === start ? '' : value.slice(words[start].start, words[at - 1].end));
+			at += part.length;
+		}
+		let index = 0;
+		return display.replace(/\*/g, () => captures[index++]).trim() || value;
+	};
+}
+
 /** Maps a dimension's value to the label its equivalence group reads as. */
 export type Equivalence = (dimension: string, value: string) => string;
 
@@ -139,13 +178,21 @@ export const NO_EQUIVALENCE: Equivalence = (_, value) => value;
  */
 export function equivalence(groups: EquivalenceGroup[]): Equivalence {
 	if (!groups.length) return NO_EQUIVALENCE;
-	type Entry = { keys: Map<string, string>; patterns: [(value: string) => boolean, string][] };
+	type Entry = { keys: Map<string, string>; patterns: ((value: string) => string | undefined)[] };
 	const byDimension = new Map<string, Entry>();
 	for (const group of groups) {
 		const entry: Entry = byDimension.get(group.dimension) ?? { keys: new Map(), patterns: [] };
 		byDimension.set(group.dimension, entry);
+		if (isPattern(group.display)) {
+			if (validTemplate(group.display, group.members))
+				for (const member of group.members) entry.patterns.push(templateRule(member, group.display));
+			continue;
+		}
 		for (const member of [group.display, ...group.members]) {
-			if (isPattern(member)) entry.patterns.push([patternTest(member), group.display]);
+			if (isPattern(member)) {
+				const test = patternTest(member);
+				entry.patterns.push((value) => test(value) ? group.display : undefined);
+			}
 			else {
 				const key = equivalenceKey(member);
 				if (!entry.keys.has(key)) entry.keys.set(key, group.display);
@@ -159,10 +206,14 @@ export function equivalence(groups: EquivalenceGroup[]): Equivalence {
 		const cacheKey = `${dimension}\u0000${value}`;
 		let found = cache.get(cacheKey);
 		if (found === undefined) {
-			found =
-				entry.keys.get(equivalenceKey(value)) ??
-				entry.patterns.find(([test]) => test(value))?.[1] ??
-				value;
+			found = entry.keys.get(equivalenceKey(value));
+			if (found === undefined) {
+				for (const resolve of entry.patterns) {
+					found = resolve(value);
+					if (found !== undefined) break;
+				}
+			}
+			found ??= value;
 			cache.set(cacheKey, found);
 		}
 		return found;

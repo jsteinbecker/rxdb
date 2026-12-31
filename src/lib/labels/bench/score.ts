@@ -168,7 +168,7 @@ export function scoreInstructions(
 		];
 		if (g.routes.length || pr.length) {
 			const extra = pr.filter((r) => !g.routes.includes(r));
-			const missing = g.routes.filter((r) => !pr.includes(r));
+			const missing = g.routes.filter((r) => !pr.some((route) => route === r));
 			findings.push({
 				label,
 				kind: 'routes',

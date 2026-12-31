@@ -31,6 +31,21 @@ test('numbers keep their order and their units join them', () => {
 	assert.equal(equivalenceKey('0.5 mg/mL'), equivalenceKey('0.5mg/ml'));
 });
 
+test('output wildcards group bottle variants by count and preserve captured text', () => {
+	const resolve = equivalence([
+		{
+			dimension: 'packageSize',
+			display: '* Tablet Bottle',
+			members: ['* Tablet Bottle', '* Tablet Bottle, Plastic']
+		}
+	]);
+	for (const count of ['40', '100', '40 ct', '2.5 mL']) {
+		for (const suffix of [' Tablet Bottle', ' TABS Bottle, Plastic'])
+			assert.equal(resolve('packageSize', count + suffix), count + ' Tablet Bottle');
+	}
+	assert.equal(resolve('packageSize', '40 Tablet Bottle, Glass'), '40 Tablet Bottle, Glass');
+});
+
 test('patterns match words in order', () => {
 	assert.ok(memberMatches('tablet*coated', 'TABLET, FILM COATED'));
 	assert.ok(memberMatches('tablet*coated', 'Tablet, Sugar Coated'));

@@ -5,9 +5,11 @@
  *
  * @module
  */
-import type { ExternalPackage } from './types';
-import { resolvePackageVolume } from './package-facts';
-import { overrideField } from '../curation/property-override-fields';
+import type {ExternalPackage} from './types';
+import {resolvePackageVolume} from './package-facts';
+import {overrideField} from '../curation/property-override-fields';
+import {parseUnitOfUse} from './ndc-packaging';
+import {isDryFillForm} from '../medication/ingredient-content';
 
 /** Apply effective corrections, derive affected values, then apply explicit volume corrections. */
 export function resolveEffectivePackage(
@@ -15,6 +17,17 @@ export function resolveEffectivePackage(
 	{ recomputeVolume = false }: { recomputeVolume?: boolean } = {}
 ): ExternalPackage {
 	const entries = Object.entries(item.propertyOverrides ?? {});
+	// Replay corrections to older cached projections before manual overrides.
+	if (item.size?.container === 'CASE' && item.description && /CASE in 1 BOTTLE/i.test(item.description)
+		&& !entries.some(([key]) => key.startsWith('size.')) && !parseUnitOfUse(item.description)) {
+		item = { ...item, size: null };
+		recomputeVolume = true;
+	}
+	if (!item.isDryFill && /^FOR (SUSPENSION|SOLUTION)$/i.test(item.doseForm ?? '') &&
+		isDryFillForm(item.doseForm ?? '')) {
+		item = { ...item, isDryFill: true };
+		recomputeVolume = true;
+	}
 	if (!entries.length && !recomputeVolume) return item;
 	const result = structuredClone(item);
 	// A row the user added exists once its diluent does.

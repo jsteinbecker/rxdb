@@ -12,8 +12,8 @@
 import { parseStrengthParts, unitLabel } from '../medication/strength';
 import {
 	formContext,
-	styledIngredientStrength,
-	type StrengthStyleRule
+	type StrengthStyleRule,
+	styledIngredientStrength
 } from '../medication/strength-style';
 import type { KitComposition } from '../labels/kit-parts';
 import { enantiomerShares, ingredientGroup } from '../medication/ingredient-group';
@@ -21,8 +21,9 @@ import { labelerGroup } from '../catalog/labeler-group';
 import { naturalCompare } from '../shared/natural-sort';
 import { mgPer } from '../medication/units';
 import { canonicalSplForm } from '../medication/concept-fill';
-import { equivalence, type EquivalenceGroup, type Equivalence } from './equivalence';
+import { equivalence, type Equivalence, type EquivalenceGroup } from './equivalence';
 import { formatNdc } from '../catalog/ndc';
+import { splitLevels } from '../catalog/ndc-packaging';
 import { orderIngredients } from '../medication/ingredient-order';
 import type { ExternalPackage } from '../catalog/types';
 
@@ -190,9 +191,8 @@ export function packagingClass(row: PackagingFacts): string {
 function packageText(row: PackagingFacts) {
 	const text = row.description && / in \d+ /i.test(row.description) ? row.description : null;
 	const inner =
-		text
-			?.split('/')
-			.pop()
+		(text ? splitLevels(text) : undefined)
+			?.pop()
 			?.replace(/^.* in \d+ /i, '') ??
 		row.size?.container ??
 		'';
@@ -208,9 +208,8 @@ function classify(row: PackagingFacts): { value: string; reason: string } {
 function otherPackaging(row: PackagingFacts, text: string | null, inner: string): string {
 	if (PHARMACY_BULK.test(inner)) return 'Bulk packaging';
 	// A bag or container of premix is one dose; of a hundred tablets, stock.
-	const content = text
-		?.split('/')
-		.pop()
+	const content = (text ? splitLevels(text) : undefined)
+		?.pop()
 		?.match(/^\s*([\d.]+)\s+(.+?)\s+in \d+ /i);
 	if (
 		content &&
@@ -260,9 +259,10 @@ function injectablePackaging(
 	const powderBottle = /BOTTLE/i.test(inner) && /POWDER/i.test(row.doseForm ?? '');
 	if (READY_TO_USE.test(inner) && !powderBottle)
 		return { value: 'RTU', reason: `Container is ${inner.trim()}` };
-	if (/VIAL|AMPULE/i.test(inner)) {
-		if (/MULTI-DOSE/i.test(inner)) return { value: 'MDV', reason: 'Package text says multi-dose' };
-		if (/SINGLE-(?:DOSE|USE)|AMPULE/i.test(inner))
+	if (/AMPO?ULE/i.test(inner)) return { value: 'Ampule', reason: 'Single-use ampule' };
+	if (/VIAL/i.test(inner)) {
+		if (/MULTI(?:PLE)?[-\s]?DOSE/i.test(inner)) return { value: 'MDV', reason: 'Package text says multi-dose' };
+		if (/SINGLE[-\s]?(?:DOSE|USE)/i.test(inner))
 			return { value: 'SDV', reason: `Package text says ${inner.trim()}` };
 		if (row.isMultiDose !== null)
 			return {
@@ -320,7 +320,7 @@ export function resolveDoseTypes<T extends PackagingFacts & { ndc: string }>(
 			(other) =>
 				other.ndc !== row.ndc &&
 				other.ndc.slice(0, 9) === row.ndc.slice(0, 9) &&
-				(unitOfUse(other) === use || other.description?.includes(`(${formatNdc(row.ndc)})`)) &&
+				((use !== null && unitOfUse(other) === use) || other.description?.includes(`(${formatNdc(row.ndc)})`)) &&
 				own.get(other.ndc) &&
 				own.get(other.ndc)!.value !== NOT_SPECIFIED
 		);
@@ -358,10 +358,11 @@ export function projectDoseForm(
  */
 export function projectRows<T extends FormularyRow>(
 	rows: T[],
-	groups: EquivalenceGroup[] = []
+	groups: EquivalenceGroup[] = [],
+	evidence: FormularyRow[] = rows
 ): T[] {
 	const eq = equivalence(groups);
-	const doseTypes = resolveDoseTypes(rows);
+	const doseTypes = resolveDoseTypes(evidence);
 	return rows.map((row) => ({
 		...row,
 		doseFormLabel: projectDoseForm(row.doseForm, eq)?.display,
@@ -377,14 +378,17 @@ export function packageSize(row: FormularyRow): string | null {
 	if (!row.size) return null;
 	const { value, unit, container, packQty } = row.size;
 	const packageContainer = container
-		.replace(/\b(?:SINGLE|MULTI)[-\s]?DOSE\b/gi, '')
+		.replace(/\b(?:SINGLE|MULTI(?:PLE)?)[-\s]?(?:DOSE|USE)\b/gi, '')
 		.replace(/\s*,\s*,/g, ',')
 		.replace(/^\s*,\s*|\s*,\s*$/g, '')
 		.trim();
 	const diluent = row.kit?.partOf?.length
 		? null
 		: row.kit?.parts.find((part) => part.role === 'diluent' && part.amount !== null);
-	return `${amount(value, unit)} ${titleCase(packageContainer)}${packQty > 1 ? ` × ${packQty}` : ''}${
+	const powder = /INJECTION.*POWDER/i.test(row.doseForm ?? '');
+	const quantity = powder && row.size.kind === 'volume' ? '' :
+		/^INJECTION\b/i.test(unit ?? '') ? String(value) : amount(value, unit);
+	return `${quantity ? quantity + ' ' : ''}${titleCase(packageContainer)}${packQty > 1 ? ` × ${packQty}` : ''}${
 		diluent ? ` + ${amount(diluent.amount!, diluent.unit)} Diluent` : ''
 	}`;
 }
@@ -558,7 +562,7 @@ export function normalizeStrength(strength: string): string {
 					? 'mg'
 					: parsed.unit;
 	const value = parsed.family === 'mass' ? parsed.base / mgPer(unit)! : parsed.base;
-	return `${Number(value.toPrecision(6))}${unit}${parsed.perLabel}`;
+	return `${Number(value.toPrecision(6))}${unitLabel(unit)}${parsed.perLabel}`;
 }
 
 /**
@@ -578,13 +582,18 @@ export function strengthOf(
 		.filter((item) => item.strength)
 		.sort((a, b) => compare(ingredientLabel(a.name), ingredientLabel(b.name)));
 	const form = rules.length ? formContext(row.displayTitle, row.doseForm, row.routes) : '';
-	const shown = (item: { name: string; strength: string | null }) =>
-		styledIngredientStrength(
+	const shown = (item: { name: string; strength: string | null }) => {
+		const styled = styledIngredientStrength(
 			rules,
 			item,
 			form,
 			each.filter((other) => other !== item).map((other) => other.name)
-		) ?? normalizeStrength(item.strength!);
+		);
+		const gross = normalizeStrength(item.strength!);
+		if (!styled) return gross;
+		return row.contents && !row.concentrationOnly && parseStrengthParts(item.strength)?.perUnit
+			? `${styled} (${gross})` : styled;
+	};
 	const display = row.doseDisplay;
 	if (display?.mode === 'single') {
 		const pick = each.find((item) => ingredientLabel(item.name) === display.ingredient);
@@ -678,11 +687,15 @@ export const DIMENSIONS: Dimension[] = [
 		key: 'packaging',
 		label: 'Packaging',
 		hint: 'Unit dose vs bulk; SDV, MDV, PFS… for injectables',
-		values: (row) => [
-			row.doseType !== undefined
-				? (row.doseType?.value ?? packagingClass(row))
-				: packagingClass(row)
-		]
+		values: (row) => {
+			const value = row.doseType?.value ?? packagingClass(row);
+			if (value !== NOT_SPECIFIED) return [value];
+			// A vial remains a vial even when no source states its dose type.
+			const inner = packageText(row).inner;
+			if (/VIAL/i.test(inner) && isInjectable(row)) return ['Vial'];
+			if (/BOTTLE/i.test(inner) && isInjectable(row)) return ['Bottle'];
+			return [];
+		}
 	},
 	{
 		key: 'doseType',
@@ -690,7 +703,10 @@ export const DIMENSIONS: Dimension[] = [
 		hint: 'Single- vs multi-dose',
 		values: (row) => {
 			const type = row.doseType?.value;
-			const multi = type === 'MDV' ? true : type === 'SDV' ? false : row.isMultiDose;
+			if (type === 'Pharmacy Bulk Packaging') return ['Pharmacy bulk'];
+			if (!isInjectable(row) && /TABLET|CAPSULE|FOR SUSPENSION/i.test(row.doseForm ?? ''))
+				return ['Not applicable'];
+			const multi = type === 'MDV' ? true : type === 'SDV' || type === 'Ampule' ? false : row.isMultiDose;
 			return multi === null ? [] : [multi ? 'Multi-dose' : 'Single-dose'];
 		}
 	},
@@ -779,6 +795,8 @@ export const MERGE_SEPARATOR = ' – ';
 const compare = naturalCompare;
 
 export type TreeOptions = {
+	/** Filtering changes visible rows, never the evidence for a sibling's dose type. */
+	doseEvidence?: FormularyRow[];
 	/** Values of one dimension that read as one node. */
 	equivalenceGroups?: EquivalenceGroup[];
 };
@@ -796,7 +814,7 @@ export function buildTree(
 ): TreeNode[] {
 	const groups = options.equivalenceGroups ?? [];
 	const eq = equivalence(groups);
-	return grow(projectRows(rows, groups), levels, groups.length ? eq : null, '');
+	return grow(projectRows(rows, groups, options.doseEvidence), levels, groups.length ? eq : null, '');
 }
 
 /**

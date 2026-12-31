@@ -22,11 +22,12 @@
  * @module
  */
 
-import { ingredientGroup } from './ingredient-group';
-import { isVialForm } from './ingredient-content';
-import { rxNormStrengths } from '../labels/spl-strength-checks';
-import type { UnitOfUseSize } from '../catalog/ndc-packaging';
-import { mgPer, mlPer, toMg } from './units';
+import {ingredientGroup} from './ingredient-group';
+import {isVialForm} from './ingredient-content';
+import {rxNormStrengths} from '../labels/spl-strength-checks';
+import type {UnitOfUseSize} from '../catalog/ndc-packaging';
+import {mgPer, mlPer, toMg} from './units';
+import {parseStrengthParts} from './strength';
 
 /** The package facts a pseudo-SCD is derived from. */
 export type PseudoScdSource = {
@@ -143,7 +144,17 @@ export function pseudoScdFor(source: PseudoScdSource): PseudoScd | null {
 			return have === wanted || have.includes(wanted) || wanted.includes(have);
 		});
 		if (matches.length !== 1) return null;
-		const mg = contentMg(matches[0].strength, source.size);
+		// Packaging mL may be the diluent added. Prefer a matching SPL whole
+		// amount when it confirms the directory numerator independently.
+		const directory = parseStrengthParts(matches[0].strength);
+		const labels = source.details?.spl?.ingredients.filter(
+			(i) => i.kind === 'active' && group(i.name) === group(matches[0].name)
+		);
+		const label = labels?.length === 1 ? parseStrengthParts(labels[0].strength) : null;
+		const whole = directory && mlPer(directory.perUnit) && label && !label.perUnit &&
+			Number(label.per) === 1 && mgPer(label.unit) &&
+			Number(label.value) * mgPer(label.unit)! === Number(directory.value) * (mgPer(directory.unit) ?? 0);
+		const mg = whole ? Number(label.value) * mgPer(label.unit)! : contentMg(matches[0].strength, source.size);
 		if (mg === null) return null;
 		contents.push({
 			name: entry.name.toLowerCase(),

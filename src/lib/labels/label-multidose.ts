@@ -22,6 +22,23 @@ import { hyphenCandidates, type Ndc11 } from '../catalog/ndc.js';
 const MULTI = /multi(?:ple)?[-\s]?dose/i;
 const SINGLE = /single[-\s]?(?:dose|use)|unit[-\s]?dose/i;
 
+/** A supply table often states the container once above a long list of
+ * NDCs. Only use that shared statement for a listed, matching container,
+ * and never where several dose types or bulk presentations coexist. */
+export function suppliedSingleDose(text: string, ndc: Ndc11, container: string): false | null {
+	const supplied = text.replace(/[‐‑–]/g, '-').replace(/\s*-\s*/g, '-').replace(/\s+/g, ' ');
+	if (MULTI.test(supplied) || /pharmacy[- ]?bulk|bulk package|multi[- ]?use/i.test(supplied))
+		return null;
+	if (!hyphenCandidates(ndc).some((code) =>
+		new RegExp(`(?:^|[^0-9])${code}(?![0-9])`).test(supplied))) return null;
+	const explicit = /\bVIAL\b/i.test(container)
+		? /\bsingle[- ]?(?:dose|use) vials?\b/i
+		: /\b(?:BAG|CONTAINER)\b/i.test(container)
+			? /\bsingle[- ]?(?:dose|use) (?:containers?|bags?)\b/i
+			: null;
+	return explicit?.test(supplied) ? false : null;
+}
+
 /**
  * How far around an NDC occurrence to read. Layouts put the qualifier after the
  * NDC ("<ndc> 2.5 mg per 10 mL Multi-Dose Vial") more often than before it

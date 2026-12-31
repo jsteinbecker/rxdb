@@ -18,6 +18,31 @@ const vanco = (
 const bottle = (value: number) =>
 	({ kind: 'volume', value, unit: 'mL', container: 'BOTTLE', packQty: 1 }) as const;
 
+test('bulk label contents supersede a packaging volume that denotes diluent added', () => {
+	const ingredients = [
+		{ name: 'PIPERACILLIN SODIUM', strength: '36 g/250mL' },
+		{ name: 'TAZOBACTAM SODIUM', strength: '4.5 g/250mL' }
+	];
+	const result = pseudoScdFor({
+		isDryFill: true,
+		ingredients,
+		size: bottle(152),
+		details: {
+			rxnav: { conceptName: 'piperacillin 200 MG/ML / tazobactam 25 MG/ML Injectable Solution' },
+			spl: {
+				ingredients: ingredients
+					.map(({ name, strength }) => ({
+						name,
+						kind: 'active',
+						strength: strength.split('/')[0]
+					}))
+					.reverse()
+			}
+		}
+	});
+	assert.equal(result?.name, 'piperacillin 36000 MG / tazobactam 4500 MG Injection (Bulk)');
+});
+
 test('a per-vial bulk strength becomes a content pseudo-SCD', () => {
 	const pseudo = pseudoScdFor(
 		vanco('10 g/1', { kind: 'count', value: 1, unit: null, container: 'VIAL', packQty: 1 })

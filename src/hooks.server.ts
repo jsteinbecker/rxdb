@@ -1,8 +1,8 @@
-import { logger } from "#lib/server/infrastructure/log.ts";
-import { prisma } from "#lib/server/infrastructure/database.ts";
-import { reconcileFormularyEligibility } from "#lib/server/catalog/entity-store.ts";
+import { logger } from '#lib/server/infrastructure/log.ts';
+import { prisma } from '#lib/server/infrastructure/database.ts';
+import { reconcileFormularyEligibility } from '#lib/server/catalog/entity-store.ts';
 import { fdaApiKeysFrom, setFdaApiKeys } from './lib/server/providers/transport';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 // openFDA requests to rotate through every configured key when one is rate-limited.
 setFdaApiKeys(fdaApiKeysFrom(env));
@@ -44,7 +44,9 @@ export const handle = async ({
 		else log.info(line);
 		return response;
 	} catch (caught) {
-		log.error(`✗ ${method} ${path} ${Math.round(performance.now() - started)}ms`, { error: caught });
+		log.error(`✗ ${method} ${path} ${Math.round(performance.now() - started)}ms`, {
+			error: caught
+		});
 		throw caught;
 	}
 };

@@ -50,7 +50,8 @@ export function packageView(
 			null,
 		size: item?.size ?? null,
 		isMultiDose:
-			item?.isMultiDose ?? (fallback.doseType ? fallback.doseType === 'multi-dose' : null)
+			item ? item.isMultiDose : fallback.doseType === 'multi-dose' ? true :
+				fallback.doseType === 'single-dose' ? false : null
 	};
 	return {
 		facts,

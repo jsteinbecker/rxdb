@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import { updateSettings } from '#lib/server/settings/store.ts';
-import { parseEquivalenceGroups } from '#lib/formulary/equivalence.ts';
+import { parseEquivalenceGroups, validTemplate } from '#lib/formulary/equivalence.ts';
 import { loadFacets } from '../facets.server.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -24,6 +24,11 @@ export const actions: Actions = {
 		if (!group.members.length)
 			return fail(400, { section: 'groups', message: 'Add at least one value to merge.' });
 		const rawIndex = form.get('index');
+		if (!validTemplate(group.display, group.members))
+			return fail(400, {
+				section: 'groups',
+				message: 'Match the wildcard count in every pattern and the output.'
+			});
 		// A new group sends no index; Number(null) would be 0 and overwrite the first group.
 		const index = rawIndex === null || rawIndex === '' ? NaN : Number(rawIndex);
 		return updateSettings(
@@ -62,6 +67,5 @@ export const actions: Actions = {
 			}),
 			{ section: 'groups' }
 		);
-	},
-
+	}
 };

@@ -14,24 +14,26 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import { SvelteSet } from 'svelte/reactivity';
-	import { DIMENSIONS } from "#lib/formulary/hierarchy.ts";
-	import {
-		equivalenceKey,
-		equivalenceWords,
-		genericDisplay,
-		memberMatches,
-		preferredDisplay,
-		relatedValues,
-		similarity,
-		suggestGroups,
-		type EquivalenceGroup,
-		type Suggestion,
-		type ValueCount
-	} from "#lib/formulary/equivalence.ts";
+      import {enhance} from '$app/forms';
+      import {SvelteSet} from 'svelte/reactivity';
+      import {DIMENSIONS} from "#lib/formulary/hierarchy.ts";
+      import {
+            type EquivalenceGroup,
+            equivalenceKey,
+            equivalenceWords,
+            genericDisplay,
+            memberMatches,
+            preferredDisplay,
+            relatedValues,
+            similarity,
+            suggestGroups,
+            type Suggestion,
+            templateRule,
+            validTemplate,
+            type ValueCount
+      } from "#lib/formulary/equivalence.ts";
 
-	/** Settings editor for equivalence groups: sibling values the hierarchy shows as one node. */
+      /** Settings editor for equivalence groups: sibling values the hierarchy shows as one node. */
 	interface Props {
 		/** The saved groups. */
 		groups: EquivalenceGroup[];
@@ -143,9 +145,24 @@ Usage:
 		if (draft.display === member && draft.displayChosen) draft.displayChosen = false;
 	};
 
-	/** Every current value the draft would merge: its members, their other spellings and its patterns. */
+	const templated = $derived(draft?.displayChosen && draft.display.includes('*'));
+	const invalid = $derived(draft && templated && !validTemplate(draft.display, draft.members));
+	const preview = $derived.by(() => {
+		const labels = new Map<string, string>();
+		if (!draft || !templated || invalid) return labels;
+		for (const member of draft.members) {
+			const resolve = templateRule(member, draft.display);
+			for (const { label } of current) {
+				if (labels.has(label)) continue;
+				const output = resolve(label);
+				if (output) labels.set(label, output);
+			}
+		}
+		return labels;
+	});
+
 	const captured = $derived(
-		draft
+		templated ? current.filter(({ label }) => preview.has(label)) : draft
 			? current.filter((value) =>
 					[...draft!.members, ...(draft!.displayChosen ? [draft!.display] : [])].some((member) =>
 						memberMatches(member, value.label)
@@ -451,11 +468,11 @@ Usage:
 					{/each}
 				</ul>
 				<label class="custom">
-					<span>Custom label</span>
+					<span>Output label</span>
 					<input
 						value={draft.displayChosen &&
 						!captured.some((value) => value.label === draft!.display) &&
-						!draft.members.includes(draft.display)
+						(templated || !draft.members.includes(draft.display))
 							? draft.display
 							: ''}
 						placeholder={display || 'Shown at the merged node'}
@@ -468,6 +485,7 @@ Usage:
 				</label>
 			</fieldset>
 
+			<p class="small">Use * in the output to keep matching text in order. For example, * Tablet Bottle keeps 40 and 100 in separate groups.</p>
 			{#if related.length}
 				<div class="related">
 					<span class="small">Related values</span>
@@ -522,7 +540,11 @@ Usage:
 			{/if}
 
 			<p class="summary">
-				{#if captured.length > 1}
+				{#if invalid}
+					Each input pattern needs the same number of * wildcards as the output.
+				{:else if templated}
+					{plural(captured.length, 'value')} → {Array.from(new Set(preview.values())).join(', ') || 'No matches'}
+				{:else if captured.length > 1}
 					Merges {plural(captured.length, 'value')} ({plural(capturedCount, 'package')}) into
 					<strong>{display}</strong>.
 				{:else}
@@ -532,7 +554,7 @@ Usage:
 
 			{#if message}<p class="notice error" role="alert">{message}</p>{/if}
 			<div class="row">
-				<button class="primary" disabled={saving || !display.trim() || !draft.members.length}>
+				<button class="primary" disabled={saving || !!invalid || !display.trim() || !draft.members.length}>
 					{saving ? 'Saving…' : draft.index === null ? 'Save group' : 'Update group'}
 				</button>
 				<button type="button" class="ghost" onclick={() => (draft = null)}>Cancel</button>

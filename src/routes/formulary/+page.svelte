@@ -7,7 +7,7 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 `?/comboDose` and resolutions to `?/resolve`.
 -->
 <script lang="ts">
-      import type { PageProps } from './$types';
+      import type {PageProps} from './$types';
       import {page} from '$app/state';
       import BrandedName from '#lib/components/BrandedName.svelte';
       import {formatNdc} from "#lib/catalog/ndc.ts";
@@ -19,8 +19,21 @@ with filters and a "View as" bar. Posts combination-dose display choices to
       import {resolve} from '$app/paths';
       import {SvelteSet} from 'svelte/reactivity';
       import {
-            buildTree, type ComboDoseDisplay, comboKey, DIMENSION_BY_KEY, type FormularyRow, levelLabel, MERGE_SEPARATOR,
-            orderedComboLabel, packageSize, sharedIngredientOrder, parseLevels, routeOfLabel, strengthOf, summedDescription, type TreeNode
+            buildTree,
+            type ComboDoseDisplay,
+            comboKey,
+            DIMENSION_BY_KEY,
+            type FormularyRow,
+            levelLabel,
+            MERGE_SEPARATOR,
+            orderedComboLabel,
+            packageSize,
+            parseLevels,
+            routeOfLabel,
+            sharedIngredientOrder,
+            strengthOf,
+            summedDescription,
+            type TreeNode
       } from "#lib/formulary/hierarchy.ts";
       import RouteBadge from '#lib/components/RouteBadge.svelte';
       import {strengthRules, styledName} from "#lib/client/strength-display.svelte.ts";
@@ -128,14 +141,14 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 		const term = filter.trim().toLowerCase();
 		if (!term) return displayedRows;
 		return displayedRows.filter((row: FormularyRow) =>
-			[row.ndc, row.formularyItem, row.description, row.brandName, row.genericName, row.labeler]
+			[row.ndc, formatNdc(row.ndc), rowTitle(row), strengthOf(row, strengthRules(row.strengthStyle), row.ingredientOrder), row.formularyItem, row.description, row.brandName, row.genericName, row.labeler]
 				.concat(row.ingredients.map((item) => item.name))
 				.some((value) => value?.toLowerCase().includes(term))
 		);
 	});
 
 	const tree = $derived(
-		buildTree(rows, levels, { equivalenceGroups: data.settings.equivalenceGroups })
+		buildTree(rows, levels, { equivalenceGroups: data.settings.equivalenceGroups, doseEvidence: displayedRows })
 	);
 
 	/** How many open levels sit beneath each open node. On narrow screens the tree
@@ -265,12 +278,14 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 					data-nav-title={rowTitle(row)}
 				>
 					<span class="mono ndc">{formatNdc(row.ndc)}</span>
-					<span class="desc visually-hidden">
+					<span class="desc">
+						<span class="visually-hidden">
 						<BrandedName text={rowTitle(row)}>
 							{#snippet name(text)}{@render summedText(text, row.doseDisplay)}{/snippet}
 						</BrandedName>
+						</span>
 						<span class="small">
-							{[strengthOf(row, strengthRules(row.strengthStyle), row.ingredientOrder), packageSize(row), row.labeler]
+							{[!levels.some((level) => level === 'strength' || level === 'strength~') ? rowTitle(row) : null, row.concentrationOnly ? 'Verify package volume' : packageSize(row), row.labeler]
 								.filter(Boolean)
 								.join(' · ')}
 						</span>
@@ -833,6 +848,8 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 	}
 
 	.packages li {
+		flex: 1 1 22rem;
+		min-width: 0;
 		border: 1px solid #d9dbe5;
 		border-radius: 0.25rem;
 		background: white;
@@ -846,8 +863,8 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 	.package {
 		display: flex;
 		align-items: center;
-		gap: 0.25rem;
-		padding: 0.05rem 0.35rem;
+		gap: 0.6rem;
+		padding: 0.3rem 0.45rem;
 		color: inherit;
 		text-decoration: none;
 	}

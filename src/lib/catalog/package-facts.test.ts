@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { suppliedSingleDose } from '../labels/label-multidose';
 import { test } from 'node:test';
 import { inactivatedOnDailyMed } from '../server/providers/dailymed';
 import {
@@ -12,6 +13,17 @@ import { mergePackage } from './effective-package';
 import { parseStrength } from '../medication/strength-storage';
 import { uniqueRunEvidence } from '../server/catalog/snapshot-store';
 import { packageFixture } from '../server/testing/package-fixture';
+
+test('a shared single-dose heading requires a listed NDC and matching container', () => {
+	const heading = 'Supplied in single-dose vials as follows: 0143- 9161 -01';
+	const read = (text: string, container = 'VIAL') =>
+		suppliedSingleDose(text, '00143916101', container);
+	assert.equal(read(heading), false);
+	assert.equal(read(heading, 'BAG'), null);
+	assert.equal(read(heading + '0'), null);
+	assert.equal(read(heading + ' and pharmacy bulk packages'), null);
+	assert.equal(read(heading + ' and multiple-dose vials'), null);
+});
 
 const reconstitutionText =
 	'Reconstitute the pharmacy bulk package bottle with exactly 152 mL of a compatible reconstitution diluent, listed below, to a concentration of 200 mg per mL of piperacillin and 25 mg per mL of tazobactam.';

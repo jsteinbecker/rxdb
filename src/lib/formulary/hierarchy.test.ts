@@ -1,22 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { parseUnitOfUse } from '../catalog/ndc-packaging';
 import {
 	buildTree,
 	comboKey,
-	orderedComboLabel,
-	normalizeStrength,
 	DIMENSIONS,
-	strengthOf,
-	summedStrength,
-	parseLevels,
-	packagingClass,
-	packageSize,
-	routeClass,
-	NOT_SPECIFIED,
+	type FormularyRow,
 	hierarchyDoseForm,
-	resolveRacemates,
+	normalizeStrength,
+	NOT_SPECIFIED,
+	orderedComboLabel,
+	packageSize,
+	packagingClass,
+	parseLevels,
 	racemateNames,
-	type FormularyRow
+	resolveRacemates,
+	routeClass,
+	strengthOf,
+	summedStrength
 } from './hierarchy';
 
 test('a racemate beside its enantiomer splits into dextro and levo, salts summed', () => {
@@ -539,7 +540,7 @@ test('injectables are classed SDV, MDV, pharmacy bulk, RTU or PFS', () => {
 		);
 	for (const [description, expected] of [
 		['10 VIAL, SINGLE-DOSE in 1 CARTON / 10 mL in 1 VIAL, SINGLE-DOSE', 'SDV'],
-		['10 AMPULE in 1 CARTON / 1 mL in 1 AMPULE', 'SDV'],
+		['10 AMPULE in 1 CARTON / 1 mL in 1 AMPULE', 'Ampule'],
 		['1 VIAL, MULTI-DOSE in 1 CARTON / 30 mL in 1 VIAL, MULTI-DOSE', 'MDV'],
 		[
 			'1 VIAL, PHARMACY BULK PACKAGE in 1 CARTON / 100 mL in 1 VIAL, PHARMACY BULK PACKAGE',
@@ -654,13 +655,16 @@ test("an item's ingredient order reorders its combo label and strengths, never i
 		]
 	});
 	assert.equal(comboKey(amoxClav), 'Amoxicillin / Clavulanate');
-	assert.equal(orderedComboLabel('Amoxicillin / Clavulanate', ['clavulanate']), 'Clavulanate / Amoxicillin');
+	assert.equal(
+		orderedComboLabel('Amoxicillin / Clavulanate', ['clavulanate']),
+		'Clavulanate / Amoxicillin'
+	);
 	assert.equal(orderedComboLabel('Amoxicillin / Clavulanate', []), 'Amoxicillin / Clavulanate');
 	assert.equal(strengthOf(amoxClav), '875mg / 125mg');
 	assert.equal(strengthOf(amoxClav, [], ['clavulanate']), '125mg / 875mg');
 });
 
-test('siblings sort by the label they show, with their items\' ingredient order applied', () => {
+test("siblings sort by the label they show, with their items' ingredient order applied", () => {
 	const combo = (id: string, a: string, b: string, order?: string[]) =>
 		row({
 			formularyItemId: id,
@@ -702,4 +706,50 @@ test('strength reads a package row by its gross contents and flags a bare concen
 	assert.deepEqual(strength.values(row({ ingredients, concentrationOnly: true })), [
 		'100mg/mL (package volume unknown)'
 	]);
+});
+
+test('the merged summary distinguishes equal totals and retains the container when dose type is unknown', () => {
+	const rows = [50, 250, 500].map((ml) =>
+		row({
+			ndc: String(ml),
+			doseForm: 'INJECTION, SOLUTION',
+			description: `${ml} mL in 1 VIAL`,
+			ingredients: [{ name: 'Dextrose', strength: '25 g' }],
+			contents: [{ name: 'Dextrose', strength: `25 g/${ml} mL` }]
+		})
+	);
+	const tree = buildTree(rows, [
+		'ingredientCombo',
+		'doseForm',
+		'strength~',
+		'doseType',
+		'packaging'
+	]);
+	const strengths = tree[0].children[0].children;
+	assert.equal(strengths.length, 3);
+	for (const node of strengths) {
+		assert.equal(node.label, NOT_SPECIFIED);
+		assert.equal(node.children[0].label, 'Vial');
+		assert.equal(node.count, 1);
+	}
+	assert.equal(parseUnitOfUse('30 CASE in 1 BOTTLE (50090-4458-1) / 24 mL in 1 CASE'), null);
+});
+
+test('filtering out the carton preserves sibling evidence, but two unknown sizes never match', () => {
+	const inner = row({
+		ndc: '00641628501',
+		doseForm: 'INJECTION',
+		description: '10 mL in 1 VIAL',
+		size: { kind: 'volume', unit: 'mL', value: 10, container: 'VIAL', packQty: 1 }
+	});
+	const carton = { ...inner, ndc: '00641628510', isMultiDose: true };
+	const filtered = (size: typeof inner.size) =>
+		buildTree([{ ...inner, size }], ['doseType'], {
+			doseEvidence: [
+				{ ...inner, size },
+				{ ...carton, size }
+			]
+		})[0].label;
+	assert.equal(filtered(inner.size), 'Multi-dose');
+	assert.equal(filtered(null), NOT_SPECIFIED);
 });

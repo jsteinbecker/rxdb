@@ -4,7 +4,7 @@
  *
  * @module
  */
-import { mgPer, mlPer } from './units';
+import {mgPer, mlPer} from './units';
 
 /** A normalized strength keeps decimal text until a consumer chooses its numeric representation. */
 export type StrengthParts = {
@@ -74,6 +74,7 @@ export function parseStrengthParts(text: string | null | undefined): StrengthPar
 /** The canonical spelling of a unit: `ML` → `mL`, `MG` → `mg`; others lowercase. */
 export function unitLabel(unit: string): string {
 	const lower = unit.toLowerCase();
+	if (lower === 'meq') return 'mEq';
 	if (mlPer(lower) !== null) return lower === 'l' ? 'L' : lower.replace(/l$/, 'L');
 	if (/^\[.*\]$|^\{.*\}$/.test(unit)) return unit;
 	return lower;
