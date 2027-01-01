@@ -28,6 +28,7 @@ import { prisma } from '#lib/server/infrastructure/database.ts';
 import { toNdc11 } from '../../catalog/ndc';
 import { discoverRxNav, discoverRxNavPage } from '../providers/rxnav';
 import { enrichPackages } from './enrich-packages';
+import { presentationMatcher, presentationSuffix } from '../../catalog/presentation-match';
 import { searchFdaProducts } from '../providers/openfda';
 import { expireProviderResponses } from '../providers/transport';
 import type { ExternalPackage, RxConcept, StagedConcept, StagedPackage } from '../../catalog/types';
@@ -54,6 +55,7 @@ import {
 	DEFAULT_FORMULARY,
 	defaultScope,
 	findDefaultScope,
+	heldNdcs,
 	loadedOrigins,
 	type LoadTarget,
 	loadToFormulary
@@ -356,6 +358,9 @@ export function syncExternalSearch(
 	return promise;
 }
 
+/** The RxNorm RxCUI at the head of a possibly qualified id (`1659149:presentation:vial` → `1659149`). */
+export const baseRxcui = (rxcui: string) => rxcui.match(/^\d+/)?.[0] ?? rxcui;
+
 /** Promote one staged node into the formulary, refetching if its snapshot expired. */
 export async function loadStagedNode(
 	target: LoadTarget,
@@ -375,16 +380,19 @@ export async function loadStagedNode(
 		if (!ndcs.length) throw new Error(`openFDA listed no qualifying ${set.name} packages.`);
 		jobNote(`${set.name}: ${ndcs.length} NDC${ndcs.length === 1 ? '' : 's'}`);
 	} else if (target.kind === 'concept') {
+		// An item keyed by a qualified RxCUI (e.g. `1659149:presentation:vial`) refreshes
+		// from its RxNorm concept; the target itself stays as is so the same item is updated.
+		const rxcui = baseRxcui(target.rxcui);
 		concept = force
 			? null
-			: ((await loadConceptSnapshots(prisma, [target.rxcui])).get(target.rxcui) ?? null);
+			: ((await loadConceptSnapshots(prisma, [rxcui])).get(rxcui) ?? null);
 		if (!concept) {
-			jobStage(`Looking up RxCUI ${target.rxcui} in RxNav`);
-			const found = await discoverRxNav(target.rxcui);
-			concept = found.find((item) => item.rxcui === target.rxcui) ?? null;
+			jobStage(`Looking up RxCUI ${rxcui} in RxNav`);
+			const found = await discoverRxNav(rxcui);
+			concept = found.find((item) => item.rxcui === rxcui) ?? null;
 			if (concept) await stageCollection(prisma, [concept], []);
 		}
-		if (!concept) throw new Error(`RxCUI ${target.rxcui} could not be found.`);
+		if (!concept) throw new Error(`RxCUI ${rxcui} could not be found.`);
 		if (concept.vetOnly) throw new Error('Veterinary-only concepts cannot be loaded.');
 		ndcs = concept.ndcs;
 		jobNote(`${concept.name}: ${ndcs.length} NDC${ndcs.length === 1 ? '' : 's'}`);
@@ -400,8 +408,16 @@ export async function loadStagedNode(
 			? await conceptPackages(concept)
 			: await syncExternalPackages(ndcs, { force });
 	// A curated set's dry-fill vials get its known reconstitution where the label gave none.
-	const packages = set ? collected.map((item) => withSetReconstitution(set, item)) : collected;
-	const prepared = packages.filter((item, index) => item !== collected[index]);
+	const supplied = set ? collected.map((item) => withSetReconstitution(set, item)) : collected;
+	// A presentation-qualified item (`…:presentation:vial`) links only that presentation's packages.
+	const suffix = target.kind === 'concept' ? presentationSuffix(target.rxcui) : null;
+	// The catch-all `unspecified` item keeps only the packages it already holds.
+	const heldByItem = suffix === 'unspecified' ? await heldNdcs(prisma, scope.id, target) : undefined;
+	const fits = presentationMatcher(suffix, heldByItem);
+	const packages = fits ? supplied.filter(fits) : supplied;
+	if (fits && packages.length !== supplied.length)
+		jobNote(`${supplied.length - packages.length} packages of other presentations left out`);
+	const prepared = set ? packages.filter((item) => !collected.includes(item)) : [];
 	if (prepared.length) {
 		await stageCollection(prisma, [], prepared);
 		jobNote(

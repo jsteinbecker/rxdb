@@ -50,6 +50,39 @@ export const originKey = (scopeId: string, target: LoadTarget) =>
 	`${scopeId}:${target.kind === 'concept' ? 'rxcui' : target.kind === 'package' ? 'ndc' : 'set'}:${targetValue(target)}`;
 
 /** Any root formulary scope; the default one may have been renamed in Settings. */
+/** NDCs currently linked to the item a target's origin names; empty when it has none. */
+export async function heldNdcs(db: PrismaClient, scopeId: string, target: LoadTarget) {
+	const links = await db.formularyItemPackage.findMany({
+		where: {
+			validTo: null,
+			formularyItem: {
+				entity: {
+					externalIdentifiers: {
+						some: { namespace: ORIGIN, validTo: null, normalizedValue: originKey(scopeId, target) }
+					}
+				}
+			}
+		},
+		select: {
+			package: {
+				select: {
+					entity: {
+						select: {
+							externalIdentifiers: {
+								where: { namespace: 'ndc11', validTo: null },
+								select: { value: true }
+							}
+						}
+					}
+				}
+			}
+		}
+	});
+	return new Set(
+		links.flatMap((link) => link.package.entity.externalIdentifiers.map((id) => id.value))
+	);
+}
+
 export const findDefaultScope = (db: PrismaClient) =>
 	db.scope.findFirst({
 		where: { kind: 'formulary', parentId: null },
