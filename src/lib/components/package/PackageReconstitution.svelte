@@ -2,7 +2,7 @@
 @component
 PackageDetail's reconstitution (or, for a dual-chamber pack, activation) section.
 
-For a ready-to-use liquid it draws the filled container (a vial for injectables, a bottle otherwise) at
+For a ready-to-use liquid it draws the filled container (the vial, bottle, IV bag or prefilled syringe its package names) at
 its concentration. Otherwise it renders the diagram, each label row's diluent, volume and concentration, and its edit menu. Citation
 marks, pencils and number formatting are the parent's snippets; the open row menu is shared
 with the parent so one menu is open at a time.
@@ -14,6 +14,7 @@ with the parent so one menu is open at a time.
       import {nextAddedRowId} from '#lib/curation/property-override-fields.ts';
       import {liquidConcentration} from '#lib/catalog/package-title.ts';
       import {mgPer} from '#lib/medication/units.ts';
+      import {containerKind} from '#lib/catalog/container-kind.ts';
       import {dualChamber} from '#lib/labels/dual-chamber.ts';
       import {isOralDryFillForm} from '#lib/medication/ingredient-content.ts';
       import ReconstitutionDiagram from '#lib/components/ReconstitutionDiagram.svelte';
@@ -97,7 +98,7 @@ with the parent so one menu is open at a time.
                   finalVolumeMl={liquid.volumeMl}
                   diluentMl={null}
                   concentrationMgPerMl={mgPerMl}
-                  container={/INJECT|INFUS/i.test(item.doseForm ?? '') ? 'vial' : 'bottle'}
+                  container={containerKind(item.size?.container, item.doseForm)}
             />
       {/if}
       {#if chambers}
