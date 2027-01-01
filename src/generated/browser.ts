@@ -325,6 +325,6 @@ export type FormulaSlotPackageRestriction = Prisma.FormulaSlotPackageRestriction
 /**
  * Model FormulaSlotPackage
  * An allowed package (NDC) under a slot's restriction. Checked by a trigger to be one
- * of the slot's required formulary item's packages.
+ * of the slot's required formulary item's packages, or of its dosable component's items when unpinned.
  */
 export type FormulaSlotPackage = Prisma.FormulaSlotPackageModel

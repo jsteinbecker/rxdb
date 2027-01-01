@@ -1508,7 +1508,7 @@ model FormulaSlotPackageRestriction {
 }
 
 /// An allowed package (NDC) under a slot's restriction. Checked by a trigger to be one
-/// of the slot's required formulary item's packages.
+/// of the slot's required formulary item's packages, or of its dosable component's items when unpinned.
 model FormulaSlotPackage {
       slotId    String @map("slot_id") @db.Uuid
       packageId String @map("package_id") @db.Uuid

@@ -42,7 +42,7 @@ export type StoredLine = Omit<Line, 'label'> & {
 	component: { id: string; slug: string; label: string } | null;
 	/** The formulary item the line is pinned to; null admits every item of the component. */
 	formularyItemId: string | null;
-	/** The hand-picked NDC subset of `formularyItemId`, and why; null when not narrowed. */
+	/** The hand-picked NDC subset (of `formularyItemId`, or across the component when unpinned), and why; null when not narrowed. */
 	restriction: { reason: string | null; packageIds: string[] } | null;
 };
 export interface StoredCompound {
