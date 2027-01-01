@@ -120,11 +120,23 @@ Usage:
           {:else if result.status === 'conflict'}
             <p class="note">The labels of the allowed vials share no reconstitution step; prepare per the package used.</p>
           {/if}
-          <details>
+          <details open={result.status !== 'consensus' || result.steps.length > 1}>
             <summary>{result.voters.length} of {result.voters.length + result.missing.length} dry-fill packages have label instructions</summary>
             <ul class="packages">
               {#each result.voters as pkg (pkg.packageId)}
-                <li>{pkg.ndc} · {pkg.title}</li>
+                <li>
+                  {pkg.ndc} · {pkg.title}
+                  {#each pkg.reconstitution.filter(row => !row.bottle && (!route || !row.routes?.length || row.routes.some(r => r === route))) as row}
+                    <div>
+                      {row.routes?.join('/') ?? ''}
+                      {row.vialMassMg != null ? mass(row.vialMassMg) : ''}
+                      · {row.diluentMl} mL {row.diluents?.join(' or ') || 'diluent unspecified'}
+                      {#each row.concentrations as c}
+                        · {c.name ?? ''} {c.mgPerMl} mg/mL
+                      {/each}
+                    </div>
+                  {/each}
+                </li>
               {/each}
               {#each result.missing as pkg (pkg.packageId)}
                 <li class="missing">{pkg.ndc} · {pkg.title} — no instruction found</li>

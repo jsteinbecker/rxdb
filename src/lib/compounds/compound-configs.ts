@@ -119,3 +119,21 @@ export function fillFromStandards(line: Line, standards: readonly Standard[]): L
 	const standard = standards.find((entry) => entry.field === 'conc');
 	return standard ? applyEdit(line, 'conc', standard.value) : null;
 }
+
+// Display-only preparation inputs. Adding these to the formula's volume
+// would count the same fluid again when the prepared dose is withdrawn.
+export function reconLines(result: import('./vial-prep-consensus').VialPrepConsensus, adopted?: ConsensusStep | null) {
+	if (result.status === 'not-needed') return [];
+	if (result.status !== 'consensus') {
+		return result.voters.length || result.missing.some(pkg => pkg.isDryFill)
+			? ['Check package instructions · no complete label consensus'] : [];
+	}
+	const options = adopted ? [adopted] : result.steps;
+	return [...new Set(options.map(step => [
+		step.routes.join('/'),
+		step.vialMassMg == null ? '' : step.vialMassMg + ' mg',
+		step.diluents.join(' or ') || 'Fluid unspecified',
+		step.diluentMl + ' mL per ' + (step.bottleMl ? step.bottleMl + ' mL bottle' : 'vial'),
+		step.concentrationMgPerMl == null ? '' : step.concentrationMgPerMl + ' mg/mL'
+	].filter(Boolean).join(' · ')))];
+}

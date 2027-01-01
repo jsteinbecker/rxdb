@@ -301,6 +301,10 @@ Usage:
             border-color: #a32b2b;
       }
 
+      input[readonly] {
+            cursor: default;
+      }
+
       .form.readonly input {
             background: #f4f6f9;
             color: #34445c;

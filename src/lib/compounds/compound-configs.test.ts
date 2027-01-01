@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { configPrep, fillFromStandards, stepForVial } from './compound-configs';
+import { reconLines, configPrep, fillFromStandards, stepForVial } from './compound-configs';
 import type { Line } from './compound-builder';
 import type { ConsensusStep } from './vial-prep-consensus';
 import { rational, type Rational } from '../medication/rational';
@@ -95,4 +95,13 @@ test('fillFromStandards leaves typed concentrations, diluents and empty lines al
 	assert.equal(fillFromStandards(line({ role: 'diluent', volume: r(50) }), standards), null);
 	assert.equal(fillFromStandards(line(), standards), null);
 	assert.equal(fillFromStandards(line({ dose: r(1) }), []), null);
+});
+
+test('reconstitution lines show distinct alternatives or the adopted step only', () => {
+	const a = step({ diluents: ['A', 'B'] });
+	const b = step({ diluentMl: 5 });
+	const result = { status: 'consensus' as const, steps: [a, a, b], voters: [], missing: [] };
+	assert.equal(reconLines(result).length, 2);
+	assert.deepEqual(reconLines(result, a), ['A or B · 10 mL per vial']);
+	assert.deepEqual(reconLines({ status: 'not-needed', packages: [] }), []);
 });

@@ -52,7 +52,7 @@ and `?/delete`.
   import { formatNdc } from '#lib/catalog/ndc.ts';
   import { parseRational } from '#lib/medication/rational.ts';
   import { readable, vialCombinations, type Combination } from '#lib/compounds/generic-components.ts';
-  import { fillFromStandards } from '#lib/compounds/compound-configs.ts';
+  import { fillFromStandards, reconLines } from '#lib/compounds/compound-configs.ts';
   import type { Standard } from '#lib/compounds/compound-builder.ts';
 
   let { data, form }: PageProps = $props();
@@ -502,6 +502,20 @@ and `?/delete`.
           standards={locked ? [] : (standardsBySlot.get(line.slotId) ?? [])}
           dosableHref={stored?.component ? resolve('/formulary/dosables/[id]', { id: stored.component.slug }) : null}
         />
+        {@const prep = data.vialPrep.find(entry => entry.slotIds.includes(line.slotId))}
+        {#if line.role === 'active' && prep}
+          {@const options = reconLines(prep.consensus, prep.adoptedCurrent ? prep.adopted?.step : null)}
+          {#each options as option, i}
+            <div class="pin-row recon" role="row">
+              <span role="cell"></span>
+              <span role="cell">
+                <strong>Reconstitution diluent</strong>
+                {#if options.length > 1} · Option {i + 1} of {options.length}{/if}
+                · {option}
+              </span>
+            </div>
+          {/each}
+        {/if}
         {#if stored?.component && stored.pinOptions.length}
           <div class="pin-row" role="row">
             <span role="cell"></span>
@@ -821,6 +835,12 @@ and `?/delete`.
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+  .recon {
+    background: #f5f8fd;
+    color: #354f73;
+    overflow-wrap: anywhere;
+    cursor: default;
   }
   .pin-row {
     display: grid;
