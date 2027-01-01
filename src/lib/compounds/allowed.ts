@@ -38,12 +38,16 @@ export interface StoredAllowed {
 /** The packages a stored constraint admits, as the picker's checked set. */
 export function checkedPackages(items: AllowedItem[], stored: StoredAllowed): Set<string> {
 	const all = items.flatMap((item) => item.packages.map((pkg) => pkg.id));
-	if (stored.restriction?.packageIds.length)
-		return new Set(stored.restriction.packageIds.filter((id) => all.includes(id)));
-	if (stored.formularyItemId) {
-		const item = items.find((entry) => entry.id === stored.formularyItemId);
-		return new Set(item ? item.packages.map((pkg) => pkg.id) : all);
+	const pinned = stored.formularyItemId
+		? items.find((entry) => entry.id === stored.formularyItemId)
+		: undefined;
+	// A narrowed line never reads as wider than it was: an NDC or item that left the
+	// formulary drops out, and may leave nothing checked ("Nothing allowed").
+	if (stored.restriction?.packageIds.length) {
+		const live = stored.restriction.packageIds.filter((id) => all.includes(id));
+		return new Set(live.length || !pinned ? live : pinned.packages.map((pkg) => pkg.id));
 	}
+	if (stored.formularyItemId) return new Set(pinned ? pinned.packages.map((pkg) => pkg.id) : []);
 	return new Set(all);
 }
 

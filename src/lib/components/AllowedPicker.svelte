@@ -60,6 +60,8 @@ Usage:
 	let warning = $state('');
 	let form = $state<HTMLFormElement>();
 	let timer: ReturnType<typeof setTimeout> | undefined;
+	/** Bumped by every edit, so a save that lands after a newer edit leaves it pending. */
+	let edits = 0;
 
 	// Follow the stored constraint when it reloads, unless an edit is still on its way.
 	$effect(() => {
@@ -94,6 +96,7 @@ Usage:
 		}
 		warning = '';
 		checked = next;
+		edits += 1;
 		status = 'waiting';
 		clearTimeout(timer);
 		timer = setTimeout(() => form?.requestSubmit(), SAVE_DELAY_MS);
@@ -119,6 +122,7 @@ Usage:
 		expanded = next;
 	};
 	const reasonInput = () => {
+		edits += 1;
 		status = 'waiting';
 		clearTimeout(timer);
 		timer = setTimeout(() => form?.requestSubmit(), SAVE_DELAY_MS * 2);
@@ -257,9 +261,12 @@ Usage:
 		action="?/pin"
 		hidden
 		use:enhance={() => {
+			const sent = edits;
 			status = 'saving';
 			return async ({ update, result }) => {
 				await update({ reset: false, invalidateAll: true });
+				// A newer edit is waiting on its own save: keep it, don't reload over it.
+				if (edits !== sent) return;
 				status = result.type === 'success' ? 'saved' : 'idle';
 			};
 		}}

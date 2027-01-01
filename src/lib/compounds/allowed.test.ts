@@ -51,3 +51,15 @@ test('item state and summary', () => {
 	assert.equal(allowedSummary(items, checked), 'Only Ampicillin 1 g (1 of 2 NDCs), Ampicillin 2 g');
 	assert.equal(allowedSummary(items, new Set(['a', 'b', 'c', 'd'])), 'Any of 3 products (4 NDCs)');
 });
+
+test('a gone pin or subset never widens the line', () => {
+	assert.equal(checkedPackages(items, { formularyItemId: 'gone', restriction: null }).size, 0);
+	assert.deepEqual(
+		[...checkedPackages(items, { formularyItemId: 'one', restriction: { reason: null, packageIds: ['zz'] } })],
+		['a', 'b']
+	);
+	assert.equal(
+		checkedPackages(items, { formularyItemId: null, restriction: { reason: null, packageIds: ['zz'] } }).size,
+		0
+	);
+});
