@@ -9,16 +9,17 @@ Run: `npm run bench:labels` (report), `node --import tsx --test src/lib/labels/b
 
 ## Outcomes
 
-| outcome | meaning |
-| --- | --- |
-| correct | matches the label |
-| missed / abstained | nothing parsed, or the step's route left unstated (honest) |
-| hedged-wrong | wrong, but shown as `review` or flagged `computed` / `route-unstated` |
-| confident-wrong | a value shown as label-stated that the label doesn't state, or states differently; also invented steps and wrong routes |
+| outcome            | meaning                                                                                                                 |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| correct            | matches the label                                                                                                       |
+| missed / abstained | nothing parsed, or the step's route left unstated (honest)                                                              |
+| hedged-wrong       | wrong, but shown as `review` or flagged `computed` / `route-unstated`                                                   |
+| confident-wrong    | a value shown as label-stated that the label doesn't state, or states differently; also invented steps and wrong routes |
 
 ## Limits of the gold
 
 Claude Opus 5.5 (`claude-opus-5-5`) wrote the gold from the same trimmed text the parser sees. Josh reviewed every label on 2026-12-04 (via a rendered review sheet) and approved it as written (`reviewed` field). 15 labels (`spotChecked: true`) were re-read against the raw table cells in a second pass. Known judgement calls:
+
 - Where the excerpt doesn't name the vial size (decitabine, pantoprazole, azacitidine, allopurinol, dactinomycin, glucagon, imipenem), the instruction's `vialMassMg` is null and the standard uses the marketed vial size.
 - Combinations (piperacillin/tazobactam, ampicillin/sulbactam) accept the total or the lead ingredient's concentration.
 - A range ("10 to 20 mL → 182 to 95 mg/mL") becomes one step per end.

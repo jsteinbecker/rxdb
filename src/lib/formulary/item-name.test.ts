@@ -25,8 +25,12 @@ test('itemName restates a quantified SCD before the item style', () => {
 });
 
 test('an item style handles grams, litres, fractions and combinations', () => {
-	const percent = (name: string) => itemName(name, { nameOverride: null, strengthStyle: 'percent' });
-	assert.equal(percent('Sodium Chloride 0.9 G/100ML Injection'), 'Sodium Chloride 0.9% 100ML Injection');
+	const percent = (name: string) =>
+		itemName(name, { nameOverride: null, strengthStyle: 'percent' });
+	assert.equal(
+		percent('Sodium Chloride 0.9 G/100ML Injection'),
+		'Sodium Chloride 0.9% 100ML Injection'
+	);
 	assert.equal(percent('Dextrose 50 G/1 L Injection'), 'Dextrose 5% 1L Injection');
 	assert.equal(percent('lidocaine 200 MG/20ML Injection'), 'lidocaine 1% 20ML Injection');
 	assert.equal(
@@ -38,13 +42,21 @@ test('an item style handles grams, litres, fractions and combinations', () => {
 });
 
 test('an item style replaces the formulary rules; "stored" shows the name as stored', () => {
-	const rules = [{ ingredient: 'glucose', withIngredients: [], doseForm: null, style: 'ratio' as const }];
-	assert.equal(itemName(glucose, { nameOverride: null, strengthStyle: null }, rules), 'Dextrose 1:20 250ML Injection');
+	const rules = [
+		{ ingredient: 'glucose', withIngredients: [], doseForm: null, style: 'ratio' as const }
+	];
+	assert.equal(
+		itemName(glucose, { nameOverride: null, strengthStyle: null }, rules),
+		'Dextrose 1:20 250ML Injection'
+	);
 	assert.equal(
 		itemName(glucose, { nameOverride: null, strengthStyle: 'stored' }, rules),
 		'Dextrose 12500 MG/250ML Injection'
 	);
-	assert.equal(itemName(glucose, { nameOverride: null, strengthStyle: 'bogus' }, rules), 'Dextrose 1:20 250ML Injection');
+	assert.equal(
+		itemName(glucose, { nameOverride: null, strengthStyle: 'bogus' }, rules),
+		'Dextrose 1:20 250ML Injection'
+	);
 });
 
 test('parseNameOverride trims and clears', () => {
@@ -57,8 +69,18 @@ test('strength styles restate matching ingredients per dose form', async () => {
 	const { applyStrengthStyles } = await import('../medication/strength-style');
 	const rules = [
 		{ ingredient: 'water', withIngredients: [], doseForm: null, style: 'percent' as const },
-		{ ingredient: 'sodium chloride', withIngredients: [], doseForm: 'Injection', style: 'percent' as const },
-		{ ingredient: 'epinephrine', withIngredients: [], doseForm: 'Injection', style: 'ratio' as const }
+		{
+			ingredient: 'sodium chloride',
+			withIngredients: [],
+			doseForm: 'Injection',
+			style: 'percent' as const
+		},
+		{
+			ingredient: 'epinephrine',
+			withIngredients: [],
+			doseForm: 'Injection',
+			style: 'ratio' as const
+		}
 	];
 	assert.equal(
 		applyStrengthStyles('water 1 G/ML Injectable Solution', rules),

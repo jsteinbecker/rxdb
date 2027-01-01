@@ -50,14 +50,14 @@
  */
 
 import {
-	diluentList,
-	diluentsIn,
-	type ReconstitutionRoute,
-	administrationRoutesIn,
-	routeList,
-	routesIn
+    administrationRoutesIn,
+    diluentList,
+    diluentsIn,
+    type ReconstitutionRoute,
+    routeList,
+    routesIn
 } from './reconstitution-terms.js';
-import { mgPer } from '../medication/units.js';
+import {mgPer} from '../medication/units.js';
 
 /** What a labeled volume on a dry-fill package turns out to denote. */
 export type VolumeMeaning =
@@ -652,9 +652,7 @@ export function parseReconstitutionProse(text: string): ProseReconstitution[] {
 			// vial, not this one's: in "51mL (for 13.5 g bottle) and 152 mL (for
 			// 40.5 bottle)" the 13.5 g sits in the 152 mL pair's `before`.
 			const ownBefore =
-				index > 0 && TRAILING_VIAL_MASS.test(before)
-					? before.replace(/^\s*\([^)]*\)/, '')
-					: before;
+				index > 0 && TRAILING_VIAL_MASS.test(before) ? before.replace(/^\s*\([^)]*\)/, '') : before;
 			if (!mass) for (const found of ownBefore.matchAll(VIAL_MASS)) mass = [found[1], found[2]];
 			if (!mass) {
 				// The last one before the volume: a carton panel states its own

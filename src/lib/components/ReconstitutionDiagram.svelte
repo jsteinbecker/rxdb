@@ -33,8 +33,9 @@ Usage:
 ```
 -->
 <script lang="ts" module>
-	import type { ContainerKind } from '#lib/catalog/container-kind.ts';
-	export type { ContainerKind };
+      import type {ContainerKind} from '#lib/catalog/container-kind.ts';
+
+      export type { ContainerKind };
 
 	export interface ContainerShape {
 		id: string;
@@ -56,28 +57,262 @@ Usage:
 	/** Container outlines, the smallest first within each kind. */
 	export const SHAPES: readonly ContainerShape[] = [
 		// Injectable vials: crimp cap over a stopper, narrow neck, sharp shoulder.
-		{ id: 'vial-3', kind: 'vial', label: '2–3 mL vial', upToMl: 4, bodyW: 72, bodyH: 104, neckW: 38, neckH: 10, shoulderH: 12, capW: 46, capH: 16, radius: 8 },
-		{ id: 'vial-10', kind: 'vial', label: '5–10 mL vial', upToMl: 12, bodyW: 92, bodyH: 150, neckW: 44, neckH: 10, shoulderH: 16, capW: 56, capH: 18, radius: 11 },
-		{ id: 'vial-30', kind: 'vial', label: '20–30 mL vial', upToMl: 35, bodyW: 112, bodyH: 196, neckW: 46, neckH: 12, shoulderH: 20, capW: 58, capH: 18, radius: 12 },
-		{ id: 'vial-100', kind: 'vial', label: '50–100 mL vial', upToMl: 120, bodyW: 138, bodyH: 232, neckW: 50, neckH: 12, shoulderH: 26, capW: 62, capH: 18, radius: 14 },
-		{ id: 'vial-bulk', kind: 'vial', label: 'Pharmacy bulk vial', upToMl: Infinity, bodyW: 164, bodyH: 256, neckW: 54, neckH: 14, shoulderH: 34, capW: 66, capH: 20, radius: 16 },
+		{
+			id: 'vial-3',
+			kind: 'vial',
+			label: '2–3 mL vial',
+			upToMl: 4,
+			bodyW: 72,
+			bodyH: 104,
+			neckW: 38,
+			neckH: 10,
+			shoulderH: 12,
+			capW: 46,
+			capH: 16,
+			radius: 8
+		},
+		{
+			id: 'vial-10',
+			kind: 'vial',
+			label: '5–10 mL vial',
+			upToMl: 12,
+			bodyW: 92,
+			bodyH: 150,
+			neckW: 44,
+			neckH: 10,
+			shoulderH: 16,
+			capW: 56,
+			capH: 18,
+			radius: 11
+		},
+		{
+			id: 'vial-30',
+			kind: 'vial',
+			label: '20–30 mL vial',
+			upToMl: 35,
+			bodyW: 112,
+			bodyH: 196,
+			neckW: 46,
+			neckH: 12,
+			shoulderH: 20,
+			capW: 58,
+			capH: 18,
+			radius: 12
+		},
+		{
+			id: 'vial-100',
+			kind: 'vial',
+			label: '50–100 mL vial',
+			upToMl: 120,
+			bodyW: 138,
+			bodyH: 232,
+			neckW: 50,
+			neckH: 12,
+			shoulderH: 26,
+			capW: 62,
+			capH: 18,
+			radius: 14
+		},
+		{
+			id: 'vial-bulk',
+			kind: 'vial',
+			label: 'Pharmacy bulk vial',
+			upToMl: Infinity,
+			bodyW: 164,
+			bodyH: 256,
+			neckW: 54,
+			neckH: 14,
+			shoulderH: 34,
+			capW: 66,
+			capH: 20,
+			radius: 16
+		},
 		// Oral bottles: screw cap, short wide neck, rounded shoulder.
-		{ id: 'bottle-60', kind: 'bottle', label: '30–60 mL bottle', upToMl: 75, bodyW: 104, bodyH: 132, neckW: 58, neckH: 8, shoulderH: 22, capW: 66, capH: 26, radius: 14 },
-		{ id: 'bottle-150', kind: 'bottle', label: '100–150 mL bottle', upToMl: 175, bodyW: 132, bodyH: 176, neckW: 64, neckH: 8, shoulderH: 30, capW: 72, capH: 28, radius: 18 },
-		{ id: 'bottle-250', kind: 'bottle', label: '200–250 mL bottle', upToMl: Infinity, bodyW: 156, bodyH: 218, neckW: 70, neckH: 10, shoulderH: 36, capW: 78, capH: 30, radius: 22 },
+		{
+			id: 'bottle-60',
+			kind: 'bottle',
+			label: '30–60 mL bottle',
+			upToMl: 75,
+			bodyW: 104,
+			bodyH: 132,
+			neckW: 58,
+			neckH: 8,
+			shoulderH: 22,
+			capW: 66,
+			capH: 26,
+			radius: 14
+		},
+		{
+			id: 'bottle-150',
+			kind: 'bottle',
+			label: '100–150 mL bottle',
+			upToMl: 175,
+			bodyW: 132,
+			bodyH: 176,
+			neckW: 64,
+			neckH: 8,
+			shoulderH: 30,
+			capW: 72,
+			capH: 28,
+			radius: 18
+		},
+		{
+			id: 'bottle-250',
+			kind: 'bottle',
+			label: '200–250 mL bottle',
+			upToMl: Infinity,
+			bodyW: 156,
+			bodyH: 218,
+			neckW: 70,
+			neckH: 10,
+			shoulderH: 36,
+			capW: 78,
+			capH: 30,
+			radius: 22
+		},
 		// IV bags: flat pouch hung from a tab, ports underneath. neckW is a port's width, capW/capH the hanger tab.
-		{ id: 'bag-100', kind: 'bag', label: '50–100 mL bag', upToMl: 120, bodyW: 96, bodyH: 150, neckW: 10, neckH: 0, shoulderH: 0, capW: 34, capH: 18, radius: 18 },
-		{ id: 'bag-250', kind: 'bag', label: '250 mL bag', upToMl: 300, bodyW: 118, bodyH: 188, neckW: 10, neckH: 0, shoulderH: 0, capW: 38, capH: 18, radius: 20 },
-		{ id: 'bag-500', kind: 'bag', label: '500 mL bag', upToMl: 600, bodyW: 138, bodyH: 226, neckW: 11, neckH: 0, shoulderH: 0, capW: 42, capH: 20, radius: 22 },
-		{ id: 'bag-1000', kind: 'bag', label: '1000 mL bag', upToMl: Infinity, bodyW: 160, bodyH: 262, neckW: 12, neckH: 0, shoulderH: 0, capW: 46, capH: 20, radius: 24 },
+		{
+			id: 'bag-100',
+			kind: 'bag',
+			label: '50–100 mL bag',
+			upToMl: 120,
+			bodyW: 96,
+			bodyH: 150,
+			neckW: 10,
+			neckH: 0,
+			shoulderH: 0,
+			capW: 34,
+			capH: 18,
+			radius: 18
+		},
+		{
+			id: 'bag-250',
+			kind: 'bag',
+			label: '250 mL bag',
+			upToMl: 300,
+			bodyW: 118,
+			bodyH: 188,
+			neckW: 10,
+			neckH: 0,
+			shoulderH: 0,
+			capW: 38,
+			capH: 18,
+			radius: 20
+		},
+		{
+			id: 'bag-500',
+			kind: 'bag',
+			label: '500 mL bag',
+			upToMl: 600,
+			bodyW: 138,
+			bodyH: 226,
+			neckW: 11,
+			neckH: 0,
+			shoulderH: 0,
+			capW: 42,
+			capH: 20,
+			radius: 22
+		},
+		{
+			id: 'bag-1000',
+			kind: 'bag',
+			label: '1000 mL bag',
+			upToMl: Infinity,
+			bodyW: 160,
+			bodyH: 262,
+			neckW: 12,
+			neckH: 0,
+			shoulderH: 0,
+			capW: 46,
+			capH: 20,
+			radius: 24
+		},
 		// Prefilled syringes: barrel with a finger flange, plunger above, luer tip below. neckW is the tip's width,
 		// capW the flange, capH the plunger rod's reach above the barrel.
-		{ id: 'syringe-1', kind: 'syringe', label: '1 mL syringe', upToMl: 1.2, bodyW: 18, bodyH: 96, neckW: 6, neckH: 0, shoulderH: 0, capW: 44, capH: 40, radius: 3 },
-		{ id: 'syringe-3', kind: 'syringe', label: '3 mL syringe', upToMl: 3.5, bodyW: 26, bodyH: 104, neckW: 7, neckH: 0, shoulderH: 0, capW: 52, capH: 42, radius: 3 },
-		{ id: 'syringe-5', kind: 'syringe', label: '5 mL syringe', upToMl: 6, bodyW: 32, bodyH: 112, neckW: 8, neckH: 0, shoulderH: 0, capW: 58, capH: 44, radius: 4 },
-		{ id: 'syringe-10', kind: 'syringe', label: '10 mL syringe', upToMl: 12, bodyW: 40, bodyH: 130, neckW: 8, neckH: 0, shoulderH: 0, capW: 66, capH: 48, radius: 4 },
-		{ id: 'syringe-20', kind: 'syringe', label: '20 mL syringe', upToMl: 25, bodyW: 50, bodyH: 150, neckW: 9, neckH: 0, shoulderH: 0, capW: 76, capH: 52, radius: 5 },
-		{ id: 'syringe-60', kind: 'syringe', label: '50–60 mL syringe', upToMl: Infinity, bodyW: 64, bodyH: 176, neckW: 10, neckH: 0, shoulderH: 0, capW: 90, capH: 58, radius: 6 }
+		{
+			id: 'syringe-1',
+			kind: 'syringe',
+			label: '1 mL syringe',
+			upToMl: 1.2,
+			bodyW: 18,
+			bodyH: 96,
+			neckW: 6,
+			neckH: 0,
+			shoulderH: 0,
+			capW: 44,
+			capH: 40,
+			radius: 3
+		},
+		{
+			id: 'syringe-3',
+			kind: 'syringe',
+			label: '3 mL syringe',
+			upToMl: 3.5,
+			bodyW: 26,
+			bodyH: 104,
+			neckW: 7,
+			neckH: 0,
+			shoulderH: 0,
+			capW: 52,
+			capH: 42,
+			radius: 3
+		},
+		{
+			id: 'syringe-5',
+			kind: 'syringe',
+			label: '5 mL syringe',
+			upToMl: 6,
+			bodyW: 32,
+			bodyH: 112,
+			neckW: 8,
+			neckH: 0,
+			shoulderH: 0,
+			capW: 58,
+			capH: 44,
+			radius: 4
+		},
+		{
+			id: 'syringe-10',
+			kind: 'syringe',
+			label: '10 mL syringe',
+			upToMl: 12,
+			bodyW: 40,
+			bodyH: 130,
+			neckW: 8,
+			neckH: 0,
+			shoulderH: 0,
+			capW: 66,
+			capH: 48,
+			radius: 4
+		},
+		{
+			id: 'syringe-20',
+			kind: 'syringe',
+			label: '20 mL syringe',
+			upToMl: 25,
+			bodyW: 50,
+			bodyH: 150,
+			neckW: 9,
+			neckH: 0,
+			shoulderH: 0,
+			capW: 76,
+			capH: 52,
+			radius: 5
+		},
+		{
+			id: 'syringe-60',
+			kind: 'syringe',
+			label: '50–60 mL syringe',
+			upToMl: Infinity,
+			bodyW: 64,
+			bodyH: 176,
+			neckW: 10,
+			neckH: 0,
+			shoulderH: 0,
+			capW: 90,
+			capH: 58,
+			radius: 6
+		}
 	];
 
 	/** The smallest shape of this kind that holds `ml`. */
@@ -146,7 +381,11 @@ Usage:
 	const model = $derived.by(() => {
 		const final = pos(finalVolumeMl);
 		const diluentIn = ready ? null : pos(diluentMl);
-		const displacementIn = ready ? 0 : powderDisplacementMl != null && powderDisplacementMl >= 0 ? powderDisplacementMl : null;
+		const displacementIn = ready
+			? 0
+			: powderDisplacementMl != null && powderDisplacementMl >= 0
+				? powderDisplacementMl
+				: null;
 		const added = diluentIn != null ? diluentIn + (displacementIn ?? 0) : null;
 		const total = Math.max((final ?? 0) + (pos(inaccessibleMl) ?? 0), added ?? 0);
 		if (!(total > 0)) return null;
@@ -154,7 +393,8 @@ Usage:
 		const withdrawable = final ?? total - (pos(inaccessibleMl) ?? 0);
 		const dead = Math.max(0, total - withdrawable);
 		const displacement =
-			displacementIn ?? (diluentIn != null && final != null ? Math.max(0, total - dead - diluentIn) : 0);
+			displacementIn ??
+			(diluentIn != null && final != null ? Math.max(0, total - dead - diluentIn) : 0);
 		const diluent = ready ? 0 : (diluentIn ?? Math.max(0, total - displacement));
 		const capacity = pos(capacityMl);
 		// Without a capacity the body's top is only headspace; bottles leave
@@ -350,7 +590,8 @@ Usage:
 		const fit = Math.min(1, (w - 8) / widest);
 		// Inside the solution when it fits; otherwise centered on what there is.
 		const room = bottom - top;
-		const cy = room >= h + 6 ? (top + bottom) / 2 : Math.max((y(model.total) + g.bottom) / 2, top + h / 2);
+		const cy =
+			room >= h + 6 ? (top + bottom) / 2 : Math.max((y(model.total) + g.bottom) / 2, top + h / 2);
 		return { lines, h, w, fit, cy, calculated: !model.concentrationStated };
 	});
 
@@ -358,7 +599,9 @@ Usage:
 		model
 			? [
 					model.capacity != null ? `${ml(model.capacity)} ${S.kind}` : S.label,
-					ready ? 'ready to use' : `${model.diluentKnown ? '' : 'about '}${ml(model.diluent)} ${diluentName ?? 'diluent'} added`,
+					ready
+						? 'ready to use'
+						: `${model.diluentKnown ? '' : 'about '}${ml(model.diluent)} ${diluentName ?? 'diluent'} added`,
 					model.displacement > EPS ? `${ml(model.displacement)} powder displacement` : null,
 					`${ml(model.withdrawable)} final volume`,
 					model.dead > EPS ? `${ml(model.dead)} inaccessible` : null,
@@ -374,11 +617,13 @@ Usage:
 	<figure class="recon" style:max-width={`${width}px`}>
 		<svg
 			viewBox={`0 0 ${width} ${layout.height}`}
-			width={width}
+			{width}
 			role="img"
 			aria-labelledby={`${uid}-title`}
 		>
-			<title id={`${uid}-title`}>{ready ? 'Container' : 'Reconstitution'} schematic: {summary}</title>
+			<title id={`${uid}-title`}
+				>{ready ? 'Container' : 'Reconstitution'} schematic: {summary}</title
+			>
 			<defs>
 				<clipPath id={`${uid}-inside`}><path d={g.interior} /></clipPath>
 				<linearGradient id={`${uid}-solution`} x1="0" x2="1">
@@ -391,9 +636,23 @@ Usage:
 					<circle cx="1.6" cy="1.8" r="0.9" fill="var(--rd-powder)" opacity="0.55" />
 					<circle cx="5.2" cy="5.1" r="0.8" fill="var(--rd-powder)" opacity="0.45" />
 				</pattern>
-				<pattern id={`${uid}-dead`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+				<pattern
+					id={`${uid}-dead`}
+					width="6"
+					height="6"
+					patternUnits="userSpaceOnUse"
+					patternTransform="rotate(45)"
+				>
 					<rect width="6" height="6" fill="var(--rd-dead-fill)" />
-					<line x1="0" y1="0" x2="0" y2="6" stroke="var(--rd-dead)" stroke-width="1.6" opacity="0.5" />
+					<line
+						x1="0"
+						y1="0"
+						x2="0"
+						y2="6"
+						stroke="var(--rd-dead)"
+						stroke-width="1.6"
+						opacity="0.5"
+					/>
 				</pattern>
 			</defs>
 
@@ -407,10 +666,30 @@ Usage:
 			{:else if syringe}
 				{@const rodW = Math.max(4, S.bodyW * 0.28)}
 				{@const stopperTop = y(model.total) - 9}
-				<rect x={g.cx - S.capW * 0.32} y={CAP_Y} width={S.capW * 0.64} height="5" rx="2" class="plunger" />
-				<rect x={g.cx - rodW / 2} y={CAP_Y + 4} width={rodW} height={Math.max(0, stopperTop - CAP_Y - 4)} class="plunger" />
+				<rect
+					x={g.cx - S.capW * 0.32}
+					y={CAP_Y}
+					width={S.capW * 0.64}
+					height="5"
+					rx="2"
+					class="plunger"
+				/>
+				<rect
+					x={g.cx - rodW / 2}
+					y={CAP_Y + 4}
+					width={rodW}
+					height={Math.max(0, stopperTop - CAP_Y - 4)}
+					class="plunger"
+				/>
 			{:else if bottle}
-				<rect x={g.cx - S.capW / 2} y={CAP_Y} width={S.capW} height={S.capH} rx="4" class="cap screw" />
+				<rect
+					x={g.cx - S.capW / 2}
+					y={CAP_Y}
+					width={S.capW}
+					height={S.capH}
+					rx="4"
+					class="cap screw"
+				/>
 				{#each Array.from({ length: Math.floor((S.capW - 10) / 6) }, (_, i) => i) as i (i)}
 					<line
 						x1={g.cx - S.capW / 2 + 7 + i * 6}
@@ -421,14 +700,33 @@ Usage:
 					/>
 				{/each}
 			{:else}
-				<rect x={g.nl + 3} y={CAP_Y + S.capH - 6} width={S.neckW - 6} height="10" rx="2" class="stopper" />
+				<rect
+					x={g.nl + 3}
+					y={CAP_Y + S.capH - 6}
+					width={S.neckW - 6}
+					height="10"
+					rx="2"
+					class="stopper"
+				/>
 				<rect x={g.cx - S.capW / 2} y={CAP_Y} width={S.capW} height={S.capH} rx="3" class="cap" />
-				<rect x={g.cx - S.capW / 2} y={CAP_Y + S.capH - 6} width={S.capW} height="6" class="crimp" />
+				<rect
+					x={g.cx - S.capW / 2}
+					y={CAP_Y + S.capH - 6}
+					width={S.capW}
+					height="6"
+					class="crimp"
+				/>
 			{/if}
 
 			<!-- Contents, clipped to the glass -->
 			<g clip-path={`url(#${uid}-inside)`}>
-				<rect x={g.L} y={y(model.total)} width={S.bodyW} height={g.bottom - y(model.total)} fill={`url(#${uid}-solution)`} />
+				<rect
+					x={g.L}
+					y={y(model.total)}
+					width={S.bodyW}
+					height={g.bottom - y(model.total)}
+					fill={`url(#${uid}-solution)`}
+				/>
 				{#if model.displacement > EPS}
 					<rect
 						x={g.L}
@@ -437,7 +735,13 @@ Usage:
 						height={Math.max(1.5, g.bottom - y(model.displacement))}
 						fill={`url(#${uid}-powder)`}
 					/>
-					<line x1={g.L} x2={g.R} y1={y(model.displacement)} y2={y(model.displacement)} class="edge powder" />
+					<line
+						x1={g.L}
+						x2={g.R}
+						y1={y(model.displacement)}
+						y2={y(model.displacement)}
+						class="edge powder"
+					/>
 				{/if}
 				{#if model.dead > EPS}
 					<rect
@@ -453,32 +757,75 @@ Usage:
 					d={`M ${g.L} ${y(model.total) - 3} Q ${g.cx} ${y(model.total) + 4} ${g.R} ${y(model.total) - 3}`}
 					class="meniscus"
 				/>
-				<line x1={g.L} x2={g.R} y1={y(model.withdrawable)} y2={y(model.withdrawable)} class="edge final" />
+				<line
+					x1={g.L}
+					x2={g.R}
+					y1={y(model.withdrawable)}
+					y2={y(model.withdrawable)}
+					class="edge final"
+				/>
 			</g>
 
 			{#if syringe}
-				<rect x={g.L + 1.5} y={y(model.total) - 9} width={S.bodyW - 3} height="9" rx="2" class="stopper" />
+				<rect
+					x={g.L + 1.5}
+					y={y(model.total) - 9}
+					width={S.bodyW - 3}
+					height="9"
+					rx="2"
+					class="stopper"
+				/>
 			{/if}
 
 			<!-- Glass or plastic, drawn over the contents -->
 			<path d={g.glass} class="vessel" class:plastic={bottle} />
-			<path d={`M ${g.L + Math.min(9, S.bodyW * 0.2)} ${g.top + 6} L ${g.L + Math.min(9, S.bodyW * 0.2)} ${g.bottom - S.radius - 4}`} class="glint" />
+			<path
+				d={`M ${g.L + Math.min(9, S.bodyW * 0.2)} ${g.top + 6} L ${g.L + Math.min(9, S.bodyW * 0.2)} ${g.bottom - S.radius - 4}`}
+				class="glint"
+			/>
 			{#if syringe}
 				<!-- Finger flange over the barrel's mouth; luer tip and cap under it -->
-				<rect x={g.cx - S.capW / 2} y={g.top - 3} width={S.capW} height="6" rx="3" class="plunger" />
+				<rect
+					x={g.cx - S.capW / 2}
+					y={g.top - 3}
+					width={S.capW}
+					height="6"
+					rx="3"
+					class="plunger"
+				/>
 				<path
 					d={`M ${g.cx - S.bodyW * 0.3} ${g.bottom} L ${g.cx - S.neckW / 2} ${g.bottom + 9} H ${g.cx + S.neckW / 2} L ${g.cx + S.bodyW * 0.3} ${g.bottom} Z`}
 					class="vessel"
 				/>
-				<rect x={g.cx - S.neckW / 2 - 2} y={g.bottom + 9} width={S.neckW + 4} height="14" rx="2" class="cap" />
+				<rect
+					x={g.cx - S.neckW / 2 - 2}
+					y={g.bottom + 9}
+					width={S.neckW + 4}
+					height="14"
+					rx="2"
+					class="cap"
+				/>
 			{:else if bag}
 				<!-- Administration and medication ports -->
 				{#each [-1, 1] as side (side)}
-					<rect x={g.cx + side * (S.neckW + 2) - S.neckW / 2} y={g.bottom - 2} width={S.neckW} height="22" rx="2" class="port" />
+					<rect
+						x={g.cx + side * (S.neckW + 2) - S.neckW / 2}
+						y={g.bottom - 2}
+						width={S.neckW}
+						height="22"
+						rx="2"
+						class="port"
+					/>
 				{/each}
 			{/if}
 			{#if model.capacity != null}
-				<line x1={g.L} x2={g.R} y1={y(model.capacity)} y2={y(model.capacity)} class="edge capacity" />
+				<line
+					x1={g.L}
+					x2={g.R}
+					y1={y(model.capacity)}
+					y2={y(model.capacity)}
+					class="edge capacity"
+				/>
 			{/if}
 
 			<!-- Concentration, printed on the solution -->
@@ -490,8 +837,8 @@ Usage:
 							x={g.cx}
 							y={tag.cy - tag.h / 2 + 15 + i * 14}
 							class:primary={i === 0}
-							style:font-size={`${(i === 0 ? 12 : 10) * tag.fit}px`}
-						>{line}</text>
+							style:font-size={`${(i === 0 ? 12 : 10) * tag.fit}px`}>{line}</text
+						>
 					{/each}
 				</g>
 			{/if}
@@ -517,7 +864,9 @@ Usage:
 			{/each}
 		</svg>
 		{#if tag?.calculated}
-			<figcaption>Concentration calculated from content ÷ final volume; the label does not state it.</figcaption>
+			<figcaption>
+				Concentration calculated from content ÷ final volume; the label does not state it.
+			</figcaption>
 		{/if}
 	</figure>
 {/if}

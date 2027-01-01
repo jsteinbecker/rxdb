@@ -2,16 +2,20 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
 	applyEdit,
+	balanceDiluent,
+	concentrationStandards,
+	containerVolume,
 	decimalOf,
 	effectiveTotalVolume,
 	finalConcentrations,
 	fromMixed,
+	type Line,
 	packageConcentration,
 	parseCompoundName,
 	parseLinesPayload,
 	solveLine,
 	toMixed,
-	type Line
+	totalFollowingLines
 } from './compound-builder';
 import { rational, type Rational } from '../medication/rational';
 
@@ -207,14 +211,8 @@ test('lines payload rejects numbers past int8 and non-string values', () => {
 		assert.ok('error' in (parseLinesPayload(bad) as object), bad);
 });
 
-import {
-	balanceDiluent,
-	concentrationStandards,
-	containerVolume,
-	totalFollowingLines
-} from './compound-builder';
-
-const diluent = (over: Partial<Line> = {}): Line => line({ slotId: 'd', role: 'diluent', label: 'NS', ...over });
+const diluent = (over: Partial<Line> = {}): Line =>
+	line({ slotId: 'd', role: 'diluent', label: 'NS', ...over });
 
 test('the single diluent is made up to an explicit total', () => {
 	const out = balanceDiluent([line({ volume: r(15) }), diluent({ volume: r(50) })], r(100));
@@ -250,9 +248,12 @@ test('standards: hand-set standard, then alternative, then a differing label', (
 		]
 	);
 	assert.deepEqual(
-		concentrationStandards({ doseUnit: 'unit', standardMgPerMl: 250, alternativeMgPerMl: null, labelConc: r(5) }).map(
-			(entry) => entry.source
-		),
+		concentrationStandards({
+			doseUnit: 'unit',
+			standardMgPerMl: 250,
+			alternativeMgPerMl: null,
+			labelConc: r(5)
+		}).map((entry) => entry.source),
 		['Label']
 	);
 });

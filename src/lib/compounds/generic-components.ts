@@ -12,7 +12,7 @@
  * @module
  */
 import { ingredientLabel } from '../formulary/hierarchy';
-import { add, compare, multiply, rational, type Rational } from '../medication/rational';
+import { add, compare, multiply, type Rational } from '../medication/rational';
 import { convertQuantity, parseQuantity } from '../medication/quantity';
 import { INJECTION_ROUTES } from '../labels/reconstitution-terms';
 
@@ -29,7 +29,9 @@ const ROUTE_NAMES: Record<string, InjectionRoute> = {
 
 /** The injection routes a package's listing names ("INTRAVENOUS" → IV), in INJECTION_ROUTES order. */
 export function injectionRoutes(routes: readonly string[]): InjectionRoute[] {
-	const found = new Set(routes.map((route) => ROUTE_NAMES[route.trim().toUpperCase()]).filter(Boolean));
+	const found = new Set(
+		routes.map((route) => ROUTE_NAMES[route.trim().toUpperCase()]).filter(Boolean)
+	);
 	return INJECTION_ROUTES.filter((route) => found.has(route));
 }
 
@@ -57,7 +59,9 @@ export function vialContent(
 	if (!quantity || quantity.kind !== 'amount' || !quantity.unit) return null;
 	// Masses are compared in mg; other amount units (units, mEq) as stated.
 	const inMg = convertQuantity(quantity, 'mg');
-	return inMg ? { amount: inMg.rational, unit: 'mg' } : { amount: quantity.rational, unit: quantity.unit };
+	return inMg
+		? { amount: inMg.rational, unit: 'mg' }
+		: { amount: quantity.rational, unit: quantity.unit };
 }
 
 export interface Vial {
@@ -154,8 +158,6 @@ export function vialCombinations(
 	);
 	return useful.slice(0, limit);
 }
-
-
 
 /** An amount as a person reads it: 2000 mg as 2 g, 1500 mg as 1.5 g, 500 mg as is. */
 export function readable(amount: Rational, unit: string): { value: Rational; unit: string } {

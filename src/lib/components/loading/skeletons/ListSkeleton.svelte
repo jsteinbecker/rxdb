@@ -5,11 +5,11 @@ concepts, quarantine): the page's own title, bone lines for its count sentence, 
 ruled list rows or a table, whichever the page uses.
 -->
 <script lang="ts">
-	import Bone from '../Bone.svelte';
-	import TextLine from '../TextLine.svelte';
-	import PageHeader from '../../PageHeader.svelte';
+      import Bone from '../Bone.svelte';
+      import TextLine from '../TextLine.svelte';
+      import PageHeader from '../../PageHeader.svelte';
 
-	interface Props {
+      interface Props {
 		/** The page's title, or '' when only the load knows it. */
 		title: string;
 		/** A crumb line over the title ("Dosable components /"). @default '' */
@@ -27,14 +27,23 @@ ruled list rows or a table, whichever the page uses.
 
 {#if crumb}<p class="crumbs">{crumb} /</p>{/if}
 <PageHeader title={title || titleBone}>
-	<p>{#each lines as w, i (i)}<TextLine {w} />{/each}</p>
+	<p>
+		{#each lines as w, i (i)}<TextLine {w} />{/each}
+	</p>
 </PageHeader>
 
 {#if table}
 	<div class="table">
-		<div class="row head">{#each [0, 1, 2, 3] as i (i)}<Bone w="4rem" h="0.6rem" />{/each}</div>
+		<div class="row head">
+			{#each [0, 1, 2, 3] as i (i)}<Bone w="4rem" h="0.6rem" />{/each}
+		</div>
 		{#each widths as w, i (i)}
-			<div class="row"><Bone w="7rem" h="0.8rem" /><Bone {w} h="0.8rem" /><Bone w="6rem" h="0.8rem" /><Bone w="5rem" h="0.8rem" /></div>
+			<div class="row">
+				<Bone w="7rem" h="0.8rem" /><Bone {w} h="0.8rem" /><Bone w="6rem" h="0.8rem" /><Bone
+					w="5rem"
+					h="0.8rem"
+				/>
+			</div>
 		{/each}
 	</div>
 {:else}

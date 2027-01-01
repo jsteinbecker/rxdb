@@ -10,7 +10,7 @@
  *
  * @module
  */
-import { toNumber, type Rational } from '../medication/rational';
+import { type Rational, toNumber } from '../medication/rational';
 import { applyEdit, type Line, type Standard } from './compound-builder';
 import type { Combination } from './generic-components';
 import type { ConsensusStep } from './vial-prep-consensus';
@@ -29,7 +29,10 @@ const near = (a: number, b: number) => Math.abs(a - b) <= 0.01 * Math.max(a, b);
  * The reconstitution step for a vial holding `vialMg`: the step naming that
  * vial mass, else the only step when it names none. Null when no step fits.
  */
-export function stepForVial(vialMg: number | null, steps: readonly ConsensusStep[]): ConsensusStep | null {
+export function stepForVial(
+	vialMg: number | null,
+	steps: readonly ConsensusStep[]
+): ConsensusStep | null {
 	if (vialMg !== null) {
 		const exact = steps.find((step) => step.vialMassMg !== null && near(step.vialMassMg, vialMg));
 		if (exact) return exact;
@@ -81,7 +84,10 @@ export function configPrep(
 		const vialMg = toMg(pick.amount, doseUnit);
 		const step = stepForVial(vialMg, steps);
 		const stated = step?.concentrationMgPerMl ?? null;
-		const estimated = stated === null && step && vialMg !== null && step.diluentMl > 0 ? vialMg / step.diluentMl : null;
+		const estimated =
+			stated === null && step && vialMg !== null && step.diluentMl > 0
+				? vialMg / step.diluentMl
+				: null;
 		const mgPerMl = stated ?? estimated;
 		let drawnMg: number | null = null;
 		if (left !== null && vialMg !== null) {
@@ -102,7 +108,9 @@ export function configPrep(
 	const volumes = picks.map((pick) => pick.drawnMl);
 	return {
 		picks,
-		drawnMl: volumes.every((value) => value !== null) ? volumes.reduce<number>((sum, value) => sum + (value ?? 0), 0) : null,
+		drawnMl: volumes.every((value) => value !== null)
+			? volumes.reduce<number>((sum, value) => sum + (value ?? 0), 0)
+			: null,
 		vials: combination.vials,
 		missingStep: picks.some((pick) => !pick.step)
 	};
@@ -122,18 +130,30 @@ export function fillFromStandards(line: Line, standards: readonly Standard[]): L
 
 // Display-only preparation inputs. Adding these to the formula's volume
 // would count the same fluid again when the prepared dose is withdrawn.
-export function reconLines(result: import('./vial-prep-consensus').VialPrepConsensus, adopted?: ConsensusStep | null) {
+export function reconLines(
+	result: import('./vial-prep-consensus').VialPrepConsensus,
+	adopted?: ConsensusStep | null
+) {
 	if (result.status === 'not-needed') return [];
 	if (result.status !== 'consensus') {
-		return result.voters.length || result.missing.some(pkg => pkg.isDryFill)
-			? ['Check package instructions · no complete label consensus'] : [];
+		return result.voters.length || result.missing.some((pkg) => pkg.isDryFill)
+			? ['Check package instructions · no complete label consensus']
+			: [];
 	}
 	const options = adopted ? [adopted] : result.steps;
-	return [...new Set(options.map(step => [
-		step.routes.join('/'),
-		step.vialMassMg == null ? '' : step.vialMassMg + ' mg',
-		step.diluents.join(' or ') || 'Fluid unspecified',
-		step.diluentMl + ' mL per ' + (step.bottleMl ? step.bottleMl + ' mL bottle' : 'vial'),
-		step.concentrationMgPerMl == null ? '' : step.concentrationMgPerMl + ' mg/mL'
-	].filter(Boolean).join(' · ')))];
+	return [
+		...new Set(
+			options.map((step) =>
+				[
+					step.routes.join('/'),
+					step.vialMassMg == null ? '' : step.vialMassMg + ' mg',
+					step.diluents.join(' or ') || 'Fluid unspecified',
+					step.diluentMl + ' mL per ' + (step.bottleMl ? step.bottleMl + ' mL bottle' : 'vial'),
+					step.concentrationMgPerMl == null ? '' : step.concentrationMgPerMl + ' mg/mL'
+				]
+					.filter(Boolean)
+					.join(' · ')
+			)
+		)
+	];
 }

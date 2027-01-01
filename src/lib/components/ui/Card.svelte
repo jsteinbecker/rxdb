@@ -12,10 +12,10 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import type { Snippet } from 'svelte';
-	import type { HTMLAttributes } from 'svelte/elements';
+      import type {Snippet} from 'svelte';
+      import type {HTMLAttributes} from 'svelte/elements';
 
-	interface Props extends HTMLAttributes<HTMLElement> {
+      interface Props extends HTMLAttributes<HTMLElement> {
 		/** Heading text; also the section's accessible name. */
 		title?: string;
 		/** Controls on the heading's row, right-aligned. */
@@ -25,14 +25,7 @@ Usage:
 		/** The card's body. */
 		children: Snippet;
 	}
-	let {
-		title,
-		actions,
-		tone,
-		children,
-		class: className = '',
-		...rest
-	}: Props = $props();
+	let { title, actions, tone, children, class: className = '', ...rest }: Props = $props();
 	const id = $props.id();
 </script>
 

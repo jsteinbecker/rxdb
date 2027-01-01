@@ -410,10 +410,15 @@ export function declaredVialMg(
 	rxName: string | null
 ): number | null {
 	if (
-		ingredient.kind !== 'active' || ingredient.basis !== 'moiety' ||
-		ingredient.moieties.length !== 1 || row.per !== 1 || !/^ml$/i.test(row.perUnit ?? '') ||
-		row.corrections.length || !(fillMl > 0)
-	) return null;
+		ingredient.kind !== 'active' ||
+		ingredient.basis !== 'moiety' ||
+		ingredient.moieties.length !== 1 ||
+		row.per !== 1 ||
+		!/^ml$/i.test(row.perUnit ?? '') ||
+		row.corrections.length ||
+		!(fillMl > 0)
+	)
+		return null;
 	const base = ingredient.moieties[0].name;
 	if (!namesMoiety(ingredient.name, base)) return null;
 	const calculated = (massMg(row.strength, row.strengthUnit) ?? 0) * fillMl;
@@ -424,8 +429,8 @@ export function declaredVialMg(
 	const counterion = escaped(counterionOf(ingredient.name, base)?.split(/\s+/)[0] ?? '');
 	const pattern = new RegExp(
 		String.raw`\b${salt}\b[\s,]*(?:USP[\s,]*)?\(?\s*equivalent\s+to\s+` +
-		String.raw`(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d*\.?\d+)\s*(g|grams?|mg|milligrams?|mcg|µg|ug|micrograms?)\s+(?:of\s+)?` +
-		String.raw`${drug}\b(?![\s,-]+${counterion}\b)(?!\s*(?:/|per\s+)(?:\d*\.?\d*\s*)?(?:ml|l|milliliters?)\b)`,
+			String.raw`(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d*\.?\d+)\s*(g|grams?|mg|milligrams?|mcg|µg|ug|micrograms?)\s+(?:of\s+)?` +
+			String.raw`${drug}\b(?![\s,-]+${counterion}\b)(?!\s*(?:/|per\s+)(?:\d*\.?\d*\s*)?(?:ml|l|milliliters?)\b)`,
 		'gi'
 	);
 	const candidates = new Set<number>();
@@ -437,7 +442,8 @@ export function declaredVialMg(
 	const rx = rxNormStrengths(rxName).filter((r) => !r.perUnit && sameSubstance(r.name, base));
 	if (rx.length === 1) {
 		const mg = massMg(rx[0].value, rx[0].unit);
-		if (mg && near(mg) && (!candidates.size || candidates.has(mg))) return mg === calculated ? null : mg;
+		if (mg && near(mg) && (!candidates.size || candidates.has(mg)))
+			return mg === calculated ? null : mg;
 		if (mg) return null;
 	}
 	return candidates.size === 1 && !candidates.has(calculated) ? [...candidates][0] : null;
@@ -500,14 +506,16 @@ function correctSaltAsMoietyByLabel(
 		const labelMg = massMg(row.strength, row.strengthUnit);
 		if (labelMg === null || labelMg <= 0) return;
 
-		const amount = '(?<![\\d.])(\\d*\\.?\\d+)\\s*(g|grams?|mg|milligrams?|mcg|µg|ug|micrograms?)\\s+(?:of\\s+)?';
+		const amount =
+			'(?<![\\d.])(\\d*\\.?\\d+)\\s*(g|grams?|mg|milligrams?|mcg|µg|ug|micrograms?)\\s+(?:of\\s+)?';
 		const salt = `${amount}\\b${substancePattern(ingredient.name)}\\b`;
 		const counterion = counterionOf(ingredient.name, moiety.name)?.split(/\s+/)[0];
 		const bare = `${amount}\\b${substancePattern(moiety.name)}\\b${counterion ? `(?![\\s,]+${escaped(counterion)})` : ''}`;
 		const equivalent = '[^\\d;]{0,20}?equivalent\\s+to\\s+';
 		const mgOf = (value: string, unit: string) =>
 			massMg(Number(value), /^g/i.test(unit) ? 'g' : /^m(?:g|illi)/i.test(unit) ? 'mg' : 'mcg');
-		const same = (mg: number | null) => mg !== null && Math.abs(mg - labelMg) <= SAME_MASS * labelMg;
+		const same = (mg: number | null) =>
+			mg !== null && Math.abs(mg - labelMg) <= SAME_MASS * labelMg;
 
 		let moietyMg: number | null = null;
 		for (const m of labelText.matchAll(new RegExp(`${bare}${equivalent}${salt}`, 'gi')))

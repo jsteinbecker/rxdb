@@ -1,11 +1,13 @@
 # Pharm-class assignment rules
 
 ## Goal
+
 Let a user assign, add or suppress pharmacologic classes for one **ingredient set + dose-form group** (optionally
 narrowed by route and concentration). The change reaches every matching NDC automatically, including NDCs cached
 later, with no per-NDC edits.
 
 ## Decisions
+
 - **Rules match packages by their properties; nothing is copied onto packages.** A rule stores a match key, not an NDC
   list. It is applied when packages are **read**, so a new or edited rule changes every matching package immediately,
   and a package synced later matches as soon as it is loaded. No restaging, no propagation job, nothing to go stale.
@@ -19,12 +21,13 @@ later, with no per-NDC edits.
 - **Scoped** per `Scope` (`defaultScope()` for now), the same way overrides are.
 
 ## Match key (computed per package, pure)
-| Facet | Computed from | On the rule |
-|---|---|---|
-| `moietyKey` | Active ingredients in `details.spl.ingredients` (`kind === 'active'`). Each one contributes its first moiety UNII when present, else its own UNII. The result is de-duplicated, sorted and joined with `\|`. Falls back to `details.product.uniis` when there is no SPL or it lists no active UNII. `moietyNames` (display text) lists the moiety names in the same UNII order, falling back to the UNIIs themselves when no name is known. | required |
+
+| Facet           | Computed from                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | On the rule    |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
+| `moietyKey`     | Active ingredients in `details.spl.ingredients` (`kind === 'active'`). Each one contributes its first moiety UNII when present, else its own UNII. The result is de-duplicated, sorted and joined with `\|`. Falls back to `details.product.uniis` when there is no SPL or it lists no active UNII. `moietyNames` (display text) lists the moiety names in the same UNII order, falling back to the UNIIs themselves when no name is known.                                                                                                                                                                                                                                                                                                                  | required       |
 | `doseFormGroup` | `doseFormGroup(item.doseForm, routes)`: a fixed table from SPL dose-form text to RxNorm-DFG-like groups (`injectable`, `oral-solid`, `oral-liquid`, `topical`, `ophthalmic`, `otic`, `nasal`, `inhalation`, `rectal`, `vaginal`, `transdermal`, `other`). Forms that name no site, and solids, suppositories, films and kits, take the route into account (an implant, a pellet given by injection, an oral gel, an intravesical or dental product are `other`; a suppository is `vaginal` if any route is vaginal, `rectal` if rectal or unstated, else `other`; a kit follows an injectable route, else the first topical-type site (any route group other than oral or unplaced), else `other`, regardless of route order; an oral film is `oral-solid`). | nullable = any |
-| `route` | `details.product.routes` (already normalized). A rule matches when its route is among the package's routes. | nullable = any |
-| `strengthKey` | Each active ingredient's `parseStrength` result, normalized (mg, mcg→mg, g→mg; per mL / per unit), reduced to an exact rational string such as `20/1 mg/mL`. A combination pairs each strength with its own moiety UNII (`MOIETY=20/1 mg/mL`), so 5/10 and 10/5 of the same pair differ; the pairs are sorted and joined with `\|`. A single active has no prefix. Null when any active strength cannot be parsed. Shown in words as `Name 5 mg + Name 10 mg`: `moietyNames` is captured in the same moiety-UNII order as the strengths, so the n-th name owns the n-th strength. | nullable = any |
+| `route`         | `details.product.routes` (already normalized). A rule matches when its route is among the package's routes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | nullable = any |
+| `strengthKey`   | Each active ingredient's `parseStrength` result, normalized (mg, mcg→mg, g→mg; per mL / per unit), reduced to an exact rational string such as `20/1 mg/mL`. A combination pairs each strength with its own moiety UNII (`MOIETY=20/1 mg/mL`), so 5/10 and 10/5 of the same pair differ; the pairs are sorted and joined with `\|`. A single active has no prefix. Null when any active strength cannot be parsed. Shown in words as `Name 5 mg + Name 10 mg`: `moietyNames` is captured in the same moiety-UNII order as the strengths, so the n-th name owns the n-th strength.                                                                                                                                                                            | nullable = any |
 
 Salts and esters collapse because the key uses moiety UNIIs (lidocaine HCl → lidocaine). Combination products have
 their own `moietyKey`, so a single-ingredient rule never reaches a combination product.
@@ -32,6 +35,7 @@ their own `moietyKey`, so a single-ingredient rule never reaches a combination p
 A package whose `moietyKey` is empty (no active UNIIs) matches no rule.
 
 ## Data
+
 `pharm_class_rule`: `id`, `scope_id` (FK), `moiety_key`, `moiety_names` (display text captured when the rule was made),
 `dose_form_group` (nullable), `route` (nullable), `strength_key` (nullable), `mode` (`replace` | `add` | `suppress`),
 `classes` (text[]), `note` (nullable), `created_at`, `updated_at`.
@@ -42,7 +46,9 @@ Class strings follow openFDA's format, `Name [EPC|MoA|PE|CS]`. A class without a
 with a "custom" tag.
 
 ## Resolution (pure)
+
 `resolvePharmClasses(source: string[], key: PackageClassKey, rules: Rule[])`:
+
 1. Keep the rules that match: the same `moietyKey`, and every non-null facet on the rule equals the package's.
 2. Order them by specificity, computed as `count * 8 + weight`: the number of non-null facets first, with ties broken
    by facet weight (strength 4, route 2, form 1; at most 7, so it never outranks a facet). Two different rules can't
@@ -54,10 +60,13 @@ with a "custom" tag.
 
    The most specific rule wins on what overlaps, while broader `add` rules still contribute when nothing narrower
    replaces them.
+
 4. Return `{ classes, applied: { ruleId, mode, classes }[], source }` so the UI can show where each class came from.
 
 ## Read side
+
 The wrapper is split in two so the logic is testable without a database:
+
 - `applyPharmClassRules(items, loadRules)` (`src/lib/pharm-class-view.ts`, pure) computes each item's key, makes one
   `loadRules(moietyKeys)` call (none when no item has a moiety key) and returns copies whose
   `details.product.pharmClasses` is the resolved list, plus a `details.product.pharmClassResolution` holding `source`
@@ -71,14 +80,15 @@ lookup falls back to the source classes rather than failing the search. It is **
 or other endpoints, and it is **never** called in sync, staging, reinterpret or override paths.
 
 ## UI
+
 - **NDC page, pharm-class block (`PackageDetail.svelte`):** each class carries a small source marker: none for a
   source class, "rule" for one a rule added. Classes a rule suppressed are listed in a "Hidden by rule (n)" disclosure.
 - **"Assign class…" action** (⋯ menu on the block) opens a dialog:
   - Mode: Replace / Add / Hide.
   - Classes: type-ahead over classes already seen in the cache, plus free text.
   - Scope: radio options built from this package's key (`scopeOptions`), each with a live count of matching cached
-    NDCs, broadest first: *All forms* · *{form group} only* · one *{form group}, {route} route only* per route the
-    package lists (`route:<ROUTE>` ids) · *{form group}[, {route}], this strength*. The strength option keeps the route
+    NDCs, broadest first: _All forms_ · _{form group} only_ · one _{form group}, {route} route only_ per route the
+    package lists (`route:<ROUTE>` ids) · _{form group}[, {route}], this strength_. The strength option keeps the route
     only when the package lists exactly one; with several routes it is "any route" (it carries no route, since the
     matcher accepts a route-less rule and picking one would be arbitrary). It needs a parseable strength. The default
     is form group.
@@ -93,6 +103,7 @@ or other endpoints, and it is **never** called in sync, staging, reinterpret or 
   no nav.
 
 ## Match counts
+
 `countMatches(db, key)` uses the cache: the latest completed snapshots that carry every UNII in the rule's key, either
 in `details.product.uniis` or as an SPL ingredient UNII or moiety UNII (`details.spl.ingredients`), are pre-filtered
 in SQL, then confirmed with the pure matcher, read in NDC order and capped at 2000 rows. `capped` is true whenever that row limit was hit, and the count is then a lower bound. The count is a guide, not a guarantee, because NDCs not cached yet will also match later.
@@ -100,6 +111,7 @@ in SQL, then confirmed with the pure matcher, read in NDC order and capped at 20
 The rules list uses `countMatchesForRules(db, rules)` instead: one scan per distinct moiety key (rules that share a key share the scan), two scans at a time, returning counts keyed by rule id. The NDC dialog keeps `countMatches`.
 
 ## Testing
+
 - `node:test` unit tests for the key functions:
   - salt vs. base collapse
   - combination keys
@@ -119,6 +131,7 @@ The rules list uses `countMatchesForRules(db, rules)` instead: one scan per dist
   with the one on `/formulary/pharm-classes`; they must agree.
 
 ## Out of scope (follow-ups)
+
 - Suggested rules from disagreement between NDCs (a `ReviewItem` when openFDA EPC differs across one moiety key and
   form group).
 - Filtering or grouping the formulary by class.

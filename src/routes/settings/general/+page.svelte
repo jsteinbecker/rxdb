@@ -6,13 +6,13 @@ Edits the formulary name, whether removing a loaded item asks first, and whether
 strings on a pill face share one text size. Posts to `?/save`.
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import { enhance } from '$app/forms';
-	import { untrack } from 'svelte';
-	import { Button, Card } from '#lib/components/ui/index.ts';
-	import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
+      import type {PageProps} from './$types';
+      import {enhance} from '$app/forms';
+      import {untrack} from 'svelte';
+      import {Button, Card} from '#lib/components/ui/index.ts';
+      import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
 
-	let { data, form }: PageProps = $props();
+      let { data, form }: PageProps = $props();
 
 	// Editable copies, re-synced from the server after each save.
 	const initial = untrack(() => data);
@@ -53,7 +53,8 @@ strings on a pill face share one text size. Posts to `?/save`.
 			<label class="field">
 				<span class="field-label">Formulary name</span>
 				<input name="name" bind:value={name} maxlength="120" required />
-				<span class="field-help">Shown in the page headers and asked for before clearing data.</span>
+				<span class="field-help">Shown in the page headers and asked for before clearing data.</span
+				>
 			</label>
 		</Card>
 
@@ -85,7 +86,9 @@ strings on a pill face share one text size. Posts to `?/save`.
 			{:else if form?.saved && !dirty}
 				<p class="notice" role="status">Saved.</p>
 			{/if}
-			<Button variant="primary" disabled={saving || !dirty}>{saving ? 'Saving…' : 'Save changes'}</Button>
+			<Button variant="primary" disabled={saving || !dirty}
+				>{saving ? 'Saving…' : 'Save changes'}</Button
+			>
 		{/snippet}
 	</SettingsSection>
 </form>

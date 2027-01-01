@@ -21,7 +21,10 @@ export function loadFacets(scopeId: string) {
 }
 
 function strengthSamples(rows: Awaited<ReturnType<typeof formularyRows>>) {
-	const byKey = new Map<string, { ingredients: { name: string; strength: string | null }[]; form: string }>();
+	const byKey = new Map<
+		string,
+		{ ingredients: { name: string; strength: string | null }[]; form: string }
+	>();
 	for (const row of rows) {
 		const ingredients = row.ingredients.filter((item) => item.strength);
 		if (!ingredients.length) continue;

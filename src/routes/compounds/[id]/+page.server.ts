@@ -30,7 +30,7 @@ import {
 } from '#lib/compounds/compound-builder.ts';
 import { parseRational, serializeRational } from '#lib/medication/rational.ts';
 import { vialContent } from '#lib/compounds/generic-components.ts';
-import { componentStandards, componentsByItem } from '#lib/server/compounds/constituents.ts';
+import { componentsByItem, componentStandards } from '#lib/server/compounds/constituents.ts';
 import { loadPackageSnapshots } from '#lib/server/catalog/snapshot-store.ts';
 import { sameConsensusStep, vialPrepConsensus } from '#lib/compounds/vial-prep-consensus.ts';
 import { resolveCompound } from '#lib/server/readable-keys.ts';
@@ -54,8 +54,12 @@ async function run(work: () => Promise<unknown>, id?: string, key?: string) {
 	}
 	// A rename moves the readable URL with it; send the page there.
 	if (id && key) {
-		const renamed = await prisma.compoundFormula.findUnique({ where: { id }, select: { slug: true } });
-		if (renamed && renamed.slug !== key) redirect(303, `/compounds/${encodeURIComponent(renamed.slug)}`);
+		const renamed = await prisma.compoundFormula.findUnique({
+			where: { id },
+			select: { slug: true }
+		});
+		if (renamed && renamed.slug !== key)
+			redirect(303, `/compounds/${encodeURIComponent(renamed.slug)}`);
 	}
 }
 
@@ -68,7 +72,11 @@ async function analyze(scopeId: string, id: string, settings: unknown) {
 		if (cause instanceof CompoundError) error(cause.status, cause.message);
 		throw cause;
 	}
-	const rows = await formularyRows(prisma, scopeId, localNamesOf(await loadedItems(prisma, scopeId)));
+	const rows = await formularyRows(
+		prisma,
+		scopeId,
+		localNamesOf(await loadedItems(prisma, scopeId))
+	);
 	const byPackage = new Map(rows.map((row) => [row.packageId, row]));
 	const styles = parseSettings(settings).strengthStyles;
 	const shownTitle = (row: (typeof rows)[number]) => applyStrengthStyles(packageTitle(row), styles);
@@ -183,7 +191,8 @@ export const load: PageServerLoad = async ({ params }) => {
 		const row = byPackage.get(packageId);
 		return row ? shownTitle(row) : 'Package no longer on the formulary';
 	};
-	const itemName = (itemId: string | null) => rows.find((row) => row.formularyItemId === itemId)?.formularyItem ?? null;
+	const itemName = (itemId: string | null) =>
+		rows.find((row) => row.formularyItemId === itemId)?.formularyItem ?? null;
 	/** A line is named for its drug and route ("Ampicillin IV"), with its pinned item when it has one. */
 	const lineLabel = (line: (typeof compound.lines)[number]) => {
 		if (!line.component) return title(line.packageIds[0] ?? '');
@@ -196,8 +205,17 @@ export const load: PageServerLoad = async ({ params }) => {
 		const items = new Map<string, AllowedItem>();
 		for (const row of rows) {
 			if (components.get(row.formularyItemId)?.id !== componentId) continue;
-			const item = items.get(row.formularyItemId) ?? { id: row.formularyItemId, name: row.formularyItem, packages: [] };
-			item.packages.push({ id: row.packageId, ndc: row.ndc, title: shownTitle(row), labeler: row.labeler ?? null });
+			const item = items.get(row.formularyItemId) ?? {
+				id: row.formularyItemId,
+				name: row.formularyItem,
+				packages: []
+			};
+			item.packages.push({
+				id: row.packageId,
+				ndc: row.ndc,
+				title: shownTitle(row),
+				labeler: row.labeler ?? null
+			});
 			items.set(row.formularyItemId, item);
 		}
 		return [...items.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -218,11 +236,9 @@ export const load: PageServerLoad = async ({ params }) => {
 					]
 				: [];
 		});
-	const standardsById = await componentStandards(
-		prisma,
-		scope.id,
-		[...new Set(compound.lines.flatMap((line) => (line.component ? [line.component.id] : [])))]
-	);
+	const standardsById = await componentStandards(prisma, scope.id, [
+		...new Set(compound.lines.flatMap((line) => (line.component ? [line.component.id] : [])))
+	]);
 	/**
 	 * Values the formulary already holds for a line: an active line's standard,
 	 * alternative and labeled concentrations; a diluent's bag volume (its
@@ -252,7 +268,10 @@ export const load: PageServerLoad = async ({ params }) => {
 				...line,
 				label: lineLabel(line),
 				vials: vialsOf(line.packageIds),
-				standards: standardsOf(line).map((entry) => ({ ...entry, value: serializeRational(entry.value) })),
+				standards: standardsOf(line).map((entry) => ({
+					...entry,
+					value: serializeRational(entry.value)
+				})),
 				pinOptions: pinOptions(line.component?.id)
 			}))
 		},
@@ -262,14 +281,15 @@ export const load: PageServerLoad = async ({ params }) => {
 			if (!component) return [];
 			const label = packageConcentration(doseIngredients(row));
 			// A new line starts at the drug + route's standard concentration when one is set.
-			const standard = (label?.doseUnit ?? 'mg') === 'mg'
-				? concentrationStandards({
-						doseUnit: 'mg',
-						standardMgPerMl: component.standardMgPerMl,
-						alternativeMgPerMl: null,
-						labelConc: null
-					})[0]
-				: undefined;
+			const standard =
+				(label?.doseUnit ?? 'mg') === 'mg'
+					? concentrationStandards({
+							doseUnit: 'mg',
+							standardMgPerMl: component.standardMgPerMl,
+							alternativeMgPerMl: null,
+							labelConc: null
+						})[0]
+					: undefined;
 			const found = standard ? { conc: standard.value, doseUnit: 'mg' } : label;
 			const content = vialContent(doseIngredients(row));
 			return {
@@ -313,8 +333,12 @@ export const actions: Actions = {
 		return run(
 			() =>
 				addComponent(prisma, scope.id, id, {
-					dosableComponentId: typeof picked.dosableComponentId === 'string' ? picked.dosableComponentId : '',
-					formularyItemId: typeof picked.formularyItemId === 'string' && picked.formularyItemId ? picked.formularyItemId : null,
+					dosableComponentId:
+						typeof picked.dosableComponentId === 'string' ? picked.dosableComponentId : '',
+					formularyItemId:
+						typeof picked.formularyItemId === 'string' && picked.formularyItemId
+							? picked.formularyItemId
+							: null,
 					packageIds: strings(picked.packageIds),
 					role,
 					conc: conc && conc.n > 0 ? conc : null,
@@ -349,7 +373,11 @@ export const actions: Actions = {
 	remove: async ({ params, request }) => {
 		const slotId = (await request.formData()).get('slotId');
 		const { scope, id } = await compoundKey(params.id);
-		return run(() => removeComponent(prisma, scope.id, id, typeof slotId === 'string' ? slotId : ''), id, params.id);
+		return run(
+			() => removeComponent(prisma, scope.id, id, typeof slotId === 'string' ? slotId : ''),
+			id,
+			params.id
+		);
 	},
 	setSaved: async ({ params, request }) => {
 		const saved = (await request.formData()).get('saved') === 'true';
@@ -375,7 +403,9 @@ export const actions: Actions = {
 		// Recomputed here: only a step the labels agree on now can be adopted.
 		const step = result.status === 'not-needed' ? undefined : result.steps[index];
 		if (!step || result.status === 'not-needed')
-			return fail(409, { message: 'The labels no longer agree on that step. Reload and try again.' });
+			return fail(409, {
+				message: 'The labels no longer agree on that step. Reload and try again.'
+			});
 		return run(() =>
 			setVialPrep(prisma, scope.id, id, entry.slotIds, {
 				step,
@@ -392,7 +422,8 @@ export const actions: Actions = {
 		} catch {
 			return fail(400, { message: 'Could not read the vial combination.' });
 		}
-		if (!Array.isArray(picks)) return fail(400, { message: 'Could not read the vial combination.' });
+		if (!Array.isArray(picks))
+			return fail(400, { message: 'Could not read the vial combination.' });
 		const { scope, id } = await compoundKey(params.id);
 		return run(() =>
 			setVialCounts(
@@ -400,7 +431,10 @@ export const actions: Actions = {
 				scope.id,
 				id,
 				String(data.get('slotId') ?? ''),
-				picks.map((pick) => ({ packageId: String(pick?.packageId ?? ''), count: Number(pick?.count) }))
+				picks.map((pick) => ({
+					packageId: String(pick?.packageId ?? ''),
+					count: Number(pick?.count)
+				}))
 			)
 		);
 	},

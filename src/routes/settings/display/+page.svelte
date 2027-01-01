@@ -6,14 +6,14 @@ Chooses how deep the tree starts expanded and whether only one node per level ca
 Posts to `?/save`.
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import { enhance } from '$app/forms';
-	import { untrack } from 'svelte';
-	import { Button, Card } from '#lib/components/ui/index.ts';
-	import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
-	import type { ExpandDepth } from '#lib/formulary/settings.ts';
+      import type {PageProps} from './$types';
+      import {enhance} from '$app/forms';
+      import {untrack} from 'svelte';
+      import {Button, Card} from '#lib/components/ui/index.ts';
+      import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
+      import type {ExpandDepth} from '#lib/formulary/settings.ts';
 
-	let { data, form }: PageProps = $props();
+      let { data, form }: PageProps = $props();
 
 	const initial = untrack(() => data);
 	let expandDepth = $state<ExpandDepth>(initial.settings.expandDepth);
@@ -84,7 +84,9 @@ Posts to `?/save`.
 			{:else if form?.saved && !dirty}
 				<p class="notice" role="status">Saved.</p>
 			{/if}
-			<Button variant="primary" disabled={saving || !dirty}>{saving ? 'Saving…' : 'Save changes'}</Button>
+			<Button variant="primary" disabled={saving || !dirty}
+				>{saving ? 'Saving…' : 'Save changes'}</Button
+			>
 		{/snippet}
 	</SettingsSection>
 </form>

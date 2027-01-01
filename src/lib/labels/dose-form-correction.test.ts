@@ -324,7 +324,8 @@ const leucovorin: DoseFormInput = {
 	instructions: {
 		dosage_and_administration:
 			'Leucovorin is administered at 200 mg/m2 by slow intravenous injection over a minimum of 3 minutes.',
-		how_supplied: 'Leucovorin Calcium for Injection, USP, is supplied in sterile, single dose vials.'
+		how_supplied:
+			'Leucovorin Calcium for Injection, USP, is supplied in sterile, single dose vials.'
 	},
 	supplied: {
 		description:
@@ -380,7 +381,8 @@ test('a liposomal dispersion RxNorm files as plain Injection is left alone (Vyxe
 		correctDoseForm({
 			...leucovorin,
 			supplied: {
-				description: 'VYXEOS (daunorubicin and cytarabine) liposome for injection is a purple, lyophilized cake.'
+				description:
+					'VYXEOS (daunorubicin and cytarabine) liposome for injection is a purple, lyophilized cake.'
 			}
 		}),
 		null

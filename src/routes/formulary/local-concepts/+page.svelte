@@ -7,13 +7,13 @@ re-supersedes, supersedes or retires them (`?/localConceptStop`,
 `?/localConceptResupersede`, `?/localConceptSupersede`, `?/localConceptRetire`).
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import { resolve } from '$app/paths';
-	import { enhance } from '$app/forms';
-	import PageHeader from '#lib/components/PageHeader.svelte';
-	import { editState, evidenceText, supersedeItem, supersedesText } from "#lib/curation/local-concept-list.ts";
+      import type {PageProps} from './$types';
+      import {resolve} from '$app/paths';
+      import {enhance} from '$app/forms';
+      import PageHeader from '#lib/components/PageHeader.svelte';
+      import {editState, evidenceText, supersedeItem, supersedesText} from '#lib/curation/local-concept-list.ts';
 
-	let { data, form }: PageProps = $props();
+      let { data, form }: PageProps = $props();
 
 	let menuFor = $state<string | null>(null);
 
@@ -39,10 +39,7 @@ re-supersedes, supersedes or retires them (`?/localConceptStop`,
 		</p>
 	</PageHeader>
 
-	{#if (form?.action === 'localConceptStop' ||
-		form?.action === 'localConceptRetire' ||
-		form?.action === 'localConceptResupersede' ||
-		form?.action === 'localConceptSupersede') && form.message}
+	{#if (form?.action === 'localConceptStop' || form?.action === 'localConceptRetire' || form?.action === 'localConceptResupersede' || form?.action === 'localConceptSupersede') && form.message}
 		<p class="notice error" role="alert">{form.message}</p>
 	{/if}
 
@@ -92,10 +89,14 @@ re-supersedes, supersedes or retires them (`?/localConceptStop`,
 										{#if edit.ndc}
 											<a
 												role="menuitem"
-												href="{resolve('/formulary/ndc/[ndc]', { ndc: edit.ndc })}?localConcept=edit">Edit</a
+												href="{resolve('/formulary/ndc/[ndc]', {
+													ndc: edit.ndc
+												})}?localConcept=edit">Edit</a
 											>
 										{:else}
-											<button type="button" role="menuitem" disabled title={edit.reason}>Edit</button>
+											<button type="button" role="menuitem" disabled title={edit.reason}
+												>Edit</button
+											>
 										{/if}
 										{#if supersedeAction}
 											<form
@@ -121,7 +122,9 @@ re-supersedes, supersedes or retires them (`?/localConceptStop`,
 												use:enhance={({ cancel }) => {
 													if (
 														data.settings.confirmRemove &&
-														!confirm(`Stop ${concept.code} superseding RxCUI ${concept.supersedes?.rxcui}?`)
+														!confirm(
+															`Stop ${concept.code} superseding RxCUI ${concept.supersedes?.rxcui}?`
+														)
 													)
 														return cancel();
 													menuFor = null;

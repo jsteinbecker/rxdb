@@ -151,10 +151,18 @@ export function pseudoScdFor(source: PseudoScdSource): PseudoScd | null {
 			(i) => i.kind === 'active' && group(i.name) === group(matches[0].name)
 		);
 		const label = labels?.length === 1 ? parseStrengthParts(labels[0].strength) : null;
-		const whole = directory && mlPer(directory.perUnit) && label && !label.perUnit &&
-			Number(label.per) === 1 && mgPer(label.unit) &&
-			Number(label.value) * mgPer(label.unit)! === Number(directory.value) * (mgPer(directory.unit) ?? 0);
-		const mg = whole ? Number(label.value) * mgPer(label.unit)! : contentMg(matches[0].strength, source.size);
+		const whole =
+			directory &&
+			mlPer(directory.perUnit) &&
+			label &&
+			!label.perUnit &&
+			Number(label.per) === 1 &&
+			mgPer(label.unit) &&
+			Number(label.value) * mgPer(label.unit)! ===
+				Number(directory.value) * (mgPer(directory.unit) ?? 0);
+		const mg = whole
+			? Number(label.value) * mgPer(label.unit)!
+			: contentMg(matches[0].strength, source.size);
 		if (mg === null) return null;
 		contents.push({
 			name: entry.name.toLowerCase(),

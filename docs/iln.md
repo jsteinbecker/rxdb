@@ -27,14 +27,14 @@ ILN is a description aid. For identifying a product for patient care, confirm ag
 
 All ILN code lives in [src/lib/imprints/](../src/lib/imprints/).
 
-| Module | Responsibility | Main exports |
-|---|---|---|
-| [iln-parse.ts](../src/lib/imprints/iln-parse.ts) | Parse, validate, canonicalize and explain ILN strings | `parseIln`, `validateIln`, `formatIln`, `explainIln`, `IlnSyntaxError` |
-| [iln-location.ts](../src/lib/imprints/iln-location.ts) | Location codes (`PATH:ROUTE@PLACE`), modifiers (incl. legacy forms), OCR baseline → code, face assembly | `parseLocation`, `formatLocation`, `describeLocation`, `parseModifiers`, `locateBaseline`, `buildFace` |
-| [spl-to-iln.ts](../src/lib/imprints/spl-to-iln.ts) | SPL XML / flat records → ranked ILN guesses; AST serialization | `guessIln`, `guessFromSplXml`, `guessFromRecord`, `serializeSurfaces`, types `Node`, `Surface`, `IlnGuess` |
-| [shapes.ts](../src/lib/imprints/shapes.ts) | Shape and hole vocabularies, capsule-outline proportion, direction/hole tags | `SHAPES`, `HOLES`, `findShape`, `findHole`, `isElongated`, `parseShapeOrient`, `parseHoleOrient`, `splitShapeProportion`, `shapeRatio`, `formatShapeProportion` |
-| [measured-to-iln.ts](../src/lib/imprints/measured-to-iln.ts) | Measured photo layout (from `pill-image-analyze`) → ILN | `measuredToIln` |
-| [iln-render.ts](../src/lib/imprints/iln-render.ts) | ILN → marks in a 100×100 box per face, consumed by `PillMockup.svelte` | `drawPill`, `layout`, `PillView`, `PillDrawing` |
+| Module                                                       | Responsibility                                                                                          | Main exports                                                                                                                                                    |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [iln-parse.ts](../src/lib/imprints/iln-parse.ts)             | Parse, validate, canonicalize and explain ILN strings                                                   | `parseIln`, `validateIln`, `formatIln`, `explainIln`, `IlnSyntaxError`                                                                                          |
+| [iln-location.ts](../src/lib/imprints/iln-location.ts)       | Location codes (`PATH:ROUTE@PLACE`), modifiers (incl. legacy forms), OCR baseline → code, face assembly | `parseLocation`, `formatLocation`, `describeLocation`, `parseModifiers`, `locateBaseline`, `buildFace`                                                          |
+| [spl-to-iln.ts](../src/lib/imprints/spl-to-iln.ts)           | SPL XML / flat records → ranked ILN guesses; AST serialization                                          | `guessIln`, `guessFromSplXml`, `guessFromRecord`, `serializeSurfaces`, types `Node`, `Surface`, `IlnGuess`                                                      |
+| [shapes.ts](../src/lib/imprints/shapes.ts)                   | Shape and hole vocabularies, capsule-outline proportion, direction/hole tags                            | `SHAPES`, `HOLES`, `findShape`, `findHole`, `isElongated`, `parseShapeOrient`, `parseHoleOrient`, `splitShapeProportion`, `shapeRatio`, `formatShapeProportion` |
+| [measured-to-iln.ts](../src/lib/imprints/measured-to-iln.ts) | Measured photo layout (from `pill-image-analyze`) → ILN                                                 | `measuredToIln`                                                                                                                                                 |
+| [iln-render.ts](../src/lib/imprints/iln-render.ts)           | ILN → marks in a 100×100 box per face, consumed by `PillMockup.svelte`                                  | `drawPill`, `layout`, `PillView`, `PillDrawing`                                                                                                                 |
 
 ### Source precedence when drawing a pill
 
@@ -80,10 +80,9 @@ If a detail is unknown, don't invent it: use centered forms like `RIM:N(cw)` or 
 
 ## ILN notation reference
 
-
 Contents: 1 Surfaces · 2 Canonical orientation · 3 Elements · 4 Layout operators · 5 Modifiers · 6 Grammar · 7 Canonical writing rules · 8 Examples
 
-ILN describes *where* markings sit on a solid oral dosage form. Shape, color, score pattern, marking method (imprint/engrave/emboss) and hole shape live in other fields; ILN only references them (score lines as operators, the hole as `<hole>`, colors on surface labels).
+ILN describes _where_ markings sit on a solid oral dosage form. Shape, color, score pattern, marking method (imprint/engrave/emboss) and hole shape live in other fields; ILN only references them (score lines as operators, the hole as `<hole>`, colors on surface labels).
 
 Two design rules make it unambiguous:
 
@@ -94,12 +93,12 @@ Two design rules make it unambiguous:
 
 A string is surfaces separated by `;`. Each is `LABEL: layout` or `LABEL: blank`.
 
-| Label | Surface |
-|---|---|
-| `F`, `B` | Front and back faces (tablets, softgels) |
-| `E` | Edge band (side wall) |
+| Label                       | Surface                                                                                                 |
+| --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `F`, `B`                    | Front and back faces (tablets, softgels)                                                                |
+| `E`                         | Edge band (side wall)                                                                                   |
 | `CAP(color)`, `BODY(color)` | Capsule halves; color required (see [Capsule shells](#capsule-shells) for clear and translucent halves) |
-| `CAP+BODY` | Print crossing the capsule seam |
+| `CAP+BODY`                  | Print crossing the capsule seam                                                                         |
 
 - Any label may take a color: `F(pink)` for bilayer tablets.
 
@@ -107,10 +106,10 @@ A string is surfaces separated by `;`. Each is `LABEL: layout` or `LABEL: blank`
 
 A capsule half's color slot also says whether the shell is see-through. A clear or translucent half must state what shows through it: the contents' form, then their color.
 
-| Slot | Shell |
-|---|---|
-| `CAP(white)` | Opaque white; contents hidden |
-| `BODY(clear, powder white)` | Clear, colorless shell over white powder |
+| Slot                                    | Shell                                             |
+| --------------------------------------- | ------------------------------------------------- |
+| `CAP(white)`                            | Opaque white; contents hidden                     |
+| `BODY(clear, powder white)`             | Clear, colorless shell over white powder          |
 | `CAP(translucent blue, pellets orange)` | Blue-tinted see-through shell over orange pellets |
 
 Contents forms: `powder`, `granules`, `pellets`, `beads`, `minitablets`, `liquid`, `gel`, `paste` (singulars such as `pellet` are accepted and canonicalized to these). A clear shell takes no color (write `translucent <tint>` for a tinted one), and an opaque shell takes no contents.
@@ -152,28 +151,28 @@ All positions, scores and rotations refer to one standard view:
 
 ### 3. Elements
 
-| Syntax | Meaning |
-|---|---|
-| `"ABC 10"` | Literal text, case preserved. Spaces inside quotes are real gaps within one text run. Escapes: `\"`, `\\`, `\?` (illegible character). |
-| `<name>` | Symbol from a controlled vocabulary: `<heart>`, `<star>`, `<triangle>`, `<line>` (decorative bar, not a score). |
-| `<logo:Teva>` | Non-typable logo, qualified by maker. No space after the colon. If a mark can be typed, it is text, not a symbol. |
-| `<name: layout>` | Symbol enclosing markings, e.g. `<circle: "5">`. Note the space after the colon. |
-| `<hole>` | Placeholder for the through-hole (not a marking); lets markings be placed relative to it. Directional holes take a hole tag: `<hole>[TIP@N]`, `<hole>[UP@E, MIRROR]` (see [Shapes](#shape-definitions)). The hole's shape can be written on the placeholder: `<hole:K>`, `<hole:V>`, `<hole:round>`, or an outline (`<hole:hexagon>`, `square`, `triangle`, `diamond`, `pentagon`, `octagon`, `star`, `heart`, `oval`, `shield`, `cross`, `moon`); it overrides the shape's own hole. A score crossing the hole stays where it is and is broken by it. |
-| `<orifice>` | A laser-drilled delivery port (osmotic ER tablets); place it with a location code. |
-| `<logo>`, `<symbol>` | Placeholders for an unidentified logo / symbol (used by converters). |
-| `blank` | An empty region. As a whole surface body: unmarked surface. As an operand: `B: blank \| blank` = scored, unmarked face. |
-| `( layout )` | Grouping. |
+| Syntax               | Meaning                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `"ABC 10"`           | Literal text, case preserved. Spaces inside quotes are real gaps within one text run. Escapes: `\"`, `\\`, `\?` (illegible character).                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `<name>`             | Symbol from a controlled vocabulary: `<heart>`, `<star>`, `<triangle>`, `<line>` (decorative bar, not a score).                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `<logo:Teva>`        | Non-typable logo, qualified by maker. No space after the colon. If a mark can be typed, it is text, not a symbol.                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `<name: layout>`     | Symbol enclosing markings, e.g. `<circle: "5">`. Note the space after the colon.                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `<hole>`             | Placeholder for the through-hole (not a marking); lets markings be placed relative to it. Directional holes take a hole tag: `<hole>[TIP@N]`, `<hole>[UP@E, MIRROR]` (see [Shapes](#shape-definitions)). The hole's shape can be written on the placeholder: `<hole:K>`, `<hole:V>`, `<hole:round>`, or an outline (`<hole:hexagon>`, `square`, `triangle`, `diamond`, `pentagon`, `octagon`, `star`, `heart`, `oval`, `shield`, `cross`, `moon`); it overrides the shape's own hole. A score crossing the hole stays where it is and is broken by it. |
+| `<orifice>`          | A laser-drilled delivery port (osmotic ER tablets); place it with a location code.                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `<logo>`, `<symbol>` | Placeholders for an unidentified logo / symbol (used by converters).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `blank`              | An empty region. As a whole surface body: unmarked surface. As an operand: `B: blank \| blank` = scored, unmarked face.                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `( layout )`         | Grouping.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ### 4. Layout operators (tightest binding first)
 
-| Operator | Meaning |
-|---|---|
-| `A B` | Same line, A left of B |
-| `A / B` | A on the line above B, no score |
-| `A \| B` | Vertical score: A left, B right |
-| `A - B` | Horizontal score: A above, B below |
-| `A + B` | B is also in this region, placed by its own location code |
-| `;` | Next surface |
+| Operator | Meaning                                                   |
+| -------- | --------------------------------------------------------- |
+| `A B`    | Same line, A left of B                                    |
+| `A / B`  | A on the line above B, no score                           |
+| `A \| B` | Vertical score: A left, B right                           |
+| `A - B`  | Horizontal score: A above, B below                        |
+| `A + B`  | B is also in this region, placed by its own location code |
+| `;`      | Next surface                                              |
 
 - Scores chain: trisect `"1" | "2" | "3"`.
 - Mixing `|` and `-` needs parentheses: cross score `("A" | "B") - ("C" | "D")`.
@@ -184,14 +183,14 @@ All positions, scores and rotations refer to one standard view:
 
 Square brackets after any element or group, comma-separated: `"ACME"[RIM:W>N>E, small]`. A group with modifiers is parenthesized: `("5" / "MG")[LINE>S@C]`.
 
-| Kind | Values |
-|---|---|
+| Kind     | Values                                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------------------------- |
 | Location | One location code (see [Location codes](#iln-location-codes)), e.g. `RIM:W>N>E`, `LINE>S@W`, `BODY.MID:RAD>N` |
-| Size | `small`, `large` (relative to other markings on the surface), or `fill` (see below) |
-| Repeat | `x2`, `x3`: printed n times evenly around a capsule's circumference |
-| Side | `back`: capsule print on the side opposite the cap print (same as capsule code `@back`) |
-| Method | `deboss` (cut in), `emboss` (raised), `print` (ink on the surface) |
-| Ink | `ink:<color>`: a color word (`ink:black`, `ink:dark blue`) or hex (`ink:#1a3c8f`). Implies `print`. |
+| Size     | `small`, `large` (relative to other markings on the surface), or `fill` (see below)                           |
+| Repeat   | `x2`, `x3`: printed n times evenly around a capsule's circumference                                           |
+| Side     | `back`: capsule print on the side opposite the cap print (same as capsule code `@back`)                       |
+| Method   | `deboss` (cut in), `emboss` (raised), `print` (ink on the surface)                                            |
+| Ink      | `ink:<color>`: a color word (`ink:black`, `ink:dark blue`) or hex (`ink:#1a3c8f`). Implies `print`.           |
 
 Canonical order: location, size, repeat, side, method, ink.
 
@@ -204,7 +203,8 @@ Canonical order: location, size, repeat, side, method, ink.
 ```
 F: <logo:Pfizer>[emboss] / "VGR 100"[ink:blue] ; B: blank
 CAP(white): "LILLY"[ink:black] ; BODY(blue): ("3105" / "20 mg")[ink:white]
-``` 
+```
+
 (Hole tags on `<hole>` come before the location.)
 
 **`fill`** means the element is scaled up, keeping its proportions and its location code, until it takes up most of the space available to it, stopping just short of whatever it would bump into first:
@@ -231,16 +231,16 @@ ILN does not fix the exact margin left at the stopping point. "Most of the space
 
 **Legacy shorthands** (still parsed; `formatIln` rewrites them):
 
-| Legacy | Location code |
-|---|---|
-| `[arc, top]` | `RIM:W>N>E` |
-| `[arc, bottom]` | `RIM:W>S>E` |
-| `[arc, left]` / `[arc, right]` | `RIM:S>W>N` / `RIM:N>E>S` |
-| `[arc, bottom, cw]` | `RIM:E>S>W` |
-| `[ring]` | `RIM:N>N(cw)` |
-| `[vert]`, `[vert, right]` | `STACK@C`, `STACK@E` |
-| `[r90]` / `[r180]` / `[r270]` | `LINE>S@C` / `LINE>W@C` / `LINE>N@C` |
-| `[top-left]` etc. | `LINE@NW` etc. |
+| Legacy                         | Location code                        |
+| ------------------------------ | ------------------------------------ |
+| `[arc, top]`                   | `RIM:W>N>E`                          |
+| `[arc, bottom]`                | `RIM:W>S>E`                          |
+| `[arc, left]` / `[arc, right]` | `RIM:S>W>N` / `RIM:N>E>S`            |
+| `[arc, bottom, cw]`            | `RIM:E>S>W`                          |
+| `[ring]`                       | `RIM:N>N(cw)`                        |
+| `[vert]`, `[vert, right]`      | `STACK@C`, `STACK@E`                 |
+| `[r90]` / `[r180]` / `[r270]`  | `LINE>S@C` / `LINE>W@C` / `LINE>N@C` |
+| `[top-left]` etc.              | `LINE@NW` etc.                       |
 
 ### 6. Grammar
 
@@ -363,12 +363,12 @@ Straight text uses a 3×3 zone grid: `NW N NE / W C E / SW S SE`.
 
 `PATH:ROUTE@PLACE`
 
-| Part | Values | Default |
-|---|---|---|
-| PATH | `RIM`, `MID`, `HOLE`, `ORBIT(<sym>)`, `BEVEL`, `BAND`, `LINE`, `STACK`, `SCORE`, sections, capsule zones | — |
-| Curved route | `A>B` short way round; `A>B>C` via B (required for spans ≥ 180°); `A>A(cw)` full ring; `A(cw)` centered at A, extent unknown | — |
-| Straight route | `>heading`, compass direction the text reads toward | `>E` |
-| Straight place | zone | `@C` |
+| Part           | Values                                                                                                                       | Default |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------- |
+| PATH           | `RIM`, `MID`, `HOLE`, `ORBIT(<sym>)`, `BEVEL`, `BAND`, `LINE`, `STACK`, `SCORE`, sections, capsule zones                     | —       |
+| Curved route   | `A>B` short way round; `A>B>C` via B (required for spans ≥ 180°); `A>A(cw)` full ring; `A(cw)` centered at A, extent unknown | —       |
+| Straight route | `>heading`, compass direction the text reads toward                                                                          | `>E`    |
+| Straight place | zone                                                                                                                         | `@C`    |
 
 **Letter-feet rule.** Text reading clockwise along a curve has letter bottoms toward the center; counterclockwise has them toward the edge. The order of route points sets direction, so feet orientation never needs a separate flag. (Mirrored glyphs are a defect, not a layout.)
 
@@ -376,24 +376,24 @@ Straight text uses a 3×3 zone grid: `NW N NE / W C E / SW S SE`.
 
 ### 1. Rim arcs (following the face edge)
 
-| Code | Span | Reads | Feet | Typical use |
-|---|---|---|---|---|
-| `RIM:W>N>E` | Top half | cw | in | Classic top arc |
-| `RIM:W>S>E` | Bottom half | ccw | out | Classic bottom arc, upright |
-| `RIM:E>N>W` | Top half | ccw | out | Top arc, reads upside down |
-| `RIM:E>S>W` | Bottom half | cw | in | Bottom arc continuing a ring, upside down |
-| `RIM:S>W>N` | Left half | cw | in | Reads upward on the left |
-| `RIM:N>E>S` | Right half | cw | in | Reads downward on the right |
-| `RIM:N>W>S` / `RIM:S>E>N` | Left / right half | ccw | out | |
-| `RIM:W>N`, `RIM:N>E`, `RIM:E>S`, `RIM:S>W` | Quarters | cw | in | Short words in a quadrant |
-| `RIM:NW>NE` | Top, centered 90° | cw | in | Short top arc |
-| `RIM:SW>SE` | Bottom, centered 90° | ccw | out | Short bottom arc ("MG") |
-| `RIM:SW>NW` / `RIM:NE>SE` | Left / right, centered 90° | cw | in | |
-| `RIM:NW>N` etc. | 45° | by order | | Single characters near the edge |
-| `RIM:W>N>E>S` | 270° | cw | in | Long text wrapping most of the way |
-| `RIM:N>N(cw)` | Full ring from N | cw | in | Text all the way around |
-| `RIM:S>S(ccw)` | Full ring from S | ccw | out | Ring reading upright at the bottom |
-| `RIM:N(cw)` | Centered at N | cw | in | Extent unknown (OCR couldn't measure span) |
+| Code                                       | Span                       | Reads    | Feet | Typical use                                |
+| ------------------------------------------ | -------------------------- | -------- | ---- | ------------------------------------------ |
+| `RIM:W>N>E`                                | Top half                   | cw       | in   | Classic top arc                            |
+| `RIM:W>S>E`                                | Bottom half                | ccw      | out  | Classic bottom arc, upright                |
+| `RIM:E>N>W`                                | Top half                   | ccw      | out  | Top arc, reads upside down                 |
+| `RIM:E>S>W`                                | Bottom half                | cw       | in   | Bottom arc continuing a ring, upside down  |
+| `RIM:S>W>N`                                | Left half                  | cw       | in   | Reads upward on the left                   |
+| `RIM:N>E>S`                                | Right half                 | cw       | in   | Reads downward on the right                |
+| `RIM:N>W>S` / `RIM:S>E>N`                  | Left / right half          | ccw      | out  |                                            |
+| `RIM:W>N`, `RIM:N>E`, `RIM:E>S`, `RIM:S>W` | Quarters                   | cw       | in   | Short words in a quadrant                  |
+| `RIM:NW>NE`                                | Top, centered 90°          | cw       | in   | Short top arc                              |
+| `RIM:SW>SE`                                | Bottom, centered 90°       | ccw      | out  | Short bottom arc ("MG")                    |
+| `RIM:SW>NW` / `RIM:NE>SE`                  | Left / right, centered 90° | cw       | in   |                                            |
+| `RIM:NW>N` etc.                            | 45°                        | by order |      | Single characters near the edge            |
+| `RIM:W>N>E>S`                              | 270°                       | cw       | in   | Long text wrapping most of the way         |
+| `RIM:N>N(cw)`                              | Full ring from N           | cw       | in   | Text all the way around                    |
+| `RIM:S>S(ccw)`                             | Full ring from S           | ccw      | out  | Ring reading upright at the bottom         |
+| `RIM:N(cw)`                                | Centered at N              | cw       | in   | Extent unknown (OCR couldn't measure span) |
 
 Every arc can be reversed; the table lists forms that occur. On polygons and ovals the path follows the outline, so `RIM:SW>SE` on a triangle is straight text along its bottom side.
 
@@ -410,29 +410,29 @@ Every arc can be reversed; the table lists forms that occur. On polygons and ova
 
 ### 2. Inner tracks
 
-| Code | Meaning |
-|---|---|
-| `MID:W>N>E` | Arc at mid radius, e.g. inner arc under a rim arc |
-| `MID:N>N(cw)` | Ring at mid radius |
-| `HOLE:N>N(cw)` | Ring hugging the through-hole (face should include `<hole>`) |
-| `HOLE:W>N>E` | Arc above the hole |
+| Code                   | Meaning                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| `MID:W>N>E`            | Arc at mid radius, e.g. inner arc under a rim arc             |
+| `MID:N>N(cw)`          | Ring at mid radius                                            |
+| `HOLE:N>N(cw)`         | Ring hugging the through-hole (face should include `<hole>`)  |
+| `HOLE:W>N>E`           | Arc above the hole                                            |
 | `ORBIT(<heart>):W>N>E` | Arc around another element, which must be on the same surface |
 
 Nested arcs on the same side are listed outer to inner: RIM, MID, HOLE.
 
 ### 3. Straight baselines
 
-| Code | Meaning |
-|---|---|
-| `LINE@C` | Horizontal, centered (default; omit it in ILN) |
-| `LINE@N` / `LINE@S` | Horizontal, upper / lower zone |
-| `LINE@W` / `LINE@E` | Horizontal, left / right zone |
-| `LINE@NW` … `LINE@SE` | Horizontal, in a corner |
-| `LINE>S@C` / `LINE>N@C` | Vertical, reading down / up |
-| `LINE>N@W` / `LINE>S@E` | Vertical along the left / right side (caplet ends) |
-| `LINE>W@C` | Upside down |
-| `LINE>NE@C` / `LINE>SE@C` | Diagonal rising / falling |
-| `STACK@C`, `STACK@W`, `STACK@E` | Upright letters stacked top to bottom |
+| Code                            | Meaning                                            |
+| ------------------------------- | -------------------------------------------------- |
+| `LINE@C`                        | Horizontal, centered (default; omit it in ILN)     |
+| `LINE@N` / `LINE@S`             | Horizontal, upper / lower zone                     |
+| `LINE@W` / `LINE@E`             | Horizontal, left / right zone                      |
+| `LINE@NW` … `LINE@SE`           | Horizontal, in a corner                            |
+| `LINE>S@C` / `LINE>N@C`         | Vertical, reading down / up                        |
+| `LINE>N@W` / `LINE>S@E`         | Vertical along the left / right side (caplet ends) |
+| `LINE>W@C`                      | Upside down                                        |
+| `LINE>NE@C` / `LINE>SE@C`       | Diagonal rising / falling                          |
+| `STACK@C`, `STACK@W`, `STACK@E` | Upright letters stacked top to bottom              |
 
 Horizontal (`>E`) LINE text is in-flow; in ILN it is usually expressed with `/` and juxtaposition instead of a code. Every other code is out-of-flow and attached with `+`.
 
@@ -449,33 +449,33 @@ Horizontal (`>E`) LINE text is in-flow; in ILN it is usually expressed with `/` 
 
 ### 4. Score-relative
 
-ILN's `|` and `-` already place content *between* scores. These describe text relative to the score line itself:
+ILN's `|` and `-` already place content _between_ scores. These describe text relative to the score line itself:
 
-| Code | Meaning |
-|---|---|
-| `SCORE:ALONG.N` / `.S` | Parallel to a horizontal score, hugging its north / south side |
-| `SCORE:ALONG.W` / `.E` | Parallel to a vertical score, hugging its west / east side |
-| `SCORE:ACROSS` | The score runs through the glyphs |
-| `SCORE:GAP` | Text in a break of an interrupted score |
-| `SCORE:END.N` / `.S` / `.E` / `.W` | Beyond that end of a partial score |
+| Code                                                            | Meaning                                                                         |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `SCORE:ALONG.N` / `.S`                                          | Parallel to a horizontal score, hugging its north / south side                  |
+| `SCORE:ALONG.W` / `.E`                                          | Parallel to a vertical score, hugging its west / east side                      |
+| `SCORE:ACROSS`                                                  | The score runs through the glyphs                                               |
+| `SCORE:GAP`                                                     | Text in a break of an interrupted score                                         |
+| `SCORE:END.N` / `.S` / `.E` / `.W`                              | Beyond that end of a partial score                                              |
 | `HALF.N/S/E/W`, `QUAD.NE/NW/SE/SW`, `THIRD.W/C/E` (or `.N/C/S`) | Flat aliases for score sections, for databases that can't store ILN expressions |
 
 ### 5. Off-face surfaces
 
-| Code | Meaning |
-|---|---|
-| `BAND:N(cw)` | On the side wall (surface `E`), centered at N as seen from F, reading cw, letter bottoms toward B |
-| `BAND:N(cw, feet F)` | Same, bottoms toward F |
-| `BAND:N>N(cw)` | Full wrap around the side wall |
-| `BAND:ACROSS@N` | Running across the side wall from F toward B |
-| `BEVEL:<route>` | Any RIM route, on the sloped margin between face and side wall |
-| `CAP.MID:AX`, `BODY.MID:AX` | Capsule, axial (along the length), reading toward the body |
-| `BODY.MID:AX<` | Axial, upside down |
-| `CAP.TIP:…`, `BODY.SEAM:…` | Zones along each half: TIP (domed end), MID, SEAM (near the overlap) |
-| `CAP.MID:RAD>N` / `RAD>S` | Radial: around the girth, appearing vertical in the canonical view |
-| `BODY.SEAM:RING` | All the way around the circumference |
-| `SPAN:AX` | Axial text crossing the seam (surface `CAP+BODY`) |
-| `…@back`, `…@90` | Rotation around the long axis from the cap's front print |
+| Code                        | Meaning                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------- |
+| `BAND:N(cw)`                | On the side wall (surface `E`), centered at N as seen from F, reading cw, letter bottoms toward B |
+| `BAND:N(cw, feet F)`        | Same, bottoms toward F                                                                            |
+| `BAND:N>N(cw)`              | Full wrap around the side wall                                                                    |
+| `BAND:ACROSS@N`             | Running across the side wall from F toward B                                                      |
+| `BEVEL:<route>`             | Any RIM route, on the sloped margin between face and side wall                                    |
+| `CAP.MID:AX`, `BODY.MID:AX` | Capsule, axial (along the length), reading toward the body                                        |
+| `BODY.MID:AX<`              | Axial, upside down                                                                                |
+| `CAP.TIP:…`, `BODY.SEAM:…`  | Zones along each half: TIP (domed end), MID, SEAM (near the overlap)                              |
+| `CAP.MID:RAD>N` / `RAD>S`   | Radial: around the girth, appearing vertical in the canonical view                                |
+| `BODY.SEAM:RING`            | All the way around the circumference                                                              |
+| `SPAN:AX`                   | Axial text crossing the seam (surface `CAP+BODY`)                                                 |
+| `…@back`, `…@90`            | Rotation around the long axis from the cap's front print                                          |
 
 Softgels use F/B with the molding seam as the rim, so RIM codes run along the seam.
 
@@ -496,27 +496,27 @@ Shape is its own field, separate from the ILN string. ILN depends on it in two w
 
 ### SPL shapes (FDA value set, NCI concept C48557)
 
-| Shape | NCI code | Elongated | Direction feature | Default |
-|---|---|---|---|---|
-| BULLET | C48335 | yes | TIP (pointed end) | TIP@E |
-| CAPSULE | C48336 | yes | — | |
-| CLOVER | C48337 | no | LOBE | LOBE@N |
-| DIAMOND | C48338 | no | CORNER | CORNER@N |
-| DOUBLE CIRCLE | C48339 | yes | — | |
-| FREEFORM | C48340 | no | — | |
-| GEAR | C48341 | no | — | |
-| HEPTAGON (7 sided) | C48342 | no | TIP (vertex opposite a flat side) | TIP@N |
-| HEXAGON (6 sided) | C48343 | no | FLAT or CORNER | FLAT@N |
-| OCTAGON (8 sided) | C48344 | no | FLAT or CORNER | FLAT@N |
-| OVAL | C48345 | yes | — | |
-| PENTAGON (5 sided) | C48346 | no | TIP | TIP@N |
-| RECTANGLE | C48347 | yes | — | |
-| ROUND | C48348 | no | — | |
-| SEMI-CIRCLE | C48349 | no | FLAT (straight side) | FLAT@S |
-| SQUARE | C48350 | no | FLAT or CORNER | FLAT@N |
-| TEAR | C48351 | yes | TIP | TIP@E |
-| TRAPEZOID | C48352 | no | BASE (longer parallel side) | BASE@S |
-| TRIANGLE | C48353 | no | TIP (apex) | TIP@N |
+| Shape              | NCI code | Elongated | Direction feature                 | Default  |
+| ------------------ | -------- | --------- | --------------------------------- | -------- |
+| BULLET             | C48335   | yes       | TIP (pointed end)                 | TIP@E    |
+| CAPSULE            | C48336   | yes       | —                                 |          |
+| CLOVER             | C48337   | no        | LOBE                              | LOBE@N   |
+| DIAMOND            | C48338   | no        | CORNER                            | CORNER@N |
+| DOUBLE CIRCLE      | C48339   | yes       | —                                 |          |
+| FREEFORM           | C48340   | no        | —                                 |          |
+| GEAR               | C48341   | no        | —                                 |          |
+| HEPTAGON (7 sided) | C48342   | no        | TIP (vertex opposite a flat side) | TIP@N    |
+| HEXAGON (6 sided)  | C48343   | no        | FLAT or CORNER                    | FLAT@N   |
+| OCTAGON (8 sided)  | C48344   | no        | FLAT or CORNER                    | FLAT@N   |
+| OVAL               | C48345   | yes       | —                                 |          |
+| PENTAGON (5 sided) | C48346   | no        | TIP                               | TIP@N    |
+| RECTANGLE          | C48347   | yes       | —                                 |          |
+| ROUND              | C48348   | no        | —                                 |          |
+| SEMI-CIRCLE        | C48349   | no        | FLAT (straight side)              | FLAT@S   |
+| SQUARE             | C48350   | no        | FLAT or CORNER                    | FLAT@N   |
+| TEAR               | C48351   | yes       | TIP                               | TIP@E    |
+| TRAPEZOID          | C48352   | no        | BASE (longer parallel side)       | BASE@S   |
+| TRIANGLE           | C48353   | no        | TIP (apex)                        | TIP@N    |
 
 CAPSULE here is the outline (straight sides, semicircular ends), not the capsule dosage form. `OBLONG`, `CAPLET` and `STADIUM` are accepted as aliases for it.
 
@@ -558,11 +558,11 @@ Each SPL shape drawn with `F: "ABC" ; B: blank`:
 
 A CAPSULE outline's shape value may also say how long it is for its width, i.e. its length ÷ width in the canonical view:
 
-| Shape value | Length : width |
-|---|---|
-| `CAPSULE` | default, about 2.7 : 1 |
-| `LONG CAPSULE` | 3.4 : 1 |
-| `STOUT CAPSULE` | 1.8 : 1 |
+| Shape value                     | Length : width                                     |
+| ------------------------------- | -------------------------------------------------- |
+| `CAPSULE`                       | default, about 2.7 : 1                             |
+| `LONG CAPSULE`                  | 3.4 : 1                                            |
+| `STOUT CAPSULE`                 | 1.8 : 1                                            |
 | `CAPSULE 2.6:1`, `CAPSULE 19:8` | as stated; any `length:width`, e.g. in millimetres |
 
 - The ratio must be longer than wide and at most 6 : 1. Use a word or a ratio, not both.
@@ -575,20 +575,20 @@ A CAPSULE outline's shape value may also say how long it is for its width, i.e. 
 
 These have no SPL code. When a system only accepts SPL terms, report the fallback.
 
-| Shape | Aliases | Definition | SPL fallback |
-|---|---|---|---|
-| THIN OVAL | narrow oval, slim oval | Oval whose length is at least twice its width | OVAL |
-| PAREN | `()`, `( )`, arched rectangle | Straight top and bottom edges, shallow outward-curved ends like "( )"; flatter ends than CAPSULE's semicircles | CAPSULE (or RECTANGLE) |
-| BARREL | Drugs.com "Barrel" | Rectangle-like with bowed sides; possibly the same outline as PAREN | RECTANGLE (or CAPSULE) |
-| U-SHAPE | Drugs.com "U-shape" | One straight edge, opposite end fully rounded, like a filled U; taller than a semicircle. Direction: FLAT, default FLAT@N | SEMI-CIRCLE (or FREEFORM) |
-| SHIELD | shield-shaped | Flat or slightly convex top, sides curving to a rounded point. Direction: TIP, default TIP@S. Drugs.com files many under U-shape | FREEFORM |
-| EGG | Drugs.com "Egg-shape", ovoid | Oval with one narrower end. Elongated; TIP at E or W, default TIP@E | OVAL |
-| HEART | Drugs.com "Heart-shape" | Heart outline. Direction: TIP, default TIP@S | FREEFORM |
-| KIDNEY | Drugs.com "Kidney-shape", bean | One long side concave. Elongated; NOTCH at N or S, default NOTCH@N | FREEFORM (or OVAL) |
-| CHARACTER | Drugs.com "Character-shape" | Figurative outline (animal, cartoon). Describe the figure in free text | FREEFORM |
-| DONUT | doughnut, ring, annular | Round outline with a round through-hole (hole field = ROUND) | ROUND |
-| V-DONUT | V donut | Round outline with a V-shaped through-hole (hole field = V) | ROUND |
-| K-DONUT | K donut | Round outline with a K-shaped through-hole (hole field = K) | ROUND |
+| Shape     | Aliases                        | Definition                                                                                                                       | SPL fallback              |
+| --------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| THIN OVAL | narrow oval, slim oval         | Oval whose length is at least twice its width                                                                                    | OVAL                      |
+| PAREN     | `()`, `( )`, arched rectangle  | Straight top and bottom edges, shallow outward-curved ends like "( )"; flatter ends than CAPSULE's semicircles                   | CAPSULE (or RECTANGLE)    |
+| BARREL    | Drugs.com "Barrel"             | Rectangle-like with bowed sides; possibly the same outline as PAREN                                                              | RECTANGLE (or CAPSULE)    |
+| U-SHAPE   | Drugs.com "U-shape"            | One straight edge, opposite end fully rounded, like a filled U; taller than a semicircle. Direction: FLAT, default FLAT@N        | SEMI-CIRCLE (or FREEFORM) |
+| SHIELD    | shield-shaped                  | Flat or slightly convex top, sides curving to a rounded point. Direction: TIP, default TIP@S. Drugs.com files many under U-shape | FREEFORM                  |
+| EGG       | Drugs.com "Egg-shape", ovoid   | Oval with one narrower end. Elongated; TIP at E or W, default TIP@E                                                              | OVAL                      |
+| HEART     | Drugs.com "Heart-shape"        | Heart outline. Direction: TIP, default TIP@S                                                                                     | FREEFORM                  |
+| KIDNEY    | Drugs.com "Kidney-shape", bean | One long side concave. Elongated; NOTCH at N or S, default NOTCH@N                                                               | FREEFORM (or OVAL)        |
+| CHARACTER | Drugs.com "Character-shape"    | Figurative outline (animal, cartoon). Describe the figure in free text                                                           | FREEFORM                  |
+| DONUT     | doughnut, ring, annular        | Round outline with a round through-hole (hole field = ROUND)                                                                     | ROUND                     |
+| V-DONUT   | V donut                        | Round outline with a V-shaped through-hole (hole field = V)                                                                      | ROUND                     |
+| K-DONUT   | K donut                        | Round outline with a K-shaped through-hole (hole field = K)                                                                      | ROUND                     |
 
 THIN OVAL, PAREN, BARREL, EGG and KIDNEY are elongated. To add another extension, add an entry to `SHAPES` in `src/lib/imprints/shapes.ts` (id, label, `source: 'ILN'`, `splFallback`, `elongated`, `features`, `defaultOrient`, description, aliases) and a test in `shapes.test.ts`.
 
@@ -653,7 +653,6 @@ Any other capital letter can be a through-hole too: `A-DONUT` to `Z-DONUT`, each
 </tr>
 </table>
 
-
 </details>
 
 ### Drugs.com vocabulary
@@ -664,12 +663,12 @@ Drugs.com's pill identifier uses 18 shape categories. They map as follows: Barre
 
 Hole type is its own field. Known types:
 
-| Hole | Through? | Notes |
-|---|---|---|
-| ROUND | yes | Centered circular hole (donut/ring tablets). Rare in marketed tablets; common in the extended-release research literature. Place markings with `<hole>` and `HOLE:` codes. |
-| ORIFICE | no | Small laser-drilled delivery port on one face of osmotic extended-release (OROS-type) tablets. Mark it with `<orifice>` plus a location code, e.g. `+ <orifice>[LINE@NE]`. |
-| V | yes | V-shaped. Direction: `TIP` (the point), default `TIP@S` (an upright V). Symmetric, so never mirrored. |
-| K | yes | K-shaped. Direction: `UP` (top of the letter), default `UP@N`. Chiral: reads normally from one face and mirror-reversed from the other. |
+| Hole    | Through? | Notes                                                                                                                                                                      |
+| ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ROUND   | yes      | Centered circular hole (donut/ring tablets). Rare in marketed tablets; common in the extended-release research literature. Place markings with `<hole>` and `HOLE:` codes. |
+| ORIFICE | no       | Small laser-drilled delivery port on one face of osmotic extended-release (OROS-type) tablets. Mark it with `<orifice>` plus a location code, e.g. `+ <orifice>[LINE@NE]`. |
+| V       | yes      | V-shaped. Direction: `TIP` (the point), default `TIP@S` (an upright V). Symmetric, so never mirrored.                                                                      |
+| K       | yes      | K-shaped. Direction: `UP` (top of the letter), default `UP@N`. Chiral: reads normally from one face and mirror-reversed from the other.                                    |
 
 To add a hole type, add an entry to `HOLES` in `src/lib/imprints/shapes.ts` (features, default, `chiral`) with a test.
 
@@ -743,11 +742,16 @@ F[TIP@W]: "ABC" ; B: "12"
 
 ### SPL appearance data → ILN (`guessFromSplXml`, `guessFromRecord`)
 
-SPL records *what* is marked, not *where*. `SPLIMPRINT` is a flat string where `;` can separate faces **or** lines on one face, and `SPLSCORE` gives the number of pieces (1 = unscored, 2–4), not the score's position. So the converter returns a ranked guess:
+SPL records _what_ is marked, not _where_. `SPLIMPRINT` is a flat string where `;` can separate faces **or** lines on one face, and `SPLSCORE` gives the number of pieces (1 = unscored, 2–4), not the score's position. So the converter returns a ranked guess:
 
 ```json
-{ "iln": "...", "form": "tablet|capsule|softgel", "confidence": "high|medium|low",
-  "notes": ["one per assumption"], "alternatives": [{ "iln": "...", "reason": "..." }] }
+{
+	"iln": "...",
+	"form": "tablet|capsule|softgel",
+	"confidence": "high|medium|low",
+	"notes": ["one per assumption"],
+	"alternatives": [{ "iln": "...", "reason": "..." }]
+}
 ```
 
 #### Accepted inputs
@@ -757,21 +761,21 @@ SPL records *what* is marked, not *where*. `SPLIMPRINT` is a flat string where `
 
 #### Heuristics (each adds a penalty; lowest total wins)
 
-| Situation | Guess |
-|---|---|
-| Dosage form contains CAPSULE | Two-piece capsule, unless LIQUID FILLED / SOFT → softgel (F/B faces) |
-| No dosage form, shape CAPSULE, 2 colors | Capsule (flagged) |
-| 1 imprint segment | All on one face, other face blank |
-| 2 segments | One per face (alt: stacked on one face) |
-| 3+ segments | First alone, rest stacked on the other face (alts listed) |
-| F vs B | More marked characters → F |
-| Score 2–4 | 1) split text that looks like halves (numeric or identical tokens/lines) → 2) unmarked face → 3) any evenly splittable text → 4) not encoded, with a note |
-| Score direction | Elongated shapes (per [Shapes](#shape-definitions)) `\|`; stacked lines on other shapes `-`; tokens `\|` |
-| Score 4 | Cross score assumed (could be three parallel scores; noted) |
-| `LOGO` / `SYMBOL` token in imprint | `<logo>` |
-| SPLSYMBOL true, no logo token | `<symbol>` on an unmarked surface, else attached with `+` |
-| Capsule colors | First listed = cap (SPL doesn't say; noted) |
-| Capsule, single `WORD 123` segment | Word on cap, number on body |
+| Situation                               | Guess                                                                                                                                                     |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dosage form contains CAPSULE            | Two-piece capsule, unless LIQUID FILLED / SOFT → softgel (F/B faces)                                                                                      |
+| No dosage form, shape CAPSULE, 2 colors | Capsule (flagged)                                                                                                                                         |
+| 1 imprint segment                       | All on one face, other face blank                                                                                                                         |
+| 2 segments                              | One per face (alt: stacked on one face)                                                                                                                   |
+| 3+ segments                             | First alone, rest stacked on the other face (alts listed)                                                                                                 |
+| F vs B                                  | More marked characters → F                                                                                                                                |
+| Score 2–4                               | 1) split text that looks like halves (numeric or identical tokens/lines) → 2) unmarked face → 3) any evenly splittable text → 4) not encoded, with a note |
+| Score direction                         | Elongated shapes (per [Shapes](#shape-definitions)) `\|`; stacked lines on other shapes `-`; tokens `\|`                                                  |
+| Score 4                                 | Cross score assumed (could be three parallel scores; noted)                                                                                               |
+| `LOGO` / `SYMBOL` token in imprint      | `<logo>`                                                                                                                                                  |
+| SPLSYMBOL true, no logo token           | `<symbol>` on an unmarked surface, else attached with `+`                                                                                                 |
+| Capsule colors                          | First listed = cap (SPL doesn't say; noted)                                                                                                               |
+| Capsule, single `WORD 123` segment      | Word on cap, number on body                                                                                                                               |
 
 SPL never says which way a directional outline points, so converter output has no direction tags. Add them from a photo when it matters.
 
@@ -785,13 +789,19 @@ Input JSON:
 
 ```json
 {
-  "face": { "cx": 640, "cy": 480, "rx": 300, "ry": 300, "upDeg": 30,
-            "hole": { "cx": 640, "cy": 480, "r": 40 } },
-  "elements": [
-    { "text": "ACME", "baseline": [{ "x": 0, "y": 0 }, "..."] },
-    { "symbol": "heart", "baseline": ["..."] }
-  ],
-  "options": { "snapToleranceDeg": 10, "degreeStep": 5, "straightness": 0.04, "orbitOf": "<heart>" }
+	"face": {
+		"cx": 640,
+		"cy": 480,
+		"rx": 300,
+		"ry": 300,
+		"upDeg": 30,
+		"hole": { "cx": 640, "cy": 480, "r": 40 }
+	},
+	"elements": [
+		{ "text": "ACME", "baseline": [{ "x": 0, "y": 0 }, "..."] },
+		{ "symbol": "heart", "baseline": ["..."] }
+	],
+	"options": { "snapToleranceDeg": 10, "degreeStep": 5, "straightness": 0.04, "orbitOf": "<heart>" }
 }
 ```
 

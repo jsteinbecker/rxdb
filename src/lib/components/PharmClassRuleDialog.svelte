@@ -13,13 +13,18 @@ Usage:
 Later: dialog.edit(rule) to edit an existing rule
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import type { ScopeOption } from "#lib/formulary/pharm-class-scope-options.ts";
+      import {enhance} from '$app/forms';
+      import type {ScopeOption} from '#lib/formulary/pharm-class-scope-options.ts';
 
-	type Scope = ScopeOption & {
+      type Scope = ScopeOption & {
 		count: number;
 		capped: boolean;
-		rule: { id: string; mode: 'replace' | 'add' | 'suppress'; classes: string[]; note: string } | null;
+		rule: {
+			id: string;
+			mode: 'replace' | 'add' | 'suppress';
+			classes: string[];
+			note: string;
+		} | null;
 	};
 	type Rules = {
 		classKey: { moietyNames: string };
@@ -39,12 +44,7 @@ Later: dialog.edit(rule) to edit an existing rule
 		/** Ask before deleting a rule (the repo's `confirmRemove` setting). @default true */
 		confirmRemove?: boolean;
 	}
-	let {
-		rules = null,
-		known = [],
-		message = null,
-		confirmRemove = true
-	}: Props = $props();
+	let { rules = null, known = [], message = null, confirmRemove = true }: Props = $props();
 
 	let dialog: HTMLDialogElement;
 	let mode = $state<'replace' | 'add' | 'suppress'>('add');
@@ -180,7 +180,7 @@ Later: dialog.edit(rule) to edit an existing rule
 	>
 		<h2>{editing ? 'Edit rule' : 'Assign class'}</h2>
 		<p>
-			For {editing ? editing.title : (loaded?.classKey.moietyNames || 'this package')}. Applies at
+			For {editing ? editing.title : loaded?.classKey.moietyNames || 'this package'}. Applies at
 			display time; the source data is untouched.
 		</p>
 		{#if loading}
@@ -254,7 +254,8 @@ Later: dialog.edit(rule) to edit an existing rule
 		{/if}
 		<div class="field">
 			<label for="pharm-class-note">Note</label>
-			<textarea id="pharm-class-note" name="note" rows="2" maxlength="500" bind:value={note}></textarea>
+			<textarea id="pharm-class-note" name="note" rows="2" maxlength="500" bind:value={note}
+			></textarea>
 		</div>
 		{#if message && submitted}<p class="error" role="alert">{message}</p>{/if}
 		<input type="hidden" name="id" value={ruleId} />

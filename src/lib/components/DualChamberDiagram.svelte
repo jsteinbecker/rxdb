@@ -16,9 +16,9 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import type { DualChamberContainer } from '#lib/labels/dual-chamber.ts';
+      import type {DualChamberContainer} from '#lib/labels/dual-chamber.ts';
 
-	interface Props {
+      interface Props {
 		/** The labeler's name for the system ("DUPLEX"). @default null */
 		system?: string | null;
 		/** The container kind and its chambers, from `dualChamber`. */
@@ -55,7 +55,8 @@ Usage:
 
 	const final = $derived(pos(finalVolumeMl) ?? pos(diluentMl));
 	const concentration = $derived(
-		pos(concentrationMgPerMl) ?? (pos(contentMg) != null && final != null ? contentMg! / final : null)
+		pos(concentrationMgPerMl) ??
+			(pos(contentMg) != null && final != null ? contentMg! / final : null)
 	);
 	const calculated = $derived(pos(concentrationMgPerMl) == null && concentration != null);
 	const noun = $derived(
@@ -100,7 +101,13 @@ Usage:
 		{/if}
 		<g clip-path={`url(#${uid}-left)`}>
 			<rect x={LEFT_X} y={TOP} width={W} height={SEAL_Y - TOP} class="diluent" />
-			<rect x={LEFT_X} y={SEAL_Y} width={W} height={TOP + H - SEAL_Y} fill={`url(#${uid}-powder)`} />
+			<rect
+				x={LEFT_X}
+				y={SEAL_Y}
+				width={W}
+				height={TOP + H - SEAL_Y}
+				fill={`url(#${uid}-powder)`}
+			/>
 		</g>
 		<path d={body(LEFT_X)} class="vessel" />
 		<line x1={LEFT_X - 4} x2={LEFT_X + W + 4} y1={SEAL_Y} y2={SEAL_Y} class="seal" />
@@ -132,7 +139,9 @@ Usage:
 		<!-- Activation -->
 		<g class="activate">
 			<path d={`M ${RIGHT_X - 50} ${TOP + H / 2} H ${RIGHT_X - 14}`} />
-			<path d={`M ${RIGHT_X - 20} ${TOP + H / 2 - 6} L ${RIGHT_X - 12} ${TOP + H / 2} L ${RIGHT_X - 20} ${TOP + H / 2 + 6}`} />
+			<path
+				d={`M ${RIGHT_X - 20} ${TOP + H / 2 - 6} L ${RIGHT_X - 12} ${TOP + H / 2} L ${RIGHT_X - 20} ${TOP + H / 2 + 6}`}
+			/>
 			<text x={RIGHT_X - 32} y={TOP + H / 2 - 10}>activate</text>
 		</g>
 
@@ -162,7 +171,9 @@ Usage:
 		{/if}
 	</svg>
 	{#if calculated}
-		<figcaption>Concentration calculated from content ÷ volume; the label does not state it.</figcaption>
+		<figcaption>
+			Concentration calculated from content ÷ volume; the label does not state it.
+		</figcaption>
 	{/if}
 </figure>
 

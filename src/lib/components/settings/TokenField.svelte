@@ -44,18 +44,18 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import {
-		hasToken,
-		segment,
-		tokenAt,
-		tokenPattern,
-		toggleOptional,
-		unknownTokens,
-		type SpaceMarks,
-		type TokenOption
-	} from './token-field.ts';
+      import {
+            hasToken,
+            segment,
+            type SpaceMarks,
+            toggleOptional,
+            tokenAt,
+            type TokenOption,
+            tokenPattern,
+            unknownTokens
+      } from './token-field.ts';
 
-	interface Props {
+      interface Props {
 		/** The template text, tokens written out, e.g. `"{actives}[ in {diluents}]"`. Bindable. */
 		value?: string;
 		/** Form field name the value posts under. */
@@ -159,7 +159,8 @@ Usage:
 	const usage = $derived.by(() => {
 		const state = new Map<string, 'required' | 'optional'>();
 		for (const match of (value ?? '').matchAll(tokenPattern(delimiters)))
-			if (state.get(match[2]) !== 'optional') state.set(match[2], match[1] ? 'optional' : 'required');
+			if (state.get(match[2]) !== 'optional')
+				state.set(match[2], match[1] ? 'optional' : 'required');
 		return state;
 	});
 
@@ -169,7 +170,11 @@ Usage:
 		field.focus();
 		const current = value ?? '';
 		if (!hasToken(current, token.name, delimiters)) {
-			splice(field.selectionStart ?? current.length, field.selectionEnd ?? current.length, wrap(token.name));
+			splice(
+				field.selectionStart ?? current.length,
+				field.selectionEnd ?? current.length,
+				wrap(token.name)
+			);
 			return;
 		}
 		const caret = field.selectionStart ?? current.length;
@@ -220,11 +225,12 @@ Usage:
 			{#each segments as part, index (index)}
 				{#if part.kind === 'token'}
 					<span class="chip" class:unknown={!part.known} class:optional={part.optional}
-						>{#if part.optional}<span class="mark">*</span>{/if}<span class="delim">{delimiters[0]}</span
+						>{#if part.optional}<span class="mark">*</span>{/if}<span class="delim"
+							>{delimiters[0]}</span
 						>{part.name}<span class="delim">{delimiters[1]}</span></span
 					>
 				{:else if part.kind === 'space'}
-					<span class="space">{" "}</span>
+					<span class="space">{' '}</span>
 				{:else if part.kind === 'group'}
 					<span class="group">{part.text}</span>
 				{:else}
@@ -249,8 +255,7 @@ Usage:
 				spellcheck="false"
 				oninput={handleInput}
 				onscroll={syncScroll}
-				{onkeydown}
-			></textarea>
+				{onkeydown}></textarea>
 		{:else}
 			<input
 				bind:this={field}

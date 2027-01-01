@@ -1,7 +1,8 @@
 name: Label-parsing benchmark
 on:
   pull_request:
-    paths: ['src/lib/labels/**', 'src/lib/catalog/**', 'src/lib/compounds/**', 'bench/label-parsing/**']
+    paths:
+      ['src/lib/labels/**', 'src/lib/catalog/**', 'src/lib/compounds/**', 'bench/label-parsing/**']
   push:
     branches: [main]
 permissions:

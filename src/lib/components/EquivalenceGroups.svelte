@@ -16,7 +16,7 @@ Usage:
 <script lang="ts">
       import {enhance} from '$app/forms';
       import {SvelteSet} from 'svelte/reactivity';
-      import {DIMENSIONS} from "#lib/formulary/hierarchy.ts";
+      import {DIMENSIONS} from '#lib/formulary/hierarchy.ts';
       import {
             type EquivalenceGroup,
             equivalenceKey,
@@ -31,7 +31,7 @@ Usage:
             templateRule,
             validTemplate,
             type ValueCount
-      } from "#lib/formulary/equivalence.ts";
+      } from '#lib/formulary/equivalence.ts';
 
       /** Settings editor for equivalence groups: sibling values the hierarchy shows as one node. */
 	interface Props {
@@ -44,12 +44,7 @@ Usage:
 		/** The name of the group just saved, for a confirmation notice. @default null */
 		savedGroup?: string | null;
 	}
-	let {
-		groups,
-		values,
-		message = null,
-		savedGroup = null
-	}: Props = $props();
+	let { groups, values, message = null, savedGroup = null }: Props = $props();
 
 	const DIMENSION_ORDER = [
 		'doseForm',
@@ -162,13 +157,15 @@ Usage:
 	});
 
 	const captured = $derived(
-		templated ? current.filter(({ label }) => preview.has(label)) : draft
-			? current.filter((value) =>
-					[...draft!.members, ...(draft!.displayChosen ? [draft!.display] : [])].some((member) =>
-						memberMatches(member, value.label)
+		templated
+			? current.filter(({ label }) => preview.has(label))
+			: draft
+				? current.filter((value) =>
+						[...draft!.members, ...(draft!.displayChosen ? [draft!.display] : [])].some((member) =>
+							memberMatches(member, value.label)
+						)
 					)
-				)
-			: []
+				: []
 	);
 	const capturedCount = $derived(captured.reduce((sum, value) => sum + value.count, 0));
 
@@ -375,7 +372,13 @@ Usage:
 		>
 			<div class="editor-head">
 				<h4>{draft.index === null ? 'New group' : `Editing “${display}”`}</h4>
-				<button type="button" class="close" onclick={() => (draft = null)} aria-label="Close without saving" title="Close">×</button>
+				<button
+					type="button"
+					class="close"
+					onclick={() => (draft = null)}
+					aria-label="Close without saving"
+					title="Close">×</button
+				>
 			</div>
 			<input type="hidden" name="group" value={groupPayload} />
 			{#if draft.index !== null}<input type="hidden" name="index" value={draft.index} />{/if}
@@ -485,7 +488,10 @@ Usage:
 				</label>
 			</fieldset>
 
-			<p class="small">Use * in the output to keep matching text in order. For example, * Tablet Bottle keeps 40 and 100 in separate groups.</p>
+			<p class="small">
+				Use * in the output to keep matching text in order. For example, * Tablet Bottle keeps 40
+				and 100 in separate groups.
+			</p>
 			{#if related.length}
 				<div class="related">
 					<span class="small">Related values</span>
@@ -543,7 +549,8 @@ Usage:
 				{#if invalid}
 					Each input pattern needs the same number of * wildcards as the output.
 				{:else if templated}
-					{plural(captured.length, 'value')} → {Array.from(new Set(preview.values())).join(', ') || 'No matches'}
+					{plural(captured.length, 'value')} → {Array.from(new Set(preview.values())).join(', ') ||
+						'No matches'}
 				{:else if captured.length > 1}
 					Merges {plural(captured.length, 'value')} ({plural(capturedCount, 'package')}) into
 					<strong>{display}</strong>.
@@ -554,7 +561,10 @@ Usage:
 
 			{#if message}<p class="notice error" role="alert">{message}</p>{/if}
 			<div class="row">
-				<button class="primary" disabled={saving || !!invalid || !display.trim() || !draft.members.length}>
+				<button
+					class="primary"
+					disabled={saving || !!invalid || !display.trim() || !draft.members.length}
+				>
 					{saving ? 'Saving…' : draft.index === null ? 'Save group' : 'Update group'}
 				</button>
 				<button type="button" class="ghost" onclick={() => (draft = null)}>Cancel</button>

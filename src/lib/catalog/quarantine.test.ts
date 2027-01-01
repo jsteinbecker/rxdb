@@ -8,7 +8,10 @@ const powder = { doseForm: 'POWDER, FOR SUSPENSION', reconstitution: [] };
 test('quarantines a powder with no reconstitution rows (50090-2251-0)', () => {
 	assert.equal(quarantineReason(powder), 'reconstitution-missing');
 	assert.equal(
-		quarantineReason({ doseForm: 'INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION', reconstitution: [] }),
+		quarantineReason({
+			doseForm: 'INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION',
+			reconstitution: []
+		}),
 		'reconstitution-missing'
 	);
 });

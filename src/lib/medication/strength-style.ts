@@ -12,7 +12,7 @@
 
 import { mgPer, mlPer } from './units';
 import { parseStrengthParts } from './strength';
-import { memberMatches, type EquivalenceGroup } from '../formulary/equivalence';
+import { type EquivalenceGroup, memberMatches } from '../formulary/equivalence';
 
 export type StrengthStyle = 'percent' | 'ratio';
 
@@ -56,7 +56,8 @@ const ANY_INGREDIENT = '*';
 function cleanList(value: unknown): string[] {
 	const list = Array.isArray(value) ? value : typeof value === 'string' ? value.split(/[,/]/) : [];
 	const byKey = new Map<string, string>();
-	for (const name of list.map(clean)) if (name) byKey.set(name.toLowerCase(), byKey.get(name.toLowerCase()) ?? name);
+	for (const name of list.map(clean))
+		if (name) byKey.set(name.toLowerCase(), byKey.get(name.toLowerCase()) ?? name);
 	return [...byKey.values()];
 }
 
@@ -87,7 +88,10 @@ export const ruleKey = (
 ) =>
 	[
 		rule.ingredient.toLowerCase(),
-		(rule.withIngredients ?? []).map((name) => name.toLowerCase()).sort().join('+'),
+		(rule.withIngredients ?? [])
+			.map((name) => name.toLowerCase())
+			.sort()
+			.join('+'),
 		(rule.doseForm ?? '').toLowerCase()
 	].join('|');
 
@@ -129,7 +133,10 @@ function restate(style: StrengthStyle, fraction: number): string | null {
 }
 
 /** A stored strength ("0.01 mg/mL", "900 MG/100ML") in a style ("1:100,000", "0.9%"), or null when it cannot be. */
-export function styleStrength(strength: string | null | undefined, style: StrengthStyle): string | null {
+export function styleStrength(
+	strength: string | null | undefined,
+	style: StrengthStyle
+): string | null {
 	const parts = parseStrengthParts(strength);
 	if (!parts) return null;
 	const fraction = concentration(Number(parts.value), parts.unit, Number(parts.per), parts.perUnit);
@@ -173,7 +180,9 @@ export function withEquivalentForms(
 		const ruleForm = rule.doseForm;
 		if (!ruleForm) return plain;
 		const reached = forms
-			.filter((members) => members.some((member) => formCovers(ruleForm, member.replace(/\*/g, ' '))))
+			.filter((members) =>
+				members.some((member) => formCovers(ruleForm, member.replace(/\*/g, ' ')))
+			)
 			.flat();
 		return reached.length ? { ...plain, equivalentForms: [...new Set(reached)] } : plain;
 	});
@@ -207,7 +216,8 @@ export function ruleFor(
 				others.some((other) => namesIngredient(companion, other))
 			)
 	);
-	const rank = (rule: StrengthStyleRule) => rule.withIngredients.length * 2 + (rule.doseForm ? 1 : 0);
+	const rank = (rule: StrengthStyleRule) =>
+		rule.withIngredients.length * 2 + (rule.doseForm ? 1 : 0);
 	return matching.reduce<StrengthStyleRule | null>(
 		(best, rule) => (!best || rank(rule) > rank(best) ? rule : best),
 		null
@@ -228,8 +238,7 @@ export function styledIngredientStrength(
 
 // ── Restating a name ─────────────────────────────────────────────────────────
 
-const STRENGTH =
-	/(\d*\.?\d+)\s*(G|GM|MG|MCG|UG|ML|L)\s*\/\s*(\d*\.?\d+)?\s*(ML|L|G|GM|MG)\b/i;
+const STRENGTH = /(\d*\.?\d+)\s*(G|GM|MG|MCG|UG|ML|L)\s*\/\s*(\d*\.?\d+)?\s*(ML|L|G|GM|MG)\b/i;
 const QUANTITY_PREFIX = /^\d*\.?\d+\s*(?:ML|L)\s+/i;
 
 /**

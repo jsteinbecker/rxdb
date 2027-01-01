@@ -20,7 +20,10 @@ export const actions: Actions = {
 		}
 		const mask = parseImportMask(raw);
 		if (!mask)
-			return fail(400, { section: 'importMasks', message: 'Name the mask and give it at least one complete condition.' });
+			return fail(400, {
+				section: 'importMasks',
+				message: 'Name the mask and give it at least one complete condition.'
+			});
 		return updateSettings(
 			(settings) => ({
 				...settings,
@@ -40,7 +43,9 @@ export const actions: Actions = {
 		return updateSettings(
 			(settings) => ({
 				...settings,
-				importMasks: settings.importMasks.map((mask) => (mask.id === id ? { ...mask, enabled } : mask))
+				importMasks: settings.importMasks.map((mask) =>
+					mask.id === id ? { ...mask, enabled } : mask
+				)
 			}),
 			{ section: 'importMasks' }
 		);

@@ -66,7 +66,8 @@ export function ingredientMassMg(
  * "FOR SOLUTION/SUSPENSION" qualifier (e.g. an oral powder measured by scoop)
  * is deliberately excluded — there the denominator may be a real serving size.
  */
-const DRY_FILL_FORM = /LYOPHILIZED|POWDER,\s*FOR\s+(SOLUTION|SUSPENSION|INJECTION)|^\s*FOR (SUSPENSION|SOLUTION)\s*$/i;
+const DRY_FILL_FORM =
+	/LYOPHILIZED|POWDER,\s*FOR\s+(SOLUTION|SUSPENSION|INJECTION)|^\s*FOR (SUSPENSION|SOLUTION)\s*$/i;
 
 /** Whether a dosage form's declared strengths are fill content, not concentration. */
 export const isDryFillForm = (dosageForm: string): boolean => DRY_FILL_FORM.test(dosageForm);

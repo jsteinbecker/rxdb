@@ -29,7 +29,9 @@ remove groups. Posts to `?/saveGroup`, `?/saveGroups` and `?/deleteGroup`.
 				if (active) loadFailed = true;
 			}
 		);
-		return () => { active = false; };
+		return () => {
+			active = false;
+		};
 	});
 </script>
 

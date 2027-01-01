@@ -49,9 +49,13 @@ export function packageView(
 			fallback.directoryLabeler ??
 			null,
 		size: item?.size ?? null,
-		isMultiDose:
-			item ? item.isMultiDose : fallback.doseType === 'multi-dose' ? true :
-				fallback.doseType === 'single-dose' ? false : null
+		isMultiDose: item
+			? item.isMultiDose
+			: fallback.doseType === 'multi-dose'
+				? true
+				: fallback.doseType === 'single-dose'
+					? false
+					: null
 	};
 	return {
 		facts,

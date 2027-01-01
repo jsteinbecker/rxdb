@@ -6,13 +6,19 @@ Type Imprint Layout Notation and see the `PillMockup` it draws; click an example
 it.
 -->
 <script lang="ts">
-	import PillMockup from '#lib/components/PillMockup.svelte';
-	import { ILN_DOC_EXAMPLES, type IlnDocExample } from '#lib/imprints/iln-doc-examples.ts';
-	import { explainIln, formatIln, validateIln } from '#lib/imprints/iln-parse.ts';
-	import { formatShapeProportion, MAX_PROPORTION, PROPORTIONS, SHAPES, splitShapeProportion } from '#lib/imprints/shapes.ts';
-	import { NAMED_SWATCHES, type PillAppearance } from "#lib/labels/spl-characteristics.ts";
+      import PillMockup from '#lib/components/PillMockup.svelte';
+      import {ILN_DOC_EXAMPLES, type IlnDocExample} from '#lib/imprints/iln-doc-examples.ts';
+      import {explainIln, formatIln, validateIln} from '#lib/imprints/iln-parse.ts';
+      import {
+            formatShapeProportion,
+            MAX_PROPORTION,
+            PROPORTIONS,
+            SHAPES,
+            splitShapeProportion
+      } from '#lib/imprints/shapes.ts';
+      import {NAMED_SWATCHES, type PillAppearance} from '#lib/labels/spl-characteristics.ts';
 
-	// The help documentation (docs/iln.md) as a walkthrough: each section
+      // The help documentation (docs/iln.md) as a walkthrough: each section
 	// explains one idea and offers examples that load into the editor.
 	type Example = Omit<IlnDocExample, 'id'> & { id?: string };
 	interface Section {
@@ -52,7 +58,10 @@ it.
 		{
 			title: '2. Canonical orientation',
 			body: 'Elongated shapes are drawn long axis horizontal; capsules cap on the left; then turned so the longest straight text reads upright. Directional outlines whose feature is not at its default get a face tag such as F[TIP@W].',
-			examples: [doc('tear-tip-west'), tab('F: "WATSON" / "349" ; B: blank', 'OVAL', 'Elongated: long axis horizontal')]
+			examples: [
+				doc('tear-tip-west'),
+				tab('F: "WATSON" / "349" ; B: blank', 'OVAL', 'Elongated: long axis horizontal')
+			]
 		},
 		{
 			title: '3. Elements',
@@ -62,7 +71,12 @@ it.
 		{
 			title: '4. Layout operators',
 			body: 'Tightest binding first: space = same line, `/` = next line, `|` = vertical score, `-` = horizontal score, `+` attaches an out-of-flow item at a location code. Parentheses group.',
-			examples: [doc('lines-and-score'), doc('horizontal-score'), doc('score-on-blank-face'), doc('cross-score')]
+			examples: [
+				doc('lines-and-score'),
+				doc('horizontal-score'),
+				doc('score-on-blank-face'),
+				doc('cross-score')
+			]
 		},
 		{
 			title: '5. Modifiers',
@@ -91,7 +105,14 @@ it.
 		{
 			title: 'Holes',
 			body: 'Donut shapes have a through-hole drawn with <hole>. HOLE:N>N(cw) rings text around it. Letter-shaped holes take direction tags ([UP@E], [TIP@N]) and MIRROR on the back.',
-			examples: [doc('hole-ring'), doc('k-donut'), doc('p-donut'), doc('a-donut'), doc('b-donut'), doc('v-donut')]
+			examples: [
+				doc('hole-ring'),
+				doc('k-donut'),
+				doc('p-donut'),
+				doc('a-donut'),
+				doc('b-donut'),
+				doc('v-donut')
+			]
 		},
 		{
 			title: 'Shapes',
@@ -115,7 +136,7 @@ it.
 	const proportion = $derived(PROPORTIONS[shapeParts.base]);
 	let color1 = $state('white');
 	let color2 = $state('white');
-	let selected = $state<string | null>("Overview#0");
+	let selected = $state<string | null>('Overview#0');
 	let size = $state(180);
 
 	function load(e: Example, key: string) {
@@ -172,9 +193,16 @@ it.
 				<ul>
 					{#each section.examples as e, i (i)}
 						<li>
-							<button class:active={selected === `${section.title}#${i}`} onclick={() => load(e, `${section.title}#${i}`)}>
+							<button
+								class:active={selected === `${section.title}#${i}`}
+								onclick={() => load(e, `${section.title}#${i}`)}
+							>
 								<code>{e.iln}</code>
-								<span>{e.note}{e.shape !== 'ROUND' && e.doseForm !== 'CAPSULE' ? ` · ${e.shape}` : ''}</span>
+								<span
+									>{e.note}{e.shape !== 'ROUND' && e.doseForm !== 'CAPSULE'
+										? ` · ${e.shape}`
+										: ''}</span
+								>
 							</button>
 						</li>
 					{/each}
@@ -186,7 +214,8 @@ it.
 	<main class="stage">
 		<label class="editor">
 			<span>ILN</span>
-			<textarea bind:value={iln} rows="3" spellcheck="false" oninput={() => (selected = null)}></textarea>
+			<textarea bind:value={iln} rows="3" spellcheck="false" oninput={() => (selected = null)}
+			></textarea>
 		</label>
 		<div class="controls">
 			<label>
@@ -200,7 +229,8 @@ it.
 				Shape
 				<select
 					value={shapeParts.base}
-					onchange={(event) => (shape = formatShapeProportion(event.currentTarget.value, shapeParts.ratio))}
+					onchange={(event) =>
+						(shape = formatShapeProportion(event.currentTarget.value, shapeParts.ratio))}
 				>
 					{#each SHAPES as s (s.id)}<option value={s.id}>{s.label}</option>{/each}
 				</select>
@@ -216,7 +246,8 @@ it.
 						value={Math.round((shapeParts.ratio ?? proportion.default) * 100) / 100}
 						oninput={(event) => {
 							const ratio = Number(event.currentTarget.value);
-							if (ratio > 1 && ratio <= MAX_PROPORTION) shape = formatShapeProportion(shapeParts.base, ratio);
+							if (ratio > 1 && ratio <= MAX_PROPORTION)
+								shape = formatShapeProportion(shapeParts.base, ratio);
 						}}
 					/>
 				</label>
@@ -236,7 +267,8 @@ it.
 		</div>
 
 		<datalist id="iln-colors">
-			{#each COLORS as c (c)}<option value={c}></option><option value={`light ${c}`}></option><option value={`dark ${c}`}></option>{/each}
+			{#each COLORS as c (c)}<option value={c}></option><option value={`light ${c}`}
+				></option><option value={`dark ${c}`}></option>{/each}
 		</datalist>
 		<div class="render">
 			{#key `${shape}|${doseForm}`}
@@ -249,13 +281,18 @@ it.
 			{#if validation.issues.length}
 				<ul>
 					{#each validation.issues as issue, i (i)}
-						<li class={issue.level}>{issue.level}{issue.surface ? ` (${issue.surface})` : ''}: {issue.message}</li>
+						<li class={issue.level}>
+							{issue.level}{issue.surface ? ` (${issue.surface})` : ''}: {issue.message}
+						</li>
 					{/each}
 				</ul>
 			{/if}
 		</div>
 		{#if explanation}
-			<div class="panel"><h3>In English</h3><p>{explanation}</p></div>
+			<div class="panel">
+				<h3>In English</h3>
+				<p>{explanation}</p>
+			</div>
 		{/if}
 		{#if canonical && canonical !== iln.trim()}
 			<div class="panel">

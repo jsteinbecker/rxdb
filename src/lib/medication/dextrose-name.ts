@@ -8,7 +8,8 @@
  */
 
 /** A dose form or route that is given by injection or infusion. */
-const INJECTABLE = /\binject|\binfus|intravenous|intramuscular|subcutaneous|parenteral|\bIV\b|\bIM\b|\bSC\b/i;
+const INJECTABLE =
+	/\binject|\binfus|intravenous|intramuscular|subcutaneous|parenteral|\bIV\b|\bIM\b|\bSC\b/i;
 
 const GLUCOSE = /\bglucose\b/gi;
 

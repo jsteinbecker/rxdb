@@ -18,13 +18,21 @@ export function resolveEffectivePackage(
 ): ExternalPackage {
 	const entries = Object.entries(item.propertyOverrides ?? {});
 	// Replay corrections to older cached projections before manual overrides.
-	if (item.size?.container === 'CASE' && item.description && /CASE in 1 BOTTLE/i.test(item.description)
-		&& !entries.some(([key]) => key.startsWith('size.')) && !parseUnitOfUse(item.description)) {
+	if (
+		item.size?.container === 'CASE' &&
+		item.description &&
+		/CASE in 1 BOTTLE/i.test(item.description) &&
+		!entries.some(([key]) => key.startsWith('size.')) &&
+		!parseUnitOfUse(item.description)
+	) {
 		item = { ...item, size: null };
 		recomputeVolume = true;
 	}
-	if (!item.isDryFill && /^FOR (SUSPENSION|SOLUTION)$/i.test(item.doseForm ?? '') &&
-		isDryFillForm(item.doseForm ?? '')) {
+	if (
+		!item.isDryFill &&
+		/^FOR (SUSPENSION|SOLUTION)$/i.test(item.doseForm ?? '') &&
+		isDryFillForm(item.doseForm ?? '')
+	) {
 		item = { ...item, isDryFill: true };
 		recomputeVolume = true;
 	}

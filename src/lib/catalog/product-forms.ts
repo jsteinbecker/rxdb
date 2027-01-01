@@ -14,9 +14,15 @@
  *
  * @module
  */
-import { asAnion, isFormOf, sameSubstance, scdStrengths, withoutHydration } from '../labels/spl-strength-checks';
+import {
+	asAnion,
+	isFormOf,
+	sameSubstance,
+	scdStrengths,
+	withoutHydration
+} from '../labels/spl-strength-checks';
 import { RECONSTITUTION_ROUTES, type ReconstitutionRoute } from '../labels/reconstitution-terms';
-import { vialPrepVariants, type ConsensusStep } from '../compounds/vial-prep-consensus';
+import { type ConsensusStep, vialPrepVariants } from '../compounds/vial-prep-consensus';
 import type { ProseReconstitution } from '../labels/dry-fill-volume';
 
 export interface ProductFormInput {
@@ -82,7 +88,9 @@ const display = (name: string) => withoutHydration(name).toUpperCase();
 /** The base ingredient of one label active: its single moiety when it is a salt or hydrate of it. */
 export function baseIngredient(active: { name: string; moieties: { name: string }[] }): string {
 	const [moiety, ...more] = active.moieties;
-	return display(moiety && !more.length && isSaltOf(active.name, moiety.name) ? moiety.name : active.name);
+	return display(
+		moiety && !more.length && isSaltOf(active.name, moiety.name) ? moiety.name : active.name
+	);
 }
 
 /** The substance a name is spelled as, whatever its water or acid/anion spelling: `clavulanate`. */
@@ -97,7 +105,10 @@ const isSaltOf = (ingredient: string, moiety: string) =>
 
 export function buildProductForms(packages: readonly ProductFormInput[]): ProductFormBuild {
 	const skipped: ProductFormBuild['skipped'] = [];
-	const groups = new Map<string, { ingredients: string[]; doseForm: string; members: ProductFormInput[] }>();
+	const groups = new Map<
+		string,
+		{ ingredients: string[]; doseForm: string; members: ProductFormInput[] }
+	>();
 	const named = packages.map((pkg) =>
 		pkg.actives.length ? pkg.actives.map(baseIngredient) : pkg.listed.map(display)
 	);
@@ -105,10 +116,17 @@ export function buildProductForms(packages: readonly ProductFormInput[]): Produc
 	for (const [index, pkg] of packages.entries()) {
 		const ingredients = [...new Set(named[index].filter(Boolean).map(toBase))].sort();
 		const doseForm = pkg.doseForm?.trim().toLowerCase();
-		if (!ingredients.length) { skipped.push({ ndc: pkg.ndc, reason: 'no ingredients' }); continue; }
-		if (!doseForm) { skipped.push({ ndc: pkg.ndc, reason: 'no dose form' }); continue; }
+		if (!ingredients.length) {
+			skipped.push({ ndc: pkg.ndc, reason: 'no ingredients' });
+			continue;
+		}
+		if (!doseForm) {
+			skipped.push({ ndc: pkg.ndc, reason: 'no dose form' });
+			continue;
+		}
 		const key = `${ingredients.join('|')}#${doseForm}`;
-		const group = groups.get(key) ?? groups.set(key, { ingredients, doseForm, members: [] }).get(key)!;
+		const group =
+			groups.get(key) ?? groups.set(key, { ingredients, doseForm, members: [] }).get(key)!;
 		group.members.push(pkg);
 	}
 	const forms = [...groups.values()].map(({ ingredients, doseForm, members }) => ({
@@ -118,7 +136,11 @@ export function buildProductForms(packages: readonly ProductFormInput[]): Produc
 		strengths: strengthsOf(ingredients, members),
 		routes: routesOf(members)
 	}));
-	forms.sort((a, b) => a.ingredients.join().localeCompare(b.ingredients.join()) || a.doseForm.localeCompare(b.doseForm));
+	forms.sort(
+		(a, b) =>
+			a.ingredients.join().localeCompare(b.ingredients.join()) ||
+			a.doseForm.localeCompare(b.doseForm)
+	);
 	return { forms, skipped };
 }
 
@@ -131,7 +153,8 @@ export function buildProductForms(packages: readonly ProductFormInput[]): Produc
  */
 function foldSalts(names: Set<string>): (name: string) => string {
 	const sorted = [...names].sort();
-	const spelling = (name: string) => sorted.find((other) => substance(other) === substance(name)) ?? name;
+	const spelling = (name: string) =>
+		sorted.find((other) => substance(other) === substance(name)) ?? name;
 	return (name) => {
 		const own = substance(name);
 		const base = sorted.find((other) => {
@@ -144,12 +167,16 @@ function foldSalts(names: Set<string>): (name: string) => string {
 }
 
 /** Each SCD's strengths, attributed to the base ingredient they are a form of. */
-function strengthsOf(ingredients: string[], members: readonly ProductFormInput[]): ProductFormStrengthOut[] {
+function strengthsOf(
+	ingredients: string[],
+	members: readonly ProductFormInput[]
+): ProductFormStrengthOut[] {
 	const seen = new Map<string, ProductFormStrengthOut>();
 	for (const { scd } of members) {
 		if (!scd) continue;
 		for (const rx of scdStrengths(scd.name)) {
-			const base = ingredients.find((name) => sameSubstance(name, rx.name)) ??
+			const base =
+				ingredients.find((name) => sameSubstance(name, rx.name)) ??
 				ingredients.find((name) => isFormOf(rx.name, name));
 			if (!base) continue;
 			seen.set(`${scd.id}|${base}`, {
@@ -187,10 +214,15 @@ function routesOf(members: readonly ProductFormInput[]): ProductFormRouteOut[] {
 		}))
 	);
 	return RECONSTITUTION_ROUTES.filter((route) => routes.has(route)).map((route) => {
-		const group = variants.status === 'stated' ? variants.groups.find((g) => g.route === route) : undefined;
+		const group =
+			variants.status === 'stated' ? variants.groups.find((g) => g.route === route) : undefined;
 		return {
 			route,
-			preps: (group?.variants ?? []).map((v) => ({ step: v.step, agreeing: v.ndcs.length, stating: v.of }))
+			preps: (group?.variants ?? []).map((v) => ({
+				step: v.step,
+				agreeing: v.ndcs.length,
+				stating: v.of
+			}))
 		};
 	});
 }

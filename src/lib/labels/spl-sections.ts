@@ -379,7 +379,9 @@ function findTag(node: Node, tag: string): Node | null {
 export function unclassifiedSections(xml: string): UnclassifiedSection[] {
 	const body = findTag(parse(xml), 'structuredBody');
 	if (!body) return [];
-	const keyOf = new Map(Object.entries(SECTION_CODES).flatMap(([key, codes]) => codes.map((c) => [c, key] as const)));
+	const keyOf = new Map(
+		Object.entries(SECTION_CODES).flatMap(([key, codes]) => codes.map((c) => [c, key] as const))
+	);
 	const out: UnclassifiedSection[] = [];
 	let after: string | null = null;
 	for (const component of elements(body, 'component')) {

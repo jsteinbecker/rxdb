@@ -17,9 +17,13 @@ import {
 	validLevelKeys
 } from './hierarchy';
 import { type EquivalenceGroup, parseEquivalenceGroups } from './equivalence';
-import { DEFAULT_NAMING, parseNaming, type CompoundNaming } from '../compounds/compound-naming';
-import { parseImportMasks, type ImportMask } from './import-masks';
-import { parseStrengthStyles, withEquivalentForms, type StrengthStyleRule } from '../medication/strength-style';
+import { type CompoundNaming, DEFAULT_NAMING, parseNaming } from '../compounds/compound-naming';
+import { type ImportMask, parseImportMasks } from './import-masks';
+import {
+	parseStrengthStyles,
+	type StrengthStyleRule,
+	withEquivalentForms
+} from '../medication/strength-style';
 
 export type ExpandDepth = 'none' | 'first' | 'all';
 

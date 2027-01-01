@@ -12,19 +12,16 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
+      import {resolve} from '$app/paths';
+      import {page} from '$app/state';
 
-	interface Props {
+      interface Props {
 		/** Icon-rail mode on wide screens. Bindable; the collapse control toggles it. @default false */
 		collapsed?: boolean;
 		/** Drawer open, under 900px. Bindable; the toolbar's menu button sets it. @default false */
 		open?: boolean;
 	}
-	let {
-		collapsed = $bindable(false),
-		open = $bindable(false)
-	}: Props = $props();
+	let { collapsed = $bindable(false), open = $bindable(false) }: Props = $props();
 
 	type Link = { href: string; label: string; icon: string };
 
@@ -51,13 +48,20 @@ Usage:
 				{ href: resolve('/formulary'), label: 'Overview', icon: ICONS.overview },
 				{ href: resolve('/formulary/items'), label: 'Loaded items', icon: ICONS.items },
 				{ href: resolve('/formulary/pharm-classes'), label: 'Class rules', icon: ICONS.classes },
-				{ href: resolve('/formulary/local-concepts'), label: 'Local concepts', icon: ICONS.concepts },
+				{
+					href: resolve('/formulary/local-concepts'),
+					label: 'Local concepts',
+					icon: ICONS.concepts
+				},
 				{ href: resolve('/formulary/quarantine'), label: 'Quarantine', icon: ICONS.quarantine },
 				{ href: resolve('/formulary/dosables'), label: 'Dosable components', icon: ICONS.dosables },
 				{ href: resolve('/compounds'), label: 'Compounds', icon: ICONS.compounds }
 			]
 		},
-		{ title: 'System', links: [{ href: resolve('/settings'), label: 'Settings', icon: ICONS.settings }] }
+		{
+			title: 'System',
+			links: [{ href: resolve('/settings'), label: 'Settings', icon: ICONS.settings }]
+		}
 	];
 
 	const path = $derived(page.url.pathname);
@@ -84,7 +88,11 @@ Usage:
 						<a
 							href={link.href}
 							title={collapsed ? link.label : undefined}
-							aria-current={current === link.href ? (path === link.href ? 'page' : 'true') : undefined}
+							aria-current={current === link.href
+								? path === link.href
+									? 'page'
+									: 'true'
+								: undefined}
 							onclick={() => (open = false)}
 						>
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d={link.icon} /></svg>

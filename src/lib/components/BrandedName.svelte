@@ -11,19 +11,16 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import type { Snippet } from 'svelte';
-	import { splitBrand } from "#lib/medication/brand-name.ts";
+      import type {Snippet} from 'svelte';
+      import {splitBrand} from '#lib/medication/brand-name.ts';
 
-	interface Props {
+      interface Props {
 		/** The full name, possibly ending in a `[Brand]` tag. */
 		text: string;
 		/** Renders the name after the brand is split off, when a view restyles it; receives that name. */
 		name?: Snippet<[string]>;
 	}
-	let {
-		text,
-		name
-	}: Props = $props();
+	let { text, name }: Props = $props();
 
 	const parts = $derived(splitBrand(text));
 </script>

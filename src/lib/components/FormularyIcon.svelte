@@ -29,10 +29,7 @@ Usage:
 		/** Replaces the default label (the accessible name and tooltip) for the status. */
 		title?: string;
 	}
-	let {
-		status,
-		title
-	}: Props = $props();
+	let { status, title }: Props = $props();
 	const label = $derived(title ?? LABELS[status]);
 </script>
 

@@ -5,16 +5,16 @@
  * @module
  */
 import { Prisma, type PrismaClient } from '../../../generated/client';
-import { parseAdoptedVialPrep, type AdoptedVialPrep } from '../../compounds/vial-prep-consensus';
+import { type AdoptedVialPrep, parseAdoptedVialPrep } from '../../compounds/vial-prep-consensus';
 import {
 	decimalOf,
 	fromMixed,
-	parseCompoundName,
-	toMixed,
-	VOLUME_UNIT,
 	type Line,
 	type LinesPayload,
-	type Role
+	parseCompoundName,
+	type Role,
+	toMixed,
+	VOLUME_UNIT
 } from '../../compounds/compound-builder';
 import { uniqueName } from '../../compounds/compound-naming';
 import { divide, fromNumber, type Rational } from '../../medication/rational';
@@ -23,9 +23,9 @@ import { INJECTION_ROUTES, type ReconstitutionRoute } from '../../labels/reconst
 import { CompoundError } from './errors';
 import {
 	componentLabel,
+	type Constraint,
 	resolveConstraint,
-	writeConstraint,
-	type Constraint
+	writeConstraint
 } from './constituents';
 
 export { CompoundError };
@@ -92,7 +92,13 @@ export async function listCompounds(db: PrismaClient, scopeId: string) {
 	const rows = await db.compoundFormula.findMany({
 		where: { scopeId },
 		orderBy: { name: 'asc' },
-		select: { id: true, slug: true, name: true, status: true, _count: { select: { formulaSlots: true } } }
+		select: {
+			id: true,
+			slug: true,
+			name: true,
+			status: true,
+			_count: { select: { formulaSlots: true } }
+		}
 	});
 	return rows.map((row) => ({
 		id: row.id,

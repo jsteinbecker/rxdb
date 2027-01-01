@@ -12,9 +12,9 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
-	import { SETTINGS_GROUPS } from './sections.ts';
+      import {page} from '$app/state';
+      import {resolve} from '$app/paths';
+      import {SETTINGS_GROUPS} from './sections.ts';
 </script>
 
 <nav class="settings-nav" aria-label="Settings sections">
@@ -25,7 +25,11 @@ Usage:
 				{#each group.sections as section (section.slug)}
 					{@const href = resolve(`/settings/${section.slug}` as '/settings/general')}
 					<li>
-						<a {href} aria-current={page.url.pathname === href ? 'page' : undefined} data-nav-title={section.label}>
+						<a
+							{href}
+							aria-current={page.url.pathname === href ? 'page' : undefined}
+							data-nav-title={section.label}
+						>
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d={section.icon} /></svg>
 							<span class="text">
 								<span class="label">{section.label}</span>

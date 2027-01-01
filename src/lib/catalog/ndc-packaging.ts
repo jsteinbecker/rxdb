@@ -248,8 +248,11 @@ export function parseUnitOfUse(description: string): UnitOfUseSize | null {
 	const inner = component[index];
 	// An outer shipping case cannot be the measured unit inside a bottle.
 	// Preserve the description for review, never infer a fill by swapping numbers.
-	if (/^CASE$/i.test(inner.container) &&
-		component.slice(0, index).some((level) => /^BOTTLE\b/i.test(level.container))) return null;
+	if (
+		/^CASE$/i.test(inner.container) &&
+		component.slice(0, index).some((level) => /^BOTTLE\b/i.test(level.container))
+	)
+		return null;
 	const measured = MEASURED[inner.unit.toLowerCase()];
 
 	return {

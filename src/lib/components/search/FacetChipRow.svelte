@@ -22,9 +22,9 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import type { FacetCount } from '#lib/catalog/search-relevance.ts';
+      import type {FacetCount} from '#lib/catalog/search-relevance.ts';
 
-	interface Props {
+      interface Props {
 		/** Row heading, such as "Form" or "Strength". */
 		label: string;
 		/** Values offered for this facet, each with its result count. Any order. */
@@ -62,7 +62,9 @@ Usage:
 	});
 
 	const sorted = $derived(
-		[...facets].sort((a, b) => b.count - a.count || a.value.localeCompare(b.value, undefined, { numeric: true }))
+		[...facets].sort(
+			(a, b) => b.count - a.count || a.value.localeCompare(b.value, undefined, { numeric: true })
+		)
 	);
 	const visible = $derived.by(() => {
 		if (expanded || sorted.length <= limit) return sorted;
@@ -81,11 +83,7 @@ Usage:
 
 <div class="facet-row">
 	<span class="facet-label">{label}</span>
-	<div
-		class="chips"
-		class:expanded
-		style:max-height={expanded ? maxExpandedHeight : undefined}
-	>
+	<div class="chips" class:expanded style:max-height={expanded ? maxExpandedHeight : undefined}>
 		{#each visible as facet (facet.value)}
 			{@const short = shortLabel(facet.value)}
 			<button
@@ -95,12 +93,16 @@ Usage:
 				{disabled}
 				onclick={() => ontoggle(facet.value)}
 				title={facet.value}
-				type="button"><span class="text">{short}</span> <span class="count">{facet.count}</span></button
+				type="button"
+				><span class="text">{short}</span> <span class="count">{facet.count}</span></button
 			>
 		{/each}
 		{#if sorted.length > limit}
-			<button class="more" onclick={() => (expanded = !expanded)} type="button" aria-expanded={expanded}
-				>{expanded ? 'Show fewer' : `Show ${hidden} more`}</button
+			<button
+				class="more"
+				onclick={() => (expanded = !expanded)}
+				type="button"
+				aria-expanded={expanded}>{expanded ? 'Show fewer' : `Show ${hidden} more`}</button
 			>
 		{/if}
 	</div>

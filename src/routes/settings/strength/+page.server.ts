@@ -48,6 +48,5 @@ export const actions: Actions = {
 			}),
 			{ section: 'strengthStyles' }
 		);
-	},
-
+	}
 };

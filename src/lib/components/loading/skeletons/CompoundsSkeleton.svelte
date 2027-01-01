@@ -4,11 +4,11 @@ Loading stand-in for the compounds list: its header, the new-compound row as it 
 render, and ruled list rows.
 -->
 <script lang="ts">
-	import Bone from '../Bone.svelte';
-	import TextLine from '../TextLine.svelte';
-	import PageHeader from '../../PageHeader.svelte';
+      import Bone from '../Bone.svelte';
+      import TextLine from '../TextLine.svelte';
+      import PageHeader from '../../PageHeader.svelte';
 
-	interface Props {
+      interface Props {
 		/** The formulary's name, carried over from the page being left; '' shows a bone. @default '' */
 		scopeName?: string;
 	}
@@ -16,7 +16,9 @@ render, and ruled list rows.
 </script>
 
 <PageHeader title="Compounds">
-	<p>{#if scopeName}{scopeName}{:else}<TextLine w="9rem" />{/if}</p>
+	<p>
+		{#if scopeName}{scopeName}{:else}<TextLine w="9rem" />{/if}
+	</p>
 </PageHeader>
 
 <div class="new">

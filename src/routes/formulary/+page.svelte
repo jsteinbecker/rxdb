@@ -10,9 +10,9 @@ with filters and a "View as" bar. Posts combination-dose display choices to
       import type {PageProps} from './$types';
       import {page} from '$app/state';
       import BrandedName from '#lib/components/BrandedName.svelte';
-      import {formatNdc} from "#lib/catalog/ndc.ts";
-      import {packageTitle} from "#lib/catalog/package-title.ts";
-      import {orderNameIngredients} from "#lib/medication/ingredient-order.ts";
+      import {formatNdc} from '#lib/catalog/ndc.ts';
+      import {packageTitle} from '#lib/catalog/package-title.ts';
+      import {orderNameIngredients} from '#lib/medication/ingredient-order.ts';
       import PageHeader from '#lib/components/PageHeader.svelte';
       import {onMount, untrack} from 'svelte';
       import {afterNavigate, replaceState} from '$app/navigation';
@@ -34,9 +34,9 @@ with filters and a "View as" bar. Posts combination-dose display choices to
             strengthOf,
             summedDescription,
             type TreeNode
-      } from "#lib/formulary/hierarchy.ts";
+      } from '#lib/formulary/hierarchy.ts';
       import RouteBadge from '#lib/components/RouteBadge.svelte';
-      import {strengthRules, styledName} from "#lib/client/strength-display.svelte.ts";
+      import {strengthRules, styledName} from '#lib/client/strength-display.svelte.ts';
 
       let { data }: PageProps = $props();
 
@@ -142,14 +142,28 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 		const term = normalize(filter.trim());
 		if (!term) return displayedRows;
 		return displayedRows.filter((row: FormularyRow) =>
-			[row.ndc, formatNdc(row.ndc), rowTitle(row), strengthOf(row, strengthRules(row.strengthStyle), row.ingredientOrder), row.formularyItem, row.prescribableName ?? null, row.description, row.brandName, row.genericName, row.labeler]
+			[
+				row.ndc,
+				formatNdc(row.ndc),
+				rowTitle(row),
+				strengthOf(row, strengthRules(row.strengthStyle), row.ingredientOrder),
+				row.formularyItem,
+				row.prescribableName ?? null,
+				row.description,
+				row.brandName,
+				row.genericName,
+				row.labeler
+			]
 				.concat(row.ingredients.map((item) => item.name))
 				.some((value) => normalize(value ?? '').includes(term))
 		);
 	});
 
 	const tree = $derived(
-		buildTree(rows, levels, { equivalenceGroups: data.settings.equivalenceGroups, doseEvidence: displayedRows })
+		buildTree(rows, levels, {
+			equivalenceGroups: data.settings.equivalenceGroups,
+			doseEvidence: displayedRows
+		})
 	);
 
 	/** How many open levels sit beneath each open node. On narrow screens the tree
@@ -183,10 +197,10 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 		if (url.search !== page.url.search) replaceState(resolve(`/formulary?${url.searchParams}`), {});
 	});
 
-      onMount(() => {
-            const snapshotValue = history.state?.formularySnapshot;
-            if (snapshotValue) snapshot.restore(snapshotValue);
-      });
+	onMount(() => {
+		const snapshotValue = history.state?.formularySnapshot;
+		if (snapshotValue) snapshot.restore(snapshotValue);
+	});
 
 	function walk(nodes: TreeNode[], visit: (node: TreeNode) => void) {
 		for (const node of nodes) {
@@ -267,26 +281,34 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 	{@const active = items.filter((row) => row.status === 'active').length}
 	<div class="pkg-meta">
 		<span class="meta-pill">{active} active NDCs</span>
-		{#if items.length > active}<span class="meta-pill dashed">{items.length - active} inactive</span>{/if}
+		{#if items.length > active}<span class="meta-pill dashed">{items.length - active} inactive</span
+			>{/if}
 	</div>
 	<ul class="packages">
 		{#each items as row (`${row.formularyItemId}:${row.packageId}`)}
 			<li class:excluded={row.status !== 'active'}>
 				<a
 					class="package"
-                              onmousedown={() => snapshot.capture()}
+					onmousedown={() => snapshot.capture()}
 					href={resolve('/formulary/ndc/[ndc]', { ndc: row.ndc })}
 					data-nav-title={rowTitle(row)}
 				>
 					<span class="mono ndc">{formatNdc(row.ndc)}</span>
 					<span class="desc">
 						<span class="visually-hidden">
-						<BrandedName text={rowTitle(row)}>
-							{#snippet name(text)}{@render summedText(text, row.doseDisplay)}{/snippet}
-						</BrandedName>
+							<BrandedName text={rowTitle(row)}>
+								{#snippet name(text)}{@render summedText(text, row.doseDisplay)}{/snippet}
+							</BrandedName>
 						</span>
 						<span class="small">
-							{[row.prescribableName, !levels.some((level) => level === 'strength' || level === 'strength~') ? rowTitle(row) : null, row.concentrationOnly ? 'Verify package volume' : packageSize(row), row.labeler]
+							{[
+								row.prescribableName,
+								!levels.some((level) => level === 'strength' || level === 'strength~')
+									? rowTitle(row)
+									: null,
+								row.concentrationOnly ? 'Verify package volume' : packageSize(row),
+								row.labeler
+							]
 								.filter(Boolean)
 								.join(' · ')}
 						</span>
@@ -298,15 +320,30 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 	</ul>
 {/snippet}
 
-{#snippet segmentLabel(node: TreeNode, segment: { dimension: string; label: string }, depth: number)}
+{#snippet segmentLabel(
+	node: TreeNode,
+	segment: { dimension: string; label: string },
+	depth: number
+)}
 	<!-- Below the root, or merged with another label, a route reads as its circled abbreviation. -->
 	{@const route =
 		(depth || node.merged?.length) && segment.dimension === 'route'
 			? routeOfLabel(segment.label)
 			: null}
 	{#if segment.dimension === 'formularyItem'}<BrandedName text={segment.label}
-			>{#snippet name(text)}{@render summedText(text, firstRow(node)?.doseDisplay)}{/snippet}</BrandedName
-		>{:else if route}<RouteBadge {route} />{:else if segment.dimension === 'strength'}{strengthLabel(node, segment.label)}{:else if segment.dimension === 'ingredientCombo'}{orderedComboLabel(segment.label, nodeOrder(node))}{:else}{segment.label}{/if}
+			>{#snippet name(text)}{@render summedText(
+					text,
+					firstRow(node)?.doseDisplay
+				)}{/snippet}</BrandedName
+		>{:else if route}<RouteBadge
+			{route}
+		/>{:else if segment.dimension === 'strength'}{strengthLabel(
+			node,
+			segment.label
+		)}{:else if segment.dimension === 'ingredientCombo'}{orderedComboLabel(
+			segment.label,
+			nodeOrder(node)
+		)}{:else}{segment.label}{/if}
 {/snippet}
 
 {#snippet branch(nodes: TreeNode[], depth: number)}
@@ -323,7 +360,12 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 			)?.label}
 			{@const item = segments.find((segment) => segment.dimension === 'formularyItem')?.label}
 			<li role="treeitem" aria-expanded={isOpen} aria-selected="false">
-				<div class="node-row" class:open={isOpen} class:faded style:--recede={recede.get(node.id) ?? 0}>
+				<div
+					class="node-row"
+					class:open={isOpen}
+					class:faded
+					style:--recede={recede.get(node.id) ?? 0}
+				>
 					<button class="node" onclick={() => toggle(node.id)} style:--depth={depth}>
 						<span class="twisty" aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
 						<span class="node-label"
@@ -350,8 +392,9 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 								.join(MERGE_SEPARATOR)}</span
 						>
 						<span class="count" title={plural(node.count, 'NDC')}
-								><span class="count-n">{node.count}</span><span class="barcode" aria-hidden="true"></span></span
-							>
+							><span class="count-n">{node.count}</span><span class="barcode" aria-hidden="true"
+							></span></span
+						>
 					</button>
 					{#if item && nodeItemId(node)}
 						<a
@@ -433,8 +476,7 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 					<button
 						class="ghost"
 						class:active={activeView?.name === view.name}
-						title={view.levels.map(levelLabel).join(' → ') ||
-							'Flat package list'}
+						title={view.levels.map(levelLabel).join(' → ') || 'Flat package list'}
 						onclick={() => (levels = [...view.levels])}>{view.name}</button
 					>
 				{/each}
@@ -443,8 +485,7 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 		</div>
 		{#if !activeView}
 			<p class="small custom">
-				Custom: {levels.map(levelLabel).join(' → ') ||
-					'Flat package list'}
+				Custom: {levels.map(levelLabel).join(' → ') || 'Flat package list'}
 			</p>
 		{/if}
 	</section>
@@ -460,8 +501,9 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 				class="ghost"
 				onclick={expandAll}
 				disabled={!levels.length || data.settings.singleExpand}
-				title={data.settings.singleExpand ? 'Off while only one node per level can be open' : undefined}
-				>Expand all</button
+				title={data.settings.singleExpand
+					? 'Off while only one node per level can be open'
+					: undefined}>Expand all</button
 			>
 			<button class="ghost" onclick={() => expanded.clear()} disabled={!levels.length}
 				>Collapse all</button
@@ -470,7 +512,8 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 
 		{#if !data.rows.length}
 			<p class="empty">
-				Nothing is in this formulary yet. <a href={resolve('/')}>Search and load</a> concepts or packages first.
+				Nothing is in this formulary yet. <a href={resolve('/')}>Search and load</a> concepts or packages
+				first.
 			</p>
 		{:else if !rows.length}
 			<p class="empty">No packages match “{filter}”.</p>
@@ -823,10 +866,15 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 	.barcode {
 		width: 0.85rem;
 		height: 0.65rem;
-		background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 3px, currentColor 3px 4px, transparent 4px 6px);
+		background: repeating-linear-gradient(
+			90deg,
+			currentColor 0 2px,
+			transparent 2px 3px,
+			currentColor 3px 4px,
+			transparent 4px 6px
+		);
 		color: #4f46b8;
 	}
-
 
 	.pkg-meta {
 		display: flex;

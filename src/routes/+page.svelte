@@ -12,10 +12,10 @@ After an add, the notice counts packages skipped as ineligible apart from those 
 the formulary's import masks (`/settings/masks`).
 -->
 <script lang="ts">
-	import { watchJobs } from "#lib/client/jobs-watch.ts";
-	import RxCui from '#lib/components/RxCui.svelte';
-	import FacetChipRow from '#lib/components/search/FacetChipRow.svelte';
-	import BrandedName from '#lib/components/BrandedName.svelte';
+      import {watchJobs} from '#lib/client/jobs-watch.ts';
+      import RxCui from '#lib/components/RxCui.svelte';
+      import FacetChipRow from '#lib/components/search/FacetChipRow.svelte';
+      import BrandedName from '#lib/components/BrandedName.svelte';
       import {resolve} from '$app/paths';
       import {onDestroy, onMount} from 'svelte';
       import {replaceState} from '$app/navigation';
@@ -26,10 +26,15 @@ the formulary's import masks (`/settings/masks`).
       import {packagingFacts} from '#lib/formulary/hierarchy.ts';
       import type {EquivalenceGroup} from '#lib/formulary/equivalence.ts';
       import PageHeader from '#lib/components/PageHeader.svelte';
-      import {packageTitle} from "#lib/catalog/package-title.ts";
-      import {styledName} from "#lib/client/strength-display.svelte.ts";
-      import type { StagedConcept, StagedPackage } from '../lib/catalog/types';
-      import {filtersQuery, type MatchReason, type SearchFacets, type SearchFilters} from "#lib/catalog/search-relevance.ts";
+      import {packageTitle} from '#lib/catalog/package-title.ts';
+      import {styledName} from '#lib/client/strength-display.svelte.ts';
+      import type {StagedConcept, StagedPackage} from '../lib/catalog/types';
+      import {
+            filtersQuery,
+            type MatchReason,
+            type SearchFacets,
+            type SearchFilters
+      } from '#lib/catalog/search-relevance.ts';
 
       type Result = {
 		id: string;
@@ -95,7 +100,9 @@ the formulary's import masks (`/settings/masks`).
 	const stagedFacts = $derived.by(() => {
 		const tree = staged as Staged | null;
 		return tree
-			? [...tree.concepts.flatMap((concept) => concept.packages ?? []), ...tree.packages].map(packagingFacts)
+			? [...tree.concepts.flatMap((concept) => concept.packages ?? []), ...tree.packages].map(
+					packagingFacts
+				)
 			: [];
 	});
 	let loadingMore = $state(false);
@@ -251,7 +258,9 @@ the formulary's import masks (`/settings/masks`).
 			notices = {};
 			packageState.clear();
 			message =
-				results.length || sets.length ? '' : `No local results for “${term}”. Checking live sources…`;
+				results.length || sets.length
+					? ''
+					: `No local results for “${term}”. Checking live sources…`;
 			const externalResponse = await fetch(
 				`/api/v1/search?q=${encodeURIComponent(term)}&external=1${filtersQuery(filters)}`,
 				{ signal: request.signal }
@@ -473,7 +482,8 @@ the formulary's import masks (`/settings/masks`).
 	}
 
 	function markLoaded(body: LoadBody, formularyItemId: string) {
-		for (const set of sets) if ('set' in body && set.key === body.set) set.formularyItemId = formularyItemId;
+		for (const set of sets)
+			if ('set' in body && set.key === body.set) set.formularyItemId = formularyItemId;
 		if (!staged) return;
 		for (const concept of staged.concepts) {
 			if ('rxcui' in body && concept.rxcui === body.rxcui) {
@@ -488,9 +498,9 @@ the formulary's import masks (`/settings/masks`).
 		}
 		for (const item of staged.packages)
 			if ('ndc' in body && item.ndc === body.ndc) {
-					item.loaded = true;
-					item.formularyItemId = formularyItemId;
-				}
+				item.loaded = true;
+				item.formularyItemId = formularyItemId;
+			}
 	}
 
 	const grouped = (props: { name: string; value: string }[]) => {
@@ -570,7 +580,9 @@ the formulary's import masks (`/settings/masks`).
 		</div>
 	</form>
 
-	{#if loading}<p class="status" aria-live="polite">{results.length ? 'Checking live sources…' : 'Searching local catalog…'}</p>{/if}
+	{#if loading}<p class="status" aria-live="polite">
+			{results.length ? 'Checking live sources…' : 'Searching local catalog…'}
+		</p>{/if}
 	{#if message}<p class="status" aria-live="polite">{message}</p>{/if}
 
 	{#if sets.length}
@@ -596,7 +608,11 @@ the formulary's import masks (`/settings/masks`).
 							title={set.formularyItemId
 								? 'Fetch its packages again and update the formulary item'
 								: undefined}
-							>{pending.has(key) ? 'Adding…' : set.formularyItemId ? 'Refresh' : 'Add to formulary'}</button
+							>{pending.has(key)
+								? 'Adding…'
+								: set.formularyItemId
+									? 'Refresh'
+									: 'Add to formulary'}</button
 						>
 					</div>
 					{#if notices[key]}<p class:warning-text={!notices[key].ok} class="notice">
@@ -673,7 +689,8 @@ the formulary's import masks (`/settings/masks`).
 							aria-pressed={!!filters.combos}
 							class="chip"
 							disabled={loading}
-							onclick={() => void applyFilters({ ...filters, combos: !filters.combos || undefined })}
+							onclick={() =>
+								void applyFilters({ ...filters, combos: !filters.combos || undefined })}
 							title="Combination products containing what you searched for"
 							type="button">Combinations <span class="count">{facets.combos}</span></button
 						>
@@ -708,7 +725,9 @@ the formulary's import masks (`/settings/masks`).
 				{@const tier = concept.match?.tier ?? 'strong'}
 				{#if tier !== 'strong' && (index === 0 || (shownConcepts[index - 1].match?.tier ?? 'strong') !== tier)}
 					<li class="tier-divider">
-						{tier === 'combo' ? 'Combination products' : 'Partial matches — missing part of your search'}
+						{tier === 'combo'
+							? 'Combination products'
+							: 'Partial matches — missing part of your search'}
 					</li>
 				{/if}
 				{@const packages = visible(concept.packages)}
@@ -728,9 +747,11 @@ the formulary's import masks (`/settings/masks`).
 							<span class="kind" title={ttyTitle(concept.tty)}>{ttyLabel(concept.tty)}</span>
 							<h3>{concept.name}</h3>
 							<p class="meta">
-                                                RxCUI <RxCui rxcui={concept.rxcui} name={concept.name} />· {fetched?.status === 'loaded'
+								RxCUI <RxCui rxcui={concept.rxcui} name={concept.name} />· {fetched?.status ===
+								'loaded'
 									? `${packages.length} package${packages.length === 1 ? '' : 's'}`
-									: `${concept.ndcs.length} NDC${concept.ndcs.length === 1 ? '' : 's'}`}{concept.details && concept.details.ndcCount > concept.ndcs.length
+									: `${concept.ndcs.length} NDC${concept.ndcs.length === 1 ? '' : 's'}`}{concept.details &&
+								concept.details.ndcCount > concept.ndcs.length
 									? ` (of ${concept.details.ndcCount} in RxNorm)`
 									: ''}{concept.vetOnly ? ' · veterinary only' : ''}
 							</p>
@@ -738,7 +759,8 @@ the formulary's import masks (`/settings/masks`).
 								<p class="why">
 									{#if concept.match.reasons.length}Matched on {concept.match.reasons
 											.map((reason) => REASON_LABELS[reason])
-											.join(', ')}{/if}{#if concept.match.missing.length}{concept.match.reasons.length
+											.join(', ')}{/if}{#if concept.match.missing.length}{concept.match.reasons
+											.length
 											? ' · '
 											: ''}<span class="missing">no {concept.match.missing.join(', ')}</span>{/if}
 								</p>
@@ -752,7 +774,9 @@ the formulary's import masks (`/settings/masks`).
 							disabled={pending.has(key) || !!concept.vetOnly}
 							onclick={() => void load(key, { rxcui: concept.rxcui, label: concept.name })}
 							type="button"
-							title={concept.loaded ? 'Fetch its packages again and update the formulary item' : undefined}
+							title={concept.loaded
+								? 'Fetch its packages again and update the formulary item'
+								: undefined}
 							>{pending.has(key)
 								? 'Adding…'
 								: concept.loaded
@@ -783,7 +807,8 @@ the formulary's import masks (`/settings/masks`).
 										{#each cd.brandedProducts as brand, i (brand.rxcui)}{i ? '; ' : ''}{brand.name}
 											<span class="mono small"
 												><span title={ttyTitle(brand.tty)}>{ttyLabel(brand.tty)}</span>
-												<RxCui rxcui={brand.rxcui} name={brand.name} /> · {brand.ndcs.length} NDC{brand.ndcs.length === 1
+												<RxCui rxcui={brand.rxcui} name={brand.name} /> · {brand.ndcs.length} NDC{brand
+													.ndcs.length === 1
 													? ''
 													: 's'}</span
 											>{/each}
@@ -794,7 +819,10 @@ the formulary's import masks (`/settings/masks`).
 										<dt>{label}</dt>
 										<dd>
 											{#each list as rel, i (rel.rxcui)}{i ? '; ' : ''}{rel.name}
-												<span class="mono small"><span title={ttyTitle(rel.tty)}>{ttyLabel(rel.tty)}</span> <RxCui rxcui={rel.rxcui} name={rel.name} /></span>{/each}
+												<span class="mono small"
+													><span title={ttyTitle(rel.tty)}>{ttyLabel(rel.tty)}</span>
+													<RxCui rxcui={rel.rxcui} name={rel.name} /></span
+												>{/each}
 										</dd>
 									{/if}
 								{/each}
@@ -853,11 +881,23 @@ the formulary's import masks (`/settings/masks`).
 			{#each results as result (result.id)}
 				<li>
 					<div>
-						<span class="kind">{result.localConcept ? 'Local concept' : (KIND_LABELS[result.kind] ?? result.kind.replace('_', ' '))}</span>
-						<h2>{#if result.href}<a href={result.href}>{result.name}</a>{:else}{result.name}{/if}</h2>
+						<span class="kind"
+							>{result.localConcept
+								? 'Local concept'
+								: (KIND_LABELS[result.kind] ?? result.kind.replace('_', ' '))}</span
+						>
+						<h2>
+							{#if result.href}<a href={result.href}>{result.name}</a>{:else}{result.name}{/if}
+						</h2>
 					</div>
-					{#if result.detail}<p title={result.detailNote}>{result.detail}{#if result.detailNote}<span
-								class="muted" aria-label="Equivalence group"> ≡</span>{/if}</p>{/if}
+					{#if result.detail}<p title={result.detailNote}>
+							{result.detail}{#if result.detailNote}<span
+									class="muted"
+									aria-label="Equivalence group"
+								>
+									≡</span
+								>{/if}
+						</p>{/if}
 					{#if result.identifiers.length}<p class="identifiers">
 							{result.identifiers.join(' · ')}
 						</p>{/if}
@@ -869,7 +909,9 @@ the formulary's import masks (`/settings/masks`).
 
 {#snippet onFormulary(formularyItemId: string | null)}
 	{#if formularyItemId}
-		<a class="badge" href={resolve('/formulary/items/[id]', { id: formularyItemId })}>On formulary</a>
+		<a class="badge" href={resolve('/formulary/items/[id]', { id: formularyItemId })}
+			>On formulary</a
+		>
 	{:else}
 		<span class="badge">On formulary</span>
 	{/if}
@@ -900,11 +942,14 @@ the formulary's import masks (`/settings/masks`).
 					{#if item.exclusionReason}<span class="warning-text">· {item.exclusionReason}</span>{/if}
 				</p>
 				{#if !item.details?.rxnav?.rxcui}<p class="meta unmapped">
-						<span class="badge" title="openFDA lists this NDC but RxNorm has no concept for it, such as a compounding kit"
+						<span
+							class="badge"
+							title="openFDA lists this NDC but RxNorm has no concept for it, such as a compounding kit"
 							>Not in RxNorm</span
 						>
 						Add it, then define a
-						<a href={resolve('/formulary/ndc/[ndc]', { ndc: item.ndc })}>local concept</a> on its NDC page.
+						<a href={resolve('/formulary/ndc/[ndc]', { ndc: item.ndc })}>local concept</a> on its NDC
+						page.
 					</p>{/if}
 			</div>
 			{#if item.loaded}{@render onFormulary(item.formularyItemId)}{/if}

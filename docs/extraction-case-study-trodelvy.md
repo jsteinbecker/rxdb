@@ -20,12 +20,12 @@ The label states the answer twice. The extractor got neither.
 
 ## Why it failed (`src/lib/labels/dry-fill-volume.ts`)
 
-| # | Miss | Where | Status |
-|---|------|-------|--------|
-| 1 | The words that introduce the yield included "resulting in" but not "results in" | `YIELD` | **Fixed** |
-| 2 | A concentration followed by "with a pH of …" was rejected: the lookahead allowed only `and`, punctuation, or end of sentence | `CONCENTRATION` | **Fixed** |
-| 3 | "inject 20 mL … into each 180 mg vial": no `with`, and no `reconstitut…` verb governing the volume | `DILUENT`, `GOVERNING_VERB` | Open |
-| 4 | The fallback (`withLabelConcentrations`) did find 10 mg/mL elsewhere, but rejected it on physics: 180 mg ÷ 10 mg/mL = 18 mL, which is less than the 20 mL of diluent. The vial is overfilled, and the label says so. | `withLabelConcentrations` | Open |
+| #   | Miss                                                                                                                                                                                                                 | Where                       | Status    |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | --------- |
+| 1   | The words that introduce the yield included "resulting in" but not "results in"                                                                                                                                      | `YIELD`                     | **Fixed** |
+| 2   | A concentration followed by "with a pH of …" was rejected: the lookahead allowed only `and`, punctuation, or end of sentence                                                                                         | `CONCENTRATION`             | **Fixed** |
+| 3   | "inject 20 mL … into each 180 mg vial": no `with`, and no `reconstitut…` verb governing the volume                                                                                                                   | `DILUENT`, `GOVERNING_VERB` | Open      |
+| 4   | The fallback (`withLabelConcentrations`) did find 10 mg/mL elsewhere, but rejected it on physics: 180 mg ÷ 10 mg/mL = 18 mL, which is less than the 20 mL of diluent. The vial is overfilled, and the label says so. | `withLabelConcentrations`   | Open      |
 
 After fixes 1 and 2 this package resolves to 18 mL at 10 mg/mL, with 20 mL of diluent. The
 regression test is in `reconstitution.test.ts`. Final volume < diluent is correct here: 18 mL
@@ -54,7 +54,7 @@ already cover some of these.
 
 Ordered by how many labels they would unlock.
 
-1. **An adverb between "by" and "adding"**: "Reconstitute … vials by *aseptically* adding 5 mL
+1. **An adverb between "by" and "adding"**: "Reconstitute … vials by _aseptically_ adding 5 mL
    of …". This covers every micafungin label (~10). `DILUENT` accepts `by adding` but not
    `by <adverb> adding`. Cheap fix: allow one `-ly` word.
 2. **Imperative verbs other than reconstitute**: "Add 5 mL Sterile Water … to the 250 mg and
@@ -71,7 +71,7 @@ Ordered by how many labels they would unlock.
    them. Next step: check whether these unresolved packages lack `splXml` and whether their
    `*_table` fields are read.
 4. **Overfill**: when the label uses "overfill", a stated concentration whose implied volume is
-   *below* the diluent volume should be accepted rather than rejected. The resolved volume
+   _below_ the diluent volume should be accepted rather than rejected. The resolved volume
    should then read "deliverable", not "final". `overfill.ts` already has the
    `OVERFILL` test to reuse.
 

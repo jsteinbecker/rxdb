@@ -6,6 +6,7 @@
 concentration). Every matching NDC reflects the change at read time, with no per-NDC edits.
 
 **Architecture:**
+
 - Pure key and resolution logic lives in `src/lib/pharm-class-key.ts` and `src/lib/pharm-class-rules.ts`.
 - One new table, `pharm_class_rule`.
 - A server read-side wrapper, `withPharmClassRules`, is called from the loaders that show classes.
@@ -104,13 +105,15 @@ concentration). Every matching NDC reflects the change at read time, with no per
 - [ ] Implement:
   ```ts
   export type PackageClassKey = {
-    moietyKey: string;
-    moietyNames: string;
-    doseFormGroup: string;
-    routes: string[];
-    strengthKey: string | null;
+  	moietyKey: string;
+  	moietyNames: string;
+  	doseFormGroup: string;
+  	routes: string[];
+  	strengthKey: string | null;
   };
-  export function packageClassKey(item: Pick<ExternalPackage, 'doseForm' | 'details'>): PackageClassKey;
+  export function packageClassKey(
+  	item: Pick<ExternalPackage, 'doseForm' | 'details'>
+  ): PackageClassKey;
   export function doseFormGroup(doseForm: string | null, routes: string[]): string;
   export function strengthKey(strengths: (string | null)[]): string | null;
   ```
@@ -136,20 +139,24 @@ concentration). Every matching NDC reflects the change at read time, with no per
 - [ ] Implement:
   ```ts
   export type PharmClassRule = {
-    id: string;
-    moietyKey: string;
-    doseFormGroup: string | null;
-    route: string | null;
-    strengthKey: string | null;
-    mode: 'replace' | 'add' | 'suppress';
-    classes: string[];
+  	id: string;
+  	moietyKey: string;
+  	doseFormGroup: string | null;
+  	route: string | null;
+  	strengthKey: string | null;
+  	mode: 'replace' | 'add' | 'suppress';
+  	classes: string[];
   };
   export function ruleMatches(rule: PharmClassRule, key: PackageClassKey): boolean;
   export function specificity(rule: PharmClassRule): number; // strength 4 + route 2 + form 1
-  export function resolvePharmClasses(source: string[], key: PackageClassKey, rules: PharmClassRule[]): {
-    classes: string[];
-    source: string[];
-    applied: { ruleId: string; mode: PharmClassRule['mode']; classes: string[] }[];
+  export function resolvePharmClasses(
+  	source: string[],
+  	key: PackageClassKey,
+  	rules: PharmClassRule[]
+  ): {
+  	classes: string[];
+  	source: string[];
+  	applied: { ruleId: string; mode: PharmClassRule['mode']; classes: string[] }[];
   };
   ```
   Fold the matching rules in ascending specificity. Keep the output order: source order first, then added classes in
@@ -179,6 +186,7 @@ concentration). Every matching NDC reflects the change at read time, with no per
 ### Task 5: Read-side wrapper and wiring
 
 **Files:**
+
 - `src/lib/server/pharm-class-view.ts`
 - `src/lib/server/catalog-providers.ts` (type only)
 - `src/routes/formulary/ndc/[ndc]/+page.server.ts`
@@ -188,18 +196,19 @@ concentration). Every matching NDC reflects the change at read time, with no per
 
 - [ ] Add an optional `pharmClassResolution?: { source: string[]; applied: …[] }` to `PackageDetails['product']`.
 - [ ] Add `withPharmClassRules(db, scopeId, items)`: compute keys, run one `rulesForKeys` query, then
-  `structuredClone`-free shallow copies with the resolved `pharmClasses` and `pharmClassResolution` filled in. Items
-  without `details.product` pass through unchanged.
+      `structuredClone`-free shallow copies with the resolved `pharmClasses` and `pharmClassResolution` filled in. Items
+      without `details.product` pass through unchanged.
 - [ ] Call it in each listed loader after the snapshots load. `item-summary` then tallies the resolved classes with no
-  change of its own.
+      change of its own.
 - [ ] Unit test in `pharm-class-rules.test.ts`: the wrapper leaves its input untouched and handles a mixed batch. Use a
-  stubbed `rulesForKeys` by injecting the rules-loading function as a parameter.
+      stubbed `rulesForKeys` by injecting the rules-loading function as a parameter.
 - [ ] Grep `pharmClasses` in `src/routes` and `src/lib/server` and confirm that every display path goes through the
-  wrapper. Run `npm test`. Commit.
+      wrapper. Run `npm test`. Commit.
 
 ### Task 6: NDC-page marker and "Assign class…" dialog
 
 **Files:**
+
 - `src/lib/components/PackageDetail.svelte`
 - `src/lib/components/PharmClassRuleDialog.svelte`
 - `src/routes/formulary/ndc/[ndc]/+page.server.ts`
@@ -209,7 +218,7 @@ concentration). Every matching NDC reflects the change at read time, with no per
   - add a "Hidden by rule (n)" disclosure listing the source classes that were removed
   - add an "Assign class…" item to the ⋯ menu
 - [ ] Loader: add `classKey` (`packageClassKey(item)`), the existing rule for each scope option, the match counts for
-  each option (four `countMatches` calls, run in parallel), and `knownClasses`.
+      each option (four `countMatches` calls, run in parallel), and `knownClasses`.
 - [ ] Dialog:
   - mode radio
   - class chips with a type-ahead (`datalist`) over `knownClasses`
@@ -217,7 +226,7 @@ concentration). Every matching NDC reflects the change at read time, with no per
   - note
   - choosing a scope that already has a rule pre-fills that rule
 - [ ] Add the actions `pharmClassRule` (upsert) and `pharmClassRuleDelete`. Validation failures return `fail(400, {
-  message })` and show as a notice.
+message })` and show as a notice.
 - [ ] Dev-server check on a lidocaine injectable:
   1. Add a form-level rule.
   2. Reload: the marker shows.
@@ -232,8 +241,8 @@ concentration). Every matching NDC reflects the change at read time, with no per
 `src/routes/+layout.svelte`
 
 - [ ] Add a table: the key in words (`Lidocaine · Injectable · 20 mg/mL`), mode, classes, match count (loaded in
-  parallel with `countMatches`), and note. The row ⋯ menu has Edit (reuses `PharmClassRuleDialog`, with the scope
-  fixed) and Delete.
+      parallel with `countMatches`), and note. The row ⋯ menu has Edit (reuses `PharmClassRuleDialog`, with the scope
+      fixed) and Delete.
 - [ ] Add an empty state that explains rules are created from an NDC page.
 - [ ] Dev-server check. Commit.
 
@@ -241,5 +250,5 @@ concentration). Every matching NDC reflects the change at read time, with no per
 
 - [ ] Run `npm test` and `npx svelte-check`: both clean.
 - [ ] Spot-check on the dev server: a combination product (e.g. lidocaine/epinephrine) is unaffected by the
-  single-ingredient rule. Deleting the rule restores the source classes.
+      single-ingredient rule. Deleting the rule restores the source classes.
 - [ ] Update the spec if any decision changed during implementation.

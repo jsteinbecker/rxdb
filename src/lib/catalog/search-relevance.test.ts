@@ -282,7 +282,8 @@ const rank = (query: string, names: string[]) => {
 	const parsed = parseQuery(query);
 	const known = knownWords(names);
 	return [...names].sort(
-		(a, b) => relevance(parsed, { name: b }, known).score - relevance(parsed, { name: a }, known).score
+		(a, b) =>
+			relevance(parsed, { name: b }, known).score - relevance(parsed, { name: a }, known).score
 	);
 };
 
@@ -310,11 +311,23 @@ test('pip tazo still finds piperacillin / tazobactam first', () => {
 });
 
 test('ingredient tiers: one ingredient in order, one per ingredient, scattered', () => {
-	assert.equal(ingredientTier(['sodium', 'chloride'], 'sodium chloride 9 MG/ML Injectable Solution'), 1);
 	assert.equal(
-		ingredientTier(['sodium', 'chloride'], 'sodium bicarbonate 84 MG / potassium chloride 2 MEQ Oral Solution'),
+		ingredientTier(['sodium', 'chloride'], 'sodium chloride 9 MG/ML Injectable Solution'),
+		1
+	);
+	assert.equal(
+		ingredientTier(
+			['sodium', 'chloride'],
+			'sodium bicarbonate 84 MG / potassium chloride 2 MEQ Oral Solution'
+		),
 		2
 	);
-	assert.equal(ingredientTier(['chloride', 'sodium'], 'sodium chloride 9 MG/ML Injectable Solution'), 3);
-	assert.equal(ingredientTier(['sodium', 'zinc'], 'sodium chloride 9 MG/ML Injectable Solution'), null);
+	assert.equal(
+		ingredientTier(['chloride', 'sodium'], 'sodium chloride 9 MG/ML Injectable Solution'),
+		3
+	);
+	assert.equal(
+		ingredientTier(['sodium', 'zinc'], 'sodium chloride 9 MG/ML Injectable Solution'),
+		null
+	);
 });

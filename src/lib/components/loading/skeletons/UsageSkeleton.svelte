@@ -4,10 +4,10 @@ Loading stand-in for an ingredient (UNII) or labeler page: the record header, th
 small count tiles with their real labels, and the product table.
 -->
 <script lang="ts">
-	import Bone from '../Bone.svelte';
-	import RecordHeader from './RecordHeader.svelte';
+      import Bone from '../Bone.svelte';
+      import RecordHeader from './RecordHeader.svelte';
 
-	interface Props {
+      interface Props {
 		/** The ingredient's UNII, for an ingredient page. Set this or `code`. @default '' */
 		unii?: string;
 		/** The labeler code, for a labeler page. @default '' */
@@ -33,16 +33,23 @@ small count tiles with their real labels, and the product table.
 
 <dl class="stats">
 	{#each labels as label (label)}
-		<div><dt>{label}</dt><dd><Bone w="1.6rem" h="1rem" /></dd></div>
+		<div>
+			<dt>{label}</dt>
+			<dd><Bone w="1.6rem" h="1rem" /></dd>
+		</div>
 	{/each}
 </dl>
 
 {#if !unii}<div class="grouping"><Bone w="9rem" h="1.9rem" /></div>{/if}
 
 <div class="table">
-	<div class="row head"><Bone w="4rem" h="0.6rem" /><Bone w="6rem" h="0.6rem" /><Bone w="4rem" h="0.6rem" /></div>
+	<div class="row head">
+		<Bone w="4rem" h="0.6rem" /><Bone w="6rem" h="0.6rem" /><Bone w="4rem" h="0.6rem" />
+	</div>
 	{#each widths as w, i (i)}
-		<div class="row"><Bone {w} h="0.8rem" /><Bone w="7rem" h="0.8rem" /><Bone w="9rem" h="0.8rem" /></div>
+		<div class="row">
+			<Bone {w} h="0.8rem" /><Bone w="7rem" h="0.8rem" /><Bone w="9rem" h="0.8rem" />
+		</div>
 	{/each}
 </div>
 

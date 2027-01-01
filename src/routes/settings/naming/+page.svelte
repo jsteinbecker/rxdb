@@ -11,28 +11,28 @@ common diluents as abbreviations (D5W, LR, NS or 0.9% NaCl). Shows a live previe
 Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import { enhance } from '$app/forms';
-	import { untrack } from 'svelte';
-	import { Button, Card } from '#lib/components/ui/index.ts';
-	import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
-	import TokenField from '#lib/components/settings/TokenField.svelte';
-	import type { TokenOption } from '#lib/components/settings/token-field.ts';
-	import {
-		buildCompoundName,
-		DILUENT_STYLES,
-		GRAM_LABELS,
-		MICROGRAM_LABELS,
-		NAME_CASES,
-		NUMBER_STYLES,
-		SALINE_LABELS,
-		UNIT_CASES,
-		UNIT_SPACINGS,
-		VOLUME_SOURCES,
-		type CompoundNaming
-	} from '#lib/compounds/compound-naming.ts';
+      import type {PageProps} from './$types';
+      import {enhance} from '$app/forms';
+      import {untrack} from 'svelte';
+      import {Button, Card} from '#lib/components/ui/index.ts';
+      import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
+      import TokenField from '#lib/components/settings/TokenField.svelte';
+      import type {TokenOption} from '#lib/components/settings/token-field.ts';
+      import {
+            buildCompoundName,
+            type CompoundNaming,
+            DILUENT_STYLES,
+            GRAM_LABELS,
+            MICROGRAM_LABELS,
+            NAME_CASES,
+            NUMBER_STYLES,
+            SALINE_LABELS,
+            UNIT_CASES,
+            UNIT_SPACINGS,
+            VOLUME_SOURCES
+      } from '#lib/compounds/compound-naming.ts';
 
-	let { data, form }: PageProps = $props();
+      let { data, form }: PageProps = $props();
 
 	const initial = untrack(() => data);
 	let naming = $state<CompoundNaming>({ ...initial.settings.compoundNaming });
@@ -70,20 +70,76 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 	// Sample compounds the preview names with the rules as typed.
 	const SAMPLES = [
 		[
-			{ role: 'active', ingredients: ['vancomycin'], doseUnit: 'mg', dose: { n: 1250, d: 1 }, conc: { n: 50, d: 1 }, volume: { n: 25, d: 1 } },
-			{ role: 'diluent', ingredients: ['sodium chloride'], doseUnit: 'mg', dose: null, conc: { n: 9, d: 1 }, volume: { n: 250, d: 1 } }
+			{
+				role: 'active',
+				ingredients: ['vancomycin'],
+				doseUnit: 'mg',
+				dose: { n: 1250, d: 1 },
+				conc: { n: 50, d: 1 },
+				volume: { n: 25, d: 1 }
+			},
+			{
+				role: 'diluent',
+				ingredients: ['sodium chloride'],
+				doseUnit: 'mg',
+				dose: null,
+				conc: { n: 9, d: 1 },
+				volume: { n: 250, d: 1 }
+			}
 		],
 		[
-			{ role: 'active', ingredients: ['piperacillin', 'tazobactam'], doseUnit: 'g', dose: { n: 9, d: 2 }, conc: null, volume: { n: 20, d: 1 } },
-			{ role: 'diluent', ingredients: ['dextrose'], doseUnit: 'mg', dose: null, conc: { n: 50, d: 1 }, volume: { n: 100, d: 1 } }
+			{
+				role: 'active',
+				ingredients: ['piperacillin', 'tazobactam'],
+				doseUnit: 'g',
+				dose: { n: 9, d: 2 },
+				conc: null,
+				volume: { n: 20, d: 1 }
+			},
+			{
+				role: 'diluent',
+				ingredients: ['dextrose'],
+				doseUnit: 'mg',
+				dose: null,
+				conc: { n: 50, d: 1 },
+				volume: { n: 100, d: 1 }
+			}
 		],
 		[
-			{ role: 'active', ingredients: ['piperacillin'], doseUnit: 'g', dose: { n: 4, d: 1 }, conc: null, volume: { n: 20, d: 1 } },
-			{ role: 'active', ingredients: ['tazobactam'], doseUnit: 'g', dose: { n: 1, d: 2 }, conc: null, volume: { n: 5, d: 1 } }
+			{
+				role: 'active',
+				ingredients: ['piperacillin'],
+				doseUnit: 'g',
+				dose: { n: 4, d: 1 },
+				conc: null,
+				volume: { n: 20, d: 1 }
+			},
+			{
+				role: 'active',
+				ingredients: ['tazobactam'],
+				doseUnit: 'g',
+				dose: { n: 1, d: 2 },
+				conc: null,
+				volume: { n: 5, d: 1 }
+			}
 		],
 		[
-			{ role: 'active', ingredients: ['fentanyl'], doseUnit: 'mcg', dose: { n: 1000, d: 1 }, conc: { n: 50, d: 1 }, volume: { n: 20, d: 1 } },
-			{ role: 'active', ingredients: ['bupivacaine'], doseUnit: 'mg', dose: { n: 125, d: 1 }, conc: { n: 5, d: 2 }, volume: { n: 50, d: 1 } }
+			{
+				role: 'active',
+				ingredients: ['fentanyl'],
+				doseUnit: 'mcg',
+				dose: { n: 1000, d: 1 },
+				conc: { n: 50, d: 1 },
+				volume: { n: 20, d: 1 }
+			},
+			{
+				role: 'active',
+				ingredients: ['bupivacaine'],
+				doseUnit: 'mg',
+				dose: { n: 125, d: 1 },
+				conc: { n: 5, d: 2 },
+				volume: { n: 50, d: 1 }
+			}
 		],
 		[]
 	] as const;
@@ -108,7 +164,10 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 	];
 	// Final volume the preview uses: the sum of the sample's line volumes.
 	const sampleTotal = (sample: (typeof SAMPLES)[number]) => {
-		const sum = sample.reduce((acc, line) => acc + (line.volume ? line.volume.n / line.volume.d : 0), 0);
+		const sum = sample.reduce(
+			(acc, line) => acc + (line.volume ? line.volume.n / line.volume.d : 0),
+			0
+		);
 		return sum ? { n: sum, d: 1 } : null;
 	};
 	const previews = $derived(
@@ -136,11 +195,12 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 	<SettingsSection slug="naming">
 		{#snippet description()}
 			<p>
-				Compounds are named from their components as they are added. Click a token under a pattern, or type it
-				as <code>{'{token}'}</code>, for values. Put <code>*</code> in front (<code>{'*{dose}'}</code>), or click a token
-				that is already in the pattern, to make it optional: when it is empty it is left out along with the text
-				joining it to the token before it.
-				Saving renames every draft compound; saved compounds keep their names.
+				Compounds are named from their components as they are added. Click a token under a pattern,
+				or type it as <code>{'{token}'}</code>, for values. Put <code>*</code> in front (<code
+					>{'*{dose}'}</code
+				>), or click a token that is already in the pattern, to make it optional: when it is empty
+				it is left out along with the text joining it to the token before it. Saving renames every
+				draft compound; saved compounds keep their names.
 			</p>
 		{/snippet}
 
@@ -156,15 +216,39 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 		<Card title="Patterns">
 			<div class="field">
 				<label class="field-label" for="naming-template">Name</label>
-				<TokenField id="naming-template" name="template" bind:value={naming.template} tokens={NAME_TOKENS} spaces="all" maxlength={200} required />
+				<TokenField
+					id="naming-template"
+					name="template"
+					bind:value={naming.template}
+					tokens={NAME_TOKENS}
+					spaces="all"
+					maxlength={200}
+					required
+				/>
 			</div>
 			<div class="field">
 				<label class="field-label" for="naming-active">Each active</label>
-				<TokenField id="naming-active" name="active" bind:value={naming.active} tokens={ACTIVE_TOKENS} spaces="all" maxlength={200} required />
+				<TokenField
+					id="naming-active"
+					name="active"
+					bind:value={naming.active}
+					tokens={ACTIVE_TOKENS}
+					spaces="all"
+					maxlength={200}
+					required
+				/>
 			</div>
 			<div class="field">
 				<label class="field-label" for="naming-diluent">Each diluent</label>
-				<TokenField id="naming-diluent" name="diluent" bind:value={naming.diluent} tokens={DILUENT_TOKENS} spaces="all" maxlength={200} required />
+				<TokenField
+					id="naming-diluent"
+					name="diluent"
+					bind:value={naming.diluent}
+					tokens={DILUENT_TOKENS}
+					spaces="all"
+					maxlength={200}
+					required
+				/>
 			</div>
 		</Card>
 
@@ -172,11 +256,23 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 			<div class="pair">
 				<div class="field">
 					<label class="field-label" for="naming-joiner">Between components</label>
-					<TokenField id="naming-joiner" name="joiner" bind:value={naming.joiner} spaces="all" maxlength={20} />
+					<TokenField
+						id="naming-joiner"
+						name="joiner"
+						bind:value={naming.joiner}
+						spaces="all"
+						maxlength={20}
+					/>
 				</div>
 				<div class="field">
 					<label class="field-label" for="naming-combo">Within a combination product</label>
-					<TokenField id="naming-combo" name="comboJoiner" bind:value={naming.comboJoiner} spaces="all" maxlength={20} />
+					<TokenField
+						id="naming-combo"
+						name="comboJoiner"
+						bind:value={naming.comboJoiner}
+						spaces="all"
+						maxlength={20}
+					/>
 				</div>
 			</div>
 			<div class="pair">
@@ -189,7 +285,14 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 			</div>
 			<div class="field">
 				<label class="field-label" for="naming-untitled">Before any component is added</label>
-				<TokenField id="naming-untitled" name="untitled" bind:value={naming.untitled} spaces="edges" maxlength={120} required />
+				<TokenField
+					id="naming-untitled"
+					name="untitled"
+					bind:value={naming.untitled}
+					spaces="edges"
+					maxlength={120}
+					required
+				/>
 			</div>
 		</Card>
 
@@ -198,19 +301,22 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 				<label class="field">
 					<span class="field-label">Fractional amounts</span>
 					<select name="numberStyle" bind:value={naming.numberStyle}>
-						{#each NUMBER_STYLES as value (value)}<option {value}>{NUMBER_LABELS[value]}</option>{/each}
+						{#each NUMBER_STYLES as value (value)}<option {value}>{NUMBER_LABELS[value]}</option
+							>{/each}
 					</select>
 				</label>
 				<label class="field">
 					<span class="field-label">Space before units</span>
 					<select name="unitSpacing" bind:value={naming.unitSpacing}>
-						{#each UNIT_SPACINGS as value (value)}<option {value}>{SPACING_LABELS[value]}</option>{/each}
+						{#each UNIT_SPACINGS as value (value)}<option {value}>{SPACING_LABELS[value]}</option
+							>{/each}
 					</select>
 				</label>
 				<label class="field">
 					<span class="field-label">Unit case</span>
 					<select name="unitCase" bind:value={naming.unitCase}>
-						{#each UNIT_CASES as value (value)}<option {value}>{UNIT_CASE_LABELS[value]}</option>{/each}
+						{#each UNIT_CASES as value (value)}<option {value}>{UNIT_CASE_LABELS[value]}</option
+							>{/each}
 					</select>
 				</label>
 				<label class="field">
@@ -228,23 +334,33 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 				<label class="field">
 					<span class="field-label">Diluent volume</span>
 					<select name="volumeSource" bind:value={naming.volumeSource}>
-						{#each VOLUME_SOURCES as value (value)}<option {value}>{VOLUME_LABELS[value]}</option>{/each}
+						{#each VOLUME_SOURCES as value (value)}<option {value}>{VOLUME_LABELS[value]}</option
+							>{/each}
 					</select>
 				</label>
 				<label class="field">
 					<span class="field-label">Common diluents</span>
 					<select name="diluentStyle" bind:value={naming.diluentStyle}>
-						{#each DILUENT_STYLES as value (value)}<option {value}>{DILUENT_LABELS[value]}</option>{/each}
+						{#each DILUENT_STYLES as value (value)}<option {value}>{DILUENT_LABELS[value]}</option
+							>{/each}
 					</select>
 				</label>
 				<label class="field">
 					<span class="field-label">0.9% sodium chloride</span>
-					<select name="salineLabel" bind:value={naming.salineLabel} disabled={naming.diluentStyle !== 'abbreviation'}>
+					<select
+						name="salineLabel"
+						bind:value={naming.salineLabel}
+						disabled={naming.diluentStyle !== 'abbreviation'}
+					>
 						{#each SALINE_LABELS as value (value)}<option {value}>{value}</option>{/each}
 					</select>
 				</label>
 			</div>
-			{#if naming.diluentStyle !== 'abbreviation'}<input type="hidden" name="salineLabel" value={naming.salineLabel} />{/if}
+			{#if naming.diluentStyle !== 'abbreviation'}<input
+					type="hidden"
+					name="salineLabel"
+					value={naming.salineLabel}
+				/>{/if}
 		</Card>
 
 		{#snippet footer()}
@@ -254,7 +370,9 @@ Posts to `?/saveNaming` (with `reset=true` to restore the defaults).
 				<p class="notice" role="status">Naming rules saved; drafts renamed.</p>
 			{/if}
 			<Button name="reset" value="true" formnovalidate>Restore defaults</Button>
-			<Button variant="primary" disabled={saving || !dirty}>{saving ? 'Saving…' : 'Save naming rules'}</Button>
+			<Button variant="primary" disabled={saving || !dirty}
+				>{saving ? 'Saving…' : 'Save naming rules'}</Button
+			>
 		{/snippet}
 	</SettingsSection>
 </form>

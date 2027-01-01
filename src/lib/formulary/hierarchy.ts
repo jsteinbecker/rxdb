@@ -192,9 +192,7 @@ export function packagingClass(row: PackagingFacts): string {
 function packageText(row: PackagingFacts) {
 	const text = row.description && / in \d+ /i.test(row.description) ? row.description : null;
 	const inner =
-		(text ? splitLevels(text) : undefined)
-			?.pop()
-			?.replace(/^.* in \d+ /i, '') ??
+		(text ? splitLevels(text) : undefined)?.pop()?.replace(/^.* in \d+ /i, '') ??
 		row.size?.container ??
 		'';
 	return { text, inner };
@@ -262,7 +260,8 @@ function injectablePackaging(
 		return { value: 'RTU', reason: `Container is ${inner.trim()}` };
 	if (/AMPO?ULE/i.test(inner)) return { value: 'Ampule', reason: 'Single-use ampule' };
 	if (/VIAL/i.test(inner)) {
-		if (/MULTI(?:PLE)?[-\s]?DOSE/i.test(inner)) return { value: 'MDV', reason: 'Package text says multi-dose' };
+		if (/MULTI(?:PLE)?[-\s]?DOSE/i.test(inner))
+			return { value: 'MDV', reason: 'Package text says multi-dose' };
 		if (/SINGLE[-\s]?(?:DOSE|USE)/i.test(inner))
 			return { value: 'SDV', reason: `Package text says ${inner.trim()}` };
 		if (row.isMultiDose !== null)
@@ -321,7 +320,8 @@ export function resolveDoseTypes<T extends PackagingFacts & { ndc: string }>(
 			(other) =>
 				other.ndc !== row.ndc &&
 				other.ndc.slice(0, 9) === row.ndc.slice(0, 9) &&
-				((use !== null && unitOfUse(other) === use) || other.description?.includes(`(${formatNdc(row.ndc)})`)) &&
+				((use !== null && unitOfUse(other) === use) ||
+					other.description?.includes(`(${formatNdc(row.ndc)})`)) &&
 				own.get(other.ndc) &&
 				own.get(other.ndc)!.value !== NOT_SPECIFIED
 		);
@@ -387,8 +387,12 @@ export function packageSize(row: FormularyRow): string | null {
 		? null
 		: row.kit?.parts.find((part) => part.role === 'diluent' && part.amount !== null);
 	const powder = /INJECTION.*POWDER/i.test(row.doseForm ?? '');
-	const quantity = powder && row.size.kind === 'volume' ? '' :
-		/^INJECTION\b/i.test(unit ?? '') ? String(value) : amount(value, unit);
+	const quantity =
+		powder && row.size.kind === 'volume'
+			? ''
+			: /^INJECTION\b/i.test(unit ?? '')
+				? String(value)
+				: amount(value, unit);
 	return `${quantity ? quantity + ' ' : ''}${titleCase(packageContainer)}${packQty > 1 ? ` × ${packQty}` : ''}${
 		diluent ? ` + ${amount(diluent.amount!, diluent.unit)} Diluent` : ''
 	}`;
@@ -593,7 +597,8 @@ export function strengthOf(
 		const gross = normalizeStrength(item.strength!);
 		if (!styled) return gross;
 		return row.contents && !row.concentrationOnly && parseStrengthParts(item.strength)?.perUnit
-			? `${styled} (${gross})` : styled;
+			? `${styled} (${gross})`
+			: styled;
 	};
 	const display = row.doseDisplay;
 	if (display?.mode === 'single') {
@@ -603,7 +608,9 @@ export function strengthOf(
 		const total = summedStrength(each.map((item) => item.strength!));
 		if (total) return `${normalizeStrength(total)} total`;
 	}
-	return orderIngredients(each, order, (item) => item.name).map(shown).join(' / ');
+	return orderIngredients(each, order, (item) => item.name)
+		.map(shown)
+		.join(' / ');
 }
 
 /** Marks a strength that stayed a concentration because the package's volume is unknown. */
@@ -707,7 +714,8 @@ export const DIMENSIONS: Dimension[] = [
 			if (type === 'Pharmacy Bulk Packaging') return ['Pharmacy bulk'];
 			if (!isInjectable(row) && /TABLET|CAPSULE|FOR SUSPENSION/i.test(row.doseForm ?? ''))
 				return ['Not applicable'];
-			const multi = type === 'MDV' ? true : type === 'SDV' || type === 'Ampule' ? false : row.isMultiDose;
+			const multi =
+				type === 'MDV' ? true : type === 'SDV' || type === 'Ampule' ? false : row.isMultiDose;
 			return multi === null ? [] : [multi ? 'Multi-dose' : 'Single-dose'];
 		}
 	},
@@ -815,7 +823,12 @@ export function buildTree(
 ): TreeNode[] {
 	const groups = options.equivalenceGroups ?? [];
 	const eq = equivalence(groups);
-	return grow(projectRows(rows, groups, options.doseEvidence), levels, groups.length ? eq : null, '');
+	return grow(
+		projectRows(rows, groups, options.doseEvidence),
+		levels,
+		groups.length ? eq : null,
+		''
+	);
 }
 
 /**

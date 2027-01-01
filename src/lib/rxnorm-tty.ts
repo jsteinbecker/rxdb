@@ -7,17 +7,29 @@
  */
 
 const TERM_TYPES: Record<string, { label: string; meaning: string }> = {
-	SCD: { label: 'Generic drug', meaning: 'Semantic clinical drug: ingredient, strength and dose form' },
+	SCD: {
+		label: 'Generic drug',
+		meaning: 'Semantic clinical drug: ingredient, strength and dose form'
+	},
 	SBD: { label: 'Brand drug', meaning: 'Semantic branded drug: a brand of a clinical drug' },
 	GPCK: { label: 'Generic pack', meaning: 'Generic pack: several clinical drugs sold together' },
 	BPCK: { label: 'Brand pack', meaning: 'Branded pack: several drugs sold together under a brand' },
-	SCDF: { label: 'Drug + form', meaning: 'Clinical drug form: ingredient and dose form, any strength' },
+	SCDF: {
+		label: 'Drug + form',
+		meaning: 'Clinical drug form: ingredient and dose form, any strength'
+	},
 	SBDF: { label: 'Brand + form', meaning: 'Branded drug form: brand and dose form, any strength' },
 	SCDFP: { label: 'Drug + form', meaning: 'Clinical drug form, precise ingredient' },
 	SBDFP: { label: 'Brand + form', meaning: 'Branded drug form, precise ingredient' },
-	SCDG: { label: 'Drug + form group', meaning: 'Clinical dose form group: ingredient and a family of forms' },
+	SCDG: {
+		label: 'Drug + form group',
+		meaning: 'Clinical dose form group: ingredient and a family of forms'
+	},
 	SCDGP: { label: 'Drug + form group', meaning: 'Clinical dose form group, precise ingredient' },
-	SBDG: { label: 'Brand + form group', meaning: 'Branded dose form group: brand and a family of forms' },
+	SBDG: {
+		label: 'Brand + form group',
+		meaning: 'Branded dose form group: brand and a family of forms'
+	},
 	IN: { label: 'Ingredient', meaning: 'Ingredient' },
 	PIN: { label: 'Precise ingredient', meaning: 'Precise ingredient: a specific salt or form' },
 	MIN: { label: 'Multiple ingredients', meaning: 'Multiple ingredients, as one combination' },

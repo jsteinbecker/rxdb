@@ -16,9 +16,9 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+      import type {Snippet} from 'svelte';
 
-	interface Props {
+      interface Props {
 		/** The record's kind, e.g. "NDC" or "Formulary item". */
 		eyebrow: string;
 		/** The record's code beside the kind, in monospace. */
@@ -39,8 +39,12 @@ Usage:
 
 <header class="detail-header">
 	<div class="text">
-		<p class="eyebrow">{eyebrow}{#if code}<span class="code">{code}</span>{/if}</p>
-		<h1>{#if name}{@render name(title)}{:else}{title}{/if}</h1>
+		<p class="eyebrow">
+			{eyebrow}{#if code}<span class="code">{code}</span>{/if}
+		</p>
+		<h1>
+			{#if name}{@render name(title)}{:else}{title}{/if}
+		</h1>
 		{#if meta}<p class="meta">{@render meta()}</p>{/if}
 	</div>
 	{#if actions}<div class="actions">{@render actions()}</div>{/if}

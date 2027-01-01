@@ -64,7 +64,12 @@ Usage:
 	let { kind, params = {}, scopeName = '', tempTitle = '' }: Props = $props();
 </script>
 
-<main class="skeleton" style:--page-width={WIDTH[kind as SkeletonKind]} aria-busy="true" aria-label="Loading content">
+<main
+	class="skeleton"
+	style:--page-width={WIDTH[kind as SkeletonKind]}
+	aria-busy="true"
+	aria-label="Loading content"
+>
 	{#if kind === 'formulary'}
 		<FormularySkeleton {scopeName} />
 	{:else if kind === 'items'}

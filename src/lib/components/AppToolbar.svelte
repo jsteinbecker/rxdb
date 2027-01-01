@@ -14,13 +14,13 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import { resolve } from '$app/paths';
-	import { goto } from '$app/navigation';
-	import { page } from '$app/state';
-	import type { Breadcrumb } from '#lib/breadcrumb.ts';
-	import { styledName } from '#lib/client/strength-display.svelte.ts';
+      import {resolve} from '$app/paths';
+      import {goto} from '$app/navigation';
+      import {page} from '$app/state';
+      import type {Breadcrumb} from '#lib/breadcrumb.ts';
+      import {styledName} from '#lib/client/strength-display.svelte.ts';
 
-	interface Props {
+      interface Props {
 		/** Called when the menu button (narrow screens) is pressed, to open the nav drawer. */
 		onmenu: () => void;
 	}
@@ -90,8 +90,15 @@ Usage:
 	</nav>
 
 	<form class="search" role="search" onsubmit={search}>
-		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.3-4.3" /></svg>
-		<input type="search" placeholder="Search drugs, NDCs, ingredients…" aria-label="Quick search" bind:value={query} />
+		<svg viewBox="0 0 24 24" aria-hidden="true"
+			><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.3-4.3" /></svg
+		>
+		<input
+			type="search"
+			placeholder="Search drugs, NDCs, ingredients…"
+			aria-label="Quick search"
+			bind:value={query}
+		/>
 	</form>
 </header>
 

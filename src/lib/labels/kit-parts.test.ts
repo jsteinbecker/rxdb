@@ -265,8 +265,8 @@ test("an oral bottle's per-5 mL strength is its concentration, and only its own 
 				concentrations: [{ name: null, mgPerMl: 50 }],
 				finalVolumeMl: 80,
 				bottle: true,
-				routes: ["PO"],
-				diluents: ["distilled water"]
+				routes: ['PO'],
+				diluents: ['distilled water']
 			}
 		]
 	);
@@ -325,7 +325,7 @@ test('titles read an oral powder by its concentration and a kit by its drug bott
 	);
 });
 
-test("a repackaged bottle whose size and strength the label never tabulates takes none of its rows", () => {
+test('a repackaged bottle whose size and strength the label never tabulates takes none of its rows', () => {
 	// 50090-2251: 150 mL of amoxicillin 250 mg/5 mL, on a label listing only
 	// the 200 and 400 mg/5 mL bottles.
 	const cell = (text: string) => `<td><paragraph>${text}</paragraph></td>`;

@@ -14,10 +14,10 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import type { JobSnapshot } from "#lib/server/infrastructure/jobs.ts";
+      import {onMount} from 'svelte';
+      import type {JobSnapshot} from '#lib/server/infrastructure/jobs.ts';
 
-	/** Poll fast while something runs (or was just started), slowly otherwise. */
+      /** Poll fast while something runs (or was just started), slowly otherwise. */
 	const FAST_MS = 600;
 	const IDLE_MS = 5000;
 	const WAKE_WINDOW_MS = 4000;
@@ -79,7 +79,10 @@ Usage:
 	function fraction(job: JobSnapshot) {
 		if (job.status !== 'running') return 1;
 		const STEPS_PER_ITEM = 4;
-		const stepsInItem = Math.min(job.steps.filter((s) => s.endedAt).length % STEPS_PER_ITEM, STEPS_PER_ITEM - 1);
+		const stepsInItem = Math.min(
+			job.steps.filter((s) => s.endedAt).length % STEPS_PER_ITEM,
+			STEPS_PER_ITEM - 1
+		);
 		return Math.min(0.97, (job.done + stepsInItem / STEPS_PER_ITEM) / Math.max(job.total, 1));
 	}
 
@@ -98,8 +101,10 @@ Usage:
 		if (/Re-fetching|Collecting/.test(step.label) && elapsed > 4000)
 			return 'Each package is checked against several public sources, which are rate-limited — this is usually the slowest step.';
 		if (/^Looking up/.test(step.label) && elapsed > 3000) return 'Waiting on RxNav to respond.';
-		if (/Linking/.test(step.label) && elapsed > 3000) return 'Writing package facts and labels to the catalog.';
-		if (job.failures.length) return `${job.failures.length} item${job.failures.length === 1 ? '' : 's'} failed so far; the rest continue.`;
+		if (/Linking/.test(step.label) && elapsed > 3000)
+			return 'Writing package facts and labels to the catalog.';
+		if (job.failures.length)
+			return `${job.failures.length} item${job.failures.length === 1 ? '' : 's'} failed so far; the rest continue.`;
 		return null;
 	}
 
@@ -111,7 +116,12 @@ Usage:
 {#if visible.length}
 	<aside class="overlay" aria-live="polite" aria-label="Server operations">
 		<header>
-			<button type="button" class="toggle" onclick={() => (expanded = !expanded)} aria-expanded={expanded}>
+			<button
+				type="button"
+				class="toggle"
+				onclick={() => (expanded = !expanded)}
+				aria-expanded={expanded}
+			>
 				{#if running.length}
 					<span class="spinner" aria-hidden="true"></span>
 					{running.length} operation{running.length === 1 ? '' : 's'} running
@@ -130,24 +140,43 @@ Usage:
 						<div class="title">
 							<strong>{job.title}</strong>
 							{#if job.status !== 'running'}
-								<button type="button" class="close" aria-label="Dismiss" onclick={() => dismiss(job.id)}>×</button>
+								<button
+									type="button"
+									class="close"
+									aria-label="Dismiss"
+									onclick={() => dismiss(job.id)}>×</button
+								>
 							{/if}
 						</div>
-						<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(fraction(job) * 100)}>
+						<div
+							class="track"
+							role="progressbar"
+							aria-valuemin="0"
+							aria-valuemax="100"
+							aria-valuenow={Math.round(fraction(job) * 100)}
+						>
 							<span style:width="{fraction(job) * 100}%"></span>
 						</div>
 						<p class="stage">
 							{#if job.status === 'running'}
-								{job.stage}{#if job.item && job.total > 1}<span class="muted"> · {job.item}</span>{/if}
+								{job.stage}{#if job.item && job.total > 1}<span class="muted">
+										· {job.item}</span
+									>{/if}
 							{:else if job.status === 'done'}
-								✓ Done{#if job.failures.length} with {job.failures.length} failure{job.failures.length === 1 ? '' : 's'}{/if}
+								✓ Done{#if job.failures.length}
+									with {job.failures.length} failure{job.failures.length === 1 ? '' : 's'}{/if}
 							{:else}
 								✕ {job.failures.at(-1) ?? 'Failed'}
 							{/if}
 						</p>
 						<p class="meta">
-							{#if job.total > 1}{Math.min(job.done + (job.status === 'running' ? 1 : 0), job.total)} of {job.total} · {/if}
-							{duration((job.endedAt ?? now) - job.startedAt)} elapsed{#if left} · ~{left} left{/if}
+							{#if job.total > 1}{Math.min(
+									job.done + (job.status === 'running' ? 1 : 0),
+									job.total
+								)} of {job.total} ·
+							{/if}
+							{duration((job.endedAt ?? now) - job.startedAt)} elapsed{#if left}
+								· ~{left} left{/if}
 						</p>
 						{#if job.notes.length}
 							<ul class="notes">
@@ -180,9 +209,14 @@ Usage:
 		animation: rise 0.2s ease;
 	}
 	@keyframes rise {
-		from { transform: translateY(8px); opacity: 0; }
+		from {
+			transform: translateY(8px);
+			opacity: 0;
+		}
 	}
-	header { border-bottom: 1px solid #eef1f5; }
+	header {
+		border-bottom: 1px solid #eef1f5;
+	}
 	.toggle {
 		all: unset;
 		box-sizing: border-box;
@@ -194,8 +228,14 @@ Usage:
 		font-weight: 600;
 		cursor: pointer;
 	}
-	.chev { margin-left: auto; transition: transform 0.15s; transform: rotate(-90deg); }
-	.chev.open { transform: none; }
+	.chev {
+		margin-left: auto;
+		transition: transform 0.15s;
+		transform: rotate(-90deg);
+	}
+	.chev.open {
+		transform: none;
+	}
 	.spinner {
 		width: 12px;
 		height: 12px;
@@ -204,30 +244,98 @@ Usage:
 		border-radius: 50%;
 		animation: spin 0.8s linear infinite;
 	}
-	@keyframes spin { to { transform: rotate(360deg); } }
-	ul { list-style: none; margin: 0; padding: 0; }
-	.overlay > ul > li { padding: 10px 12px; border-top: 1px solid #eef1f5; }
-	.overlay > ul > li:first-child { border-top: 0; }
-	.title { display: flex; align-items: start; gap: 8px; }
-	.title strong { font-weight: 600; line-height: 1.3; }
-	.close { all: unset; margin-left: auto; cursor: pointer; color: #6b7686; font-size: 16px; line-height: 1; }
-	.track { height: 5px; margin: 8px 0 6px; background: #eef1f5; border-radius: 3px; overflow: hidden; }
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.overlay > ul > li {
+		padding: 10px 12px;
+		border-top: 1px solid #eef1f5;
+	}
+	.overlay > ul > li:first-child {
+		border-top: 0;
+	}
+	.title {
+		display: flex;
+		align-items: start;
+		gap: 8px;
+	}
+	.title strong {
+		font-weight: 600;
+		line-height: 1.3;
+	}
+	.close {
+		all: unset;
+		margin-left: auto;
+		cursor: pointer;
+		color: #6b7686;
+		font-size: 16px;
+		line-height: 1;
+	}
+	.track {
+		height: 5px;
+		margin: 8px 0 6px;
+		background: #eef1f5;
+		border-radius: 3px;
+		overflow: hidden;
+	}
 	.track span {
 		display: block;
 		height: 100%;
 		background: linear-gradient(90deg, #204f91, #3464a5 55%, #7aa7e0);
 		transition: width 0.5s ease;
 	}
-	.running .track span { background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
-	@keyframes shimmer { to { background-position: -200% 0; } }
-	.done .track span { background: #2f8a57; }
-	.failed .track span { background: #c0392b; }
-	p { margin: 2px 0; }
-	.stage { color: #18212f; }
-	.failed .stage { color: #b03a2e; }
-	.muted, .meta { color: #6b7686; }
-	.meta { font-size: 12px; }
-	.notes { margin-top: 4px; color: #45505f; font-size: 12px; }
-	.notes li::before { content: '· '; }
-	.tip { margin-top: 6px; padding: 6px 8px; background: #f3f6fb; border-radius: 6px; color: #45505f; font-size: 12px; }
+	.running .track span {
+		background-size: 200% 100%;
+		animation: shimmer 1.6s linear infinite;
+	}
+	@keyframes shimmer {
+		to {
+			background-position: -200% 0;
+		}
+	}
+	.done .track span {
+		background: #2f8a57;
+	}
+	.failed .track span {
+		background: #c0392b;
+	}
+	p {
+		margin: 2px 0;
+	}
+	.stage {
+		color: #18212f;
+	}
+	.failed .stage {
+		color: #b03a2e;
+	}
+	.muted,
+	.meta {
+		color: #6b7686;
+	}
+	.meta {
+		font-size: 12px;
+	}
+	.notes {
+		margin-top: 4px;
+		color: #45505f;
+		font-size: 12px;
+	}
+	.notes li::before {
+		content: '· ';
+	}
+	.tip {
+		margin-top: 6px;
+		padding: 6px 8px;
+		background: #f3f6fb;
+		border-radius: 6px;
+		color: #45505f;
+		font-size: 12px;
+	}
 </style>

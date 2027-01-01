@@ -15,19 +15,19 @@ Usage:
 Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import {
-		asConceptIngredient,
-		diffIngredients,
-		localConceptName,
-		parseScdName,
-		type LocalIngredient
-	} from "#lib/curation/local-concept.ts";
-	import type { IonicRow, LocalConceptInput } from "#lib/curation/local-concept-input.ts";
-	import type { LocalConceptView } from "#lib/curation/local-concept-view.ts";
-	import LocalConceptDiff from './LocalConceptDiff.svelte';
+      import {enhance} from '$app/forms';
+      import {
+            asConceptIngredient,
+            diffIngredients,
+            localConceptName,
+            type LocalIngredient,
+            parseScdName
+      } from '#lib/curation/local-concept.ts';
+      import type {IonicRow, LocalConceptInput} from '#lib/curation/local-concept-input.ts';
+      import type {LocalConceptView} from '#lib/curation/local-concept-view.ts';
+      import LocalConceptDiff from './LocalConceptDiff.svelte';
 
-	/** What the page loads for the editor. */
+      /** What the page loads for the editor. */
 	type Editor = {
 		/** A first draft built from the label, with any warnings about it. */
 		draft: { input: LocalConceptInput; warnings: string[] };
@@ -49,12 +49,7 @@ Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 		/** A failure from the localConceptSave / localConceptStop actions only. @default null */
 		message?: string | null;
 	}
-	let {
-		editor,
-		localConcept = undefined,
-		rxnormName = null,
-		message = null
-	}: Props = $props();
+	let { editor, localConcept = undefined, rxnormName = null, message = null }: Props = $props();
 
 	const UNII = /^[A-Z0-9]{10}$/;
 	const MASS_UNITS = ['MG', 'MCG', 'G', 'MEQ'];
@@ -104,7 +99,11 @@ Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 		doseForm = input.doseForm;
 		note = input.note ?? '';
 		ionic = (input.ionicContent ?? []).map((row) => ({ ...row }));
-		evidence = { setId: input.evidenceSetId, version: input.evidenceVersion, ndc: input.evidenceNdc };
+		evidence = {
+			setId: input.evidenceSetId,
+			version: input.evidenceVersion,
+			ndc: input.evidenceNdc
+		};
 	};
 
 	/** "Define local concept…" from the label draft, or "Edit local concept…" from the saved one. */
@@ -152,7 +151,9 @@ Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 
 	/** A typed UNII fills its name from the known list, or from GSRS. */
 	async function uniiEntered(row: LocalIngredient, field: 'substance' | 'moiety') {
-		const unii = (field === 'substance' ? row.substanceUnii : (row.moietyUnii ?? '')).trim().toUpperCase();
+		const unii = (field === 'substance' ? row.substanceUnii : (row.moietyUnii ?? ''))
+			.trim()
+			.toUpperCase();
 		if (field === 'substance') row.substanceUnii = unii;
 		else row.moietyUnii = unii;
 		if (!UNII.test(unii)) return;
@@ -185,7 +186,8 @@ Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 </script>
 
 <datalist id="local-concept-substances">
-	{#each editor.substances as substance (substance.unii)}<option value={substance.name}></option>{/each}
+	{#each editor.substances as substance (substance.unii)}<option value={substance.name}
+		></option>{/each}
 </datalist>
 
 <dialog bind:this={dialog} class="editor">
@@ -208,14 +210,17 @@ Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 			// Saving can also supersede, so only the Save button submits: Enter in an input or
 			// select does nothing (buttons still activate; textareas keep their newlines).
 			const target = event.target;
-			if (event.key === 'Enter' && (target instanceof HTMLInputElement || target instanceof HTMLSelectElement))
+			if (
+				event.key === 'Enter' &&
+				(target instanceof HTMLInputElement || target instanceof HTMLSelectElement)
+			)
 				event.preventDefault();
 		}}
 	>
 		<h2>{editing ? `Edit local concept ${editing.code}` : 'Define local concept'}</h2>
 		<p class="hint">
-			A local SCD with the label's ingredients. It stands in for the RxNorm concept in this formulary;
-			RxNorm's data is kept as provenance.
+			A local SCD with the label's ingredients. It stands in for the RxNorm concept in this
+			formulary; RxNorm's data is kept as provenance.
 		</p>
 		{#if warnings.length}
 			<ul class="warnings" role="status">
@@ -300,7 +305,10 @@ Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 										aria-label={`Ingredient ${i + 1} per amount`}
 										bind:value={row.strengthDenMag}
 									/>
-									<select aria-label={`Ingredient ${i + 1} per unit`} bind:value={row.strengthDenUom}>
+									<select
+										aria-label={`Ingredient ${i + 1} per unit`}
+										bind:value={row.strengthDenUom}
+									>
 										{#each VOLUME_UNITS as unit (unit)}<option value={unit}>{unit}</option>{/each}
 									</select>
 								</td>
@@ -331,7 +339,12 @@ Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 			<legend>Ionic content (from the label's electrolyte statement)</legend>
 			{#each ionic as row, i (i)}
 				<div class="ionic-row">
-					<input aria-label={`Ion ${i + 1} element`} placeholder="Acetate" bind:value={row.element} maxlength="100" />
+					<input
+						aria-label={`Ion ${i + 1} element`}
+						placeholder="Acetate"
+						bind:value={row.element}
+						maxlength="100"
+					/>
 					<select aria-label={`Ion ${i + 1} comparator`} bind:value={row.comparator}>
 						<option value="">=</option>
 						<option value="~">about</option>
@@ -363,7 +376,8 @@ Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 			<button
 				class="link"
 				type="button"
-				onclick={() => (ionic = [...ionic, { element: '', comparator: '', mEqPerL: '', source: null }])}
+				onclick={() =>
+					(ionic = [...ionic, { element: '', comparator: '', mEqPerL: '', source: null }])}
 			>
 				+ Add ion
 			</button>
@@ -395,9 +409,13 @@ Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 				<input type="checkbox" name="supersede" bind:checked={supersede} disabled={!canSupersede} />
 				Supersede RxCUI <span class="mono">{target.scd.rxcui}</span> in this formulary
 			</label>
-			{#if target.blocked}<p class="hint">{target.blocked} The concept is saved without superseding.</p>{/if}
+			{#if target.blocked}<p class="hint">
+					{target.blocked} The concept is saved without superseding.
+				</p>{/if}
 		{:else}
-			<p class="hint">{target.blocked ?? 'No RxNorm SCD found.'} The concept is saved without superseding.</p>
+			<p class="hint">
+				{target.blocked ?? 'No RxNorm SCD found.'} The concept is saved without superseding.
+			</p>
 		{/if}
 
 		{#if message && submitted}<p class="error" role="alert">{message}</p>{/if}
@@ -437,7 +455,9 @@ Later: localConcept.open('define' | 'edit'), or localConcept.confirmStop()
 		<div class="dialog-actions">
 			<span class="spacer"></span>
 			<button class="link" type="button" onclick={() => stopDialog.close()}>Cancel</button>
-			<button class="save danger" type="submit" disabled={pending || !localConcept}>Stop superseding</button>
+			<button class="save danger" type="submit" disabled={pending || !localConcept}
+				>Stop superseding</button
+			>
 		</div>
 	</form>
 </dialog>

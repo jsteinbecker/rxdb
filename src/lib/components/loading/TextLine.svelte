@@ -11,9 +11,9 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import Bone from './Bone.svelte';
+      import Bone from './Bone.svelte';
 
-	interface Props {
+      interface Props {
 		/** CSS width of the bone. @default '100%' */
 		w?: string;
 		/** Sit in a run of text (an inline-flex box) rather than take a line of its own. @default false */
@@ -22,7 +22,9 @@ Usage:
 	let { w = '100%', inline = false }: Props = $props();
 </script>
 
-<span class="line" class:inline style:width={inline ? w : undefined}><Bone w={inline ? '100%' : w} h="0.72em" /></span>
+<span class="line" class:inline style:width={inline ? w : undefined}
+	><Bone w={inline ? '100%' : w} h="0.72em" /></span
+>
 
 <style>
 	.line {

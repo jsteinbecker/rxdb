@@ -12,15 +12,13 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import type { ConceptIngredient, IngredientDiff } from "#lib/curation/local-concept.ts";
+      import type {ConceptIngredient, IngredientDiff} from '#lib/curation/local-concept.ts';
 
-	interface Props {
+      interface Props {
 		/** Ingredient-by-ingredient comparison, from `diffIngredients`. */
 		diff: IngredientDiff;
 	}
-	let {
-		diff
-	}: Props = $props();
+	let { diff }: Props = $props();
 
 	const strength = (c: ConceptIngredient | null) => (c ? `${c.value} ${c.unit}` : '—');
 	const counts = $derived({
@@ -50,7 +48,9 @@ Usage:
 						{#if row.change !== 'same'}<span class="tag">{row.change}</span>{/if}
 					</td>
 					<td class="num">
-						{#if row.change === 'removed'}<s>{strength(row.rxnorm)}</s>{:else}{strength(row.rxnorm)}{/if}
+						{#if row.change === 'removed'}<s>{strength(row.rxnorm)}</s>{:else}{strength(
+								row.rxnorm
+							)}{/if}
 					</td>
 					<td class="num">{strength(row.local)}</td>
 				</tr>

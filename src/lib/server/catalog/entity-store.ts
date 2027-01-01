@@ -224,8 +224,7 @@ async function persistPackage(db: Db, item: ExternalPackage, sourceRecordId: str
 			item.description !== null || item.isDryFill ? (liquidFill?.value ?? null) : undefined,
 		labeledFillUom:
 			item.description !== null || item.isDryFill ? (liquidFill?.unit ?? 'mL') : undefined,
-		doseType:
-			item.isMultiDose === null ? null : item.isMultiDose ? 'multi-dose' : 'single-dose',
+		doseType: item.isMultiDose === null ? null : item.isMultiDose ? 'multi-dose' : 'single-dose',
 		sourceRecordId
 	};
 	await db.containerSpec.upsert({

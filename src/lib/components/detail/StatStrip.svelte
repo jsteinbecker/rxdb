@@ -19,6 +19,9 @@ Usage:
 
 <dl class="stat-strip">
 	{#each stats as { label, value } (label)}
-		<div><dt>{label}</dt><dd class:empty={value === 0 || value == null}>{value ?? '—'}</dd></div>
+		<div>
+			<dt>{label}</dt>
+			<dd class:empty={value === 0 || value == null}>{value ?? '—'}</dd>
+		</div>
 	{/each}
 </dl>

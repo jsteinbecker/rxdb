@@ -7,22 +7,22 @@ renamed, duplicated, made the default or deleted. Posts to `?/saveView`, `?/dele
 and `?/defaultView`.
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import { enhance } from '$app/forms';
-	import { untrack } from 'svelte';
-	import { Badge, Button, Card } from '#lib/components/ui/index.ts';
-	import { DEFAULT_LEVELS, levelLabel } from '#lib/formulary/hierarchy.ts';
-	import HierarchyBuilder from '#lib/components/HierarchyBuilder.svelte';
-	import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
+      import type {PageProps} from './$types';
+      import {enhance} from '$app/forms';
+      import {untrack} from 'svelte';
+      import {Badge, Button, Card} from '#lib/components/ui/index.ts';
+      import {DEFAULT_LEVELS, levelLabel} from '#lib/formulary/hierarchy.ts';
+      import HierarchyBuilder from '#lib/components/HierarchyBuilder.svelte';
+      import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
 
-	let { data, form }: PageProps = $props();
+      let { data, form }: PageProps = $props();
 
 	// Editable copies, re-synced from the server after each save.
 	const initial = untrack(() => data);
 	// The builder keeps its draft across saves so a view can be tweaked and saved again.
 	let levels = $state<string[]>([
-		...(initial.settings.views.find((view) => view.name === initial.settings.defaultView)
-			?.levels ?? initial.settings.defaultLevels)
+		...(initial.settings.views.find((view) => view.name === initial.settings.defaultView)?.levels ??
+			initial.settings.defaultLevels)
 	]);
 	let savingView = $state(false);
 	/** The saved view open in the builder, or null for a new one. */
@@ -53,125 +53,125 @@ and `?/defaultView`.
 			view is the one the formulary opens with; the others are a click away on the formulary page.
 		</p>
 	{/snippet}
-		<Card title="Saved views">
-			{#snippet actions()}
-				<Button size="sm" onclick={() => openView(null)}>+ New view</Button>
-			{/snippet}
-			<div class="views-layout">
-				<ul class="views" aria-label="Saved views">
-					{#each data.settings.views as view (view.name)}
-						{@const isDefault = view.name === data.settings.defaultView}
-						<li class:selected={editing === view.name}>
-							<button
-								type="button"
-								class="view-pick"
-								aria-current={editing === view.name}
-								onclick={() => openView(view.name)}
-							>
-								<span class="desc">
-									{view.name}
-									{#if isDefault}<Badge tone="accent" style="margin-left: 0.35rem">Default</Badge>{/if}
-									<span class="small">
-										{view.levels.map(levelLabel).join(' › ') || 'Flat package list'}
-									</span>
+	<Card title="Saved views">
+		{#snippet actions()}
+			<Button size="sm" onclick={() => openView(null)}>+ New view</Button>
+		{/snippet}
+		<div class="views-layout">
+			<ul class="views" aria-label="Saved views">
+				{#each data.settings.views as view (view.name)}
+					{@const isDefault = view.name === data.settings.defaultView}
+					<li class:selected={editing === view.name}>
+						<button
+							type="button"
+							class="view-pick"
+							aria-current={editing === view.name}
+							onclick={() => openView(view.name)}
+						>
+							<span class="desc">
+								{view.name}
+								{#if isDefault}<Badge tone="accent" style="margin-left: 0.35rem">Default</Badge
+									>{/if}
+								<span class="small">
+									{view.levels.map(levelLabel).join(' › ') || 'Flat package list'}
 								</span>
-							</button>
-						</li>
-					{:else}
-						<li class="empty">No views yet — the formulary opens as a flat package list.</li>
-					{/each}
-					{#if editing === null}
-						<li class="selected new"><span class="desc">New view <span class="small">Unsaved</span></span></li>
+							</span>
+						</button>
+					</li>
+				{:else}
+					<li class="empty">No views yet — the formulary opens as a flat package list.</li>
+				{/each}
+				{#if editing === null}
+					<li class="selected new">
+						<span class="desc">New view <span class="small">Unsaved</span></span>
+					</li>
+				{/if}
+			</ul>
+
+			<form
+				class="view-builder"
+				method="POST"
+				action="?/saveView"
+				use:enhance={({ action }) => {
+					savingView = true;
+					return async ({ update, result }) => {
+						await update({ reset: false });
+						savingView = false;
+						if (result.type !== 'success') return;
+						if (action.search === '?/deleteView') openView(data.settings.defaultView);
+						else if (action.search === '?/saveView') {
+							editing = savedName = viewName.trim();
+							savedLevels = [...levels];
+						}
+					};
+				}}
+			>
+				<input type="hidden" name="levels" value={levels.join(',')} />
+				<input type="hidden" name="originalName" value={editing ?? ''} />
+				<div class="row editor-head">
+					<label class="field grow">
+						<span class="field-label">{editing === null ? 'Name the new view' : 'View name'}</span>
+						<input
+							name="viewName"
+							bind:value={viewName}
+							maxlength="80"
+							required
+							placeholder="e.g. By route, then ingredient"
+						/>
+					</label>
+					{#if dirty}<span class="unsaved" role="status">Unsaved changes</span>{/if}
+				</div>
+
+				<HierarchyBuilder bind:levels />
+
+				<div class="row editor-actions">
+					<Button variant="primary" disabled={savingView || !viewName.trim() || !dirty}>
+						{savingView ? 'Saving…' : editing === null ? 'Create view' : 'Save changes'}
+					</Button>
+					{#if editing !== null && dirty}
+						<Button type="button" variant="ghost" onclick={() => openView(editing)}>Discard</Button>
 					{/if}
-				</ul>
-
-				<form
-					class="view-builder"
-					method="POST"
-					action="?/saveView"
-					use:enhance={({ action }) => {
-						savingView = true;
-						return async ({ update, result }) => {
-							await update({ reset: false });
-							savingView = false;
-							if (result.type !== 'success') return;
-							if (action.search === '?/deleteView') openView(data.settings.defaultView);
-							else if (action.search === '?/saveView') {
-								editing = savedName = viewName.trim();
-								savedLevels = [...levels];
-							}
-						};
-					}}
-				>
-					<input type="hidden" name="levels" value={levels.join(',')} />
-					<input type="hidden" name="originalName" value={editing ?? ''} />
-					<div class="row editor-head">
-						<label class="field grow">
-							<span class="field-label">{editing === null ? 'Name the new view' : 'View name'}</span>
-							<input
-								name="viewName"
-								bind:value={viewName}
-								maxlength="80"
-								required
-								placeholder="e.g. By route, then ingredient"
-							/>
-						</label>
-						{#if dirty}<span class="unsaved" role="status">Unsaved changes</span>{/if}
-					</div>
-
-					<HierarchyBuilder bind:levels />
-
-					<div class="row editor-actions">
-						<Button variant="primary" disabled={savingView || !viewName.trim() || !dirty}>
-							{savingView ? 'Saving…' : editing === null ? 'Create view' : 'Save changes'}
-						</Button>
-						{#if editing !== null && dirty}
-							<Button type="button" variant="ghost" onclick={() => openView(editing)}>Discard</Button>
-						{/if}
-						{#if editing !== null}
-							<Button
-								type="button"
-								onclick={() => {
-									const base = viewName.trim() || 'View';
-									editing = null;
-									viewName = `${base} copy`;
-									savedLevels = [];
-									savedName = '';
-								}}>Duplicate</Button
-							>
-						{/if}
-						<Button type="button" variant="ghost" onclick={() => (levels = [...DEFAULT_LEVELS])}>
-							Reset levels
-						</Button>
-						<span class="spacer"></span>
-						{#if editing !== null && editing !== data.settings.defaultView}
-							<Button type="submit" formaction="?/defaultView" formnovalidate>
-								Make default
-							</Button>
-						{/if}
-						{#if editing !== null}
-							<Button
-								type="submit"
-								variant="danger"
-								formaction="?/deleteView"
-								formnovalidate
-								onclick={(event: MouseEvent) => {
-									if (!confirm(`Delete the view “${editing}”?`)) event.preventDefault();
-								}}>Delete</Button
-							>
-						{/if}
-					</div>
-					{#if form?.section === 'views'}
-						{#if form.message}
-							<p class="notice error" role="alert">{form.message}</p>
-						{:else if form.savedView}
-							<p class="notice" role="status">Saved “{form.savedView}”.</p>
-						{/if}
+					{#if editing !== null}
+						<Button
+							type="button"
+							onclick={() => {
+								const base = viewName.trim() || 'View';
+								editing = null;
+								viewName = `${base} copy`;
+								savedLevels = [];
+								savedName = '';
+							}}>Duplicate</Button
+						>
 					{/if}
-				</form>
-			</div>
-		</Card>
-
+					<Button type="button" variant="ghost" onclick={() => (levels = [...DEFAULT_LEVELS])}>
+						Reset levels
+					</Button>
+					<span class="spacer"></span>
+					{#if editing !== null && editing !== data.settings.defaultView}
+						<Button type="submit" formaction="?/defaultView" formnovalidate>Make default</Button>
+					{/if}
+					{#if editing !== null}
+						<Button
+							type="submit"
+							variant="danger"
+							formaction="?/deleteView"
+							formnovalidate
+							onclick={(event: MouseEvent) => {
+								if (!confirm(`Delete the view “${editing}”?`)) event.preventDefault();
+							}}>Delete</Button
+						>
+					{/if}
+				</div>
+				{#if form?.section === 'views'}
+					{#if form.message}
+						<p class="notice error" role="alert">{form.message}</p>
+					{:else if form.savedView}
+						<p class="notice" role="status">Saved “{form.savedView}”.</p>
+					{/if}
+				{/if}
+			</form>
+		</div>
+	</Card>
 </SettingsSection>
 
 <style>

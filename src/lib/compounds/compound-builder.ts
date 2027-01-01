@@ -7,16 +7,16 @@
  * @module
  */
 import {
-	add,
-	divide as div,
-	isRational,
-	multiply as mul,
-	parseRational,
-	rational,
-	toNumber,
-	type Rational
+    add,
+    divide as div,
+    isRational,
+    multiply as mul,
+    parseRational,
+    rational,
+    type Rational,
+    toNumber
 } from '../medication/rational';
-import { convertQuantity, exactDecimal, parseQuantity } from '../medication/quantity';
+import {convertQuantity, exactDecimal, parseQuantity} from '../medication/quantity';
 
 /** Volumes in the builder are always millilitres; the field converts "1 L" on entry. */
 export const VOLUME_UNIT = 'mL';
@@ -301,8 +301,16 @@ export function concentrationStandards(input: {
 		out.push({ field: 'conc', value, source, note });
 	};
 	if (input.doseUnit === 'mg') {
-		push(input.standardMgPerMl ? fromDecimal(input.standardMgPerMl) : null, 'Standard', input.standardNote ?? null);
-		push(input.alternativeMgPerMl ? fromDecimal(input.alternativeMgPerMl) : null, 'Alternative', input.alternativeNote ?? null);
+		push(
+			input.standardMgPerMl ? fromDecimal(input.standardMgPerMl) : null,
+			'Standard',
+			input.standardNote ?? null
+		);
+		push(
+			input.alternativeMgPerMl ? fromDecimal(input.alternativeMgPerMl) : null,
+			'Alternative',
+			input.alternativeNote ?? null
+		);
 	}
 	push(input.labelConc, 'Label', null);
 	return out;

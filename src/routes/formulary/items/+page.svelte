@@ -8,16 +8,16 @@ removes loads (`?/update`, `?/remove`). Shows a removal notice when an item page
 Remove redirects here with `?removed=<name>&unlinked=<count>`.
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import RxCui from '#lib/components/RxCui.svelte';
-	import BrandedName from '#lib/components/BrandedName.svelte';
-	import {formatNdc} from "#lib/catalog/ndc.ts";
-	import PageHeader from '#lib/components/PageHeader.svelte';
+      import type {PageProps} from './$types';
+      import RxCui from '#lib/components/RxCui.svelte';
+      import BrandedName from '#lib/components/BrandedName.svelte';
+      import {formatNdc} from '#lib/catalog/ndc.ts';
+      import PageHeader from '#lib/components/PageHeader.svelte';
       import {enhance} from '$app/forms';
       import {SvelteMap} from 'svelte/reactivity';
-      import {naturalCompare} from "#lib/shared/natural-sort.ts";
-      import type {LoadedItem} from "#lib/server/formulary/membership.ts";
-      import {targetValue} from "#lib/catalog/load-target.ts";
+      import {naturalCompare} from '#lib/shared/natural-sort.ts';
+      import type {LoadedItem} from '#lib/server/formulary/membership.ts';
+      import {targetValue} from '#lib/catalog/load-target.ts';
       import {page} from '$app/state';
 
       let { data, form }: PageProps = $props();
@@ -41,9 +41,17 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 	};
 
 	const levelOf = (item: LoadedItem) =>
-		item.target.kind === 'concept' ? (item.tty ?? 'Concept') : item.target.kind === 'set' ? 'Set' : 'NDC';
+		item.target.kind === 'concept'
+			? (item.tty ?? 'Concept')
+			: item.target.kind === 'set'
+				? 'Set'
+				: 'NDC';
 	const loadedSets = $derived(
-		new Set(data.items.flatMap((item: LoadedItem) => (item.target.kind === 'set' ? [item.target.key] : [])))
+		new Set(
+			data.items.flatMap((item: LoadedItem) =>
+				item.target.kind === 'set' ? [item.target.key] : []
+			)
+		)
 	);
 
 	const items = $derived.by(() => {
@@ -53,16 +61,17 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 			.filter(
 				(item: LoadedItem) =>
 					!term ||
-					[
-						item.displayName,
-						targetValue(item.target)
-					].some((value) => value.toLowerCase().includes(term))
+					[item.displayName, targetValue(item.target)].some((value) =>
+						value.toLowerCase().includes(term)
+					)
 			)
 			.sort((a: LoadedItem, b: LoadedItem) => naturalCompare(a.displayName, b.displayName));
 	});
 
 	// Only count selections still on the page (removed items drop out).
-	const selectedItems = $derived(data.items.filter((item: LoadedItem) => selected.has(item.formularyItemId)));
+	const selectedItems = $derived(
+		data.items.filter((item: LoadedItem) => selected.has(item.formularyItemId))
+	);
 	const allShownSelected = $derived(
 		items.length > 0 && items.every((item: LoadedItem) => selected.has(item.formularyItemId))
 	);
@@ -89,7 +98,9 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 		package: data.items.filter((item: LoadedItem) => item.target.kind === 'package').length,
 		set: data.items.filter((item: LoadedItem) => item.target.kind === 'set').length
 	});
-	const totalPackages = $derived(data.items.reduce((sum: number, item: LoadedItem) => sum + item.packages, 0));
+	const totalPackages = $derived(
+		data.items.reduce((sum: number, item: LoadedItem) => sum + item.packages, 0)
+	);
 	const totalExcluded = $derived(
 		data.items.reduce((sum: number, item: LoadedItem) => sum + item.excludedPackages, 0)
 	);
@@ -118,9 +129,18 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 	</PageHeader>
 
 	<dl class="ledger">
-		<div><dt>Loads</dt><dd>{counts.all}</dd></div>
-		<div><dt>Packages linked</dt><dd>{totalPackages}</dd></div>
-		<div class:muted={!totalExcluded}><dt>Excluded</dt><dd>{totalExcluded}</dd></div>
+		<div>
+			<dt>Loads</dt>
+			<dd>{counts.all}</dd>
+		</div>
+		<div>
+			<dt>Packages linked</dt>
+			<dd>{totalPackages}</dd>
+		</div>
+		<div class:muted={!totalExcluded}>
+			<dt>Excluded</dt>
+			<dd>{totalExcluded}</dd>
+		</div>
 		<div class="ledger-action">
 			<form
 				method="POST"
@@ -158,7 +178,10 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 	{:else if page.url.searchParams.has('removed')}
 		<!-- Arrived from an item page's Remove. -->
 		<p class="notice" role="status">
-			Removed {page.url.searchParams.get('removed')} · {plural(Number(page.url.searchParams.get('unlinked') ?? 0), 'package')} unlinked.
+			Removed {page.url.searchParams.get('removed')} · {plural(
+				Number(page.url.searchParams.get('unlinked') ?? 0),
+				'package'
+			)} unlinked.
 		</p>
 	{:else if form?.message}
 		<p class="notice error" role="alert">{form.message}</p>
@@ -179,7 +202,9 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 		<div class="bar" class:selecting={selectedItems.length > 0}>
 			{#if selectedItems.length}
 				<span class="sel-count">{plural(selectedItems.length, 'item')} selected</span>
-				<button type="button" class="link" onclick={() => (selected = new Set())} disabled={busy}>Clear</button>
+				<button type="button" class="link" onclick={() => (selected = new Set())} disabled={busy}
+					>Clear</button
+				>
 				<form
 					method="POST"
 					action="?/reloadSelected"
@@ -200,7 +225,9 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 						<input type="hidden" name="formularyItemId" value={item.formularyItemId} />
 					{/each}
 					<button class="solid" disabled={busy || pending.size > 0}>
-						{reloadingSelected ? `Refreshing ${plural(selectedItems.length, 'item')}…` : 'Refresh selected'}
+						{reloadingSelected
+							? `Refreshing ${plural(selectedItems.length, 'item')}…`
+							: 'Refresh selected'}
 					</button>
 				</form>
 			{:else}
@@ -218,13 +245,20 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 				</div>
 				<label class="search">
 					<span aria-hidden="true">⌕</span>
-					<input type="search" bind:value={filter} placeholder="Name, RxCUI, or NDC" aria-label="Filter" />
+					<input
+						type="search"
+						bind:value={filter}
+						placeholder="Name, RxCUI, or NDC"
+						aria-label="Filter"
+					/>
 				</label>
 			{/if}
 		</div>
 
 		{#if !data.items.length}
-			<p class="empty">Nothing is loaded yet. <a href="/">Search and load</a> concepts or packages.</p>
+			<p class="empty">
+				Nothing is loaded yet. <a href="/">Search and load</a> concepts or packages.
+			</p>
 		{:else if !items.length}
 			<p class="empty">No loaded items match.</p>
 		{:else}
@@ -233,7 +267,8 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 					type="checkbox"
 					aria-label="Select all shown"
 					checked={allShownSelected}
-					indeterminate={!allShownSelected && items.some((item: LoadedItem) => selected.has(item.formularyItemId))}
+					indeterminate={!allShownSelected &&
+						items.some((item: LoadedItem) => selected.has(item.formularyItemId))}
 					onchange={(event) => toggleShown(event.currentTarget.checked)}
 					disabled={busy}
 				/>
@@ -264,7 +299,11 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 							<span class="meta">
 								<span class="level">{levelOf(item)}</span>
 								<span class="mono"
-									>{#if item.target.kind === 'concept'}<RxCui rxcui={item.target.rxcui} />{:else if item.target.kind === 'set'}openFDA set{:else}{formatNdc(item.target.ndc)}{/if}</span
+									>{#if item.target.kind === 'concept'}<RxCui
+											rxcui={item.target.rxcui}
+										/>{:else if item.target.kind === 'set'}openFDA set{:else}{formatNdc(
+											item.target.ndc
+										)}{/if}</span
 								>
 							</span>
 						</span>
@@ -275,7 +314,11 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 								>{/if}
 						</span>
 						<time class="date" datetime={new Date(item.loadedAt).toISOString()}
-							>{new Date(item.loadedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: '2-digit' })}</time
+							>{new Date(item.loadedAt).toLocaleDateString(undefined, {
+								month: 'short',
+								day: 'numeric',
+								year: '2-digit'
+							})}</time
 						>
 						<span class="actions">
 							<form
@@ -296,8 +339,11 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 								<input type="hidden" name="formularyItemId" value={item.formularyItemId} />
 								<input type="hidden" name="kind" value={item.target.kind} />
 								<input type="hidden" name="target" value={targetValue(item.target)} />
-								<button class="icon" title="Refresh" aria-label="Refresh {item.displayName}" disabled={busy || !!state}
-									><span class:spin={state === 'update'}>↻</span></button
+								<button
+									class="icon"
+									title="Refresh"
+									aria-label="Refresh {item.displayName}"
+									disabled={busy || !!state}><span class:spin={state === 'update'}>↻</span></button
 								>
 							</form>
 							<form
@@ -308,7 +354,10 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 										item.target.kind !== 'package'
 											? `${levelOf(item)} "${item.displayName}" and its ${plural(item.packages + item.excludedPackages, 'package')}`
 											: `NDC ${formatNdc(item.target.ndc)}`;
-									if (data.settings.confirmRemove && !confirm(`Remove ${scope} from the formulary?`))
+									if (
+										data.settings.confirmRemove &&
+										!confirm(`Remove ${scope} from the formulary?`)
+									)
 										return cancel();
 									const id = item.formularyItemId;
 									pending.set(id, 'remove');
@@ -322,22 +371,31 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 								}}
 							>
 								<input type="hidden" name="formularyItemId" value={item.formularyItemId} />
-								<button class="icon danger" title="Remove" aria-label="Remove {item.displayName}" disabled={busy || !!state}
-									>{state === 'remove' ? '…' : '×'}</button
+								<button
+									class="icon danger"
+									title="Remove"
+									aria-label="Remove {item.displayName}"
+									disabled={busy || !!state}>{state === 'remove' ? '…' : '×'}</button
 								>
 							</form>
 						</span>
 					</li>
 				{/each}
 			</ul>
-			<p class="foot">{plural(items.length, 'item')} shown{#if items.length !== data.items.length}&nbsp;of {data.items.length}{/if}</p>
+			<p class="foot">
+				{plural(items.length, 'item')} shown{#if items.length !== data.items.length}&nbsp;of {data
+						.items.length}{/if}
+			</p>
 		{/if}
 	</section>
 
 	{#if availableSets.length}
 		<aside class="sets">
 			<h2>Curated sets</h2>
-			<p>Products RxNorm doesn't link: every listed, approved package found in the openFDA NDC directory.</p>
+			<p>
+				Products RxNorm doesn't link: every listed, approved package found in the openFDA NDC
+				directory.
+			</p>
 			<div class="set-list">
 				{#each availableSets as set (set.key)}
 					<form method="POST" action="?/addSet" use:enhance>
@@ -410,7 +468,9 @@ Remove redirects here with `?removed=<name>&unlinked=<count>`.
 		border: 1px solid var(--line);
 		border-radius: 0.75rem;
 		background: white;
-		box-shadow: 0 1px 2px rgb(27 36 48 / 4%), 0 8px 24px -12px rgb(27 36 48 / 10%);
+		box-shadow:
+			0 1px 2px rgb(27 36 48 / 4%),
+			0 8px 24px -12px rgb(27 36 48 / 10%);
 	}
 
 	.bar {

@@ -17,26 +17,26 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import { Button } from '#lib/components/ui/index.ts';
-	import { formatNdc } from '#lib/catalog/ndc.ts';
-	import {
-		describeMask,
-		maskSuggestions,
-		matchingMask,
-		parseImportMask,
-		type ImportMask,
-		type MaskInput,
-		type MaskItem
-	} from '#lib/formulary/import-masks.ts';
-	import MaskConditionsEditor, {
-		addDraft,
-		blankDraft,
-		toDraft,
-		type MaskDraft
-	} from '#lib/components/settings/MaskConditionsEditor.svelte';
+      import {enhance} from '$app/forms';
+      import {Button} from '#lib/components/ui/index.ts';
+      import {formatNdc} from '#lib/catalog/ndc.ts';
+      import {
+            describeMask,
+            type ImportMask,
+            type MaskInput,
+            type MaskItem,
+            maskSuggestions,
+            matchingMask,
+            parseImportMask
+      } from '#lib/formulary/import-masks.ts';
+      import MaskConditionsEditor, {
+            addDraft,
+            blankDraft,
+            type MaskDraft,
+            toDraft
+      } from '#lib/components/settings/MaskConditionsEditor.svelte';
 
-	interface Props {
+      interface Props {
 		/** The item's formulary id. */
 		itemId: string;
 		/** Masks acting on this item: its own and every-item ones. */
@@ -137,10 +137,19 @@ Usage:
 						{/if}
 					</span>
 				</div>
-				<form method="POST" action="?/toggleMask" use:enhance={() => async ({ update }) => update({ reset: false })}>
+				<form
+					method="POST"
+					action="?/toggleMask"
+					use:enhance={() =>
+						async ({ update }) =>
+							update({ reset: false })}
+				>
 					<input type="hidden" name="id" value={mask.id} />
 					<input type="hidden" name="enabled" value={String(!mask.enabled)} />
-					<button class="link" title={mask.enabled ? 'Stop applying this mask' : 'Apply this mask again'}>
+					<button
+						class="link"
+						title={mask.enabled ? 'Stop applying this mask' : 'Apply this mask again'}
+					>
 						{mask.enabled ? 'On' : 'Off'}
 					</button>
 				</form>
@@ -204,14 +213,17 @@ Usage:
 			<fieldset class="also">
 				<legend class="field-label">Also apply to</legend>
 				{#each related as item (item.id)}
-					<label><input type="checkbox" value={item.id} bind:group={alsoItems} /> {item.name}</label>
+					<label><input type="checkbox" value={item.id} bind:group={alsoItems} /> {item.name}</label
+					>
 				{/each}
 			</fieldset>
 		{/if}
 
 		<div class="preview" aria-live="polite">
 			{#if caught.length}
-				Removes {caught.length} of {packages.length} linked package{packages.length === 1 ? '' : 's'}:
+				Removes {caught.length} of {packages.length} linked package{packages.length === 1
+					? ''
+					: 's'}:
 				{caught.map((pkg) => formatNdc(pkg.ndc)).join(', ')}
 			{:else if complete}
 				Matches none of this item’s linked packages; it will keep future ones out.

@@ -4,18 +4,20 @@ Loading stand-in for a formulary item: compact header with its level eyebrow and
 action, the row of stat tiles, then the identity band beside the content panels.
 -->
 <script lang="ts">
-	import Bone from '../Bone.svelte';
-	import TextLine from '../TextLine.svelte';
-	import PageHeader from '../../PageHeader.svelte';
+      import Bone from '../Bone.svelte';
+      import TextLine from '../TextLine.svelte';
+      import PageHeader from '../../PageHeader.svelte';
 
-	interface Props {
+      interface Props {
 		/** The item's name from the clicked link; '' shows a bone. @default '' */
 		title?: string;
 	}
 	let { title = '' }: Props = $props();
 </script>
 
-{#snippet heading()}<h1>{#if title}{title}{:else}<Bone w="52%" h="0.85em" />{/if}</h1>{/snippet}
+{#snippet heading()}<h1>
+		{#if title}{title}{:else}<Bone w="52%" h="0.85em" />{/if}
+	</h1>{/snippet}
 
 <PageHeader compact title={heading}>
 	{#snippet eyebrow()}<TextLine w="4.5rem" inline />{/snippet}
@@ -26,7 +28,10 @@ action, the row of stat tiles, then the identity band beside the content panels.
 
 <dl class="stats">
 	{#each ['4rem', '5rem', '2rem', '6rem', '8rem'] as w, i (i)}
-		<div><dt><Bone w="3.5rem" h="0.6rem" /></dt><dd class:big={i === 2}><Bone {w} h={i === 2 ? '1.3rem' : '0.9rem'} /></dd></div>
+		<div>
+			<dt><Bone w="3.5rem" h="0.6rem" /></dt>
+			<dd class:big={i === 2}><Bone {w} h={i === 2 ? '1.3rem' : '0.9rem'} /></dd>
+		</div>
 	{/each}
 </dl>
 
@@ -46,7 +51,12 @@ action, the row of stat tiles, then the identity band beside the content panels.
 			<section class="panel">
 				<div class="head"><Bone w="7rem" h="1rem" /><Bone w="4rem" h="0.8rem" /></div>
 				{#each Array(rows) as _, i (i)}
-					<div class="row"><Bone w="7.5rem" h="0.85rem" /><Bone w={['60%', '48%', '66%', '52%', '58%'][i]} h="0.85rem" /></div>
+					<div class="row">
+						<Bone w="7.5rem" h="0.85rem" /><Bone
+							w={['60%', '48%', '66%', '52%', '58%'][i]}
+							h="0.85rem"
+						/>
+					</div>
 				{/each}
 			</section>
 		{/each}

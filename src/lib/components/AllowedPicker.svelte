@@ -22,17 +22,17 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import { formatNdc } from '#lib/catalog/ndc.ts';
-	import {
-		allowedSummary,
-		checkedPackages,
-		constraintFor,
-		itemState,
-		type AllowedItem
-	} from '#lib/compounds/allowed.ts';
+      import {enhance} from '$app/forms';
+      import {formatNdc} from '#lib/catalog/ndc.ts';
+      import {
+            type AllowedItem,
+            allowedSummary,
+            checkedPackages,
+            constraintFor,
+            itemState
+      } from '#lib/compounds/allowed.ts';
 
-	interface Props {
+      interface Props {
 		/** The compound line (slot) being narrowed, posted as `slotId`. */
 		slotId: string;
 		/** The line's name ("Ampicillin IV"), for labels. */
@@ -79,7 +79,10 @@ Usage:
 	const needle = $derived(filter.trim().toLowerCase().replace(/-/g, ''));
 	const matches = (item: AllowedItem, pkg: AllowedItem['packages'][number]) =>
 		!needle ||
-		`${item.name} ${pkg.title} ${pkg.labeler ?? ''} ${pkg.ndc}`.toLowerCase().replace(/-/g, '').includes(needle);
+		`${item.name} ${pkg.title} ${pkg.labeler ?? ''} ${pkg.ndc}`
+			.toLowerCase()
+			.replace(/-/g, '')
+			.includes(needle);
 	const shown = $derived(
 		options
 			.map((item) => ({ item, packages: item.packages.filter((pkg) => matches(item, pkg)) }))
@@ -114,7 +117,8 @@ Usage:
 		change(next);
 	};
 	const only = (item: AllowedItem) => change(new Set(item.packages.map((pkg) => pkg.id)));
-	const allowAll = () => change(new Set(options.flatMap((item) => item.packages.map((pkg) => pkg.id))));
+	const allowAll = () =>
+		change(new Set(options.flatMap((item) => item.packages.map((pkg) => pkg.id))));
 	const toggleExpanded = (id: string) => {
 		const next = new Set(expanded);
 		if (next.has(id)) next.delete(id);
@@ -147,7 +151,8 @@ Usage:
 	<div class="line">
 		<span class="caption">Allowed</span>
 		<span class="summary" title={summary}>{summary}</span>
-		{#if narrowed && restriction?.reason && !open}<span class="reason">· {restriction.reason}</span>{/if}
+		{#if narrowed && restriction?.reason && !open}<span class="reason">· {restriction.reason}</span
+			>{/if}
 		{#if locked}
 			<span class="hint">Unlock the compound to change this.</span>
 		{:else}
@@ -209,7 +214,8 @@ Usage:
 									aria-expanded={showNdcs(item)}
 									onclick={() => toggleExpanded(item.id)}
 								>
-									{item.packages.filter((pkg) => checked.has(pkg.id)).length === item.packages.length
+									{item.packages.filter((pkg) => checked.has(pkg.id)).length ===
+									item.packages.length
 										? `${item.packages.length} NDCs`
 										: `${item.packages.filter((pkg) => checked.has(pkg.id)).length} of ${item.packages.length} NDCs`}
 								</button>
@@ -249,7 +255,11 @@ Usage:
 			{#if narrowed}
 				<label class="why">
 					<span class="caption">Why narrowed</span>
-					<input bind:value={reason} oninput={reasonInput} placeholder="optional, e.g. non-DEHP confirmed" />
+					<input
+						bind:value={reason}
+						oninput={reasonInput}
+						placeholder="optional, e.g. non-DEHP confirmed"
+					/>
 				</label>
 			{/if}
 		</div>
@@ -273,7 +283,11 @@ Usage:
 	>
 		<input type="hidden" name="slotId" value={slotId} />
 		<input type="hidden" name="formularyItemId" value={constraint?.formularyItemId ?? ''} />
-		{#each constraint?.packageIds ?? [] as id (id)}<input type="hidden" name="packageId" value={id} />{/each}
+		{#each constraint?.packageIds ?? [] as id (id)}<input
+				type="hidden"
+				name="packageId"
+				value={id}
+			/>{/each}
 		<input type="hidden" name="reason" value={narrowed ? reason : ''} />
 	</form>
 </div>

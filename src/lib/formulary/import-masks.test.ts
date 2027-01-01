@@ -2,13 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
 	describeMask,
-	maskSuggestions,
-	masksFor,
-	matchingMask,
-	maskValue,
-	parseImportMasks,
 	type ImportMask,
-	type MaskInput
+	type MaskInput,
+	masksFor,
+	maskSuggestions,
+	maskValue,
+	matchingMask,
+	parseImportMasks
 } from './import-masks';
 import { parseSettings } from './settings';
 
@@ -21,7 +21,10 @@ const pkg = (over: Partial<MaskInput> = {}): MaskInput => ({
 	size: { kind: 'volume', value: 1, unit: 'L', container: 'BAG', packQty: 1 },
 	...over
 });
-const mask = (conditions: ImportMask['conditions'], over: Partial<ImportMask> = {}): ImportMask => ({
+const mask = (
+	conditions: ImportMask['conditions'],
+	over: Partial<ImportMask> = {}
+): ImportMask => ({
 	id: 'm1',
 	name: 'Big bags',
 	enabled: true,
@@ -41,7 +44,9 @@ test('all conditions must hold, text ignores case and spacing', () => {
 		{ field: 'volumeMl', op: 'gt', value: 250 }
 	]);
 	assert.equal(matchingMask(pkg(), [big])?.id, 'm1');
-	const small = pkg({ size: { kind: 'volume', value: 100, unit: 'mL', container: 'BAG', packQty: 1 } });
+	const small = pkg({
+		size: { kind: 'volume', value: 100, unit: 'mL', container: 'BAG', packQty: 1 }
+	});
 	assert.equal(matchingMask(small, [big]), null);
 	assert.equal(
 		matchingMask(pkg({ doseForm: 'Injection,  Solution' }), [
@@ -71,10 +76,19 @@ test('disabled masks and boundary operators', () => {
 
 test('stored masks parse defensively and survive settings parsing', () => {
 	const parsed = parseImportMasks([
-		{ id: 'a', name: ' Bulk ', conditions: [{ field: 'packaging', op: 'contains', value: 'PHARMACY BULK' }] },
+		{
+			id: 'a',
+			name: ' Bulk ',
+			conditions: [{ field: 'packaging', op: 'contains', value: 'PHARMACY BULK' }]
+		},
 		{ id: 'a', name: 'dupe', conditions: [{ field: 'packaging', op: 'contains', value: 'x' }] },
 		{ id: 'b', name: 'bad', conditions: [{ field: 'volumeMl', op: 'gt', value: '' }] },
-		{ id: 'c', name: 'Packs', enabled: false, conditions: [{ field: 'packQty', op: 'gte', value: '25' }] },
+		{
+			id: 'c',
+			name: 'Packs',
+			enabled: false,
+			conditions: [{ field: 'packQty', op: 'gte', value: '25' }]
+		},
 		'junk'
 	]);
 	assert.deepEqual(
@@ -96,8 +110,14 @@ test('item masks act only on their items; masks naming none act on all', () => {
 		items: [{ id: 'pip-tazo', name: 'Pip-tazo' }]
 	});
 	const all = mask([{ field: 'addVantage', op: 'is', value: true }], { id: 'av' });
-	assert.deepEqual(masksFor([own, all], 'pip-tazo').map((m) => m.id), ['pt', 'av']);
-	assert.deepEqual(masksFor([own, all], 'nafcillin').map((m) => m.id), ['av']);
+	assert.deepEqual(
+		masksFor([own, all], 'pip-tazo').map((m) => m.id),
+		['pt', 'av']
+	);
+	assert.deepEqual(
+		masksFor([own, all], 'nafcillin').map((m) => m.id),
+		['av']
+	);
 });
 
 test('the three examples: bulk vial mass, solution forms, ADD-Vantage', () => {
@@ -136,7 +156,12 @@ test('the three examples: bulk vial mass, solution forms, ADD-Vantage', () => {
 
 test('stored items survive parsing', () => {
 	const [parsed] = parseImportMasks([
-		{ id: 'a', name: 'x', conditions: [{ field: 'addVantage', op: 'is', value: 'true' }], items: [{ id: 'i1', name: 'Naf 1 g' }, { bad: 1 }] }
+		{
+			id: 'a',
+			name: 'x',
+			conditions: [{ field: 'addVantage', op: 'is', value: 'true' }],
+			items: [{ id: 'i1', name: 'Naf 1 g' }, { bad: 1 }]
+		}
 	]);
 	assert.deepEqual(parsed.items, [{ id: 'i1', name: 'Naf 1 g' }]);
 	assert.deepEqual(parsed.conditions, [{ field: 'addVantage', op: 'is', value: true }]);

@@ -498,11 +498,10 @@ async function pageOfRanking(
 				.map(({ rxcui, name, tty }) => ({ rxcui, name, tty }));
 		const details: RxConceptDetails = {
 			prescribableName:
-				props.find((p) => p.propName === 'Prescribable Synonym' || p.propName === 'PSN')
+				props
+					.find((p) => p.propName === 'Prescribable Synonym' || p.propName === 'PSN')
 					?.propValue?.trim() || null,
-			synonym:
-				props.find((p) => p.propName === 'RxNorm Synonym')?.propValue ??
-				null,
+			synonym: props.find((p) => p.propName === 'RxNorm Synonym')?.propValue ?? null,
 			species: attributes?.propConceptGroup
 				? { human: names.has('RXNAV_HUMAN_DRUG'), vet: names.has('RXNAV_VET_DRUG') }
 				: null,

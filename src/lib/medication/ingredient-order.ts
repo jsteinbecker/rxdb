@@ -10,8 +10,8 @@
  *
  * @module
  */
-import { ingredientGroup } from './ingredient-group';
-import { STRENGTH_PATTERN } from './strength';
+import {ingredientGroup} from './ingredient-group';
+import {STRENGTH_PATTERN} from './strength';
 
 /** The most ingredients an order keeps; no combination product lists more. */
 export const MAX_INGREDIENT_ORDER = 40;
@@ -53,7 +53,9 @@ const SEGMENT = new RegExp(String.raw`^(.+?)\s+(${STRENGTH_PATTERN})(?:\s+(.+))?
  * `['amoxicillin 875 MG', 'clavulanate 125 MG']`, `' Oral Tablet'`. Null unless
  * every segment is one ingredient with its own strength.
  */
-function nameSegments(name: string): { segments: { name: string; text: string }[]; tail: string } | null {
+function nameSegments(
+	name: string
+): { segments: { name: string; text: string }[]; tail: string } | null {
 	const parts = name.split(' / ');
 	if (parts.length < 2) return null;
 	const segments: { name: string; text: string }[] = [];
@@ -81,7 +83,10 @@ export function nameIngredients(name: string): string[] {
  * own strength: `amoxicillin 875 MG / clavulanate 125 MG Oral Tablet` with
  * clavulanate first → `clavulanate 125 MG / amoxicillin 875 MG Oral Tablet`.
  */
-export function orderNameIngredients(name: string, order: readonly string[] | null | undefined): string {
+export function orderNameIngredients(
+	name: string,
+	order: readonly string[] | null | undefined
+): string {
 	if (!order?.length) return name;
 	const parsed = nameSegments(name);
 	if (!parsed) return name;

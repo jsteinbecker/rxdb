@@ -12,26 +12,28 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import { rxcuiNames } from "#lib/client/rxcui-names.ts";
+      import {rxcuiNames} from '#lib/client/rxcui-names.ts';
 
-	interface Props {
+      interface Props {
 		/** The concept to show; nullish renders "—". */
 		rxcui: string | null | undefined;
 		/** The concept's name when the caller has it, which skips the lookup. @default null */
 		name?: string | null;
 	}
-	let {
-		rxcui,
-		name: known = null
-	}: Props = $props();
+	let { rxcui, name: known = null }: Props = $props();
 	const names = $derived(rxcuiNames(rxcui));
 	const entry = $derived(rxcui ? $names[rxcui] : undefined);
 	const name = $derived(known ?? entry?.name ?? null);
 </script>
 
-{#if rxcui}<span class="rxcui" tabindex="0" role="button" aria-label={name ? `RxCUI ${rxcui}: ${name}` : undefined}
+{#if rxcui}<span
+		class="rxcui"
+		tabindex="0"
+		role="button"
+		aria-label={name ? `RxCUI ${rxcui}: ${name}` : undefined}
 		><span class="mono">{rxcui}</span><span class="overlay" role="tooltip"
-			>{#if name}{name}{#if entry?.tty}<span class="tty">{entry.tty}</span>{/if}{:else if entry === undefined}Loading name…{:else}No RxNorm name found{/if}</span
+			>{#if name}{name}{#if entry?.tty}<span class="tty">{entry.tty}</span
+					>{/if}{:else if entry === undefined}Loading name…{:else}No RxNorm name found{/if}</span
 		></span
 	>{:else}—{/if}
 

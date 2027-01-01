@@ -13,20 +13,23 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import {
-		ruleKey,
-		STRENGTH_STYLES,
-		ruleFor,
-		styleStrength,
-		withEquivalentForms,
-		type StrengthStyle,
-		type StrengthStyleRule
-	} from '#lib/medication/strength-style.ts';
-	import type { EquivalenceGroup } from '#lib/formulary/equivalence.ts';
+      import {enhance} from '$app/forms';
+      import {
+            ruleFor,
+            ruleKey,
+            STRENGTH_STYLES,
+            type StrengthStyle,
+            type StrengthStyleRule,
+            styleStrength,
+            withEquivalentForms
+      } from '#lib/medication/strength-style.ts';
+      import type {EquivalenceGroup} from '#lib/formulary/equivalence.ts';
 
-	/** A product the formulary holds: its stored strengths and the dose form text rules match. */
-	export type StrengthSample = { ingredients: { name: string; strength: string | null }[]; form: string };
+      /** A product the formulary holds: its stored strengths and the dose form text rules match. */
+	export type StrengthSample = {
+		ingredients: { name: string; strength: string | null }[];
+		form: string;
+	};
 
 	interface Props {
 		/** The saved rules. */
@@ -114,20 +117,25 @@ Usage:
 	 */
 	const preview = $derived.by(() => {
 		if (!draft) return null;
-		const others = rules.filter((rule) => ruleKey(rule) !== editing && ruleKey(rule) !== ruleKey(draft));
+		const others = rules.filter(
+			(rule) => ruleKey(rule) !== editing && ruleKey(rule) !== ruleKey(draft)
+		);
 		const changes = new Map<string, { stored: string; shown: string; form: string }>();
 		let products = 0;
 		for (const sample of samples) {
 			let changed = false;
 			for (const item of sample.ingredients) {
-				const names = sample.ingredients.filter((other) => other !== item).map((other) => other.name);
+				const names = sample.ingredients
+					.filter((other) => other !== item)
+					.map((other) => other.name);
 				// Only where the draft is the rule that wins.
 				if (ruleFor([...others, draft], item.name, sample.form, names) !== draft) continue;
 				const shown = styleStrength(item.strength, draft.style);
 				if (!shown) continue;
 				changed = true;
 				const stored = `${item.name} ${item.strength}`;
-				if (!changes.has(stored)) changes.set(stored, { stored, shown: `${item.name} ${shown}`, form: sample.form });
+				if (!changes.has(stored))
+					changes.set(stored, { stored, shown: `${item.name} ${shown}`, form: sample.form });
 			}
 			if (changed) products += 1;
 		}
@@ -152,7 +160,12 @@ Usage:
 					{rule.ingredient}
 					<span class="small">{describe(rule)}</span>
 				</span>
-				<button type="button" class="ghost" onclick={() => edit(rule)} aria-label="Edit rule for {rule.ingredient}">
+				<button
+					type="button"
+					class="ghost"
+					onclick={() => edit(rule)}
+					aria-label="Edit rule for {rule.ingredient}"
+				>
 					Edit
 				</button>
 				<form
@@ -165,7 +178,9 @@ Usage:
 						}}
 				>
 					<input type="hidden" name="key" value={ruleKey(rule)} />
-					<button class="icon" aria-label="Remove rule for {rule.ingredient}" title="Remove rule">×</button>
+					<button class="icon" aria-label="Remove rule for {rule.ingredient}" title="Remove rule"
+						>×</button
+					>
 				</form>
 			</li>
 		{/each}
@@ -181,112 +196,124 @@ Usage:
 		</button>
 	</div>
 {:else}
-<form
-	class="builder"
-	method="POST"
-	action="?/saveStrengthStyle"
-	use:enhance={() => {
-		saving = true;
-		return async ({ result, update }) => {
-			saving = false;
-			await update({ reset: false });
-			if (result.type === 'success') reset();
-		};
-	}}
->
-	<div class="builder-head">
-		<h3>{editing ? `Edit rule for ${ingredient}` : 'New rule'}</h3>
-		<button type="button" class="close" onclick={reset} aria-label="Close without saving" title="Close">×</button>
-	</div>
-	{#if editing}<input type="hidden" name="originalKey" value={editing} />{/if}
-	{#each companions as name (name)}<input type="hidden" name="withIngredients" value={name} />{/each}
-	<div class="row">
-		<label class="field grow">
-			<span>Ingredient</span>
-			<input
-				name="ingredient"
-				bind:value={ingredient}
-				list="strength-style-ingredients"
-				placeholder="sodium chloride"
-				maxlength="200"
-				required
-			/>
-		</label>
-		<label class="field grow">
-			<span>Dose form (optional)</span>
-			<input
-				name="doseForm"
-				bind:value={doseForm}
-				list="strength-style-forms"
-				placeholder="Injection"
-				maxlength="200"
-			/>
-		</label>
-		<label class="field">
-			<span>Show as</span>
-			<select name="style" bind:value={style}>
-				{#each STRENGTH_STYLES as option (option.value)}
-					<option value={option.value}>{option.label} ({option.example})</option>
-				{/each}
-			</select>
-		</label>
-	</div>
-	<div class="field companions">
-		<span>Only when combined with (optional)</span>
-		<div class="chips">
-			{#each companions as name (name)}
-				<span class="chip">
-					{name}
-					<button
-						type="button"
-						class="chip-remove"
-						aria-label="Remove {name}"
-						onclick={() => (companions = companions.filter((other) => other !== name))}>×</button
-					>
-				</span>
-			{/each}
-			<input
-				bind:value={companionDraft}
-				list="strength-style-ingredients"
-				placeholder={companions.length ? 'and…' : 'lidocaine'}
-				aria-label="Add a companion ingredient"
-				maxlength="200"
-				onkeydown={(event) => {
-					if (event.key === 'Enter') {
-						event.preventDefault();
-						addCompanion();
-					}
-				}}
-				onchange={addCompanion}
-			/>
+	<form
+		class="builder"
+		method="POST"
+		action="?/saveStrengthStyle"
+		use:enhance={() => {
+			saving = true;
+			return async ({ result, update }) => {
+				saving = false;
+				await update({ reset: false });
+				if (result.type === 'success') reset();
+			};
+		}}
+	>
+		<div class="builder-head">
+			<h3>{editing ? `Edit rule for ${ingredient}` : 'New rule'}</h3>
+			<button
+				type="button"
+				class="close"
+				onclick={reset}
+				aria-label="Close without saving"
+				title="Close">×</button
+			>
 		</div>
-	</div>
-
-	{#if preview}
-		<div class="preview" aria-live="polite">
-			{#if preview.examples.length}
-				<p class="small">
-					Changes {preview.products} product{preview.products === 1 ? '' : 's'} on this formulary, e.g.
-				</p>
-				<ul>
-					{#each preview.examples as example (example.stored)}
-						<li><span class="stored">{example.stored}</span> → <strong>{example.shown}</strong></li>
+		{#if editing}<input type="hidden" name="originalKey" value={editing} />{/if}
+		{#each companions as name (name)}<input
+				type="hidden"
+				name="withIngredients"
+				value={name}
+			/>{/each}
+		<div class="row">
+			<label class="field grow">
+				<span>Ingredient</span>
+				<input
+					name="ingredient"
+					bind:value={ingredient}
+					list="strength-style-ingredients"
+					placeholder="sodium chloride"
+					maxlength="200"
+					required
+				/>
+			</label>
+			<label class="field grow">
+				<span>Dose form (optional)</span>
+				<input
+					name="doseForm"
+					bind:value={doseForm}
+					list="strength-style-forms"
+					placeholder="Injection"
+					maxlength="200"
+				/>
+			</label>
+			<label class="field">
+				<span>Show as</span>
+				<select name="style" bind:value={style}>
+					{#each STRENGTH_STYLES as option (option.value)}
+						<option value={option.value}>{option.label} ({option.example})</option>
 					{/each}
-				</ul>
-			{:else}
-				<p class="small">
-					No product on this formulary has a {draft?.ingredient} concentration this rule would restate.
-				</p>
-			{/if}
+				</select>
+			</label>
 		</div>
-	{/if}
+		<div class="field companions">
+			<span>Only when combined with (optional)</span>
+			<div class="chips">
+				{#each companions as name (name)}
+					<span class="chip">
+						{name}
+						<button
+							type="button"
+							class="chip-remove"
+							aria-label="Remove {name}"
+							onclick={() => (companions = companions.filter((other) => other !== name))}>×</button
+						>
+					</span>
+				{/each}
+				<input
+					bind:value={companionDraft}
+					list="strength-style-ingredients"
+					placeholder={companions.length ? 'and…' : 'lidocaine'}
+					aria-label="Add a companion ingredient"
+					maxlength="200"
+					onkeydown={(event) => {
+						if (event.key === 'Enter') {
+							event.preventDefault();
+							addCompanion();
+						}
+					}}
+					onchange={addCompanion}
+				/>
+			</div>
+		</div>
 
-	<div class="actions">
-		<button class="primary" disabled={saving}>{editing ? 'Save rule' : 'Add rule'}</button>
-		<button type="button" class="ghost" onclick={reset}>Cancel</button>
-	</div>
-	{#if message}<p class="notice error" role="alert">{message}</p>{/if}
-</form>
+		{#if preview}
+			<div class="preview" aria-live="polite">
+				{#if preview.examples.length}
+					<p class="small">
+						Changes {preview.products} product{preview.products === 1 ? '' : 's'} on this formulary, e.g.
+					</p>
+					<ul>
+						{#each preview.examples as example (example.stored)}
+							<li>
+								<span class="stored">{example.stored}</span> → <strong>{example.shown}</strong>
+							</li>
+						{/each}
+					</ul>
+				{:else}
+					<p class="small">
+						No product on this formulary has a {draft?.ingredient} concentration this rule would restate.
+					</p>
+				{/if}
+			</div>
+		{/if}
+
+		<div class="actions">
+			<button class="primary" disabled={saving}>{editing ? 'Save rule' : 'Add rule'}</button>
+			<button type="button" class="ghost" onclick={reset}>Cancel</button>
+		</div>
+		{#if message}<p class="notice error" role="alert">{message}</p>{/if}
+	</form>
 {/if}
 {#if message && !formOpen}<p class="notice error" role="alert">{message}</p>{/if}
 

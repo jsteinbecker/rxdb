@@ -4,10 +4,10 @@ Loading stand-in for one compound: the compact title bar (name, component count,
 actions on the right) and the components card.
 -->
 <script lang="ts">
-	import Bone from '../Bone.svelte';
-	import PageHeader from '../../PageHeader.svelte';
+      import Bone from '../Bone.svelte';
+      import PageHeader from '../../PageHeader.svelte';
 
-	interface Props {
+      interface Props {
 		/** The compound's name from the clicked link; '' shows a bone. @default '' */
 		name?: string;
 	}
@@ -17,10 +17,14 @@ actions on the right) and the components card.
 <PageHeader compact>
 	{#snippet title()}
 		<div class="titlebar">
-			<h1>{#if name}{name}{:else}<Bone w="14rem" h="0.85em" />{/if}</h1>
+			<h1>
+				{#if name}{name}{:else}<Bone w="14rem" h="0.85em" />{/if}
+			</h1>
 			<Bone w="6rem" h="0.85rem" />
 			<Bone w="7rem" h="1.6rem" />
-			<span class="actions"><Bone w="8rem" h="2.1rem" /><Bone w="5.5rem" h="2.1rem" /><Bone w="2rem" h="2rem" /></span>
+			<span class="actions"
+				><Bone w="8rem" h="2.1rem" /><Bone w="5.5rem" h="2.1rem" /><Bone w="2rem" h="2rem" /></span
+			>
 		</div>
 	{/snippet}
 	<!-- The page always renders its (often empty) description box; so does this. -->
@@ -31,7 +35,9 @@ actions on the right) and the components card.
 	<div class="card-head"><Bone w="8rem" h="0.85rem" /><Bone w="5rem" h="0.85rem" /></div>
 	{#each [0, 1, 2] as i (i)}
 		<div class="row">
-			<div class="stack"><Bone w={['60%', '48%', '54%'][i]} h="0.9rem" /><Bone w="9rem" h="0.7rem" /></div>
+			<div class="stack">
+				<Bone w={['60%', '48%', '54%'][i]} h="0.9rem" /><Bone w="9rem" h="0.7rem" />
+			</div>
 			<Bone w="6rem" h="2rem" />
 			<Bone w="6rem" h="2rem" />
 			<Bone w="5rem" h="0.9rem" />
@@ -84,7 +90,10 @@ actions on the right) and the components card.
 
 	.row {
 		display: grid;
-		grid-template-columns: minmax(14rem, 1.6fr) minmax(9rem, 1fr) minmax(9rem, 1fr) minmax(6rem, 0.8fr);
+		grid-template-columns: minmax(14rem, 1.6fr) minmax(9rem, 1fr) minmax(9rem, 1fr) minmax(
+				6rem,
+				0.8fr
+			);
 		align-items: center;
 		gap: 1rem;
 		padding: 0.75rem 1rem;

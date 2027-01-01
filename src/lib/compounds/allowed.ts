@@ -59,7 +59,9 @@ export function constraintFor(
 	const set = new Set(checked);
 	const touched = items.filter((item) => item.packages.some((pkg) => set.has(pkg.id)));
 	if (!touched.length) return null;
-	const ids = touched.flatMap((item) => item.packages.filter((pkg) => set.has(pkg.id)).map((pkg) => pkg.id));
+	const ids = touched.flatMap((item) =>
+		item.packages.filter((pkg) => set.has(pkg.id)).map((pkg) => pkg.id)
+	);
 	const whole = (item: AllowedItem) => item.packages.every((pkg) => set.has(pkg.id));
 	if (touched.length === items.length && touched.every(whole))
 		return { formularyItemId: null, packageIds: [] };
@@ -81,7 +83,10 @@ export function allowedSummary(items: AllowedItem[], checked: Set<string>): stri
 	const total = items.reduce((sum, item) => sum + item.packages.length, 0);
 	const touched = items.filter((item) => itemState(item, checked) !== 'none');
 	if (!touched.length) return 'Nothing allowed';
-	if (touched.length === items.length && touched.every((item) => itemState(item, checked) === 'all'))
+	if (
+		touched.length === items.length &&
+		touched.every((item) => itemState(item, checked) === 'all')
+	)
 		return items.length === 1
 			? `Any NDC of ${items[0].name}`
 			: `Any of ${plural(items.length, 'product')} (${plural(total, 'NDC')})`;

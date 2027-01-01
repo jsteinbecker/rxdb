@@ -17,6 +17,10 @@ test('injectable glucose reads as dextrose, in its casing', () => {
 });
 
 test('oral glucose and other drugs keep their names', () => {
-	for (const input of ['glucose 4 G Chewable Tablet', 'glucose 15 G Oral Gel', 'ampicillin 1 G Injection'])
+	for (const input of [
+		'glucose 4 G Chewable Tablet',
+		'glucose 15 G Oral Gel',
+		'ampicillin 1 G Injection'
+	])
 		assert.equal(dextroseName(input), input);
 });

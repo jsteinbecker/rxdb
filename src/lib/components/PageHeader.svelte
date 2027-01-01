@@ -18,10 +18,10 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import type { Snippet } from 'svelte';
-	import { splitBrand } from "#lib/medication/brand-name.ts";
+      import type {Snippet} from 'svelte';
+      import {splitBrand} from '#lib/medication/brand-name.ts';
 
-	interface Props {
+      interface Props {
 		/** The line above the title: a record's kind and code. The toolbar carries the breadcrumbs. */
 		eyebrow?: Snippet;
 		/** A string becomes the `<h1>`; a snippet renders its own (an editable name, a placeholder). */
@@ -35,14 +35,7 @@ Usage:
 		/** Description lines under the title, muted and stacked. */
 		children?: Snippet;
 	}
-	let {
-		eyebrow,
-		title,
-		compact = false,
-		actions,
-		name: renderName,
-		children
-	}: Props = $props();
+	let { eyebrow, title, compact = false, actions, name: renderName, children }: Props = $props();
 </script>
 
 <header class:compact>
@@ -51,7 +44,9 @@ Usage:
 		{#if typeof title === 'string'}
 			{@const { name, brand } = splitBrand(title)}
 			{#if brand}<p class="brand">{brand}</p>{/if}
-			<h1>{#if renderName}{@render renderName(name)}{:else}{name}{/if}</h1>
+			<h1>
+				{#if renderName}{@render renderName(name)}{:else}{name}{/if}
+			</h1>
 		{:else}
 			{@render title()}
 		{/if}

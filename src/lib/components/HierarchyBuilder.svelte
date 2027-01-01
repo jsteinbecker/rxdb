@@ -13,21 +13,19 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import {
-		DIMENSION_BY_KEY,
-		DIMENSIONS,
-		levelDimension,
-		mergesChildren,
-		withMerge
-	} from '#lib/formulary/hierarchy.ts';
+      import {
+            DIMENSION_BY_KEY,
+            DIMENSIONS,
+            levelDimension,
+            mergesChildren,
+            withMerge
+      } from '#lib/formulary/hierarchy.ts';
 
-	interface Props {
+      interface Props {
 		/** Level keys, outermost first; bound back as the hierarchy is edited. Bindable. */
 		levels: string[];
 	}
-	let {
-		levels = $bindable()
-	}: Props = $props();
+	let { levels = $bindable() }: Props = $props();
 
 	/** Levels by dimension key; a level's key may carry a merge mark. */
 	const inUse = $derived(new Set(levels.map(levelDimension)));
@@ -47,7 +45,9 @@ Usage:
 
 	/** Swap a level for its variant in place, e.g. separated ↔ combined ingredients. */
 	function setVariant(level: string, key: string) {
-		levels = levels.map((other) => (other === level ? withMerge(key, mergesChildren(level)) : other));
+		levels = levels.map((other) =>
+			other === level ? withMerge(key, mergesChildren(level)) : other
+		);
 	}
 
 	/** Have a level's nodes absorb an only child ("IV – Thiamine"), or stop. */
@@ -95,7 +95,11 @@ Usage:
 	}
 </script>
 
-<ol class="outline" ondrop={drop} ondragover={(event) => dragging !== null && event.preventDefault()}>
+<ol
+	class="outline"
+	ondrop={drop}
+	ondragover={(event) => dragging !== null && event.preventDefault()}
+>
 	{#each levels as level, index (levelDimension(level))}
 		{@const key = levelDimension(level)}
 		{@const dimension = DIMENSION_BY_KEY.get(key)}

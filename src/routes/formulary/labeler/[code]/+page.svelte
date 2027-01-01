@@ -5,19 +5,21 @@
 Shows the labeler's names and a table of its products, with a link to openFDA.
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import { resolve } from '$app/paths';
-	import { formatNdc } from "#lib/catalog/ndc.ts";
-	import {DetailHeader} from '#lib/components/detail/index.ts';
-	import FormularyIcon from '#lib/components/FormularyIcon.svelte';
-	import { doseFormAbbreviation, packageDescriptionCase, productNameCase } from "#lib/catalog/package-text.ts";
-	import { applyStrengthStyles } from "#lib/medication/strength-style.ts";
-	import { strengthRules, styledName } from "#lib/client/strength-display.svelte.ts";
+      import type {PageProps} from './$types';
+      import {resolve} from '$app/paths';
+      import {formatNdc} from '#lib/catalog/ndc.ts';
+      import {DetailHeader} from '#lib/components/detail/index.ts';
+      import FormularyIcon from '#lib/components/FormularyIcon.svelte';
+      import {doseFormAbbreviation, packageDescriptionCase, productNameCase} from '#lib/catalog/package-text.ts';
+      import {applyStrengthStyles} from '#lib/medication/strength-style.ts';
+      import {strengthRules, styledName} from '#lib/client/strength-display.svelte.ts';
 
-	let { data }: PageProps = $props();
+      let { data }: PageProps = $props();
 
 	const titleCase = (value: string) =>
-		value.toLowerCase().replace(/(^|[\s,/(-])([a-z])/g, (_, lead, char) => lead + char.toUpperCase());
+		value
+			.toLowerCase()
+			.replace(/(^|[\s,/(-])([a-z])/g, (_, lead, char) => lead + char.toUpperCase());
 	const counts = $derived({
 		products: new Set(data.packages.map((p) => p.ndc.slice(5, 9))).size,
 		onFormulary: data.packages.filter((p) => p.onFormulary).length
@@ -86,7 +88,11 @@ Shows the labeler's names and a table of its products, with a link to openFDA.
 	<DetailHeader eyebrow="Labeler" code={data.code} title={data.names[0] ?? `Labeler ${data.code}`}>
 		{#snippet meta()}
 			{#if data.names.length > 1}<span>Also labeled as {data.names.slice(1).join(', ')}</span>{/if}
-			<a href="https://api.fda.gov/drug/ndc.json?search=product_ndc:{data.code}-*&limit=100" target="_blank" rel="noreferrer">openFDA NDC products ↗</a>
+			<a
+				href="https://api.fda.gov/drug/ndc.json?search=product_ndc:{data.code}-*&limit=100"
+				target="_blank"
+				rel="noreferrer">openFDA NDC products ↗</a
+			>
 		{/snippet}
 	</DetailHeader>
 
@@ -144,7 +150,8 @@ Shows the labeler's names and a table of its products, with a link to openFDA.
 								<a
 									href={resolve('/formulary/ndc/[ndc]', { ndc: pkg.ndc })}
 									data-nav-title={styledName(pkg.title)}
-									title="NDC11 {formatNdc(pkg.ndc)}">{tenDigit(pkg.ndc, pkg.zeroSegment) ?? formatNdc(pkg.ndc)}</a
+									title="NDC11 {formatNdc(pkg.ndc)}"
+									>{tenDigit(pkg.ndc, pkg.zeroSegment) ?? formatNdc(pkg.ndc)}</a
 								>
 								{#if pkg.zeroBasis && pkg.zeroBasis !== 'labeled'}<span
 										class="basis"
@@ -160,10 +167,14 @@ Shows the labeler's names and a table of its products, with a link to openFDA.
 							<td>
 								<div class="product-name">
 									{productNameCase(pkg.brandName ?? pkg.genericName ?? 'Unknown product')}
-									{#if pkg.strength}<span class="strength">{applyStrengthStyles(pkg.strength, strengthRules(), pkg.strengthForm)}</span>{/if}
+									{#if pkg.strength}<span class="strength"
+											>{applyStrengthStyles(pkg.strength, strengthRules(), pkg.strengthForm)}</span
+										>{/if}
 								</div>
 								<div class="package-detail">
-									{pkg.description ? packageDescriptionCase(pkg.description) : 'Package details unavailable'}
+									{pkg.description
+										? packageDescriptionCase(pkg.description)
+										: 'Package details unavailable'}
 								</div>
 							</td>
 							<td>
@@ -184,13 +195,49 @@ Shows the labeler's names and a table of its products, with a link to openFDA.
 </main>
 
 <style>
-	a {color: var(--color-accent-ink);}
-	.muted {color: var(--color-ink-muted);}
-	.product-name {font-weight: var(--weight-medium);}
-	.strength {margin-left: var(--space-1);font-weight: var(--weight-regular);color: var(--color-ink-muted);}
-	.package-detail {margin-top: 0.15rem;color: var(--color-ink-muted);}
-	.basis {margin-left: var(--space-1);color: var(--color-warning-ink);font-family: inherit;font-size: var(--text-xs);font-weight: var(--weight-medium);}
-	.grouping {display: inline-flex;align-items: center;gap: var(--space-2);margin: 0 0 var(--space-3);color: var(--color-ink-muted);font-size: var(--text-sm);}
-	.ndc a {margin-left: var(--space-1);}
-	.dose-form {font-size: var(--text-xs);font-weight: var(--weight-bold);letter-spacing: 0.03em;color: var(--color-ink-muted);text-decoration: none;white-space: nowrap;cursor: help;}
+	a {
+		color: var(--color-accent-ink);
+	}
+	.muted {
+		color: var(--color-ink-muted);
+	}
+	.product-name {
+		font-weight: var(--weight-medium);
+	}
+	.strength {
+		margin-left: var(--space-1);
+		font-weight: var(--weight-regular);
+		color: var(--color-ink-muted);
+	}
+	.package-detail {
+		margin-top: 0.15rem;
+		color: var(--color-ink-muted);
+	}
+	.basis {
+		margin-left: var(--space-1);
+		color: var(--color-warning-ink);
+		font-family: inherit;
+		font-size: var(--text-xs);
+		font-weight: var(--weight-medium);
+	}
+	.grouping {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin: 0 0 var(--space-3);
+		color: var(--color-ink-muted);
+		font-size: var(--text-sm);
+	}
+	.ndc a {
+		margin-left: var(--space-1);
+	}
+	.dose-form {
+		font-size: var(--text-xs);
+		font-weight: var(--weight-bold);
+		letter-spacing: 0.03em;
+		color: var(--color-ink-muted);
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: help;
+	}
 </style>

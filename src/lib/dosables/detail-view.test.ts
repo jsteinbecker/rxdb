@@ -35,6 +35,10 @@ test('byLabeler groups, largest first, falls back to labeler code', () => {
 	]);
 	assert.deepEqual(
 		groups.map((g) => [g.labeler, g.packages.length]),
-		[['Hospira', 2], ['Hikma', 1], ['Labeler 25021', 1]]
+		[
+			['Hospira', 2],
+			['Hikma', 1],
+			['Labeler 25021', 1]
+		]
 	);
 });

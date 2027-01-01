@@ -13,13 +13,13 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import type { LocalConceptView } from "#lib/curation/local-concept-view.ts";
-	import type { IonicRow } from "#lib/curation/local-concept-input.ts";
-	import { asConceptIngredient, diffIngredients, parseScdName } from "#lib/curation/local-concept.ts";
-	import RxCui from './RxCui.svelte';
-	import LocalConceptDiff from './LocalConceptDiff.svelte';
+      import type {LocalConceptView} from '#lib/curation/local-concept-view.ts';
+      import type {IonicRow} from '#lib/curation/local-concept-input.ts';
+      import {asConceptIngredient, diffIngredients, parseScdName} from '#lib/curation/local-concept.ts';
+      import RxCui from './RxCui.svelte';
+      import LocalConceptDiff from './LocalConceptDiff.svelte';
 
-	interface Props {
+      interface Props {
 		/** The resolved local concept for this package. */
 		localConcept: LocalConceptView;
 		/** RxNorm's name for this NDC's own concept ("RxNorm says"). */
@@ -27,11 +27,7 @@ Usage:
 		/** The superseded SCD, for a derived SBD whose own RxCUI is not the one mapped. @default null */
 		scdRxcui?: string | null;
 	}
-	let {
-		localConcept,
-		rxnormName,
-		scdRxcui = null
-	}: Props = $props();
+	let { localConcept, rxnormName, scdRxcui = null }: Props = $props();
 
 	const supersededRxcui = $derived(
 		localConcept.derived
@@ -51,7 +47,9 @@ Usage:
 
 <div class="local-concept">
 	<p class="badge">
-		{#if supersededRxcui}Local concept · supersedes RxCUI <RxCui rxcui={supersededRxcui} />{:else}Local concept · not in RxNorm{/if}
+		{#if supersededRxcui}Local concept · supersedes RxCUI <RxCui
+				rxcui={supersededRxcui}
+			/>{:else}Local concept · not in RxNorm{/if}
 		{#if localConcept.derived}· derived from <span class="mono">{localConcept.code}</span> SCD{/if}
 	</p>
 	<p class="name">

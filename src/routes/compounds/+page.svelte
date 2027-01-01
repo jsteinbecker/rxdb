@@ -6,15 +6,15 @@ Lists the compounds as shared `RowList` / `ListRow` rows, each linked by its slu
 creates new ones (`?/create`).
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import { enhance } from '$app/forms';
-	import PageHeader from '#lib/components/PageHeader.svelte';
-	import { Badge, Button } from '#lib/components/ui/index.ts';
-	import { RowList, ListRow } from '#lib/components/list/index.ts';
-	import { resolve } from '$app/paths';
-	import { INJECTION_ROUTES } from '#lib/labels/reconstitution-terms.ts';
+      import type {PageProps} from './$types';
+      import {enhance} from '$app/forms';
+      import PageHeader from '#lib/components/PageHeader.svelte';
+      import {Badge, Button} from '#lib/components/ui/index.ts';
+      import {ListRow, RowList} from '#lib/components/list/index.ts';
+      import {resolve} from '$app/paths';
+      import {INJECTION_ROUTES} from '#lib/labels/reconstitution-terms.ts';
 
-	let { data, form }: PageProps = $props();
+      let { data, form }: PageProps = $props();
 	const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? '' : 's'}`;
 </script>
 
@@ -37,7 +37,8 @@ creates new ones (`?/create`).
 		</label>
 		<Button variant="primary">+ Compound</Button>
 		<span class="hint">
-			Named automatically from its components — rules in <a href={resolve('/settings/naming')}>Settings</a
+			Named automatically from its components — rules in <a href={resolve('/settings/naming')}
+				>Settings</a
 			>.
 		</span>
 	</form>

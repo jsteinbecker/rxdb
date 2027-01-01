@@ -77,7 +77,10 @@ function sizeVolumeMl(size: GrossStrengthSource['size']): number | null {
  * The package's volume in mL that a concentration can be multiplied by, or null.
  * `concentrationMgPerMl` lets a formulary item's total (`10000 MG`) imply it.
  */
-export function packageVolumeMl(source: GrossStrengthSource, concentrationMgPerMl?: number | null): number | null {
+export function packageVolumeMl(
+	source: GrossStrengthSource,
+	concentrationMgPerMl?: number | null
+): number | null {
 	const fromItem = () => {
 		const volume = itemVolumeMl(source.itemName);
 		if (volume) return volume;
@@ -94,7 +97,10 @@ export function packageVolumeMl(source: GrossStrengthSource, concentrationMgPerM
 }
 
 /** `100 mg/mL` in a 100 mL vial → `10000 mg/100 mL`; a dry-fill powder → `10000 mg`. */
-export function grossStrength(strength: string | null, source: GrossStrengthSource): GrossStrength | null {
+export function grossStrength(
+	strength: string | null,
+	source: GrossStrengthSource
+): GrossStrength | null {
 	if (!strength) return null;
 	const parsed = parseStrengthParts(strength);
 	const perMl = parsed ? mlPer(parsed.perUnit) : null;
@@ -104,10 +110,17 @@ export function grossStrength(strength: string | null, source: GrossStrengthSour
 		// identity: 25 g in 50, 250 and 500 mL are distinct presentations.
 		const oral = isOralSuspensionPowder(source.doseForm);
 		const fill = oral ? packageVolumeMl(source) : sizeVolumeMl(source.size);
-		const liquid = !source.isDryFill && !/powder|lyophilized/i.test(source.doseForm ?? '') &&
+		const liquid =
+			!source.isDryFill &&
+			!/powder|lyophilized/i.test(source.doseForm ?? '') &&
 			/\b(?:injection|solution)\b/i.test(source.doseForm ?? '');
-		if (fill && (oral || liquid) &&
-			!parsed.perUnit && Number(parsed.per) === 1 && /^(?:g|mg|mcg|ug|meq)$/i.test(parsed.unit))
+		if (
+			fill &&
+			(oral || liquid) &&
+			!parsed.perUnit &&
+			Number(parsed.per) === 1 &&
+			/^(?:g|mg|mcg|ug|meq)$/i.test(parsed.unit)
+		)
 			return { strength: `${parsed.value} ${parsed.unit}/${amount(fill)} mL`, basis: 'gross' };
 		return { strength, basis: 'as-is' };
 	}
@@ -118,8 +131,10 @@ export function grossStrength(strength: string | null, source: GrossStrengthSour
 	const total = (Number(parsed.value) * volume) / (Number(parsed.per) * perMl);
 	const unit = parsed.unit;
 	return {
-		strength: source.isDryFill && !isOralSuspensionPowder(source.doseForm)
-			? `${amount(total)} ${unit}` : `${amount(total)} ${unit}/${amount(volume)} mL`,
+		strength:
+			source.isDryFill && !isOralSuspensionPowder(source.doseForm)
+				? `${amount(total)} ${unit}`
+				: `${amount(total)} ${unit}/${amount(volume)} mL`,
 		basis: 'gross'
 	};
 }

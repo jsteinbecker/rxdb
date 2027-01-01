@@ -5,13 +5,13 @@
 For checking pill rendering by eye; not linked from the app.
 -->
 <script lang="ts">
-	import { page } from '$app/state';
-	import PillMockup from '#lib/components/PillMockup.svelte';
-	import { ILN_DOC_EXAMPLES } from '#lib/imprints/iln-doc-examples.ts';
-	import { SHAPES } from '#lib/imprints/shapes.ts';
-	import type { PillAppearance } from "#lib/labels/spl-characteristics.ts";
+      import {page} from '$app/state';
+      import PillMockup from '#lib/components/PillMockup.svelte';
+      import {ILN_DOC_EXAMPLES} from '#lib/imprints/iln-doc-examples.ts';
+      import {SHAPES} from '#lib/imprints/shapes.ts';
+      import type {PillAppearance} from '#lib/labels/spl-characteristics.ts';
 
-	const appearance = (shape: string, colors: string[], iln: string | null): PillAppearance => ({
+      const appearance = (shape: string, colors: string[], iln: string | null): PillAppearance => ({
 		productCode: null,
 		colors,
 		colorText: null,
@@ -25,7 +25,11 @@ For checking pill rendering by eye; not linked from the app.
 	});
 
 	const items = [
-		...ILN_DOC_EXAMPLES.map((e) => ({ ...e, key: `example-${e.id}`, a: appearance(e.shape, e.colors, e.iln) })),
+		...ILN_DOC_EXAMPLES.map((e) => ({
+			...e,
+			key: `example-${e.id}`,
+			a: appearance(e.shape, e.colors, e.iln)
+		})),
 		...SHAPES.map((s) => ({
 			key: `shape-${s.id.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
 			iln: 'F: "ABC" ; B: blank',
@@ -67,19 +71,37 @@ For checking pill rendering by eye; not linked from the app.
 </script>
 
 <main>
-<div class="gallery">
-	{#each shown as item (item.key)}
-		<figure data-key={item.key}>
-			<PillMockup appearance={item.a} doseForm={item.doseForm} size={140} />
-			<figcaption><code>{item.iln}</code><span>{item.note}</span></figcaption>
-		</figure>
-	{/each}
-</div>
+	<div class="gallery">
+		{#each shown as item (item.key)}
+			<figure data-key={item.key}>
+				<PillMockup appearance={item.a} doseForm={item.doseForm} size={140} />
+				<figcaption><code>{item.iln}</code><span>{item.note}</span></figcaption>
+			</figure>
+		{/each}
+	</div>
 </main>
 
 <style>
-	.gallery {display: flex;flex-wrap: wrap;gap: 16px;}
-	figure {margin: 0;padding: 12px;border: 1px solid #ddd;border-radius: 8px;max-width: 440px;}
-	figcaption {display: flex;flex-direction: column;gap: 4px;margin-top: 8px;font-size: 12px;}
-	figcaption span {color: #555;}
+	.gallery {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+	}
+	figure {
+		margin: 0;
+		padding: 12px;
+		border: 1px solid #ddd;
+		border-radius: 8px;
+		max-width: 440px;
+	}
+	figcaption {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin-top: 8px;
+		font-size: 12px;
+	}
+	figcaption span {
+		color: #555;
+	}
 </style>

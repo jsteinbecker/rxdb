@@ -59,12 +59,7 @@ import type { LabelScope } from './label-relevance';
 import { toMg } from '../medication/units';
 
 export type DoseFormEvidenceKind =
-	| 'declaration'
-	| 'description'
-	| 'preparation'
-	| 'reconstitution-table'
-	| 'rxnorm'
-	| 'route';
+	'declaration' | 'description' | 'preparation' | 'reconstitution-table' | 'rxnorm' | 'route';
 
 export interface DoseFormEvidence {
 	kind: DoseFormEvidenceKind;
@@ -394,10 +389,7 @@ const SUSPENSION_WORD =
 	/\bsuspen(?:sion|sions|ded|d)\b|\bresuspend|\bshake\s+well\b|\bmilky\b|\bliposom|\bdispersion\b|\bopaque\b|\bparticles?\b|\bmicrospheres?\b|\bemulsion\b|\bcolloid/i;
 const INTRAVENOUS = /\bintravenous(?:ly)?\b|^IV$/i;
 
-function correctSuspensionCoding(
-	form: string,
-	input: DoseFormInput
-): DoseFormCorrection | null {
+function correctSuspensionCoding(form: string, input: DoseFormInput): DoseFormCorrection | null {
 	const from = normalize(form);
 	const match = SUSPENSION_POWDER.exec(from);
 	if (!match) return null;
@@ -406,7 +398,10 @@ function correctSuspensionCoding(
 	const sources = { ...input.identity, ...input.instructions, ...(input.supplied ?? {}) };
 	// Titles generated from the coding ("… injection, powder, lyophilized, for
 	// suspension [Mylan]") repeat the error rather than evidence it.
-	const echo = new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/, /g, ',\\s*'), 'gi');
+	const echo = new RegExp(
+		from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/, /g, ',\\s*'),
+		'gi'
+	);
 	const cleaned = (text: string) => text.replace(echo, ' ').replace(DILUENT, ' ');
 	if (findFirst(sources, SUSPENSION_WORD, cleaned)) return null;
 	const evidence: DoseFormEvidence[] = [

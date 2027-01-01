@@ -4,9 +4,9 @@ import {
 	genericName,
 	injectionRoutes,
 	readable,
+	type Vial,
 	vialCombinations,
-	vialContent,
-	type Vial
+	vialContent
 } from './generic-components';
 import { rational, type Rational } from '../medication/rational';
 
@@ -17,7 +17,12 @@ const show = (combos: ReturnType<typeof vialCombinations>) =>
 	combos.map((c) => c.picks.map((p) => `${p.count}x${p.packageId}`).join('+'));
 
 test('2 g of ampicillin: exact fills, fewest vials first', () => {
-	assert.deepEqual(show(vialCombinations(r(2000), 'mg', amp)), ['1x2g', '2x1g', '1x1g+2x500', '4x500']);
+	assert.deepEqual(show(vialCombinations(r(2000), 'mg', amp)), [
+		'1x2g',
+		'2x1g',
+		'1x1g+2x500',
+		'4x500'
+	]);
 });
 
 test('an odd dose overfills with the least waste', () => {
@@ -44,11 +49,20 @@ test('duplicate strengths count once, the first listed wins', () => {
 test('vial content reads single dry fills in mg', () => {
 	assert.deepEqual(vialContent([{ name: 'AMPICILLIN SODIUM', strength: '1 g' }])?.amount, r(1000));
 	assert.equal(vialContent([{ name: 'X', strength: '100 mg/mL' }]), null);
-	assert.equal(vialContent([{ name: 'A', strength: '1 g' }, { name: 'B', strength: '1 g' }]), null);
+	assert.equal(
+		vialContent([
+			{ name: 'A', strength: '1 g' },
+			{ name: 'B', strength: '1 g' }
+		]),
+		null
+	);
 });
 
 test('generic names and routes', () => {
-	assert.equal(genericName([{ name: 'TAZOBACTAM' }, { name: 'PIPERACILLIN' }]), 'Piperacillin / Tazobactam');
+	assert.equal(
+		genericName([{ name: 'TAZOBACTAM' }, { name: 'PIPERACILLIN' }]),
+		'Piperacillin / Tazobactam'
+	);
 	assert.deepEqual(injectionRoutes(['INTRAMUSCULAR', 'INTRAVENOUS', 'ORAL']), ['IM', 'IV']);
 });
 

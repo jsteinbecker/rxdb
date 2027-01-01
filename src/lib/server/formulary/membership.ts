@@ -5,7 +5,12 @@
  * @module
  */
 import { quantifiedScdName } from '#lib/medication/quantified-scd.ts';
-import { dosableStrengthStyle, effectiveStrengthStyle, itemName, itemStrengthStyle } from '#lib/formulary/item-name.ts';
+import {
+	dosableStrengthStyle,
+	effectiveStrengthStyle,
+	itemName,
+	itemStrengthStyle
+} from '#lib/formulary/item-name.ts';
 import type { ItemStrengthStyle } from '#lib/medication/strength-style.ts';
 import { DOSABLE_STRENGTH_STYLES, scopeStrengthStyles } from './strength-styles';
 import { releasePeriod } from '#lib/medication/time-release.ts';
@@ -14,12 +19,12 @@ import type { LocalConceptView } from '../../curation/local-concept-view';
 import type { ExternalPackage, RxConcept } from '../../catalog/types';
 import { exclusionReason } from '../../catalog/package-facts';
 import {
+	type ImportMask,
 	maskInputOf,
 	maskInputOfRow,
-	masksFor,
-	matchingMask,
 	maskReason,
-	type ImportMask
+	masksFor,
+	matchingMask
 } from '../../formulary/import-masks';
 import { formularyRows } from './read';
 import { persistCollection } from '../catalog/entity-store';
@@ -27,11 +32,11 @@ import { seedBrands } from './brand-tag-store';
 import { localConceptsByRxcui } from '../curation/local-concept-view';
 import { localConceptsByProduct } from '../curation/local-concept-store';
 import { productKeyOf } from '../../catalog/unmapped-products';
+import { type LoadTarget, targetValue } from '#lib/catalog/load-target.ts';
 
 export const DEFAULT_FORMULARY = 'Default formulary';
 const ORIGIN = 'formulary_origin';
 
-import { targetValue, type LoadTarget } from '#lib/catalog/load-target.ts';
 export { targetValue, type LoadTarget };
 export type LoadResult = {
 	formularyItemId: string;
@@ -186,7 +191,11 @@ export async function loadToFormulary(
 						package: {
 							entity: {
 								externalIdentifiers: {
-									some: { namespace: 'ndc11', normalizedValue: { in: [...maskedNdcs] }, validTo: null }
+									some: {
+										namespace: 'ndc11',
+										normalizedValue: { in: [...maskedNdcs] },
+										validTo: null
+									}
 								}
 							}
 						}
@@ -376,7 +385,11 @@ export async function loadedItems(db: PrismaClient, scopeId: string): Promise<Lo
 		return {
 			formularyItemId: item.id,
 			slug: item.slug,
-			displayName: itemName(baseName, { ...item, strengthStyle: effectiveStrengthStyle(item) }, styles),
+			displayName: itemName(
+				baseName,
+				{ ...item, strengthStyle: effectiveStrengthStyle(item) },
+				styles
+			),
 			sourceName: quantifiedScdName(baseName),
 			nameOverride: item.nameOverride,
 			strengthStyle: itemStrengthStyle(item),
@@ -459,7 +472,11 @@ export async function applyItemMasks(
 	const masked = rows.filter((row) => matchingMask(maskInputOfRow(row), itemMasks));
 	if (!masked.length) return [];
 	await db.formularyItemPackage.updateMany({
-		where: { formularyItemId, validTo: null, packageId: { in: masked.map((row) => row.packageId) } },
+		where: {
+			formularyItemId,
+			validTo: null,
+			packageId: { in: masked.map((row) => row.packageId) }
+		},
 		data: { validTo: new Date() }
 	});
 	return masked.map((row) => row.ndc);

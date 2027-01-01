@@ -6,8 +6,8 @@ import {
 	parseStrengthStyles,
 	ruleFor,
 	ruleKey,
-	styleStrength,
 	stylesForItem,
+	styleStrength,
 	withEquivalentForms
 } from './strength-style';
 
@@ -172,7 +172,12 @@ test('weight-in-weight and volume-in-volume strengths read as percentages', () =
 test('a rule naming companion ingredients applies only in that combination, and beats a plain one', () => {
 	const rules = parseStrengthStyles([
 		{ ingredient: 'epinephrine', style: 'percent', doseForm: null },
-		{ ingredient: 'epinephrine', withIngredients: ['lidocaine'], style: 'ratio', doseForm: 'Injection' },
+		{
+			ingredient: 'epinephrine',
+			withIngredients: ['lidocaine'],
+			style: 'ratio',
+			doseForm: 'Injection'
+		},
 		{ ingredient: 'lidocaine', style: 'percent', doseForm: 'Injection' }
 	]);
 	assert.equal(
@@ -187,20 +192,31 @@ test('a rule naming companion ingredients applies only in that combination, and 
 		'EPINEPHrine 0.01% Injectable Solution'
 	);
 	assert.equal(
-		applyStrengthStyles('articaine hydrochloride 40 MG/ML / EPINEPHrine 0.01 MG/ML Injectable Solution', rules),
+		applyStrengthStyles(
+			'articaine hydrochloride 40 MG/ML / EPINEPHrine 0.01 MG/ML Injectable Solution',
+			rules
+		),
 		'articaine hydrochloride 40 MG/ML / EPINEPHrine 0.001% Injectable Solution'
 	);
 	assert.equal(
 		ruleFor(rules, 'epinephrine', 'Injectable Solution', ['lidocaine hydrochloride'])?.style,
 		'ratio'
 	);
-	assert.equal(ruleFor(rules, 'epinephrine', 'Injectable Solution', ['articaine'])?.style, 'percent');
+	assert.equal(
+		ruleFor(rules, 'epinephrine', 'Injectable Solution', ['articaine'])?.style,
+		'percent'
+	);
 });
 
 test('companion ingredients are part of a rule key, so both rules can be kept', () => {
 	const rules = parseStrengthStyles([
 		{ ingredient: 'epinephrine', style: 'percent', doseForm: 'Injection' },
-		{ ingredient: 'epinephrine', withIngredients: ['  Lidocaine ', 'lidocaine', ''], style: 'ratio', doseForm: 'Injection' }
+		{
+			ingredient: 'epinephrine',
+			withIngredients: ['  Lidocaine ', 'lidocaine', ''],
+			style: 'ratio',
+			doseForm: 'Injection'
+		}
 	]);
 	assert.equal(rules.length, 2);
 	assert.deepEqual(rules[1].withIngredients, ['Lidocaine']);
@@ -215,7 +231,7 @@ test('styleStrength restates a single stored strength, or gives null', () => {
 	assert.equal(styleStrength('1 mg/mL', 'ratio'), '1:1,000');
 	assert.equal(styleStrength('2 mEq/mL', 'percent'), null);
 	assert.equal(styleStrength('500 mg', 'percent'), null);
-	assert.equal(styleStrength('5000 [USP\'U]/mL', 'percent'), null);
+	assert.equal(styleStrength("5000 [USP'U]/mL", 'percent'), null);
 	assert.equal(styleStrength(null, 'percent'), null);
 	// A ratio below 1:1 is not a ratio anyone writes.
 	assert.equal(styleStrength('2 g/mL', 'ratio'), null);
@@ -242,7 +258,10 @@ test('formContext gathers the form a title ends in, the label form and routes', 
 	);
 	assert.equal(formContext(null, 'INJECTION, SOLUTION'), 'INJECTION, SOLUTION');
 	// The label's form alone still matches a rule for "Injection".
-	assert.equal(ruleFor(RULES, 'epinephrine', formContext(null, 'INJECTION, SOLUTION'))?.style, 'ratio');
+	assert.equal(
+		ruleFor(RULES, 'epinephrine', formContext(null, 'INJECTION, SOLUTION'))?.style,
+		'ratio'
+	);
 });
 
 test('a strength list without a dose form takes the form from context', () => {
@@ -261,7 +280,9 @@ test('a dose form rule covers its downstream forms and their equivalence groups'
 		{ dimension: 'route', display: 'Solution', members: ['Injection', 'Cream'] }
 	];
 	const rules = withEquivalentForms(
-		parseStrengthStyles([{ ingredient: 'sodium chloride', style: 'percent', doseForm: 'Injection' }]),
+		parseStrengthStyles([
+			{ ingredient: 'sodium chloride', style: 'percent', doseForm: 'Injection' }
+		]),
 		groups
 	);
 	const covers = (form: string) => ruleFor(rules, 'sodium chloride', form)?.style ?? null;
@@ -276,7 +297,9 @@ test('a dose form rule covers its downstream forms and their equivalence groups'
 });
 
 test('a dose form rule is unwidened when no group reaches it', () => {
-	const groups = [{ dimension: 'doseForm', display: 'Solution', members: ['Injection, Solution', 'Solution'] }];
+	const groups = [
+		{ dimension: 'doseForm', display: 'Solution', members: ['Injection, Solution', 'Solution'] }
+	];
 	const [rule] = withEquivalentForms(
 		parseStrengthStyles([{ ingredient: 'sodium chloride', style: 'percent', doseForm: 'Cream' }]),
 		groups

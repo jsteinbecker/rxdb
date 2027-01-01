@@ -6,9 +6,9 @@ over Pharmacologic class on the left, Status and regulatory on the right, and th
 full-width sections under them.
 -->
 <script lang="ts">
-	import Bone from '../Bone.svelte';
+      import Bone from '../Bone.svelte';
 
-	interface Props {
+      interface Props {
 		/** The NDC from the URL, shown as the eyebrow code. */
 		ndc: string;
 		/** The product's name from the clicked link; '' shows a bone. @default '' */
@@ -22,7 +22,10 @@ full-width sections under them.
 	<section class="detail-section">
 		<div class="head"><Bone w="8rem" h="0.75rem" /></div>
 		<dl>
-			{#each widths.slice(0, rows) as w, i (i)}<Bone w="6rem" h="0.65rem" /><Bone {w} h="0.65rem" />{/each}
+			{#each widths.slice(0, rows) as w, i (i)}<Bone w="6rem" h="0.65rem" /><Bone
+					{w}
+					h="0.65rem"
+				/>{/each}
 		</dl>
 	</section>
 {/snippet}
@@ -31,7 +34,9 @@ full-width sections under them.
 <header>
 	<div class="text">
 		<p class="eyebrow">NDC <span class="mono">{ndc}</span></p>
-		<h1>{#if title}{title}{:else}<Bone w="58%" h="0.85em" />{/if}</h1>
+		<h1>
+			{#if title}{title}{:else}<Bone w="58%" h="0.85em" />{/if}
+		</h1>
 		<p class="meta"><Bone w="20rem" h="0.7rem" /></p>
 	</div>
 	<div class="actions"><Bone w="9.5rem" h="2.25rem" /><Bone w="2.25rem" h="2.25rem" /></div>
@@ -47,7 +52,10 @@ full-width sections under them.
 		{@render card(4)}
 	</div>
 	{#each ['14rem', '8rem'] as w, i (i)}
-		<section class="detail-section wide"><div class="head"><Bone {w} h="0.75rem" /></div><Bone w="40%" h="0.65rem" /></section>
+		<section class="detail-section wide">
+			<div class="head"><Bone {w} h="0.75rem" /></div>
+			<Bone w="40%" h="0.65rem" />
+		</section>
 	{/each}
 </div>
 

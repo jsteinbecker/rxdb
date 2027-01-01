@@ -4,17 +4,16 @@ Loading stand-in for the formulary overview: its header, the "View as" bar, the 
 toolbar and a few tree groups, at the page's own sizes.
 -->
 <script lang="ts">
-	import Bone from '../Bone.svelte';
-	import TextLine from '../TextLine.svelte';
-	import PageHeader from '../../PageHeader.svelte';
+      import Bone from '../Bone.svelte';
+      import TextLine from '../TextLine.svelte';
+      import PageHeader from '../../PageHeader.svelte';
 
-	interface Props {
+      interface Props {
 		/** The formulary's name, carried over from the page being left; '' shows a bone. @default '' */
 		scopeName?: string;
 	}
 	let { scopeName = '' }: Props = $props();
 </script>
-
 
 <PageHeader title="Formulary overview">
 	{#snippet eyebrow()}{#if scopeName}{scopeName}{:else}<Bone w="9rem" h="0.8em" />{/if}{/snippet}
@@ -46,7 +45,9 @@ toolbar and a few tree groups, at the page's own sizes.
 		<Bone w="4rem" h="1rem" round class="push" />
 	</div>
 	{#each Array(rows) as _, i (i)}
-		<div class="row"><Bone w="7rem" h="0.85rem" /><Bone w={['62%', '48%', '70%', '54%'][i]} h="0.85rem" /></div>
+		<div class="row">
+			<Bone w="7rem" h="0.85rem" /><Bone w={['62%', '48%', '70%', '54%'][i]} h="0.85rem" />
+		</div>
 	{/each}
 {/each}
 

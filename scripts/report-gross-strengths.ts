@@ -19,7 +19,10 @@ const db = new PrismaClient({
 });
 
 try {
-	const scopes = await db.scope.findMany({ where: { kind: 'formulary' }, select: { id: true, name: true } });
+	const scopes = await db.scope.findMany({
+		where: { kind: 'formulary' },
+		select: { id: true, name: true }
+	});
 	const lines: string[][] = [['scope', 'ndc', 'item', 'before', 'after', 'status']];
 	let changed = 0;
 	let flagged = 0;
@@ -43,7 +46,9 @@ try {
 	if (csv) for (const line of lines) console.log(line.map((v) => JSON.stringify(v)).join(','));
 	else {
 		for (const line of lines.slice(1)) console.log(line.join('  |  '));
-		console.log(`\n${changed} rows now read as gross contents; ${flagged} flagged (volume unknown).`);
+		console.log(
+			`\n${changed} rows now read as gross contents; ${flagged} flagged (volume unknown).`
+		);
 	}
 } finally {
 	await db.$disconnect();

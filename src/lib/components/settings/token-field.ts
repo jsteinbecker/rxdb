@@ -51,11 +51,18 @@ export const OPTIONAL_MARK = '*';
  * characters, delimiter. Group 1 is the `*` (or empty), group 2 the name.
  */
 export function tokenPattern(delimiters: readonly [string, string] = ['{', '}']): RegExp {
-	return new RegExp(`(${escape(OPTIONAL_MARK)}?)${escape(delimiters[0])}(\\w+)${escape(delimiters[1])}`, 'g');
+	return new RegExp(
+		`(${escape(OPTIONAL_MARK)}?)${escape(delimiters[0])}(\\w+)${escape(delimiters[1])}`,
+		'g'
+	);
 }
 
 /** Whether `name` appears in `value` as a token. */
-export function hasToken(value: string, name: string, delimiters: readonly [string, string] = ['{', '}']): boolean {
+export function hasToken(
+	value: string,
+	name: string,
+	delimiters: readonly [string, string] = ['{', '}']
+): boolean {
 	return [...value.matchAll(tokenPattern(delimiters))].some((match) => match[2] === name);
 }
 
@@ -68,7 +75,9 @@ export function toggleOptional(
 	name: string,
 	delimiters: readonly [string, string] = ['{', '}']
 ): string {
-	const matches = [...value.matchAll(tokenPattern(delimiters))].filter((match) => match[2] === name);
+	const matches = [...value.matchAll(tokenPattern(delimiters))].filter(
+		(match) => match[2] === name
+	);
 	const makeOptional = matches.some((match) => !match[1]);
 	const bare = `${delimiters[0]}${name}${delimiters[1]}`;
 	return value.replace(tokenPattern(delimiters), (whole, _mark: string, found: string) =>

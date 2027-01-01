@@ -1,6 +1,11 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { correctedIngredients, liquidConcentration, packageStrengthText, scdShownStrength } from './package-title';
+import {
+	correctedIngredients,
+	liquidConcentration,
+	packageStrengthText,
+	scdShownStrength
+} from './package-title';
 import { routeCode } from '../labels/route-code';
 
 const spl = (name: string, strength: string, basis = 'ingredient') => ({

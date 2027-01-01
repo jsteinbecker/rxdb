@@ -72,7 +72,8 @@ for (const name of SOURCES) {
 	const pixels = width * height;
 
 	const mean = [0, 0, 0];
-	for (let i = 0; i < pixels; i++) for (let c = 0; c < 3; c++) mean[c] += source.data[i * channels + c];
+	for (let i = 0; i < pixels; i++)
+		for (let c = 0; c < 3; c++) mean[c] += source.data[i * channels + c];
 	for (let c = 0; c < 3; c++) mean[c] /= pixels;
 	const lift = WHITE_LUM / (0.299 * mean[0] + 0.587 * mean[1] + 0.114 * mean[2]);
 
@@ -94,7 +95,13 @@ for (const name of SOURCES) {
 	await sharp(white, { raw: { width, height, channels: 3 } })
 		.jpeg({ quality: 82 })
 		.toFile(`static/textures/white/${name}.jpg`);
-	const hex = `#${mean.map((v) => clamp(v * lift).toString(16).padStart(2, '0')).join('')}`;
+	const hex = `#${mean
+		.map((v) =>
+			clamp(v * lift)
+				.toString(16)
+				.padStart(2, '0')
+		)
+		.join('')}`;
 	console.log(`${name}: ${width}×${height}, white ${hex}`);
 }
 

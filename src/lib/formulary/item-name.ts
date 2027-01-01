@@ -36,8 +36,7 @@ export function effectiveStrengthStyle(item: {
 	dosableComponents?: readonly { dosableComponent: { strengthStyle: string | null } }[];
 }): ItemStrengthStyle | null {
 	return (
-		parseItemStrengthStyle(item.strengthStyle) ??
-		dosableStrengthStyle(item.dosableComponents ?? [])
+		parseItemStrengthStyle(item.strengthStyle) ?? dosableStrengthStyle(item.dosableComponents ?? [])
 	);
 }
 
@@ -48,8 +47,9 @@ export const dosableStrengthStyle = (
 	links.map((link) => parseItemStrengthStyle(link.dosableComponent.strengthStyle)).find(Boolean) ??
 	null;
 
-export const itemStrengthStyle = (naming: Pick<ItemNaming, 'strengthStyle'>): ItemStrengthStyle | null =>
-	parseItemStrengthStyle(naming.strengthStyle);
+export const itemStrengthStyle = (
+	naming: Pick<ItemNaming, 'strengthStyle'>
+): ItemStrengthStyle | null => parseItemStrengthStyle(naming.strengthStyle);
 
 /** A user's replacement name ("Dextrose 12500 MG/250ML Injection"); blank clears it. */
 export function parseNameOverride(raw: unknown): { name: string | null } | { error: string } {

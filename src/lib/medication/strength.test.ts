@@ -56,7 +56,11 @@ test('SPL strength drops a container qualifier and a per-container denominator',
 		'5 g/1',
 		'5 g'
 	])
-		assert.deepEqual(parseStrengthParts(text), { value: '5', unit: 'g', per: '1', perUnit: '' }, text);
+		assert.deepEqual(
+			parseStrengthParts(text),
+			{ value: '5', unit: 'g', per: '1', perUnit: '' },
+			text
+		);
 });
 
 test('SPL strength keeps a volume denominator and a multi-count one', () => {
@@ -66,5 +70,12 @@ test('SPL strength keeps a volume denominator and a multi-count one', () => {
 });
 
 test('unitLabel spells units canonically', () => {
-	assert.deepEqual(['ML', 'ml', 'L', 'DL', 'MG', '[iU]'].map(unitLabel), ['mL', 'mL', 'L', 'dL', 'mg', '[iU]']);
+	assert.deepEqual(['ML', 'ml', 'L', 'DL', 'MG', '[iU]'].map(unitLabel), [
+		'mL',
+		'mL',
+		'L',
+		'dL',
+		'mg',
+		'[iU]'
+	]);
 });

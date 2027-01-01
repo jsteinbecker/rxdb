@@ -18,7 +18,11 @@ const CONTROL = 'button, a[href], [role="menuitem"], [role="menuitemradio"], sum
 
 /** Whether the control, or anything it sits in, is faded out of sight right now. */
 function hidden(control: Element): boolean {
-	for (let node: Element | null = control; node && node !== document.body; node = node.parentElement)
+	for (
+		let node: Element | null = control;
+		node && node !== document.body;
+		node = node.parentElement
+	)
 		if (Number(getComputedStyle(node).opacity) < 0.1) return true;
 	return false;
 }
@@ -32,7 +36,8 @@ export function installTapHover(): () => void {
 		const target = event.target instanceof Element ? event.target : null;
 		const control = target?.closest(CONTROL);
 		swallow = control && hidden(control) ? control : null;
-		for (const marked of document.querySelectorAll(`[${ATTRIBUTE}]`)) marked.removeAttribute(ATTRIBUTE);
+		for (const marked of document.querySelectorAll(`[${ATTRIBUTE}]`))
+			marked.removeAttribute(ATTRIBUTE);
 		for (let node = target; node && node !== document.documentElement; node = node.parentElement)
 			node.setAttribute(ATTRIBUTE, '');
 	};

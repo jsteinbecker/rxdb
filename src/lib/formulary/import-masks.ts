@@ -135,20 +135,29 @@ export function conditionMatches(item: MaskInput, condition: MaskCondition): boo
 		const value = condition.value;
 		const close = Math.abs(actual - value) < 1e-9;
 		switch (condition.op as MaskNumberOp) {
-			case 'lt': return actual < value && !close;
-			case 'lte': return actual < value || close;
-			case 'eq': return close;
-			case 'gte': return actual > value || close;
-			case 'gt': return actual > value && !close;
+			case 'lt':
+				return actual < value && !close;
+			case 'lte':
+				return actual < value || close;
+			case 'eq':
+				return close;
+			case 'gte':
+				return actual > value || close;
+			case 'gt':
+				return actual > value && !close;
 		}
 	}
 	const have = norm(String(actual));
 	const want = norm(String(condition.value));
 	switch (condition.op as MaskTextOp) {
-		case 'is': return have === want;
-		case 'isNot': return have !== want;
-		case 'contains': return have.includes(want);
-		case 'notContains': return !have.includes(want);
+		case 'is':
+			return have === want;
+		case 'isNot':
+			return have !== want;
+		case 'contains':
+			return have.includes(want);
+		case 'notContains':
+			return !have.includes(want);
 	}
 }
 
@@ -187,12 +196,21 @@ export function parseMaskCondition(value: unknown): MaskCondition | null {
 	}
 	if (type === 'number') {
 		const number = typeof raw.value === 'number' ? raw.value : Number(raw.value);
-		if (!Number.isFinite(number) || raw.value === '' || !NUMBER_OPS.some((entry) => entry.op === raw.op))
+		if (
+			!Number.isFinite(number) ||
+			raw.value === '' ||
+			!NUMBER_OPS.some((entry) => entry.op === raw.op)
+		)
 			return null;
 		return { field: raw.field as MaskNumberField, op: raw.op as MaskNumberOp, value: number };
 	}
 	if (type === 'boolean') {
-		const flag = raw.value === true || raw.value === 'true' ? true : raw.value === false || raw.value === 'false' ? false : null;
+		const flag =
+			raw.value === true || raw.value === 'true'
+				? true
+				: raw.value === false || raw.value === 'false'
+					? false
+					: null;
 		return flag === null ? null : { field: raw.field as MaskBooleanField, op: 'is', value: flag };
 	}
 	return null;
@@ -234,7 +252,8 @@ export function describeMask(mask: ImportMask): string {
 	return mask.conditions
 		.map((condition) => {
 			const field = MASK_FIELDS.find((entry) => entry.field === condition.field)!;
-			if (typeof condition.value === 'boolean') return `${field.label.toLowerCase()} is ${condition.value ? 'yes' : 'no'}`;
+			if (typeof condition.value === 'boolean')
+				return `${field.label.toLowerCase()} is ${condition.value ? 'yes' : 'no'}`;
 			const op =
 				typeof condition.value === 'number'
 					? NUMBER_OPS.find((entry) => entry.op === condition.op)!.label
@@ -252,7 +271,8 @@ export function describeMask(mask: ImportMask): string {
 export function formatAmount(field: MaskField, value: number): string {
 	const round = (n: number) => String(Math.round(n * 1000) / 1000);
 	if (field === 'massMg') return value >= 1000 ? `${round(value / 1000)} g` : `${round(value)} mg`;
-	if (field === 'volumeMl') return value >= 1000 ? `${round(value / 1000)} L` : `${round(value)} mL`;
+	if (field === 'volumeMl')
+		return value >= 1000 ? `${round(value / 1000)} L` : `${round(value)} mL`;
 	return round(value);
 }
 
@@ -317,10 +337,12 @@ export function maskSuggestions(
 					value
 				});
 		}
-		if (pkg.size?.container) add(pkg.size.container, { field: 'container', op: 'is', value: pkg.size.container });
+		if (pkg.size?.container)
+			add(pkg.size.container, { field: 'container', op: 'is', value: pkg.size.container });
 		if (pkg.size && pkg.size.packQty > 1)
 			add(`Packs of ${pkg.size.packQty}`, { field: 'packQty', op: 'eq', value: pkg.size.packQty });
-		if (maskValue(pkg, 'addVantage') === true) add('ADD-Vantage', { field: 'addVantage', op: 'is', value: true });
+		if (maskValue(pkg, 'addVantage') === true)
+			add('ADD-Vantage', { field: 'addVantage', op: 'is', value: true });
 		if (pkg.isMultiDose === true) add('Multi-dose', { field: 'multiDose', op: 'is', value: true });
 	}
 	return [...out.values()];

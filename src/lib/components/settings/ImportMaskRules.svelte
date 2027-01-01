@@ -15,16 +15,12 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import { Button } from '#lib/components/ui/index.ts';
-	import { describeMask, type ImportMask } from '#lib/formulary/import-masks.ts';
-	import MaskConditionsEditor, {
-		blankDraft,
-		toDraft,
-		type MaskDraft
-	} from './MaskConditionsEditor.svelte';
+      import {enhance} from '$app/forms';
+      import {Button} from '#lib/components/ui/index.ts';
+      import {describeMask, type ImportMask} from '#lib/formulary/import-masks.ts';
+      import MaskConditionsEditor, {blankDraft, type MaskDraft, toDraft} from './MaskConditionsEditor.svelte';
 
-	interface Props {
+      interface Props {
 		/** The saved masks, in order. */
 		masks: ImportMask[];
 		/** Dose forms across the formulary, offered as suggestions for the dose form field. */
@@ -33,7 +29,6 @@ Usage:
 		message?: string | null;
 	}
 	let { masks, doseForms, message = null }: Props = $props();
-
 
 	let formOpen = $state(false);
 	let editingId = $state<string | null>(null);
@@ -68,7 +63,9 @@ Usage:
 		})
 	);
 	const complete = $derived(
-		name.trim() !== '' && conditions.length > 0 && conditions.every((draft) => draft.value.trim() !== '')
+		name.trim() !== '' &&
+			conditions.length > 0 &&
+			conditions.every((draft) => draft.value.trim() !== '')
 	);
 </script>
 
@@ -82,7 +79,9 @@ Usage:
 					<span class="rule">
 						{#if mask.items.length}
 							Only on
-							{#each mask.items as item, index (item.id)}{index ? ', ' : ''}<a href="/formulary/items/{item.id}">{item.name}</a>{/each}
+							{#each mask.items as item, index (item.id)}{index ? ', ' : ''}<a
+									href="/formulary/items/{item.id}">{item.name}</a
+								>{/each}
 						{:else}
 							Every item
 						{/if}
@@ -91,7 +90,10 @@ Usage:
 				<form method="POST" action="?/toggleMask" use:enhance>
 					<input type="hidden" name="id" value={mask.id} />
 					<input type="hidden" name="enabled" value={String(!mask.enabled)} />
-					<button class="link" title={mask.enabled ? 'Stop applying this mask' : 'Apply this mask again'}>
+					<button
+						class="link"
+						title={mask.enabled ? 'Stop applying this mask' : 'Apply this mask again'}
+					>
 						{mask.enabled ? 'On' : 'Off'}
 					</button>
 				</form>

@@ -6,13 +6,13 @@ Shows `DatabaseSize` (live) and a danger zone that clears every loaded item, cat
 history and setting after the formulary's name is typed. Posts to `?/clear`.
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import { enhance } from '$app/forms';
-	import { Button, Card } from '#lib/components/ui/index.ts';
-	import DatabaseSize from '#lib/components/DatabaseSize.svelte';
-	import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
+      import type {PageProps} from './$types';
+      import {enhance} from '$app/forms';
+      import {Button, Card} from '#lib/components/ui/index.ts';
+      import DatabaseSize from '#lib/components/DatabaseSize.svelte';
+      import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
 
-	let { data, form }: PageProps = $props();
+      let { data, form }: PageProps = $props();
 
 	let clearOpen = $state(false);
 	let confirmName = $state('');
@@ -25,80 +25,80 @@ history and setting after the formulary's name is typed. Posts to `?/clear`.
 <SettingsSection slug="data">
 	<DatabaseSize />
 
-		<Card title="Danger zone" tone="danger">
-			<div class="row between">
-				<div>
-					<strong>Clear formulary</strong>
-					<p class="hint">
-						Deletes everything saved — all {plural(data.itemCount, 'loaded item')}, catalog data, history,
-						and settings. This cannot be undone.
+	<Card title="Danger zone" tone="danger">
+		<div class="row between">
+			<div>
+				<strong>Clear formulary</strong>
+				<p class="hint">
+					Deletes everything saved — all {plural(data.itemCount, 'loaded item')}, catalog data,
+					history, and settings. This cannot be undone.
+				</p>
+			</div>
+			{#if !clearOpen}
+				<Button type="button" variant="danger" onclick={() => (clearOpen = true)}
+					>Clear formulary…</Button
+				>
+			{/if}
+		</div>
+
+		{#if form && 'cleared' in form && form.cleared}
+			<p class="notice" role="status">
+				Formulary cleared · {plural(form.cleared.itemsRemoved, 'item')} removed, {plural(
+					form.cleared.packagesUnlinked,
+					'package'
+				)} unlinked.
+			</p>
+		{/if}
+
+		{#if clearOpen}
+			<form
+				class="confirm"
+				method="POST"
+				action="?/clear"
+				use:enhance={() => {
+					clearing = true;
+					clearError = null;
+					return async ({ result, update }) => {
+						await update();
+						clearing = false;
+						if (result.type === 'error')
+							clearError = 'The formulary could not be cleared. Try again.';
+						if (result.type === 'success') {
+							clearOpen = false;
+							confirmName = '';
+						}
+					};
+				}}
+			>
+				<label class="field">
+					<span class="field-label">
+						This cannot be undone from here. Type <strong>{data.scope.name}</strong> to confirm.
+					</span>
+					<input name="confirmName" bind:value={confirmName} autocomplete="off" />
+				</label>
+				{#if clearError || (form && 'message' in form && form.message)}
+					<p class="notice error" role="alert">
+						{clearError ?? (form && 'message' in form ? form.message : '')}
 					</p>
-				</div>
-				{#if !clearOpen}
+				{/if}
+				<div class="row">
+					<Button
+						variant="danger-solid"
+						disabled={clearing || confirmName.trim() !== data.scope.name}
+						>{clearing ? 'Clearing…' : 'Clear formulary'}</Button
+					>
 					<Button
 						type="button"
-						variant="danger"
-						onclick={() => (clearOpen = true)}>Clear formulary…</Button
+						variant="ghost"
+						onclick={() => {
+							clearOpen = false;
+							confirmName = '';
+						}}>Cancel</Button
 					>
-				{/if}
-			</div>
-
-			{#if form && 'cleared' in form && form.cleared}
-				<p class="notice" role="status">
-					Formulary cleared · {plural(form.cleared.itemsRemoved, 'item')} removed, {plural(
-						form.cleared.packagesUnlinked,
-						'package'
-					)} unlinked.
-				</p>
-			{/if}
-
-			{#if clearOpen}
-				<form
-					class="confirm"
-					method="POST"
-					action="?/clear"
-					use:enhance={() => {
-						clearing = true;
-						clearError = null;
-						return async ({ result, update }) => {
-							await update();
-							clearing = false;
-							if (result.type === 'error')
-								clearError = 'The formulary could not be cleared. Try again.';
-							if (result.type === 'success') {
-								clearOpen = false;
-								confirmName = '';
-							}
-						};
-					}}
-				>
-					<label class="field">
-						<span class="field-label">
-							This cannot be undone from here. Type <strong>{data.scope.name}</strong> to confirm.
-						</span>
-						<input name="confirmName" bind:value={confirmName} autocomplete="off" />
-					</label>
-					{#if clearError || (form && 'message' in form && form.message)}
-						<p class="notice error" role="alert">{clearError ?? (form && 'message' in form ? form.message : '')}</p>
-					{/if}
-					<div class="row">
-						<Button
-							variant="danger-solid"
-							disabled={clearing || confirmName.trim() !== data.scope.name}
-							>{clearing ? 'Clearing…' : 'Clear formulary'}</Button
-						>
-						<Button
-							type="button"
-							variant="ghost"
-							onclick={() => {
-								clearOpen = false;
-								confirmName = '';
-							}}>Cancel</Button
-						>
-					</div>
-				</form>
-			{/if}
-		</Card>
+				</div>
+			</form>
+		{/if}
+	</Card>
 </SettingsSection>
 
 <style>

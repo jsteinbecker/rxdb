@@ -72,7 +72,10 @@ const DILUENT_PATTERNS: [string | ((match: RegExpExecArray) => string), RegExp][
 	['SWFI', /(?:sterile\s+)?water\s+for\s+injection|sterile\s+water\b|\bS?WFI\b/gi],
 	['½NS', /0\.45\s*%\s*sodium\s+chloride(?:\s+injection)?/gi],
 	['NS', /(?:0\.9\s*%\s*)?sodium\s+chloride(?:\s+injection)?|normal\s+saline|\bNS\b/gi],
-	['D5W', /5\s*%\s*dextrose(?:\s+in\s+water)?(?:\s+injection)?|dextrose\s+5\s*%(?:\s+in\s+water)?|\bD5W\b/gi],
+	[
+		'D5W',
+		/5\s*%\s*dextrose(?:\s+in\s+water)?(?:\s+injection)?|dextrose\s+5\s*%(?:\s+in\s+water)?|\bD5W\b/gi
+	],
 	['LR', /lactated\s+ringer'?s?(?:\s+injection)?|\bLR\b/gi],
 	[
 		(match) => {

@@ -34,7 +34,8 @@ export const componentLabel = (component: {
 	route: string;
 }) => `${component.nameOverride ?? component.displayName} ${component.route}`;
 
-const numberOrNull = (value: { toString(): string } | null) => (value == null ? null : Number(value));
+const numberOrNull = (value: { toString(): string } | null) =>
+	value == null ? null : Number(value);
 
 /** The hand-set standard and alternative vial concentrations (mg/mL) of these components, by id. */
 export async function componentStandards(db: Db, scopeId: string, ids: string[]) {

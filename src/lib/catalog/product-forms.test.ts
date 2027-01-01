@@ -16,10 +16,19 @@ const pkg = (ndc: string, over: Partial<ProductFormInput> = {}): ProductFormInpu
 });
 
 test('a salt keys on its moiety; a hydrate drops its water; an electrolyte keeps its name', () => {
-	assert.equal(baseIngredient({ name: 'CEFEPIME HYDROCHLORIDE', moieties: [{ name: 'CEFEPIME' }] }), 'CEFEPIME');
-	assert.equal(baseIngredient({ name: 'AMOXICILLIN', moieties: [{ name: 'AMOXICILLIN ANHYDROUS' }] }), 'AMOXICILLIN');
 	assert.equal(
-		baseIngredient({ name: 'SODIUM CHLORIDE', moieties: [{ name: 'SODIUM CATION' }, { name: 'CHLORIDE ION' }] }),
+		baseIngredient({ name: 'CEFEPIME HYDROCHLORIDE', moieties: [{ name: 'CEFEPIME' }] }),
+		'CEFEPIME'
+	);
+	assert.equal(
+		baseIngredient({ name: 'AMOXICILLIN', moieties: [{ name: 'AMOXICILLIN ANHYDROUS' }] }),
+		'AMOXICILLIN'
+	);
+	assert.equal(
+		baseIngredient({
+			name: 'SODIUM CHLORIDE',
+			moieties: [{ name: 'SODIUM CATION' }, { name: 'CHLORIDE ION' }]
+		}),
 		'SODIUM CHLORIDE'
 	);
 });
@@ -72,14 +81,29 @@ test('strengths come from the SCD, attributed to the base, salt named as the bas
 });
 
 test('routes come from the listing and the labels; prep is kept per route', () => {
-	const im = { vialMassMg: 1000, diluentMl: 2.1, diluents: [], routes: ['IM' as const], concentrations: [{ name: null, mgPerMl: 350 }] };
-	const iv = { vialMassMg: 1000, diluentMl: 9.6, diluents: [], routes: ['IV' as const], concentrations: [{ name: null, mgPerMl: 100 }] };
+	const im = {
+		vialMassMg: 1000,
+		diluentMl: 2.1,
+		diluents: [],
+		routes: ['IM' as const],
+		concentrations: [{ name: null, mgPerMl: 350 }]
+	};
+	const iv = {
+		vialMassMg: 1000,
+		diluentMl: 9.6,
+		diluents: [],
+		routes: ['IV' as const],
+		concentrations: [{ name: null, mgPerMl: 100 }]
+	};
 	const { forms } = buildProductForms([
 		pkg('1', { routes: ['INTRAVENOUS'], reconstitution: [im, iv] }),
 		pkg('2', { routes: ['INTRAVENOUS'], reconstitution: [iv] })
 	]);
 	assert.deepEqual(
-		forms[0].routes.map((r) => [r.route, r.preps.map((p) => [p.step.diluentMl, p.agreeing, p.stating])]),
+		forms[0].routes.map((r) => [
+			r.route,
+			r.preps.map((p) => [p.step.diluentMl, p.agreeing, p.stating])
+		]),
 		[
 			['IM', [[2.1, 1, 1]]],
 			['IV', [[9.6, 2, 2]]]
@@ -89,23 +113,42 @@ test('routes come from the listing and the labels; prep is kept per route', () =
 
 test('a salt name with no moiety coded folds into the base other labels give', () => {
 	const { forms } = buildProductForms([
-		pkg('1', { actives: [{ name: 'HYDROCODONE BITARTRATE', moieties: [{ name: 'HYDROCODONE' }] }] }),
+		pkg('1', {
+			actives: [{ name: 'HYDROCODONE BITARTRATE', moieties: [{ name: 'HYDROCODONE' }] }]
+		}),
 		pkg('2', { actives: [{ name: 'HYDROCODONE BITARTRATE', moieties: [] }] })
 	]);
-	assert.deepEqual(forms.map((f) => [f.ingredients, f.packageIds]), [[['HYDROCODONE'], ['p1', 'p2']]]);
+	assert.deepEqual(
+		forms.map((f) => [f.ingredients, f.packageIds]),
+		[[['HYDROCODONE'], ['p1', 'p2']]]
+	);
 });
 
 test('acid and salt spellings of one moiety share a form: clavulanic acid, clavulanate potassium', () => {
 	const tablet = 'TABLET, FILM COATED';
 	const amox = { name: 'AMOXICILLIN', moieties: [{ name: 'AMOXICILLIN ANHYDROUS' }] };
 	const { forms } = buildProductForms([
-		pkg('1', { doseForm: tablet, actives: [amox, { name: 'CLAVULANATE POTASSIUM', moieties: [{ name: 'CLAVULANIC ACID' }] }] }),
-		pkg('2', { doseForm: tablet, actives: [amox, { name: 'CLAVULANATE POTASSIUM', moieties: [] }] }),
+		pkg('1', {
+			doseForm: tablet,
+			actives: [amox, { name: 'CLAVULANATE POTASSIUM', moieties: [{ name: 'CLAVULANIC ACID' }] }]
+		}),
+		pkg('2', {
+			doseForm: tablet,
+			actives: [amox, { name: 'CLAVULANATE POTASSIUM', moieties: [] }]
+		}),
 		pkg('3', { doseForm: tablet, actives: [amox, { name: 'CLAVULANATE', moieties: [] }] })
 	]);
 	assert.deepEqual(
 		forms.map((f) => [f.ingredients, f.packageIds]),
-		[[['AMOXICILLIN', 'CLAVULANATE'], ['p1', 'p2', 'p3']]]
+		[
+			[
+				['AMOXICILLIN', 'CLAVULANATE'],
+				['p1', 'p2', 'p3']
+			]
+		]
 	);
-	assert.equal(baseIngredient({ name: 'CLAVULANATE POTASSIUM', moieties: [{ name: 'CLAVULANIC ACID' }] }), 'CLAVULANIC ACID');
+	assert.equal(
+		baseIngredient({ name: 'CLAVULANATE POTASSIUM', moieties: [{ name: 'CLAVULANIC ACID' }] }),
+		'CLAVULANIC ACID'
+	);
 });

@@ -1,59 +1,50 @@
-import { breadcrumb } from '#lib/breadcrumb.ts';
-import { dextroseName } from '#lib/medication/dextrose-name.ts';
-import { error, fail, redirect } from '@sveltejs/kit';
-import { prisma } from '#lib/server/infrastructure/database.ts';
-import { trackJob } from '#lib/server/infrastructure/jobs.ts';
+import {breadcrumb} from '#lib/breadcrumb.ts';
+import {dextroseName} from '#lib/medication/dextrose-name.ts';
+import {error, fail, redirect} from '@sveltejs/kit';
+import {prisma} from '#lib/server/infrastructure/database.ts';
+import {trackJob} from '#lib/server/infrastructure/jobs.ts';
 import {
-	defaultScope,
-	loadedItems,
-	localNamesOf,
-	removeFromFormulary,
-	applyItemMasks
+    applyItemMasks,
+    defaultScope,
+    loadedItems,
+    localNamesOf,
+    removeFromFormulary
 } from '#lib/server/formulary/membership.ts';
-import { maskInputOfRow, masksFor, parseImportMask } from '#lib/formulary/import-masks.ts';
-import { updateSettings } from '#lib/server/settings/store.ts';
-import { formularyRows } from '#lib/server/formulary/read.ts';
+import {maskInputOfRow, masksFor, parseImportMask} from '#lib/formulary/import-masks.ts';
+import {updateSettings} from '#lib/server/settings/store.ts';
+import {formularyRows} from '#lib/server/formulary/read.ts';
+import {addBrandTag, itemBrands, removeBrandTag, restoreBrandTag} from '#lib/server/formulary/brand-tag-store.ts';
+import {itemPackages, relatedItems} from '#lib/formulary/item.ts';
+import {parseBrandName} from '#lib/medication/brand-tags.ts';
+import {parseReleaseAbbreviation} from '#lib/medication/time-release.ts';
+import {parseNameOverride} from '#lib/formulary/item-name.ts';
+import {ingredientOrderKey, nameIngredients, parseIngredientOrder} from '#lib/medication/ingredient-order.ts';
+import {parseItemStrengthStyle} from '#lib/medication/strength-style.ts';
+import {parseSettings} from '#lib/formulary/settings.ts';
+import {projectRows} from '#lib/formulary/hierarchy.ts';
+import {summarizeItem} from '#lib/formulary/item-summary.ts';
+import {loadPackageSnapshots} from '../../../../lib/server/catalog/snapshot-store';
+import {loadStagedNode, rebuildProductForms} from '#lib/server/catalog/sync.ts';
+import {cmsBilling} from '#lib/server/providers/cms-billing.ts';
+import {withPharmClassRules} from '#lib/server/curation/pharm-class-view.ts';
+import {withLocalConcepts} from '#lib/server/curation/local-concept-view.ts';
+import {hasAppearance, isSolidDoseForm, type PillAppearance} from '#lib/labels/spl-characteristics.ts';
+import {refineAppearances} from '#lib/labels/spl-appearance-text.ts';
+import type {PillImageLayout, PillPhotoRef} from '#lib/imprints/pill-image-layout.ts';
+import {storedPillPhotos} from '#lib/server/media/pill-photo.ts';
+import {localPillPhotos} from '#lib/server/media/local-pill-photos.ts';
+import {dev} from '$app/env';
 import {
-	addBrandTag,
-	itemBrands,
-	removeBrandTag,
-	restoreBrandTag
-} from '#lib/server/formulary/brand-tag-store.ts';
-import { itemPackages, relatedItems } from '#lib/formulary/item.ts';
-import { parseBrandName } from '#lib/medication/brand-tags.ts';
-import { parseReleaseAbbreviation } from '#lib/medication/time-release.ts';
-import { parseNameOverride } from '#lib/formulary/item-name.ts';
-import { nameIngredients, ingredientOrderKey, parseIngredientOrder } from '#lib/medication/ingredient-order.ts';
-import { parseItemStrengthStyle } from '#lib/medication/strength-style.ts';
-import { parseSettings } from '#lib/formulary/settings.ts';
-import { projectRows } from '#lib/formulary/hierarchy.ts';
-import { summarizeItem } from '#lib/formulary/item-summary.ts';
-import { loadPackageSnapshots } from '../../../../lib/server/catalog/snapshot-store';
-import { loadStagedNode, rebuildProductForms } from '#lib/server/catalog/sync.ts';
-import { cmsBilling } from '#lib/server/providers/cms-billing.ts';
-import { withPharmClassRules } from '#lib/server/curation/pharm-class-view.ts';
-import { withLocalConcepts } from '#lib/server/curation/local-concept-view.ts';
-import {
-	hasAppearance,
-	isSolidDoseForm,
-	type PillAppearance
-} from '#lib/labels/spl-characteristics.ts';
-import { refineAppearances } from '#lib/labels/spl-appearance-text.ts';
-import type { PillImageLayout, PillPhotoRef } from '#lib/imprints/pill-image-layout.ts';
-import { storedPillPhotos } from '#lib/server/media/pill-photo.ts';
-import { localPillPhotos } from '#lib/server/media/local-pill-photos.ts';
-import { dev } from '$app/env';
-import {
-	labelPhoto,
-	loadPillImageLayouts,
-	pillImageTarget,
-	queuePillImages,
-	unmeasured,
-	type PillImageTarget
+    labelPhoto,
+    loadPillImageLayouts,
+    pillImageTarget,
+    type PillImageTarget,
+    queuePillImages,
+    unmeasured
 } from '#lib/server/media/pill-image-store.ts';
-import { vialPrepVariants } from '#lib/compounds/vial-prep-consensus.ts';
-import { resolveFormularyItem } from '#lib/server/readable-keys.ts';
-import type { Actions, PageServerLoad } from './$types';
+import {vialPrepVariants} from '#lib/compounds/vial-prep-consensus.ts';
+import {resolveFormularyItem} from '#lib/server/readable-keys.ts';
+import type {Actions, PageServerLoad} from './$types';
 
 /** The item a URL key (slug, or a legacy UUID) names, if it is live on the default formulary. */
 async function itemInScope(key: string) {
@@ -188,7 +179,9 @@ export const load: PageServerLoad = async ({ params }) => {
 		brands: await itemBrands(prisma, item.formularyItemId),
 		// Compounds that name this item, so Remove can warn before it leaves them pointing at a retired item.
 		usedBy: {
-			formulas: await prisma.compoundFormula.count({ where: { formularyItemId: item.formularyItemId } }),
+			formulas: await prisma.compoundFormula.count({
+				where: { formularyItemId: item.formularyItemId }
+			}),
 			slots: await prisma.formulaSlot.count({ where: { formularyItemId: item.formularyItemId } })
 		},
 		packages,
@@ -196,7 +189,11 @@ export const load: PageServerLoad = async ({ params }) => {
 		masks: masksFor(settings.importMasks, item.formularyItemId),
 		maskInputs: packages.map((row) => ({ ndc: row.ndc, input: maskInputOfRow(row) })),
 		// The unstyled name: its strengths are parsed, and a display rule's "1:4,000" is not one.
-		summary: summarizeItem(packages, summaryItems, item.nameOverride ?? dextroseName(item.sourceName)),
+		summary: summarizeItem(
+			packages,
+			summaryItems,
+			item.nameOverride ?? dextroseName(item.sourceName)
+		),
 		related
 	};
 };
@@ -216,13 +213,16 @@ export const actions: Actions = {
 			raw = null;
 		}
 		const parsed = parseImportMask(raw);
-		if (!parsed) return fail(400, { maskMessage: 'Name the mask and give it at least one complete condition.' });
+		if (!parsed)
+			return fail(400, {
+				maskMessage: 'Name the mask and give it at least one complete condition.'
+			});
 		const self = { id: item.formularyItemId, name: item.displayName };
 		const mask = {
 			...parsed,
 			items: [self, ...parsed.items.filter((other) => other.id !== self.id)]
 		};
-		let masks: typeof mask[] = [];
+		let masks: (typeof mask)[] = [];
 		await updateSettings((settings) => {
 			const importMasks = settings.importMasks.some((other) => other.id === mask.id)
 				? settings.importMasks.map((other) => (other.id === mask.id ? mask : other))
@@ -258,7 +258,10 @@ export const actions: Actions = {
 	deleteMask: async ({ request }) => {
 		const id = String((await request.formData()).get('id') ?? '');
 		await updateSettings(
-			(settings) => ({ ...settings, importMasks: settings.importMasks.filter((mask) => mask.id !== id) }),
+			(settings) => ({
+				...settings,
+				importMasks: settings.importMasks.filter((mask) => mask.id !== id)
+			}),
 			null
 		);
 		return { maskDeleted: true };

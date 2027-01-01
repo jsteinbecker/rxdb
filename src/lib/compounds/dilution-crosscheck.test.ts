@@ -87,7 +87,9 @@ test('route-specific steps win over routeless ones, and IM steps are ignored for
 });
 
 test('a single item with nothing to compare is insufficient', () => {
-	const result = dilutionCrossCheck('IV', [{ itemId: '1g', packages: [pkg('a', [row(1000, 7.4)])] }]);
+	const result = dilutionCrossCheck('IV', [
+		{ itemId: '1g', packages: [pkg('a', [row(1000, 7.4)])] }
+	]);
 	assert.equal(result.verdict, 'insufficient');
 });
 
@@ -108,7 +110,10 @@ test('nafcillin: 1 g in 3.4 mL and 2 g in 6.6 mL, both to 250 mg/mL, reconcile t
 	]);
 	assert.equal(result.verdict, 'consistent');
 	assert.equal(result.mgPerMl, 250);
-	assert.deepEqual(result.items.map((i) => i.ratios[0].mlPerG), [3.35, 3.35]);
+	assert.deepEqual(
+		result.items.map((i) => i.ratios[0].mlPerG),
+		[3.35, 3.35]
+	);
 	assert.deepEqual(result.items[0].ratios[0].statedMlPerG, [3.4, 3.3]);
 	assert.match(result.notes[0], /3\.4 mL\/g and 3\.3 mL\/g.*3\.35 mL\/g/);
 });

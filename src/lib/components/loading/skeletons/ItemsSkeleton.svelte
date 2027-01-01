@@ -4,10 +4,10 @@ Loading stand-in for Loaded items: the header with its fixed description, the le
 counts, and the sheet of load rows.
 -->
 <script lang="ts">
-	import Bone from '../Bone.svelte';
-	import PageHeader from '../../PageHeader.svelte';
+      import Bone from '../Bone.svelte';
+      import PageHeader from '../../PageHeader.svelte';
 
-	interface Props {
+      interface Props {
 		/** The formulary's name, carried over from the page being left; '' shows a bone. @default '' */
 		scopeName?: string;
 	}
@@ -15,18 +15,20 @@ counts, and the sheet of load rows.
 	const widths = ['46%', '38%', '52%', '34%', '44%', '40%', '50%'];
 </script>
 
-
 <PageHeader title="Loaded items">
 	{#snippet eyebrow()}{#if scopeName}{scopeName}{:else}<Bone w="9rem" h="0.8em" />{/if}{/snippet}
 	<p>
-		Each row is one load, at the level it was loaded. Removing a concept takes off every package
-		it brought in; removing an NDC takes off just that package.
+		Each row is one load, at the level it was loaded. Removing a concept takes off every package it
+		brought in; removing an NDC takes off just that package.
 	</p>
 </PageHeader>
 
 <dl class="ledger">
 	{#each ['Loads', 'Packages linked', 'Excluded'] as label (label)}
-		<div><dt>{label}</dt><dd><Bone w="2.5rem" h="1.4rem" /></dd></div>
+		<div>
+			<dt>{label}</dt>
+			<dd><Bone w="2.5rem" h="1.4rem" /></dd>
+		</div>
 	{/each}
 	<div class="ledger-action"><Bone w="6.2rem" h="2rem" /></div>
 </dl>

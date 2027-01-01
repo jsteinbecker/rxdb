@@ -14,9 +14,9 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+      import type {Snippet} from 'svelte';
 
-	interface Props {
+      interface Props {
 		/** Where the row links, an already-resolved path (`/formulary/dosables/Ampicillin-IV`). */
 		href: string;
 		/** The record's name, shown as the row's bold title. */
@@ -39,7 +39,14 @@ Usage:
 		</span>
 		{#if trailing}<span class="trailing">{@render trailing()}</span>{/if}
 		<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"
-			><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg
+			><path
+				d="M6 3.5 10.5 8 6 12.5"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.6"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/></svg
 		>
 	</a>
 </li>

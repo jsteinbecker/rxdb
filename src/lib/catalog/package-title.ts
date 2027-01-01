@@ -135,7 +135,9 @@ export function correctedIngredients(item: PackageTitleSource): Ingredient[] {
 		// A liquid's label total that is the SCD's concentration over the fill
 		// (`2.5 mg` in 10 mL, SCD 0.25 MG/ML) reads as the SCD states it.
 		const scd = asScd(shown);
-		return scd.basisNamed ? scd : scdRenamed(shown, ingredient.strength, rx, item.size, !item.isDryFill);
+		return scd.basisNamed
+			? scd
+			: scdRenamed(shown, ingredient.strength, rx, item.size, !item.isDryFill);
 	});
 }
 
@@ -676,7 +678,10 @@ function withContext(
 
 /** A package title without the carton count `withContext` adds: what every package of its product shares. */
 export const productTitle = (title: string): string =>
-	title.replace(/,?\s*CARTON of \d+ [A-Z][A-Z /-]*?(?=,|\s*\[|$)/, '').replace(/\s+/g, ' ').trim();
+	title
+		.replace(/,?\s*CARTON of \d+ [A-Z][A-Z /-]*?(?=,|\s*\[|$)/, '')
+		.replace(/\s+/g, ' ')
+		.trim();
 
 /**
  * What a package is called everywhere: its NDC page's title and every link or label naming it

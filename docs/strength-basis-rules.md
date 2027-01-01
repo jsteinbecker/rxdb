@@ -20,11 +20,11 @@ here comes from a correction the owner has already had to make at least once.
 
 ## 2. Reading the basis from the SPL
 
-| classCode | The printed number is the mass of… | Default |
-|---|---|---|
-| `ACTIB` | the ingredient as named (salt, hydrate and all) | trust it |
-| `ACTIM` | the active moiety ("equivalent to X mg of drug") | trust it |
-| `ACTIR` | a reference substance | trust it |
+| classCode | The printed number is the mass of…               | Default  |
+| --------- | ------------------------------------------------ | -------- |
+| `ACTIB`   | the ingredient as named (salt, hydrate and all)  | trust it |
+| `ACTIM`   | the active moiety ("equivalent to X mg of drug") | trust it |
+| `ACTIR`   | a reference substance                            | trust it |
 
 - **Default to trusting the code.** `ACTIM` on `CEFIDEROCOL SULFATE TOSYLATE 1 g` means
   1 g of cefiderocol. That is what the label says, and the SCD (`cefiderocol 1000 MG`)
@@ -32,7 +32,7 @@ here comes from a correction the owner has already had to make at least once.
 - **A bare name is the drug.** `AMOXICILLIN` is amoxicillin, even when its UNII is the
   trihydrate's. Never convert a bare name to an "anhydrous equivalent".
 - **Compare names hydrate-blind and anion-blind** (`sameSubstance`): `PIPERACILLIN
-  ANHYDROUS` and `piperacillin` are the same substance, and so are `CLAVULANIC ACID`
+ANHYDROUS` and `piperacillin` are the same substance, and so are `CLAVULANIC ACID`
   and RxNorm's `clavulanate`.
 - **Only an SCD/SBD name arbitrates** (`scdStrengths`). RxNav sometimes names an NDC
   in the listing's own words (`Citric Acid Monohydrate 0.80 g in 100 mL`, lowercase
@@ -137,29 +137,29 @@ disagreement has a reason you can name. Checking one NDC page is not enough.
 
 ## Audit, 2026-10-18 (1491 live packages, catalog v34)
 
-| Packages | What is wrong | Rule broken |
-|---|---|---|
-| 668 | Amoxicillin and amox/clav have no ingredients: the only snapshot hit a 429 storm | §6 |
-| 1035 | The latest snapshot is `complete: false` (668 of them empty) | §6 |
-| 2 | Fetroja shows `cefiderocol 737.1 mg`; the label and SCD say 1 g. Rule 3 converted it | §2, §3 |
-| 1 | The ACD-A title shows converted `anhydrous citric acid 7.314 mg/mL` | §4 |
-| 6 | The Zosyn sodium row replaces the label's 5.58/8.38/11.17 mEq with formula values | §4 |
-| 13 | Ampicillin pharmacy bulk shows `ampicillin sodium 10 g` (no SPL rows, directory only) | §1 |
-| 37 | Glucose SCDs show `dextrose monohydrate` | §1 (open question) |
-| 20 | Pip/tazo pharmacy bulk shows `12 g / 1.5 g` where the SCD states 200/25 mg/mL | §5 (open question) |
-| 54 | SWFI and bacteriostatic water show `1 mL/mL` | strength style, not basis |
+| Packages | What is wrong                                                                         | Rule broken               |
+| -------- | ------------------------------------------------------------------------------------- | ------------------------- |
+| 668      | Amoxicillin and amox/clav have no ingredients: the only snapshot hit a 429 storm      | §6                        |
+| 1035     | The latest snapshot is `complete: false` (668 of them empty)                          | §6                        |
+| 2        | Fetroja shows `cefiderocol 737.1 mg`; the label and SCD say 1 g. Rule 3 converted it  | §2, §3                    |
+| 1        | The ACD-A title shows converted `anhydrous citric acid 7.314 mg/mL`                   | §4                        |
+| 6        | The Zosyn sodium row replaces the label's 5.58/8.38/11.17 mEq with formula values     | §4                        |
+| 13       | Ampicillin pharmacy bulk shows `ampicillin sodium 10 g` (no SPL rows, directory only) | §1                        |
+| 37       | Glucose SCDs show `dextrose monohydrate`                                              | §1 (open question)        |
+| 20       | Pip/tazo pharmacy bulk shows `12 g / 1.5 g` where the SCD states 200/25 mg/mL         | §5 (open question)        |
+| 54       | SWFI and bacteriostatic water show `1 mL/mL`                                          | strength style, not basis |
 
 ## After the fixes, 2026-10-19 (1294 live packages)
 
 197 packages left the formulary as `no-spl` once they were refetched. 125 disagreements
 remain, each with a known reason:
 
-| Packages | What | Status |
-|---|---|---|
-| 54 | SWFI and bacteriostatic water show `1 mL/mL` | strength style, not basis |
-| 37 | Glucose SCDs show `dextrose monohydrate` (the number agrees) | open: SCD name or label name? |
-| 33 | Pip/tazo and ampicillin pharmacy bulk show the vial total (`12 g`, `10 g`); the SCD states mg/mL | open: total or SCD concentration for a dry bulk vial? |
-| 1 | ACD-A: RxNav's name is a listing, not an SCD | expected; the title follows §4 |
+| Packages | What                                                                                             | Status                                                |
+| -------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| 54       | SWFI and bacteriostatic water show `1 mL/mL`                                                     | strength style, not basis                             |
+| 37       | Glucose SCDs show `dextrose monohydrate` (the number agrees)                                     | open: SCD name or label name?                         |
+| 33       | Pip/tazo and ampicillin pharmacy bulk show the vial total (`12 g`, `10 g`); the SCD states mg/mL | open: total or SCD concentration for a dry bulk vial? |
+| 1        | ACD-A: RxNav's name is a listing, not an SCD                                                     | expected; the title follows §4                        |
 
 Fixed: amoxicillin's empty snapshots (668), Fetroja (2), amox/clav clavulanate
 125→104.9 mg (93), ACD-A's title, and the Zosyn sodium rows (12).

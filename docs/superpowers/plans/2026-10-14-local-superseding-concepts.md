@@ -7,6 +7,7 @@ scope, applied when data is read, with drift review when RxNorm changes. TrophAm
 case.
 
 **Architecture:**
+
 - The pure logic lives in three files: `src/lib/local-concept.ts` (naming, parsing, diff), `src/lib/local-concept-view.ts`
   (resolution and attaching to packages) and `src/lib/local-concept-drift.ts`.
 - Storage is two new tables plus a `supersedes` `EntityMapping` (an entity type and mapping type that already exist).
@@ -65,11 +66,13 @@ case.
 ### Task 1: Schema, migration and spec amendments
 
 **Files:**
+
 - Modify: `prisma/schema.prisma`
 - Create: `prisma/migrations/20261014120000_local_concept/migration.sql`
 - Modify: `docs/superpowers/specs/2026-10-14-local-superseding-concepts-design.md`
 
 **Interfaces:**
+
 - Produces: Prisma models `LocalConcept` and `LocalConceptIngredient`; `MappingType.supersedes`;
   `EntityMapping.supersededName`; seed rows `source.code = 'local'` and `identifier_namespace.code = 'local_concept'`.
 
@@ -100,8 +103,9 @@ case.
 
   Also: add `localConcept LocalConcept?` to `ClinicalDrug`, `supersedes` to `MappingType`, and
   `supersededName String? @map("superseded_name")` to `EntityMapping`.
+
 - [ ] **Step 2: Create the migration.** Run `npx prisma migrate dev --create-only --name local_concept`, rename the
-  folder to `20261014120000_local_concept`, and append:
+      folder to `20261014120000_local_concept`, and append:
   ```sql
   INSERT INTO source (code, description) VALUES ('local', 'Locally defined concepts') ON CONFLICT DO NOTHING;
   INSERT INTO identifier_namespace (code, applies_to) VALUES ('local_concept', ARRAY['clinical_drug']::entity_type[])
@@ -117,10 +121,10 @@ case.
   ```
   Check the `identifier_namespace` column names against `prisma/schema.prisma` before running.
 - [ ] **Step 3: Run the migration.** Run `npx prisma migrate dev` and `npx prisma generate`. Expected: the migration
-  applies and `src/generated` gains `LocalConcept`.
+      applies and `src/generated` gains `LocalConcept`.
 - [ ] **Step 4: Amend the spec.** In the spec's Data section, replace the `measure` columns sentence with the
-  TypeScript comparison from Global Constraints item 1. In "Where it is applied", replace the formulary-load bullet
-  with Global Constraints item 2. In Testing, drop the migration `measure` check.
+      TypeScript comparison from Global Constraints item 1. In "Where it is applied", replace the formulary-load bullet
+      with Global Constraints item 2. In Testing, drop the migration `measure` check.
 - [ ] **Step 5: Commit.**
   ```bash
   git add prisma/schema.prisma prisma/migrations/20261014120000_local_concept src/generated docs/superpowers/specs/2026-10-14-local-superseding-concepts-design.md
@@ -130,26 +134,48 @@ case.
 ### Task 2: Naming, parsing and diff (pure)
 
 **Files:**
+
 - Create: `src/lib/local-concept.ts`
 - Test: `src/lib/server/local-concept.test.ts`
 
 **Interfaces:**
+
 - Produces:
+
   ```ts
   export type LocalIngredient = {
-    substanceUnii: string; substanceName: string;
-    basis: 'as_labeled' | 'active_moiety';
-    moietyUnii: string | null; moietyName: string | null;
-    strengthNumMag: string; strengthNumUom: string; strengthDenMag: string; strengthDenUom: string;
+  	substanceUnii: string;
+  	substanceName: string;
+  	basis: 'as_labeled' | 'active_moiety';
+  	moietyUnii: string | null;
+  	moietyName: string | null;
+  	strengthNumMag: string;
+  	strengthNumUom: string;
+  	strengthDenMag: string;
+  	strengthDenUom: string;
   };
   export type ConceptIngredient = { name: string; value: string; unit: string }; // unit like 'MG/ML', 'MEQ/ML'
-  export function ingredientDisplayName(row: LocalIngredient): string;       // moietyName for active_moiety, else substanceName; lower-case
-  export function rxnormNumber(value: string): string;                       // '8.510' → '8.51', '.5' → '0.5', '14.0' → '14'
-  export function localConceptName(input: { ingredients: LocalIngredient[]; doseForm: string; brandName?: string | null }): string;
-  export function parseScdName(name: string): { ingredients: ConceptIngredient[]; doseForm: string | null; brand: string | null } | null;
+  export function ingredientDisplayName(row: LocalIngredient): string; // moietyName for active_moiety, else substanceName; lower-case
+  export function rxnormNumber(value: string): string; // '8.510' → '8.51', '.5' → '0.5', '14.0' → '14'
+  export function localConceptName(input: {
+  	ingredients: LocalIngredient[];
+  	doseForm: string;
+  	brandName?: string | null;
+  }): string;
+  export function parseScdName(
+  	name: string
+  ): { ingredients: ConceptIngredient[]; doseForm: string | null; brand: string | null } | null;
   export function sameStrength(a: ConceptIngredient, b: ConceptIngredient): boolean;
-  export type IngredientDiff = { name: string; change: 'added' | 'removed' | 'changed' | 'same'; rxnorm: ConceptIngredient | null; local: ConceptIngredient | null }[];
-  export function diffIngredients(rxnorm: ConceptIngredient[], local: ConceptIngredient[]): IngredientDiff;
+  export type IngredientDiff = {
+  	name: string;
+  	change: 'added' | 'removed' | 'changed' | 'same';
+  	rxnorm: ConceptIngredient | null;
+  	local: ConceptIngredient | null;
+  }[];
+  export function diffIngredients(
+  	rxnorm: ConceptIngredient[],
+  	local: ConceptIngredient[]
+  ): IngredientDiff;
   export function asConceptIngredient(row: LocalIngredient): ConceptIngredient;
   ```
 
@@ -177,7 +203,7 @@ case.
 
     Names match case-insensitively.
 - [ ] **Step 2: Run the tests to see them fail.** Run `npm test`. Expected: FAIL, because `local-concept.ts` is
-  missing.
+      missing.
 - [ ] **Step 3: Implement `src/lib/local-concept.ts`.**
   - **Strength values:** exact rationals from `src/lib/rational.ts` (`fromNumber` on decimal strings, then
     `multiply`/`divide`), with mass scaled by `mgPer` and volume by `mlPer` from `src/lib/units.ts`. Never compare
@@ -193,29 +219,46 @@ case.
 ### Task 3: Resolution and view (pure)
 
 **Files:**
+
 - Create: `src/lib/local-concept-view.ts`
 - Modify: `src/lib/server/catalog-providers.ts` (type only: add `localConcept?: LocalConceptView` to `ExternalPackage`,
   commented `Read-side only`)
 - Test: `src/lib/server/local-concept-view.test.ts`
 
 **Interfaces:**
+
 - Consumes: `LocalIngredient`, `localConceptName`, `asConceptIngredient` (Task 2).
 - Produces:
+
   ```ts
   export type LocalConceptRecord = {
-    id: string; code: string; tty: 'SCD' | 'SBD'; name: string; doseForm: string;
-    brandName: string | null; ingredients: LocalIngredient[]; ionicContent: unknown | null;
-    supersedes: { rxcui: string; name: string | null; mappingId: string };
+  	id: string;
+  	code: string;
+  	tty: 'SCD' | 'SBD';
+  	name: string;
+  	doseForm: string;
+  	brandName: string | null;
+  	ingredients: LocalIngredient[];
+  	ionicContent: unknown | null;
+  	supersedes: { rxcui: string; name: string | null; mappingId: string };
   };
   export type LocalConceptView = Omit<LocalConceptRecord, 'supersedes'> & {
-    supersedes: { rxcui: string; name: string | null };
-    derived: boolean;
+  	supersedes: { rxcui: string; name: string | null };
+  	derived: boolean;
   };
   /** rxcuis → view. `byRxcui` holds direct mappings; `counterparts` maps an SBD rxcui to its SCD rxcui; `brands` maps an SBD rxcui to its brand name. */
-  export function resolveLocal(rxcuis: string[], byRxcui: Map<string, LocalConceptRecord>,
-    counterparts: Map<string, string>, brands: Map<string, string>): Map<string, LocalConceptView>;
-  export async function applyLocalConcepts<T extends { details: { rxnav: { rxcui: string | null } | null } | null }>(
-    items: T[], load: (rxcuis: string[]) => Promise<Map<string, LocalConceptView>>): Promise<(T & { localConcept?: LocalConceptView })[]>;
+  export function resolveLocal(
+  	rxcuis: string[],
+  	byRxcui: Map<string, LocalConceptRecord>,
+  	counterparts: Map<string, string>,
+  	brands: Map<string, string>
+  ): Map<string, LocalConceptView>;
+  export async function applyLocalConcepts<
+  	T extends { details: { rxnav: { rxcui: string | null } | null } | null }
+  >(
+  	items: T[],
+  	load: (rxcuis: string[]) => Promise<Map<string, LocalConceptView>>
+  ): Promise<(T & { localConcept?: LocalConceptView })[]>;
   ```
 
 - [ ] **Step 1: Write the failing tests:**
@@ -238,27 +281,53 @@ case.
 ### Task 4: Store and input validation
 
 **Files:**
+
 - Create: `src/lib/local-concept-input.ts`, `src/lib/server/local-concept-store.ts`
 - Test: `src/lib/server/local-concept-input.test.ts`, `src/lib/server/local-concept-store.integration.test.ts`
 - Modify: `package.json` (`test:db` gains the new integration test)
 
 **Interfaces:**
+
 - Consumes: Task 2 types; Prisma models from Task 1.
 - Produces:
+
   ```ts
   // local-concept-input.ts
   export class LocalConceptInputError extends Error {}
-  export type LocalConceptInput = { doseForm: string; ingredients: LocalIngredient[]; evidenceSetId: string;
-    evidenceVersion: string; evidenceNdc: string | null; ionicContent: unknown | null; note: string | null };
+  export type LocalConceptInput = {
+  	doseForm: string;
+  	ingredients: LocalIngredient[];
+  	evidenceSetId: string;
+  	evidenceVersion: string;
+  	evidenceNdc: string | null;
+  	ionicContent: unknown | null;
+  	note: string | null;
+  };
   export function parseLocalConceptInput(raw: unknown): LocalConceptInput; // throws LocalConceptInputError
   // local-concept-store.ts
-  export async function createLocalConcept(db, input: LocalConceptInput): Promise<{ id: string; code: string }>;
+  export async function createLocalConcept(
+  	db,
+  	input: LocalConceptInput
+  ): Promise<{ id: string; code: string }>;
   export async function updateLocalConcept(db, id: string, input: LocalConceptInput): Promise<void>;
-  export async function supersede(db, scopeId: string, localId: string, rxcui: string, approvedBy: string | null): Promise<{ mappingId: string }>;
+  export async function supersede(
+  	db,
+  	scopeId: string,
+  	localId: string,
+  	rxcui: string,
+  	approvedBy: string | null
+  ): Promise<{ mappingId: string }>;
   export async function stopSuperseding(db, scopeId: string, mappingId: string): Promise<void>;
   export async function retireLocalConcept(db, id: string): Promise<void>; // retiredAt + ends its mappings
-  export async function localConceptsForRxcuis(db, scopeId: string, rxcuis: string[]): Promise<Map<string, LocalConceptRecord>>;
-  export async function listLocalConcepts(db, scopeId: string): Promise<(LocalConceptRecord & { openDrift: number })[]>;
+  export async function localConceptsForRxcuis(
+  	db,
+  	scopeId: string,
+  	rxcuis: string[]
+  ): Promise<Map<string, LocalConceptRecord>>;
+  export async function listLocalConcepts(
+  	db,
+  	scopeId: string
+  ): Promise<(LocalConceptRecord & { openDrift: number })[]>;
   ```
 
 - [ ] **Step 1: Write the failing input tests:**
@@ -273,7 +342,7 @@ case.
   - The TrophAmine input (21 rows) parses.
 - [ ] **Step 2: Run the tests to see them fail.** Run `npm test`. Expected: FAIL.
 - [ ] **Step 3: Implement the input parser.** Implement `parseLocalConceptInput`, reusing `readSubstance`-style checks
-  from `src/lib/ingredient-correction.ts`.
+      from `src/lib/ingredient-correction.ts`.
 - [ ] **Step 4: Implement the store.**
   - **Create:** in one transaction under `pg_advisory_xact_lock(731924, 1)`:
     1. Create an `Entity` of type `clinical_drug`.
@@ -292,8 +361,8 @@ case.
   - **`stopSuperseding`:** sets `validTo` and `invalidatedReason: 'stopped by user'`.
   - **`localConceptsForRxcuis`:** one query, filtered on an active mapping in the scope and `entity.retiredAt: null`.
 - [ ] **Step 5: Write the DB integration test.** Add `local-concept-store.integration.test.ts`, following
-  `catalog-store.integration.test.ts`: `RUN_DB_TESTS` gate, everything in a transaction rolled back at the end. It
-  covers:
+      `catalog-store.integration.test.ts`: `RUN_DB_TESTS` gate, everything in a transaction rolled back at the end. It
+      covers:
   - create, then supersede a fixture RxCUI, then `localConceptsForRxcuis` returns it
   - a second `supersede` throws
   - `stopSuperseding`, then it resolves to nothing
@@ -304,6 +373,7 @@ case.
 ### Task 5: Read-side wiring
 
 **Files:**
+
 - Create: `src/lib/server/local-concept-view.ts`
 - Modify:
   - `src/routes/formulary/ndc/[ndc]/+page.server.ts`
@@ -317,16 +387,18 @@ case.
 - Test: `src/lib/server/local-concept-view.test.ts` (extend)
 
 **Interfaces:**
+
 - Consumes: `applyLocalConcepts`, `resolveLocal` (Task 3); `localConceptsForRxcuis` (Task 4); `loadConceptSnapshots`
   (`catalog-store.ts`).
 - Produces:
+
   ```ts
   export function withLocalConcepts<T extends …>(db, scopeId: string, items: T[], loadRecords = localConceptsForRxcuis): Promise<(T & { localConcept?: LocalConceptView })[]>;
   export async function localConceptsByRxcui(db, scopeId: string, rxcuis: string[]): Promise<Map<string, LocalConceptView>>;
   ```
 
 - [ ] **Step 1: Write the failing test.** `withLocalConcepts` with an injected `loadRecords` and a stub concept loader:
-  an SBD-coded package gets a derived view, and a `loadRecords` that throws gives the items back unchanged.
+      an SBD-coded package gets a derived view, and a `loadRecords` that throws gives the items back unchanged.
 - [ ] **Step 2: Implement `localConceptsByRxcui`:**
   1. Load the direct records.
   2. For rxcuis with no record, read their concept snapshots (`loadConceptSnapshots`). Build `counterparts` from
@@ -335,10 +407,11 @@ case.
   4. Call `resolveLocal`.
 
   `withLocalConcepts` wraps `applyLocalConcepts` in a `try/catch` that returns the input when anything fails.
+
 - [ ] **Step 3: Run the tests.** Run `npm test`. Expected: PASS.
 - [ ] **Step 4: Wire the package paths.** Call `withLocalConcepts` right after `withPharmClassRules` in the NDC page
-  loader, the item page loader, `/api/v1/ndc/[ndc]`, `/api/v1/search` and `/api/v1/search/packages`. In search, use
-  one call for the whole tree: flatten it like `withPharmClassRulesInTree`.
+      loader, the item page loader, `/api/v1/ndc/[ndc]`, `/api/v1/search` and `/api/v1/search/packages`. In search, use
+      one call for the whole tree: flatten it like `withPharmClassRulesInTree`.
 - [ ] **Step 5: Wire the names.**
   - **`loadedItems`:** for concept targets, call `localConceptsByRxcui` once. Use the local name in place of
     `item.displayName` for `displayName`, `sourceName` and `releasePeriod`. `itemName` still applies `nameOverride`,
@@ -347,27 +420,41 @@ case.
     `loadedItems`), and pass `itemName(localNames.get(id) ?? pseudo?.name ?? displayName, …)`.
   - **`/api/v1/rxcui/names`:** return `{ name, tty, local: { code, name } | null }`.
 - [ ] **Step 6: Check every read path is covered.** Run
-  `grep -rn "withPharmClassRules\b" src/routes src/lib/server | grep -v test`. Every hit must also call
-  `withLocalConcepts`. Run `npm test` and `npx svelte-check`. Expected: clean.
+      `grep -rn "withPharmClassRules\b" src/routes src/lib/server | grep -v test`. Every hit must also call
+      `withLocalConcepts`. Run `npm test` and `npx svelte-check`. Expected: clean.
 - [ ] **Step 7: Commit.** `git commit -m "feat(local-concept): apply local concepts on read paths and formulary names"`
 
 ### Task 6: Drift review
 
 **Files:**
+
 - Create: `src/lib/local-concept-drift.ts`
 - Modify: `src/lib/server/local-concept-store.ts` (add `checkLocalConceptDrift`), `src/lib/server/catalog-store.ts`
   (call it at the end of `persistCollection`, outside the per-concept transactions)
 - Test: `src/lib/server/local-concept-drift.test.ts`
 
 **Interfaces:**
+
 - Consumes: `parseScdName`, `diffIngredients`, `asConceptIngredient` (Task 2).
 - Produces:
+
   ```ts
-  export type Drift = { severity: 'info' | 'warning'; reason: 'renamed' | 'inactive' | 'caught_up' } | null;
-  export function classifyDrift(mapping: { supersededName: string | null }, concept: { name: string; inactive: boolean },
-    local: LocalIngredient[]): Drift;
-  export async function checkLocalConceptDrift(db, concepts: RxConcept[], packages: ExternalPackage[]): Promise<number>; // review items written
+  export type Drift = {
+  	severity: 'info' | 'warning';
+  	reason: 'renamed' | 'inactive' | 'caught_up';
+  } | null;
+  export function classifyDrift(
+  	mapping: { supersededName: string | null },
+  	concept: { name: string; inactive: boolean },
+  	local: LocalIngredient[]
+  ): Drift;
+  export async function checkLocalConceptDrift(
+  	db,
+  	concepts: RxConcept[],
+  	packages: ExternalPackage[]
+  ): Promise<number>; // review items written
   ```
+
   `RxConcept` carries no status. A concept counts as `inactive` when any package in the same `persistCollection` call
   has `details.rxnav.rxcui` equal to it and a `conceptStatus` that isn't `ACTIVE` (compared case-insensitively). It
   also counts when that package's `details.rxnav.history` maps the rxcui to a different `activeRxcui`.
@@ -385,12 +472,14 @@ case.
      `note = reason`. It is unique per open mapping: update the open one, else create.
 
   Wrap the call in `persistCollection` with `try/catch`, logging the error, so a drift failure never fails a load.
+
 - [ ] **Step 3: Run the tests.** Run `npm test`. Expected: PASS.
 - [ ] **Step 4: Commit.** `git commit -m "feat(local-concept): flag RxNorm drift on superseded concepts"`
 
 ### Task 7: NDC page — local concept block and editor
 
 **Files:**
+
 - Create: `src/lib/local-concept-draft.ts`, `src/lib/components/LocalConceptDialog.svelte`,
   `src/lib/components/LocalConceptBlock.svelte`
 - Modify: `src/lib/components/PackageDetail.svelte`, `src/routes/formulary/ndc/[ndc]/+page.server.ts`
@@ -399,12 +488,13 @@ case.
   set id and effective time)
 
 **Interfaces:**
+
 - Consumes: Tasks 2–5.
 - Produces:
   `export function localConceptDraft(item: ExternalPackage): { input: LocalConceptInput; warnings: string[] }`.
 
 - [ ] **Step 1: Make the fixture.** Export the latest cached snapshot for NDC 00264193310 into the fixture file,
-  using the dev DB (one-off script in the scratchpad, not committed).
+      using the dev DB (one-off script in the scratchpad, not committed).
 - [ ] **Step 2: Write the failing draft tests** against the fixture. Expected rows, in mg/mL:
   - `leucine 14`
   - lysine `active_moiety` from `LYSINE ACETATE`, `8.51` (± rounding to 3 significant figures)
@@ -420,6 +510,7 @@ case.
 
   The label's electrolyte statement can't be parsed into structured ionic content reliably, so `ionicContent` stays
   `null` and `warnings` includes `'Ionic content not filled; enter it from the label'`.
+
 - [ ] **Step 3: Implement `localConceptDraft`.**
   - **Rows:** one per SPL ingredient with `kind === 'active'`.
   - **Strength source:** prefer the matching `item.ingredients` (NDC directory) strength when it has a volume
@@ -433,14 +524,14 @@ case.
     instead, per the spec's default.
 - [ ] **Step 4: Run the tests.** Run `npm test`. Expected: PASS.
 - [ ] **Step 5: Build `LocalConceptBlock.svelte`.** It sits in the RxNorm section of `PackageDetail.svelte` when
-  `item.localConcept` is set:
+      `item.localConcept` is set:
   - the local name, the `LC…` code, and a "Local concept · supersedes RxCUI N" badge (adding "derived from LC… SCD"
     when `derived`)
   - the RxNorm name beneath it as "RxNorm says"
   - the `diffIngredients` table (removed struck through, changed showing both values, added marked)
   - ionic content, when set
 - [ ] **Step 6: Build `LocalConceptDialog.svelte`.** It opens from "Define local concept…" (or "Edit local
-  concept…" when one is set and not derived) in the RxNorm block's ⋯ menu.
+      concept…" when one is set and not derived) in the RxNorm block's ⋯ menu.
   - **Ingredient rows:** substance type-ahead over `unii_substance` names, basis, moiety, strength.
   - **Other fields:** dose form, ionic content (element, mEq/L, source note), note.
   - **Live preview:** the generated name and the diff.
@@ -452,6 +543,7 @@ case.
   - `localConceptStop` (`stopSuperseding`)
 
   `LocalConceptInputError` → `fail(400, { message })`.
+
 - [ ] **Step 8: Dev-server check on NDC 0264-1933-10:**
   1. Open the dialog. The draft matches Step 2.
   2. Enter acetate 96 mEq/L and chloride < 3 mEq/L.
@@ -463,20 +555,22 @@ case.
 ### Task 8: Local concepts list page and formulary badge
 
 **Files:**
+
 - Create: `src/routes/formulary/local-concepts/+page.server.ts`, `src/routes/formulary/local-concepts/+page.svelte`
 - Modify: `src/routes/formulary/+page.svelte` (eyebrow nav: `Local concepts` after `Class rules`),
   `src/routes/formulary/items/[id]/+page.svelte` (badge)
 
 **Interfaces:**
+
 - Consumes: `listLocalConcepts`, `stopSuperseding`, `retireLocalConcept` (Task 4); `loadedItems().localConcept`
   (Task 5).
 
 - [ ] **Step 1: Build the list page.** Columns: code, name, supersedes (RxCUI and the RxNorm name stored at approval),
-  scope, open drift count linking to the review items, and evidence (set id and version). The row ⋯ menu has: Edit
-  (links to the evidence NDC page with the dialog open, via `?localConcept=edit`), Stop superseding, Retire (with a
-  confirm). The empty state explains that local concepts are created from an NDC page.
+      scope, open drift count linking to the review items, and evidence (set id and version). The row ⋯ menu has: Edit
+      (links to the evidence NDC page with the dialog open, via `?localConcept=edit`), Stop superseding, Retire (with a
+      confirm). The empty state explains that local concepts are created from an NDC page.
 - [ ] **Step 2: Add the formulary item badge.** On the item page, show "Local concept LC… · supersedes RxCUI N" next
-  to the name when `localConcept` is set.
+      to the name when `localConcept` is set.
 - [ ] **Step 3: Run the checks.** Run `npx svelte-check`. Expected: clean.
 - [ ] **Step 4: Commit.** `git commit -m "feat(local-concept): list page and formulary badge"`
 
@@ -487,9 +581,9 @@ case.
   - Its item shows the local name, and reloading finds the same item.
   - Setting a `nameOverride` still wins.
 - [ ] **Step 3: Check the API.** `curl -s localhost:5173/api/v1/ndc/00264193310` has `rxcui` 1189640, the original
-  `details.rxnav`, and `localConcept.code`.
+      `details.rxnav`, and `localConcept.code`.
 - [ ] **Step 4: Check that stopping restores RxNorm.** Use "Stop superseding" on the list page. The NDC page,
-  formulary item and API all show RxNorm again with no cache reload. Then supersede again from the dialog.
+      formulary item and API all show RxNorm again with no cache reload. Then supersede again from the dialog.
 - [ ] **Step 5: Check drift.** In a scratch DB session, set the mapping's `superseded_name` to an old value, re-run a
-  concept load for 800611, and confirm an open `local_concept_drift` review item with reason `renamed`. Then reset it.
+      concept load for 800611, and confirm an open `local_concept_drift` review item with reason `renamed`. Then reset it.
 - [ ] **Step 6: Update the spec if anything changed, and commit.**

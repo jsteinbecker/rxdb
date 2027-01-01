@@ -6,13 +6,13 @@ Explains how masks apply (item masks are made on `/formulary/items/[id]`; ones a
 suggestions. Posts to `?/saveMask`, `?/toggleMask` and `?/deleteMask`.
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import Bone from '#lib/components/loading/Bone.svelte';
-	import { Card } from '#lib/components/ui/index.ts';
-	import ImportMaskRules from '#lib/components/settings/ImportMaskRules.svelte';
-	import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
+      import type {PageProps} from './$types';
+      import Bone from '#lib/components/loading/Bone.svelte';
+      import {Card} from '#lib/components/ui/index.ts';
+      import ImportMaskRules from '#lib/components/settings/ImportMaskRules.svelte';
+      import SettingsSection from '#lib/components/settings/SettingsSection.svelte';
 
-	let { data, form }: PageProps = $props();
+      let { data, form }: PageProps = $props();
 </script>
 
 <SettingsSection slug="masks">
@@ -24,10 +24,9 @@ suggestions. Posts to `?/saveMask`, `?/toggleMask` and `?/deleteMask`.
 			packages and see what will be removed. Masks made here apply to every item.
 		</p>
 		<p>
-			A mask acts each time an item is added or refreshed, and saving one on an item’s page
-			removes the packages it matches right away. A property the sources never gave, such as a
-			size the packaging text didn’t state, never matches, so a gap in the data doesn’t hide a
-			package.
+			A mask acts each time an item is added or refreshed, and saving one on an item’s page removes
+			the packages it matches right away. A property the sources never gave, such as a size the
+			packaging text didn’t state, never matches, so a gap in the data doesn’t hide a package.
 		</p>
 	{/snippet}
 	<Card title="Masks">

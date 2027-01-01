@@ -131,7 +131,9 @@ export function memberMatches(member: string, value: string): boolean {
 function tokens(text: string) {
 	return Array.from(text.matchAll(/[\p{L}\p{N}µ%]+(?:\.\d+)?/gu)).flatMap((match) =>
 		equivalenceWords(match[0]).map((word) => ({
-			word, start: match.index!, end: match.index! + match[0].length
+			word,
+			start: match.index!,
+			end: match.index! + match[0].length
 		}))
 	);
 }
@@ -185,15 +187,15 @@ export function equivalence(groups: EquivalenceGroup[]): Equivalence {
 		byDimension.set(group.dimension, entry);
 		if (isPattern(group.display)) {
 			if (validTemplate(group.display, group.members))
-				for (const member of group.members) entry.patterns.push(templateRule(member, group.display));
+				for (const member of group.members)
+					entry.patterns.push(templateRule(member, group.display));
 			continue;
 		}
 		for (const member of [group.display, ...group.members]) {
 			if (isPattern(member)) {
 				const test = patternTest(member);
-				entry.patterns.push((value) => test(value) ? group.display : undefined);
-			}
-			else {
+				entry.patterns.push((value) => (test(value) ? group.display : undefined));
+			} else {
 				const key = equivalenceKey(member);
 				if (!entry.keys.has(key)) entry.keys.set(key, group.display);
 			}

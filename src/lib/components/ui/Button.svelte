@@ -13,10 +13,10 @@ Usage:
 ```
 -->
 <script lang="ts">
-	import type { Snippet } from 'svelte';
-	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
+      import type {Snippet} from 'svelte';
+      import type {HTMLAnchorAttributes, HTMLButtonAttributes} from 'svelte/elements';
 
-	type Variant = 'primary' | 'secondary' | 'danger' | 'danger-solid' | 'ghost';
+      type Variant = 'primary' | 'secondary' | 'danger' | 'danger-solid' | 'ghost';
 	interface Props extends HTMLButtonAttributes {
 		/** Visual weight; see the component description. @default 'secondary' */
 		variant?: Variant;
@@ -38,7 +38,9 @@ Usage:
 </script>
 
 {#if href}
-	<a class="btn {variant} {size} {className}" {href} {...rest as HTMLAnchorAttributes}>{@render children()}</a>
+	<a class="btn {variant} {size} {className}" {href} {...rest as HTMLAnchorAttributes}
+		>{@render children()}</a
+	>
 {:else}
 	<button class="btn {variant} {size} {className}" {...rest}>{@render children()}</button>
 {/if}

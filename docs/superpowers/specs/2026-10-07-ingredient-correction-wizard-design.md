@@ -29,19 +29,19 @@ New module `src/lib/ingredient-correction.ts`:
 type SubstanceRef = { name: string; unii: string };
 
 type IngredientCorrection = {
-  substance?: SubstanceRef;          // omitted when unchanged
-  basis: StrengthBasis;
-  moiety?: SubstanceRef;             // required when basis ≠ 'ingredient'
-  strength: { value: string; unit: string; per: string; perUnit: string };
-  conversion?: {
-    from: { unii: string; mw: number };
-    to: { unii: string; mw: number };
-    n: number;                       // units of `from` per `to`, default 1
-    factor: string;                  // exact decimal: MW(to) / (n · MW(from))
-    original: string;                // strength before conversion
-    gsrsFetchedAt: string | null;    // null when MWs were entered by hand
-    mwEdited: boolean;
-  };
+	substance?: SubstanceRef; // omitted when unchanged
+	basis: StrengthBasis;
+	moiety?: SubstanceRef; // required when basis ≠ 'ingredient'
+	strength: { value: string; unit: string; per: string; perUnit: string };
+	conversion?: {
+		from: { unii: string; mw: number };
+		to: { unii: string; mw: number };
+		n: number; // units of `from` per `to`, default 1
+		factor: string; // exact decimal: MW(to) / (n · MW(from))
+		original: string; // strength before conversion
+		gsrsFetchedAt: string | null; // null when MWs were entered by hand
+		mwEdited: boolean;
+	};
 };
 ```
 

@@ -4,11 +4,11 @@ Loading stand-in for Settings: its header, the section sidebar and one section's
 in the settings layout's two columns.
 -->
 <script lang="ts">
-	import Bone from '../Bone.svelte';
-	import TextLine from '../TextLine.svelte';
-	import PageHeader from '../../PageHeader.svelte';
+      import Bone from '../Bone.svelte';
+      import TextLine from '../TextLine.svelte';
+      import PageHeader from '../../PageHeader.svelte';
 
-	interface Props {
+      interface Props {
 		/** The formulary's name, carried over from the page being left; '' shows a bone. @default '' */
 		scopeName?: string;
 	}
@@ -16,7 +16,9 @@ in the settings layout's two columns.
 </script>
 
 <PageHeader title="Settings">
-	<p>{#if scopeName}Preferences for {scopeName}.{:else}<TextLine w="14rem" />{/if}</p>
+	<p>
+		{#if scopeName}Preferences for {scopeName}.{:else}<TextLine w="14rem" />{/if}
+	</p>
 </PageHeader>
 
 <div class="layout">

@@ -15,10 +15,9 @@ test('orderNameIngredients moves each strength with its own ingredient', () => {
 		'clavulanate potassium 125 MG / amoxicillin 875 MG Oral Tablet'
 	);
 	assert.equal(
-		orderNameIngredients(
-			'piperacillin 2000 MG / tazobactam 250 MG Injection [Zosyn]',
-			['tazobactam']
-		),
+		orderNameIngredients('piperacillin 2000 MG / tazobactam 250 MG Injection [Zosyn]', [
+			'tazobactam'
+		]),
 		'tazobactam 250 MG / piperacillin 2000 MG Injection [Zosyn]'
 	);
 });
@@ -36,7 +35,10 @@ test('orderNameIngredients keeps concentrations and three-way combos intact', ()
 });
 
 test('orderNameIngredients leaves names it cannot split whole', () => {
-	assert.equal(orderNameIngredients('amoxicillin 500 MG Oral Capsule', ['x']), 'amoxicillin 500 MG Oral Capsule');
+	assert.equal(
+		orderNameIngredients('amoxicillin 500 MG Oral Capsule', ['x']),
+		'amoxicillin 500 MG Oral Capsule'
+	);
 	const odd = 'Custom Pack Oral Kit / something';
 	assert.equal(orderNameIngredients(odd, ['something']), odd);
 	assert.equal(orderNameIngredients(augmentin, []), augmentin);
@@ -55,9 +57,9 @@ test('orderIngredients ranks unnamed ingredients last, in their own order', () =
 });
 
 test('parseIngredientOrder keys by substance and drops repeats', () => {
-	assert.deepEqual(parseIngredientOrder(['Clavulanate Potassium', 'clavulanate', ' ', 3, 'Amoxicillin']), [
-		'clavulanate',
-		'amoxicillin'
-	]);
+	assert.deepEqual(
+		parseIngredientOrder(['Clavulanate Potassium', 'clavulanate', ' ', 3, 'Amoxicillin']),
+		['clavulanate', 'amoxicillin']
+	);
 	assert.deepEqual(nameIngredients(augmentin), ['amoxicillin', 'clavulanate potassium']);
 });

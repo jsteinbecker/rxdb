@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { reconLines, configPrep, fillFromStandards, stepForVial } from './compound-configs';
+import { configPrep, fillFromStandards, reconLines, stepForVial } from './compound-configs';
 import type { Line } from './compound-builder';
 import type { ConsensusStep } from './vial-prep-consensus';
 import { rational, type Rational } from '../medication/rational';
@@ -48,12 +48,18 @@ test('configPrep draws from the largest vials first and totals the mL', () => {
 		},
 		r(1250),
 		'mg',
-		[step({ vialMassMg: 1000, diluentMl: 10, concentrationMgPerMl: 100 }), step({ vialMassMg: 500, diluentMl: 5, concentrationMgPerMl: 100 })]
+		[
+			step({ vialMassMg: 1000, diluentMl: 10, concentrationMgPerMl: 100 }),
+			step({ vialMassMg: 500, diluentMl: 5, concentrationMgPerMl: 100 })
+		]
 	);
-	assert.deepEqual(prep.picks.map((pick) => [pick.packageId, pick.drawnMg, pick.drawnMl]), [
-		['b', 1000, 10],
-		['a', 250, 2.5]
-	]);
+	assert.deepEqual(
+		prep.picks.map((pick) => [pick.packageId, pick.drawnMg, pick.drawnMl]),
+		[
+			['b', 1000, 10],
+			['a', 250, 2.5]
+		]
+	);
 	assert.equal(prep.drawnMl, 12.5);
 	assert.equal(prep.missingStep, false);
 });
@@ -72,7 +78,12 @@ test('configPrep estimates a concentration the label does not state', () => {
 
 test('configPrep leaves the volume unknown without a step', () => {
 	const prep = configPrep(
-		{ picks: [{ packageId: 'a', amount: r(1000), count: 2 }], total: r(2000), waste: r(0), vials: 2 },
+		{
+			picks: [{ packageId: 'a', amount: r(1000), count: 2 }],
+			total: r(2000),
+			waste: r(0),
+			vials: 2
+		},
 		r(2000),
 		'mg',
 		[]

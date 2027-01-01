@@ -6,13 +6,13 @@ They stay on the formulary; each links to its NDC page to fill the gap, accept i
 or exclude it.
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import { resolve } from '$app/paths';
-	import PageHeader from '#lib/components/PageHeader.svelte';
-	import { formatNdc } from '#lib/catalog/ndc.ts';
-	import { QUARANTINE_LABELS } from '#lib/catalog/quarantine.ts';
+      import type {PageProps} from './$types';
+      import {resolve} from '$app/paths';
+      import PageHeader from '#lib/components/PageHeader.svelte';
+      import {formatNdc} from '#lib/catalog/ndc.ts';
+      import {QUARANTINE_LABELS} from '#lib/catalog/quarantine.ts';
 
-	let { data }: PageProps = $props();
+      let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -23,8 +23,8 @@ or exclude it.
 	<PageHeader title="Quarantine">
 		<p>
 			{data.packages.length} formulary {data.packages.length === 1 ? 'package is' : 'packages are'} missing
-			facts needed to dispense them. They stay on the formulary. Open one to add the missing facts,
-			accept it as is, or exclude it permanently.
+			facts needed to dispense them. They stay on the formulary. Open one to add the missing facts, accept
+			it as is, or exclude it permanently.
 		</p>
 	</PageHeader>
 
@@ -44,13 +44,21 @@ or exclude it.
 			<tbody>
 				{#each data.packages as pkg (pkg.ndc)}
 					<tr>
-						<td class="mono"><a href={resolve('/formulary/ndc/[ndc]', { ndc: pkg.ndc })}>{formatNdc(pkg.ndc)}</a></td>
-						<td>{pkg.title ?? '—'}<div class="muted">{pkg.doseForm ?? ''}</div></td>
+						<td class="mono"
+							><a href={resolve('/formulary/ndc/[ndc]', { ndc: pkg.ndc })}>{formatNdc(pkg.ndc)}</a
+							></td
+						>
+						<td
+							>{pkg.title ?? '—'}
+							<div class="muted">{pkg.doseForm ?? ''}</div></td
+						>
 						<td>{pkg.labelerName ?? '—'}</td>
 						<td>{QUARANTINE_LABELS[pkg.reason]}</td>
 						<td>
 							{#each pkg.items as item (item.id)}
-								<div><a href={resolve('/formulary/items/[id]', { id: item.id })}>{item.displayName}</a></div>
+								<div>
+									<a href={resolve('/formulary/items/[id]', { id: item.id })}>{item.displayName}</a>
+								</div>
 							{/each}
 						</td>
 					</tr>

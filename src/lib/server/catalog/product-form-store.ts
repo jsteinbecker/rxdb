@@ -38,14 +38,20 @@ export interface DosableComponentRefresh {
 }
 
 /** Rebuilds the derived dosable components and their formulary item links; manual rows stay. */
-export async function refreshDosableComponents(db: Db | PrismaClient): Promise<DosableComponentRefresh> {
-	const [row] = await db.$queryRaw<{ result: DosableComponentRefresh }[]>`SELECT refresh_dosable_components() AS result`;
+export async function refreshDosableComponents(
+	db: Db | PrismaClient
+): Promise<DosableComponentRefresh> {
+	const [row] = await db.$queryRaw<
+		{ result: DosableComponentRefresh }[]
+	>`SELECT refresh_dosable_components() AS result`;
 	return row.result;
 }
 
 /** The live formulary's packages, each with its NDC and linked SCD. */
 async function livePackages(db: PrismaClient) {
-	return db.$queryRaw<{ packageId: string; ndc: string; scdId: string | null; scdName: string | null }[]>`
+	return db.$queryRaw<
+		{ packageId: string; ndc: string; scdId: string | null; scdName: string | null }[]
+	>`
 		SELECT DISTINCT ON (p.package_id) p.package_id AS "packageId", ei.normalized_value AS ndc,
 		       cd.id AS "scdId", cd.name AS "scdName"
 		FROM (SELECT DISTINCT package_id FROM formulary_item_package WHERE valid_to IS NULL) p
@@ -58,7 +64,11 @@ async function livePackages(db: PrismaClient) {
 
 export async function loadProductFormInputs(db: PrismaClient): Promise<ProductFormInput[]> {
 	const rows = await livePackages(db);
-	const snapshots = await loadPackageSnapshots(db, rows.map((row) => row.ndc), { withoutLabel: true });
+	const snapshots = await loadPackageSnapshots(
+		db,
+		rows.map((row) => row.ndc),
+		{ withoutLabel: true }
+	);
 	return rows.map((row) => {
 		const item = snapshots.get(row.ndc)?.item;
 		return {
@@ -104,11 +114,16 @@ export async function refreshProductForms(db: PrismaClient): Promise<ProductForm
 				});
 				if (!row) {
 					const entity = await tx.entity.create({ data: { type: 'product_form' } });
-					row = await tx.productForm.create({ data: { id: entity.id, ingredientKey, doseForm: form.doseForm } });
+					row = await tx.productForm.create({
+						data: { id: entity.id, ingredientKey, doseForm: form.doseForm }
+					});
 					result.created++;
 				} else {
 					await tx.productForm.update({ where: { id: row.id }, data: { refreshedAt: new Date() } });
-					await tx.entity.update({ where: { id: row.id }, data: { status: 'active', retiredAt: null } });
+					await tx.entity.update({
+						where: { id: row.id },
+						data: { status: 'active', retiredAt: null }
+					});
 				}
 				live.add(row.id);
 				await writeChildren(tx, row.id, form, ingredientIds, ingredientId, result);
@@ -119,7 +134,10 @@ export async function refreshProductForms(db: PrismaClient): Promise<ProductForm
 				select: { id: true }
 			});
 			for (const { id } of gone) {
-				await tx.entity.update({ where: { id }, data: { status: 'retired', retiredAt: new Date() } });
+				await tx.entity.update({
+					where: { id },
+					data: { status: 'retired', retiredAt: new Date() }
+				});
 				await tx.productFormRoute.updateMany({
 					where: { productFormId: id, source: 'derived', retiredAt: null },
 					data: { status: 'retired', retiredAt: new Date() }
@@ -144,7 +162,11 @@ async function writeChildren(
 ) {
 	await tx.productFormIngredient.deleteMany({ where: { productFormId } });
 	await tx.productFormIngredient.createMany({
-		data: ingredientIds.map((id, index) => ({ productFormId, ingredientId: id, ordinal: index + 1 }))
+		data: ingredientIds.map((id, index) => ({
+			productFormId,
+			ingredientId: id,
+			ordinal: index + 1
+		}))
 	});
 	await tx.productFormPackage.createMany({
 		data: form.packageIds.map((packageId) => ({ productFormId, packageId }))
@@ -156,7 +178,9 @@ async function writeChildren(
 				productFormId,
 				clinicalDrugId: strength.scdId,
 				ingredientId: await ingredientId(strength.ingredient),
-				basisIngredientId: strength.basisIngredient ? await ingredientId(strength.basisIngredient) : null,
+				basisIngredientId: strength.basisIngredient
+					? await ingredientId(strength.basisIngredient)
+					: null,
 				basis: strength.basisIngredient ? 'salt' : 'active_moiety',
 				strengthNumMag: strength.value,
 				strengthNumUom: strength.unit,
@@ -184,7 +208,9 @@ async function writeChildren(
 				: existing
 			: await tx.productFormRoute.create({ data: { productFormId, route } });
 		result.routes++;
-		await tx.productFormRoutePrep.deleteMany({ where: { productFormRouteId: row.id, packageId: null } });
+		await tx.productFormRoutePrep.deleteMany({
+			where: { productFormRouteId: row.id, packageId: null }
+		});
 		await tx.productFormRoutePrep.createMany({
 			data: preps.map(({ step, agreeing, stating }) => ({
 				productFormRouteId: row.id,

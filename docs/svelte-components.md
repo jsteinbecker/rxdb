@@ -7,7 +7,7 @@ prop's JSDoc over the attribute and in autocomplete.
 
 ## The header
 
-```svelte
+````svelte
 <!--
 @component
 One sentence: what this is, in the user's terms.
@@ -19,9 +19,11 @@ form, dispatches a window event). Keep it to the facts a caller needs.
 Usage:
 ```svelte
 <DetailSection title="Package" wide>…</DetailSection>
-```
+````
+
 -->
-```
+
+````
 
 - The first line is a single summary sentence; IDEs truncate after it in some views.
 - Name related components by their component name (`DetailGrid`, `PageHeader`).
@@ -60,7 +62,7 @@ destructuring:
 	let { title, wide = false, contentMg = null, value = $bindable(), actions, children }: Props =
 		$props();
 </script>
-```
+````
 
 Rules:
 

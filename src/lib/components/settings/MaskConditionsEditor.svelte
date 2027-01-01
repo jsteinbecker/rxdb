@@ -13,9 +13,9 @@ Usage:
 ```
 -->
 <script lang="ts" module>
-	import type { MaskCondition, MaskField } from '#lib/formulary/import-masks.ts';
+      import type {MaskCondition, MaskField} from '#lib/formulary/import-masks.ts';
 
-	/** A condition as typed: every value is text until it is parsed on save. */
+      /** A condition as typed: every value is text until it is parsed on save. */
 	export type MaskDraft = { field: MaskField; op: string; value: string };
 
 	export const blankDraft = (): MaskDraft => ({ field: 'doseForm', op: 'contains', value: '' });
@@ -26,7 +26,9 @@ Usage:
 	});
 	/** A blank first row is replaced rather than kept beside the new one. */
 	export const addDraft = (drafts: MaskDraft[], condition: MaskCondition): MaskDraft[] =>
-		drafts.length === 1 && drafts[0].value.trim() === '' ? [toDraft(condition)] : [...drafts, toDraft(condition)];
+		drafts.length === 1 && drafts[0].value.trim() === ''
+			? [toDraft(condition)]
+			: [...drafts, toDraft(condition)];
 </script>
 
 <script lang="ts">
@@ -84,13 +86,19 @@ Usage:
 				</select>
 				{#if type === 'number'}
 					<input aria-label="Value" type="number" min="0" step="any" bind:value={draft.value} />
-					<span class="unit">{MASK_FIELDS.find((entry) => entry.field === draft.field)?.unit ?? ''}</span>
+					<span class="unit"
+						>{MASK_FIELDS.find((entry) => entry.field === draft.field)?.unit ?? ''}</span
+					>
 				{:else}
 					<input
 						aria-label="Value"
 						bind:value={draft.value}
 						list={draft.field === 'doseForm' ? listId : undefined}
-						placeholder={draft.field === 'container' ? 'BAG' : draft.field === 'packaging' ? 'PHARMACY BULK' : ''}
+						placeholder={draft.field === 'container'
+							? 'BAG'
+							: draft.field === 'packaging'
+								? 'PHARMACY BULK'
+								: ''}
 					/>
 				{/if}
 			{/if}
@@ -103,7 +111,9 @@ Usage:
 			>
 		</div>
 	{/each}
-	<button class="link" type="button" onclick={() => conditions.push(blankDraft())}>+ Add condition</button>
+	<button class="link" type="button" onclick={() => conditions.push(blankDraft())}
+		>+ Add condition</button
+	>
 	<datalist id={listId}>
 		{#each doseForms as form (form)}<option value={form}></option>{/each}
 	</datalist>

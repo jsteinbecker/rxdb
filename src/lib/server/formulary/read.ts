@@ -121,9 +121,11 @@ export async function formularyRows(
 	for (const [id, concept] of concepts) {
 		const details = concept.details;
 		// Earlier snapshots kept the PSN only in the raw properties.
-		const name = details?.prescribableName ?? details?.properties?.find(
-			(p) => p.name === 'Prescribable Synonym' || p.name === 'PSN'
-		)?.value.trim();
+		const name =
+			details?.prescribableName ??
+			details?.properties
+				?.find((p) => p.name === 'Prescribable Synonym' || p.name === 'PSN')
+				?.value.trim();
 		if (name && name !== concept.name) psns.set(id, name);
 	}
 	const names = await localNames;
@@ -204,7 +206,12 @@ export async function formularyRows(
 			doseForm: row.doseForm
 		});
 		// `ingredients` keeps the source concentration for dosing math (compounds).
-		return { ...row, ingredients, contents: gross.ingredients, concentrationOnly: gross.concentrationOnly };
+		return {
+			...row,
+			ingredients,
+			contents: gross.ingredients,
+			concentrationOnly: gross.concentrationOnly
+		};
 	});
 }
 

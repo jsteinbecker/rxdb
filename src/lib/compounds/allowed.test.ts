@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { allowedSummary, checkedPackages, constraintFor, itemState, type AllowedItem } from './allowed';
+import {
+	type AllowedItem,
+	allowedSummary,
+	checkedPackages,
+	constraintFor,
+	itemState
+} from './allowed';
 
 const pkg = (id: string) => ({ id, ndc: id.padStart(11, '0'), title: id });
 const items: AllowedItem[] = [
@@ -10,7 +16,10 @@ const items: AllowedItem[] = [
 ];
 
 test('everything checked stores as any item', () => {
-	assert.deepEqual(constraintFor(items, ['a', 'b', 'c', 'd']), { formularyItemId: null, packageIds: [] });
+	assert.deepEqual(constraintFor(items, ['a', 'b', 'c', 'd']), {
+		formularyItemId: null,
+		packageIds: []
+	});
 });
 
 test('one whole item pins it without a subset', () => {
@@ -37,7 +46,9 @@ test('stored constraints round-trip to checked sets', () => {
 		const constraint = constraintFor(items, checked)!;
 		const back = checkedPackages(items, {
 			formularyItemId: constraint.formularyItemId,
-			restriction: constraint.packageIds.length ? { reason: null, packageIds: constraint.packageIds } : null
+			restriction: constraint.packageIds.length
+				? { reason: null, packageIds: constraint.packageIds }
+				: null
 		});
 		assert.deepEqual([...back].sort(), [...checked].sort());
 	}
@@ -55,11 +66,19 @@ test('item state and summary', () => {
 test('a gone pin or subset never widens the line', () => {
 	assert.equal(checkedPackages(items, { formularyItemId: 'gone', restriction: null }).size, 0);
 	assert.deepEqual(
-		[...checkedPackages(items, { formularyItemId: 'one', restriction: { reason: null, packageIds: ['zz'] } })],
+		[
+			...checkedPackages(items, {
+				formularyItemId: 'one',
+				restriction: { reason: null, packageIds: ['zz'] }
+			})
+		],
 		['a', 'b']
 	);
 	assert.equal(
-		checkedPackages(items, { formularyItemId: null, restriction: { reason: null, packageIds: ['zz'] } }).size,
+		checkedPackages(items, {
+			formularyItemId: null,
+			restriction: { reason: null, packageIds: ['zz'] }
+		}).size,
 		0
 	);
 });

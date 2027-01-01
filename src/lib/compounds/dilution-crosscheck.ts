@@ -42,11 +42,7 @@ import type { ProseReconstitution } from '../labels/dry-fill-volume';
 import type { ItemInput } from './standard-concentration';
 
 export type CrossCheckVerdict =
-	| 'consistent'
-	| 'proportional'
-	| 'size-dependent'
-	| 'conflict'
-	| 'insufficient';
+	'consistent' | 'proportional' | 'size-dependent' | 'conflict' | 'insufficient';
 
 export interface RatioGroup {
 	/** mL of diluent per gram of powder (reconciled, so it may carry an extra figure). */
@@ -143,7 +139,8 @@ function reconcileRatios(steps: Step[]): Map<number, { value: number; stated: nu
 			if (!stated.some((x) => sameRatio(x, r))) stated.push(r);
 		}
 		const value = round(stated.reduce((a, b) => a + b, 0) / stated.length, 2);
-		for (const s of cluster) out.set(s.mlPerG, { value, stated: stated.length > 1 ? stated.sort((a, b) => b - a) : [] });
+		for (const s of cluster)
+			out.set(s.mlPerG, { value, stated: stated.length > 1 ? stated.sort((a, b) => b - a) : [] });
 	}
 	return out;
 }
@@ -198,7 +195,8 @@ function checkItem(
 	for (const step of steps) {
 		const { value, stated } = reconciled.get(step.mlPerG)!;
 		let group = ratios.find((g) => g.mlPerG === value);
-		if (!group) ratios.push((group = { mlPerG: value, statedMlPerG: stated, vialMassesMg: [], ndcs: [] }));
+		if (!group)
+			ratios.push((group = { mlPerG: value, statedMlPerG: stated, vialMassesMg: [], ndcs: [] }));
 		if (!group.vialMassesMg.includes(step.vialMassMg)) group.vialMassesMg.push(step.vialMassMg);
 		if (!group.ndcs.includes(step.ndc)) group.ndcs.push(step.ndc);
 		if (step.finalPerG !== null) displacements.push(step.finalPerG - value);
@@ -248,7 +246,10 @@ export function dilutionCrossCheck(
 		};
 	});
 
-	const base = { items: out, displacementMlPerG: displacement === null ? null : round(displacement, 2) };
+	const base = {
+		items: out,
+		displacementMlPerG: displacement === null ? null : round(displacement, 2)
+	};
 	if (out.length < 1 || (out.length < 2 && !out[0].internalConflict && displacement === null)) {
 		notes.push('Too few items give a diluent volume and vial content to compare.');
 		return { verdict: 'insufficient', mgPerMl: null, notes, ...base };
@@ -269,7 +270,8 @@ export function dilutionCrossCheck(
 
 	const distinct: number[] = [];
 	for (const item of out)
-		if (!distinct.some((r) => sameRatio(r, item.ratios[0].mlPerG))) distinct.push(item.ratios[0].mlPerG);
+		if (!distinct.some((r) => sameRatio(r, item.ratios[0].mlPerG)))
+			distinct.push(item.ratios[0].mlPerG);
 	if (distinct.length > 1) {
 		notes.push(
 			`Vial sizes are made up with different diluent per gram (${distinct.map((r) => `${r} mL/g`).join(', ')}), so they end at different concentrations. No single vial concentration applies.`

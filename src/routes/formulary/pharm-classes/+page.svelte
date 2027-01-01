@@ -6,14 +6,14 @@ Lists the rules that replace, add to or suppress the sources' classes, and edits
 through `PharmClassRuleDialog` (`?/pharmClassRule`, `?/pharmClassRuleDelete`).
 -->
 <script lang="ts">
-	import type { PageProps } from './$types';
-	import { resolve } from '$app/paths';
-	import { enhance } from '$app/forms';
-	import PageHeader from '#lib/components/PageHeader.svelte';
-	import PharmClassRuleDialog from '#lib/components/PharmClassRuleDialog.svelte';
-	import { ruleKeyText } from "#lib/formulary/pharm-class-rule-label.ts";
+      import type {PageProps} from './$types';
+      import {resolve} from '$app/paths';
+      import {enhance} from '$app/forms';
+      import PageHeader from '#lib/components/PageHeader.svelte';
+      import PharmClassRuleDialog from '#lib/components/PharmClassRuleDialog.svelte';
+      import {ruleKeyText} from '#lib/formulary/pharm-class-rule-label.ts';
 
-	let { data, form }: PageProps = $props();
+      let { data, form }: PageProps = $props();
 
 	let dialog: PharmClassRuleDialog;
 	let menuFor = $state<string | null>(null);

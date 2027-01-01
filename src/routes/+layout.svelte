@@ -9,7 +9,7 @@ element styles (`base.css`: one accent link colour, no visited purple) and the d
 templates.
 -->
 <script lang="ts">
-      import type { LayoutProps } from './$types';
+      import type {LayoutProps} from './$types';
       import '#lib/styles/tokens.css';
       import '#lib/styles/base.css';
       import '#lib/styles/detail.css';
@@ -39,7 +39,9 @@ templates.
 		const link = (event.target as Element | null)?.closest?.('a[href]');
 		if (!(link instanceof HTMLAnchorElement) || link.origin !== location.origin) return;
 		const text = link.children.length ? '' : (link.textContent ?? '').replace(/\s+/g, ' ').trim();
-		const title = (link.dataset.navTitle ?? (/^[\d\s-]*$|^[A-Z\d]{10}$|^[→←›]|[→↗]$/.test(text) ? '' : text)).trim();
+		const title = (
+			link.dataset.navTitle ?? (/^[\d\s-]*$|^[A-Z\d]{10}$|^[→←›]|[→↗]$/.test(text) ? '' : text)
+		).trim();
 		clicked = title ? { path: link.pathname, title } : null;
 	}
 
@@ -52,8 +54,11 @@ templates.
 		// Same route (a filter or query change) keeps the page in place, dimmed.
 		// Moving between settings sections keeps the settings frame in place, dimmed.
 		navigating.to &&
-		navigating.to.route.id !== navigating.from?.route.id &&
-		!(navigating.to.route.id?.startsWith('/settings') && navigating.from?.route.id?.startsWith('/settings'))
+			navigating.to.route.id !== navigating.from?.route.id &&
+			!(
+				navigating.to.route.id?.startsWith('/settings') &&
+				navigating.from?.route.id?.startsWith('/settings')
+			)
 			? skeletonFor(navigating.to.route.id)
 			: null
 	);
@@ -89,7 +94,10 @@ templates.
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<svelte:window onclickcapture={rememberClick} onkeydown={(e) => e.key === 'Escape' && (drawerOpen = false)} />
+<svelte:window
+	onclickcapture={rememberClick}
+	onkeydown={(e) => e.key === 'Escape' && (drawerOpen = false)}
+/>
 
 <NavProgress active={pending} />
 <JobProgress />
@@ -97,7 +105,12 @@ templates.
 <div class="shell" class:collapsed>
 	<AppNav bind:collapsed bind:open={drawerOpen} />
 	{#if drawerOpen}
-		<button class="scrim" type="button" aria-label="Close navigation" onclick={() => (drawerOpen = false)}></button>
+		<button
+			class="scrim"
+			type="button"
+			aria-label="Close navigation"
+			onclick={() => (drawerOpen = false)}
+		></button>
 	{/if}
 
 	<div class="workspace">
@@ -106,7 +119,12 @@ templates.
 		{#if showSkeleton && kind}
 			<!-- Same frame as the page it stands in for, so nothing shifts when the page arrives. -->
 			<div class="page">
-				<PageSkeleton {kind} {tempTitle} params={navigating.to?.params ?? {}} scopeName={page.data.scope?.name ?? ''} />
+				<PageSkeleton
+					{kind}
+					{tempTitle}
+					params={navigating.to?.params ?? {}}
+					scopeName={page.data.scope?.name ?? ''}
+				/>
 			</div>
 		{/if}
 

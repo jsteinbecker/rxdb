@@ -3,11 +3,11 @@
  *
  * @module
  */
-import type { PrismaClient } from '../../../generated/client';
-import type { PackageSnapshot } from './cache';
-import { loadPackageStates, stateSnapshot } from './package-state-store';
-import { packageTitle } from '../../catalog/package-title';
-import { formContext } from '../../medication/strength-style';
+import type {PrismaClient} from '../../../generated/client';
+import type {PackageSnapshot} from './cache';
+import {loadPackageStates, stateSnapshot} from './package-state-store';
+import {packageTitle} from '../../catalog/package-title';
+import {formContext} from '../../medication/strength-style';
 
 /** UNIIs are 10 uppercase alphanumerics. */
 export const normalizeUnii = (value: string) => {
@@ -69,12 +69,27 @@ export async function uniiUsage(db: PrismaClient, unii: string): Promise<UniiUsa
 			if (!roles.length) return [];
 			const { description, brandName, genericName, labelerName, doseForm } = snapshot.item;
 			const title = packageTitle(snapshot.item);
-			const strengthForm = formContext(title, doseForm, snapshot.item.details?.product?.routes ?? []);
+			const strengthForm = formContext(
+				title,
+				doseForm,
+				snapshot.item.details?.product?.routes ?? []
+			);
 			const actives = (snapshot.item.details?.spl?.ingredients ?? [])
 				.filter((ingredient) => ingredient.kind === 'active')
 				.map((ingredient) => ingredient.name);
 			return [
-				{ ndc, title, description, brandName, genericName, labelerName, doseForm, roles, strengthForm, actives }
+				{
+					ndc,
+					title,
+					description,
+					brandName,
+					genericName,
+					labelerName,
+					doseForm,
+					roles,
+					strengthForm,
+					actives
+				}
 			];
 		})
 		.sort((a, b) => a.ndc.localeCompare(b.ndc));

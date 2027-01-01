@@ -4,7 +4,7 @@
 
 **Goal:** When an NDC's label is shared with other dose forms or strengths, show only the label passages that apply to the viewed NDC, and say what was hidden.
 
-**Architecture:** A new pure module `src/lib/label-relevance.ts` takes the structured `LabelBlock[]` that `labelSectionBlocks` already produces, plus a `LabelScope` describing this NDC and its label siblings (built from `parseSplIngredients`), and returns kept blocks plus `Omission` notes. `catalog-providers.ts` applies it per section when building `label.sections`; `SplLabelSections.svelte` renders a small disclaimer with a "show full label text" toggle. Filtering is conservative: a passage is dropped only when it positively names *another* form/strength of the same label and does not name this one.
+**Architecture:** A new pure module `src/lib/label-relevance.ts` takes the structured `LabelBlock[]` that `labelSectionBlocks` already produces, plus a `LabelScope` describing this NDC and its label siblings (built from `parseSplIngredients`), and returns kept blocks plus `Omission` notes. `catalog-providers.ts` applies it per section when building `label.sections`; `SplLabelSections.svelte` renders a small disclaimer with a "show full label text" toggle. Filtering is conservative: a passage is dropped only when it positively names _another_ form/strength of the same label and does not name this one.
 
 **Tech Stack:** TypeScript, SvelteKit (Svelte 5 runes), `node:test` via `npm test`.
 
@@ -43,10 +43,12 @@
 ### Task 1: Label scope — who else shares this label
 
 **Files:**
+
 - Create: `src/lib/label-relevance.ts`
 - Test: `src/lib/server/label-relevance.test.ts`
 
 **Interfaces:**
+
 - Consumes: `SplProduct` from `$lib/spl-ingredients` (`doseForm`, `packageCodes`, `ingredients`, `presentation`, `part`); `strengthText` from `$lib/spl-ingredients`; `toNdc11` (same import catalog-providers uses).
 - Produces:
   - `type FormFamily = 'tablet' | 'capsule' | 'oral-suspension' | 'oral-solution' | 'injection' | 'topical' | 'ophthalmic' | 'other'`
@@ -69,10 +71,12 @@
 ### Task 2: Filter by dose form
 
 **Files:**
+
 - Modify: `src/lib/label-relevance.ts`
 - Test: `src/lib/server/label-relevance.test.ts`
 
 **Interfaces:**
+
 - Consumes: `LabelBlock` from `$lib/spl-sections`; `LabelScope`, `FormFamily` from Task 1.
 - Produces:
   - `interface Omission { reason: 'form' | 'strength'; count: number; unit: 'passage' | 'row'; others: string[] /* "oral suspension", "500 mg vial" */; own: string /* "a tablet", "the 1 g vial" */ }`
@@ -95,10 +99,12 @@
 ### Task 3: Filter by strength / container size
 
 **Files:**
+
 - Modify: `src/lib/label-relevance.ts`
 - Test: `src/lib/server/label-relevance.test.ts`
 
 **Interfaces:**
+
 - Consumes: `parseMassMg`, `parseVolumeMl` from `$lib/reconstitution`; `toGrid`-style cell text from `LabelCell.runs`.
 - Produces: no new exports; `filterLabelBlocks` now also emits `reason: 'strength'` omissions.
 
@@ -117,10 +123,12 @@
 ### Task 4: Wire into the package details and show the disclaimer
 
 **Files:**
+
 - Modify: `src/lib/server/catalog-providers.ts:1390` and `:1637-1641`
 - Modify: `src/lib/components/SplLabelSections.svelte`
 
 **Interfaces:**
+
 - Consumes: `labelScope(splProducts, ndc)`, `filterLabelBlocks(blocks, scope)`, `Omission`.
 - Produces: each `label.sections[i]` gains optional `fullBlocks?: LabelBlock[]` and `omissions?: Omission[]` (present only when something was hidden). `PackageDetails` type follows from the object literal.
 

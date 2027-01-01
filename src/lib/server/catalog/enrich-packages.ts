@@ -227,10 +227,14 @@ function labelIngredientOf(
 		moieties: ingredient.moieties,
 		productCode,
 		...(vialMg !== null
-			? { strengthNotes: [`Declared vial content used because the reconstituted concentration is rounded (${strengthText(checked)} × ${fillVolumeMl} mL gives ${strengthOf(checked)}).`] }
+			? {
+					strengthNotes: [
+						`Declared vial content used because the reconstituted concentration is rounded (${strengthText(checked)} × ${fillVolumeMl} mL gives ${strengthOf(checked)}).`
+					]
+				}
 			: checked.corrections.length
-			? { strengthNotes: checked.corrections.map((correction) => correction.note) }
-			: {}),
+				? { strengthNotes: checked.corrections.map((correction) => correction.note) }
+				: {}),
 		...labelStrengthOf(asPrinted && strengthOf(asPrinted)),
 		...(part ? { part } : {})
 	};
@@ -893,9 +897,10 @@ export async function enrichPackages(
 				? dryFillStrength(ingredient.strength, doseForm, bulkFillMl, fillVolumeMl)
 				: ingredient.strength
 		}));
-		const vialText = dryFill && !kit && /INJECT/i.test(doseForm ?? '') && /\bVIAL\b/i.test(description ?? '')
-			? [labelText('how_supplied'), labelText('description'), splText].filter(Boolean).join('\n')
-			: null;
+		const vialText =
+			dryFill && !kit && /INJECT/i.test(doseForm ?? '') && /\bVIAL\b/i.test(description ?? '')
+				? [labelText('how_supplied'), labelText('description'), splText].filter(Boolean).join('\n')
+				: null;
 		const ionSalts = await saltsOf(labelProducts, hints.saltOf);
 		const ionDeclarations = ionDeclarationsFromLabel(
 			['how_supplied', 'description', 'dosage_and_administration'].map(labelText),
@@ -979,7 +984,13 @@ export async function enrichPackages(
 											fillVolumeMl,
 											bulkFillMl,
 											vialText !== null && fillVolumeMl
-												? declaredVialMg(ingredient, checked[index], fillVolumeMl, vialText, rxNormTitle)
+												? declaredVialMg(
+														ingredient,
+														checked[index],
+														fillVolumeMl,
+														vialText,
+														rxNormTitle
+													)
 												: null
 										)
 									);

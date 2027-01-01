@@ -135,4 +135,3 @@ export function normalizeRoutes(values: string[]): string[] {
 	}
 	return [...normalized.values()];
 }
-

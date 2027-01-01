@@ -31,13 +31,7 @@ Usage:
 		display: block;
 		max-width: 100%;
 		border-radius: 0.4rem;
-		background: linear-gradient(
-			100deg,
-			#e6ebf2 30%,
-			#f4f7fb 48%,
-			#f4f7fb 52%,
-			#e6ebf2 70%
-		);
+		background: linear-gradient(100deg, #e6ebf2 30%, #f4f7fb 48%, #f4f7fb 52%, #e6ebf2 70%);
 		background-size: 220% 100%;
 		animation: shimmer 1.4s ease-in-out infinite;
 	}

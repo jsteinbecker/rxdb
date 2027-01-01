@@ -112,7 +112,8 @@ export function parsePackageFacts(
 		.flatMap((key) => [
 			...(Array.isArray(label?.[key]) ? (label[key] as string[]) : []),
 			...prose(splSections[key] ?? [])
-		]).join('\n');
+		])
+		.join('\n');
 	// Some labels put preparation steps only in a section otherwise about
 	// trials (an aztreonam label's Clinical Studies). Those sections are full of
 	// doses and regimens, so only their paragraphs that talk about constituting
@@ -282,8 +283,8 @@ export function parsePackageFacts(
 		isMultiDose:
 			classifyMultiDose(description ?? '', doseForm ?? '') ??
 			(text && !/TABLET|CAPSULE|FOR SUSPENSION/i.test(doseForm ?? '')
-				? multiDoseFromLabel(text, ndc) ??
-					suppliedSingleDose(supplyText, ndc, normalizedSize?.container ?? '')
+				? (multiDoseFromLabel(text, ndc) ??
+					suppliedSingleDose(supplyText, ndc, normalizedSize?.container ?? ''))
 				: null),
 		isDryFill,
 		reconstitution: oralSolid ? [] : volumeRows,

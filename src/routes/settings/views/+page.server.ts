@@ -2,7 +2,7 @@ import { fail } from '@sveltejs/kit';
 import { prisma } from '#lib/server/infrastructure/database.ts';
 import { defaultScope } from '#lib/server/formulary/membership.ts';
 import { updateSettings } from '#lib/server/settings/store.ts';
-import { parseSettings, type FormularySettings } from '#lib/formulary/settings.ts';
+import { type FormularySettings, parseSettings } from '#lib/formulary/settings.ts';
 import type { Actions } from './$types';
 
 export const actions: Actions = {
@@ -24,20 +24,15 @@ export const actions: Actions = {
 				section: 'views',
 				message: `A view named “${name}” already exists — pick another name.`
 			});
-		return updateViews(
-			(settings) => {
-				const index = settings.views.findIndex((view) => view.name === original);
-				const views = [...settings.views];
-				if (index === -1) views.push({ name, levels });
-				else views[index] = { name, levels };
-				const defaultView =
-					settings.defaultView === original && index !== -1
-						? name
-						: (settings.defaultView ?? name);
-				return { ...settings, views, defaultView };
-			},
-			name
-		);
+		return updateViews((settings) => {
+			const index = settings.views.findIndex((view) => view.name === original);
+			const views = [...settings.views];
+			if (index === -1) views.push({ name, levels });
+			else views[index] = { name, levels };
+			const defaultView =
+				settings.defaultView === original && index !== -1 ? name : (settings.defaultView ?? name);
+			return { ...settings, views, defaultView };
+		}, name);
 	},
 
 	deleteView: async ({ request }) => {
@@ -55,8 +50,7 @@ export const actions: Actions = {
 		const form = await request.formData();
 		const name = String(form.get('originalName') || form.get('viewName') || '');
 		return updateViews((settings) => ({ ...settings, defaultView: name }));
-	},
-
+	}
 };
 
 const updateViews = (
