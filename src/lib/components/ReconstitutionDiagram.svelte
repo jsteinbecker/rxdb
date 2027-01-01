@@ -259,7 +259,7 @@ Usage:
 			target: y(m.withdrawable),
 			from: g.R,
 			value: ml(m.withdrawable),
-			caption: m.dead > EPS ? 'Final (withdrawable) volume' : 'Final volume',
+			caption: ready ? 'Fill volume' : m.dead > EPS ? 'Final (withdrawable) volume' : 'Final volume',
 			tone: 'final'
 		});
 		if (m.diluent > EPS) {

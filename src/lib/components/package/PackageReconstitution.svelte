@@ -13,6 +13,7 @@ with the parent so one menu is open at a time.
       import type {SourceId} from './format.ts';
       import {nextAddedRowId} from '#lib/curation/property-override-fields.ts';
       import {liquidConcentration} from '#lib/catalog/package-title.ts';
+      import {mgPer} from '#lib/medication/units.ts';
       import {dualChamber} from '#lib/labels/dual-chamber.ts';
       import {isOralDryFillForm} from '#lib/medication/ingredient-content.ts';
       import ReconstitutionDiagram from '#lib/components/ReconstitutionDiagram.svelte';
@@ -73,16 +74,15 @@ with the parent so one menu is open at a time.
       }: Props = $props();
 
       /** mg/mL from a "50 mg/mL" style concentration; null for units, mEq and other non-mass amounts. */
-      const MG_PER = { g: 1000, mg: 1, mcg: 0.001, µg: 0.001, ug: 0.001 } as Record<string, number>;
       function mgPerMlOf(concentration: string): number | null {
             const m = concentration.match(/^([\d.]+)\s*([a-zµ]+)\/mL$/i);
-            const factor = m ? MG_PER[m[2].toLowerCase()] : undefined;
+            const factor = m ? mgPer(m[2]) : null;
             return m && factor ? Number(m[1]) * factor : null;
       }
 </script>
 
 <section class:detail-section={cards} class="wide">
-      <h4>{chambers ? 'Activation, concentration' : liquid && !item.reconstitution.length ? 'Concentration' : 'Reconstitution, concentration'} and volume{@render src('spl')}</h4>
+      <h4>{chambers ? 'Activation, concentration' : liquid ? 'Concentration' : 'Reconstitution, concentration'} and volume{@render src('spl')}</h4>
       {#if liquid}
             <!-- Nothing to reconstitute: the container already holds its final concentration. -->
             <p class="resolved-summary">
