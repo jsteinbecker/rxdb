@@ -2,7 +2,8 @@
 @component
 PackageDetail's reconstitution (or, for a dual-chamber pack, activation) section.
 
-Renders the diagram, each label row's diluent, volume and concentration, and its edit menu. Citation
+For a ready-to-use liquid it draws the filled container (a vial for injectables, a bottle otherwise) at
+its concentration. Otherwise it renders the diagram, each label row's diluent, volume and concentration, and its edit menu. Citation
 marks, pencils and number formatting are the parent's snippets; the open row menu is shared
 with the parent so one menu is open at a time.
 -->
@@ -70,10 +71,18 @@ with the parent so one menu is open at a time.
             qty,
             calcChip
       }: Props = $props();
+
+      /** mg/mL from a "50 mg/mL" style concentration; null for units, mEq and other non-mass amounts. */
+      const MG_PER = { g: 1000, mg: 1, mcg: 0.001, µg: 0.001, ug: 0.001 } as Record<string, number>;
+      function mgPerMlOf(concentration: string): number | null {
+            const m = concentration.match(/^([\d.]+)\s*([a-zµ]+)\/mL$/i);
+            const factor = m ? MG_PER[m[2].toLowerCase()] : undefined;
+            return m && factor ? Number(m[1]) * factor : null;
+      }
 </script>
 
 <section class:detail-section={cards} class="wide">
-      <h4>{chambers ? 'Activation' : 'Reconstitution'}, concentration and volume{@render src('spl')}</h4>
+      <h4>{chambers ? 'Activation, concentration' : liquid && !item.reconstitution.length ? 'Concentration' : 'Reconstitution, concentration'} and volume{@render src('spl')}</h4>
       {#if liquid}
             <!-- Nothing to reconstitute: the container already holds its final concentration. -->
             <p class="resolved-summary">
@@ -81,6 +90,15 @@ with the parent so one menu is open at a time.
                   {liquid.volumeMl} mL at {liquid.actives.map((a) => `${substance(a.name)} ${a.concentration}`).join(' / ')}:
                   {liquid.actives.map((a) => a.total).join(' / ')} in the container.
             </p>
+            {@const single = liquid.actives.length === 1 ? liquid.actives[0] : null}
+            {@const mgPerMl = single ? mgPerMlOf(single.concentration) : null}
+            <ReconstitutionDiagram
+                  ready
+                  finalVolumeMl={liquid.volumeMl}
+                  diluentMl={null}
+                  concentrationMgPerMl={mgPerMl}
+                  container={/INJECT|INFUS/i.test(item.doseForm ?? '') ? 'vial' : 'bottle'}
+            />
       {/if}
       {#if chambers}
             <!-- Powder and diluent share one container behind a seal: no vial is
