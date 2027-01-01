@@ -10,16 +10,16 @@ import { naturalCompare } from '../../shared/natural-sort';
 import { toNdc11 } from '../../catalog/ndc';
 import type { RxConcept, RxConceptDetails, SourcePayload } from '../../catalog/types';
 import {
+	type ConceptMatch,
+	type FacetCount,
 	isCombination,
 	knownWords,
 	nameFacets,
 	parseQuery,
 	relevance,
-	singleIngredientQuery,
-	type ConceptMatch,
-	type FacetCount,
 	type SearchFacets,
-	type SearchFilters
+	type SearchFilters,
+	singleIngredientQuery
 } from '../../catalog/search-relevance';
 
 export const RXNAV = 'https://rxnav.nlm.nih.gov/REST';
@@ -497,8 +497,11 @@ async function pageOfRanking(
 				.filter((c) => ttys.includes(c.tty ?? ''))
 				.map(({ rxcui, name, tty }) => ({ rxcui, name, tty }));
 		const details: RxConceptDetails = {
+			prescribableName:
+				props.find((p) => p.propName === 'Prescribable Synonym' || p.propName === 'PSN')
+					?.propValue?.trim() || null,
 			synonym:
-				props.find((p) => p.propName === 'RxNorm Synonym' || p.propName === 'PSN')?.propValue ??
+				props.find((p) => p.propName === 'RxNorm Synonym')?.propValue ??
 				null,
 			species: attributes?.propConceptGroup
 				? { human: names.has('RXNAV_HUMAN_DRUG'), vet: names.has('RXNAV_VET_DRUG') }

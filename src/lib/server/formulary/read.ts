@@ -4,16 +4,15 @@
  *
  * @module
  */
-import { itemName } from '#lib/formulary/item-name.ts';
-import type { PrismaClient } from '../../../generated/client';
-import { resolveRacemates, type FormularyRow } from '../../formulary/hierarchy';
-import { loadPackageSnapshots } from '../catalog/snapshot-store';
-import { packageView } from '../../catalog/package-view';
-import { PACKAGE_PSEUDO_SCD } from '../catalog/pseudo-scd-store';
-import { fillFromConcept } from '../../medication/concept-fill';
-import { DOSABLE_STRENGTH_STYLES, scopeStrengthStyles } from './strength-styles';
-import { effectiveStrengthStyle } from '#lib/formulary/item-name.ts';
-import { grossIngredients } from '../../medication/gross-strength';
+import {effectiveStrengthStyle, itemName} from '#lib/formulary/item-name.ts';
+import type {PrismaClient} from '../../../generated/client';
+import {type FormularyRow, resolveRacemates} from '../../formulary/hierarchy';
+import {loadConceptSnapshots, loadPackageSnapshots} from '../catalog/snapshot-store';
+import {packageView} from '../../catalog/package-view';
+import {PACKAGE_PSEUDO_SCD} from '../catalog/pseudo-scd-store';
+import {fillFromConcept} from '../../medication/concept-fill';
+import {DOSABLE_STRENGTH_STYLES, scopeStrengthStyles} from './strength-styles';
+import {grossIngredients} from '../../medication/gross-strength';
 
 /**
  * Every package currently linked into a formulary scope, flattened with the
@@ -51,6 +50,7 @@ export async function formularyRows(
 			formularyItem: {
 				select: {
 					id: true,
+					slug: true,
 					displayName: true,
 					nameOverride: true,
 					strengthStyle: true,
@@ -108,7 +108,24 @@ export async function formularyRows(
 	}
 	const ndcs = links.flatMap((link) => ndcOf(link) ?? []);
 	const snapshots = await loadPackageSnapshots(db, ndcs, { withoutLabel: true });
-	const directory = await productDirectory(db, ndcs);
+	// Prefer the loaded generic concept over a package's branded RxCUI.
+	const conceptId = (link: (typeof links)[number]) =>
+		link.formularyItem.slug.match(/^rxcui-(\d+)$/)?.[1] ??
+		snapshots.get(ndcOf(link) ?? '')?.item.details?.rxnav?.rxcui;
+	const ids = [...new Set(links.flatMap((link) => conceptId(link) ?? []))];
+	const [directory, concepts] = await Promise.all([
+		productDirectory(db, ndcs),
+		loadConceptSnapshots(db, ids)
+	]);
+	const psns = new Map<string, string>();
+	for (const [id, concept] of concepts) {
+		const details = concept.details;
+		// Earlier snapshots kept the PSN only in the raw properties.
+		const name = details?.prescribableName ?? details?.properties?.find(
+			(p) => p.name === 'Prescribable Synonym' || p.name === 'PSN'
+		)?.value.trim();
+		if (name && name !== concept.name) psns.set(id, name);
+	}
 	const names = await localNames;
 
 	// Packages never enriched are placed by their concept rather than left "Not specified";
@@ -149,6 +166,7 @@ export async function formularyRows(
 					packageId: link.package.id,
 					ndc,
 					formularyItemId: link.formularyItem.id,
+					prescribableName: psns.get(conceptId(link) ?? '') ?? null,
 					formularyItem: itemName(
 						names.get(link.formularyItem.id) ?? pseudo?.name ?? link.formularyItem.displayName,
 						{ ...link.formularyItem, strengthStyle: effectiveStrengthStyle(link.formularyItem) },

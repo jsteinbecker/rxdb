@@ -5,18 +5,18 @@
  *
  * @module
  */
-import { routesFromProductText, routesFromLabelText, normalizeRoutes } from '../../labels/routes';
+import { normalizeRoutes, routesFromLabelText, routesFromProductText } from '../../labels/routes';
 import {
-	OPENFDA_NDC,
-	OPENFDA_LABEL,
+	type FdaProduct,
 	fdaUrl,
 	labelerNameOf,
-	type FdaProduct
+	OPENFDA_LABEL,
+	OPENFDA_NDC
 } from '../providers/openfda';
 import {
-	DAILYMED_SPL,
 	DAILYMED_DOCUMENT,
 	DAILYMED_INFO,
+	DAILYMED_SPL,
 	inactivatedOnDailyMed
 } from '../providers/dailymed';
 import { RXNAV } from '../providers/rxnav';
@@ -48,6 +48,7 @@ import {
 import {
 	type CheckedStrength,
 	checkProductStrengths,
+	declaredVialMg,
 	type MoietyFactor
 } from '../../labels/spl-strength-checks';
 import { appearancesByPackage } from '../../labels/spl-characteristics';
@@ -160,7 +161,8 @@ function labelIngredientOf(
 	doseForm: string | null,
 	dryFill: boolean,
 	fillVolumeMl: number | null,
-	bulkFillMl: number | null
+	bulkFillMl: number | null,
+	vialMg: number | null
 ): LabelIngredient {
 	const productCode = product.productCode;
 	const part = product.part
@@ -221,10 +223,12 @@ function labelIngredientOf(
 		unii: ingredient.unii,
 		kind: ingredient.kind,
 		basis: ingredient.basis,
-		strength: strengthOf(checked),
+		strength: vialMg === null ? strengthOf(checked) : `${vialMg} mg`,
 		moieties: ingredient.moieties,
 		productCode,
-		...(checked.corrections.length
+		...(vialMg !== null
+			? { strengthNotes: [`Declared vial content used because the reconstituted concentration is rounded (${strengthText(checked)} × ${fillVolumeMl} mL gives ${strengthOf(checked)}).`] }
+			: checked.corrections.length
 			? { strengthNotes: checked.corrections.map((correction) => correction.note) }
 			: {}),
 		...labelStrengthOf(asPrinted && strengthOf(asPrinted)),
@@ -889,6 +893,9 @@ export async function enrichPackages(
 				? dryFillStrength(ingredient.strength, doseForm, bulkFillMl, fillVolumeMl)
 				: ingredient.strength
 		}));
+		const vialText = dryFill && !kit && /INJECT/i.test(doseForm ?? '') && /\bVIAL\b/i.test(description ?? '')
+			? [labelText('how_supplied'), labelText('description'), splText].filter(Boolean).join('\n')
+			: null;
 		const ionSalts = await saltsOf(labelProducts, hints.saltOf);
 		const ionDeclarations = ionDeclarationsFromLabel(
 			['how_supplied', 'description', 'dosage_and_administration'].map(labelText),
@@ -970,7 +977,10 @@ export async function enrichPackages(
 											doseForm,
 											dryFill,
 											fillVolumeMl,
-											bulkFillMl
+											bulkFillMl,
+											vialText !== null && fillVolumeMl
+												? declaredVialMg(ingredient, checked[index], fillVolumeMl, vialText, rxNormTitle)
+												: null
 										)
 									);
 								})

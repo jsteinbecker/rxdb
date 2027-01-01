@@ -1,6 +1,7 @@
 <!--
 @component
-Schematic of a dry-fill container after reconstitution, drawn to scale.
+Schematic of a dry-fill container after reconstitution, drawn to scale. With `ready`, it draws a
+ready-to-use liquid instead: the fill and its concentration, with no diluent or powder bands.
 
 One linear mL → px scale covers every band, so a 0.4 mL powder displacement
 under 9.6 mL of diluent looks as thin as it is. From the top:
@@ -24,6 +25,7 @@ the SVG is sized in real pixels so a 2 mL vial draws smaller than a bulk one.
 Usage:
 ```svelte
 <ReconstitutionDiagram finalVolumeMl={10.4} diluentMl={10} contentMg={1000} concentrationMgPerMl={100} />
+<ReconstitutionDiagram ready finalVolumeMl={473} diluentMl={null} concentrationMgPerMl={50} container="bottle" />
 ```
 -->
 <script lang="ts" module>
@@ -92,6 +94,8 @@ Usage:
 		container?: ContainerKind;
 		/** A `SHAPES` id, overriding the size-based pick. @default null */
 		shape?: string | null;
+		/** A ready-to-use liquid: nothing is added, so the whole fill is drawn as solution. @default false */
+		ready?: boolean;
 	}
 
 	let {
@@ -104,7 +108,8 @@ Usage:
 		concentrationMgPerMl = null,
 		contentMg = null,
 		container = 'vial',
-		shape = null
+		shape = null,
+		ready = false
 	}: Props = $props();
 
 	const uid = $props.id();
@@ -122,8 +127,8 @@ Usage:
 	// ── Volumes ────────────────────────────────────────────────────────────────
 	const model = $derived.by(() => {
 		const final = pos(finalVolumeMl);
-		const diluentIn = pos(diluentMl);
-		const displacementIn = powderDisplacementMl != null && powderDisplacementMl >= 0 ? powderDisplacementMl : null;
+		const diluentIn = ready ? null : pos(diluentMl);
+		const displacementIn = ready ? 0 : powderDisplacementMl != null && powderDisplacementMl >= 0 ? powderDisplacementMl : null;
 		const added = diluentIn != null ? diluentIn + (displacementIn ?? 0) : null;
 		const total = Math.max((final ?? 0) + (pos(inaccessibleMl) ?? 0), added ?? 0);
 		if (!(total > 0)) return null;
@@ -132,7 +137,7 @@ Usage:
 		const dead = Math.max(0, total - withdrawable);
 		const displacement =
 			displacementIn ?? (diluentIn != null && final != null ? Math.max(0, total - dead - diluentIn) : 0);
-		const diluent = diluentIn ?? Math.max(0, total - displacement);
+		const diluent = ready ? 0 : (diluentIn ?? Math.max(0, total - displacement));
 		const capacity = pos(capacityMl);
 		// Without a capacity the body's top is only headspace; bottles leave
 		// room to shake.
@@ -323,7 +328,7 @@ Usage:
 		model
 			? [
 					model.capacity != null ? `${ml(model.capacity)} ${S.kind}` : S.label,
-					`${model.diluentKnown ? '' : 'about '}${ml(model.diluent)} ${diluentName ?? 'diluent'} added`,
+					ready ? 'ready to use' : `${model.diluentKnown ? '' : 'about '}${ml(model.diluent)} ${diluentName ?? 'diluent'} added`,
 					model.displacement > EPS ? `${ml(model.displacement)} powder displacement` : null,
 					`${ml(model.withdrawable)} final volume`,
 					model.dead > EPS ? `${ml(model.dead)} inaccessible` : null,
@@ -343,7 +348,7 @@ Usage:
 			role="img"
 			aria-labelledby={`${uid}-title`}
 		>
-			<title id={`${uid}-title`}>Reconstitution schematic: {summary}</title>
+			<title id={`${uid}-title`}>{ready ? 'Container' : 'Reconstitution'} schematic: {summary}</title>
 			<defs>
 				<clipPath id={`${uid}-inside`}><path d={g.interior} /></clipPath>
 				<linearGradient id={`${uid}-solution`} x1="0" x2="1">
