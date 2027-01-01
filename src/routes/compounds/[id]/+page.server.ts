@@ -36,6 +36,7 @@ import { sameConsensusStep, vialPrepConsensus } from '#lib/compounds/vial-prep-c
 import { resolveCompound } from '#lib/server/readable-keys.ts';
 import { dosingConceptKey, isCombo, measuredIngredient } from '#lib/medication/dosing-measure.ts';
 import { loadDosingMeasures } from '#lib/server/curation/dosing-measure-store.ts';
+import type { AllowedItem } from '#lib/compounds/allowed.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const strings = (value: unknown) =>
@@ -192,11 +193,11 @@ export const load: PageServerLoad = async ({ params }) => {
 	/** The formulary items of a line's component, each with its live packages, to pin the line to. */
 	const pinOptions = (componentId: string | undefined) => {
 		if (!componentId) return [];
-		const items = new Map<string, { id: string; name: string; packages: { id: string; ndc: string; title: string }[] }>();
+		const items = new Map<string, AllowedItem>();
 		for (const row of rows) {
 			if (components.get(row.formularyItemId)?.id !== componentId) continue;
 			const item = items.get(row.formularyItemId) ?? { id: row.formularyItemId, name: row.formularyItem, packages: [] };
-			item.packages.push({ id: row.packageId, ndc: row.ndc, title: shownTitle(row) });
+			item.packages.push({ id: row.packageId, ndc: row.ndc, title: shownTitle(row), labeler: row.labeler ?? null });
 			items.set(row.formularyItemId, item);
 		}
 		return [...items.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -332,7 +333,7 @@ export const actions: Actions = {
 			() =>
 				setConstraint(prisma, scope.id, id, String(data.get('slotId') ?? ''), {
 					formularyItemId: itemId || null,
-					packageIds: itemId ? data.getAll('packageId').map(String) : [],
+					packageIds: data.getAll('packageId').map(String),
 					reason: reason || null
 				}),
 			id,

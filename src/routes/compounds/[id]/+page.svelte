@@ -16,7 +16,7 @@ Calculated cells are tinted and marked "ƒ" (see the legend), and any cell a cal
 changed flashes. Cells offer the formulary's standard values as chips while focused. Below the
 grid, `VialConfigs` lays out every vial configuration per line with its preparation, so any
 can be compared and switched to; then the pull list, what each line may be filled from
-(`ConstituentPin`, under its row) and label reconstitution consensus (`VialPreparation`).
+(`AllowedPicker`, under its row) and label reconstitution consensus (`VialPreparation`).
 Posts to `?/add`, `?/pin`, `?/saveLines`,
 `?/remove`, `?/setSaved`, `?/setRoute`, `?/setVials`, `?/adoptVialPrep`, `?/clearVialPrep`
 and `?/delete`.
@@ -30,7 +30,7 @@ and `?/delete`.
   import { invalidateAll } from '$app/navigation';
   import AddComponentPanel from '#lib/components/AddComponentPanel.svelte';
   import CompoundLineRow from '#lib/components/CompoundLineRow.svelte';
-  import ConstituentPin from '#lib/components/ConstituentPin.svelte';
+  import AllowedPicker from '#lib/components/AllowedPicker.svelte';
   import VialConfigs from '#lib/components/VialConfigs.svelte';
   import QuantityField from '#lib/components/QuantityField.svelte';
   import VialPreparation from '#lib/components/VialPreparation.svelte';
@@ -506,7 +506,7 @@ and `?/delete`.
           <div class="pin-row" role="row">
             <span role="cell"></span>
             <span role="cell">
-              <ConstituentPin
+              <AllowedPicker
                 slotId={line.slotId}
                 label={stored.label}
                 options={stored.pinOptions}

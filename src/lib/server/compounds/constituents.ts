@@ -3,6 +3,7 @@
  * component (a drug given by one route: "Ampicillin IV") and may be pinned to one
  * of its formulary items ("NS 500 mL" for the diluent bag), and further to a
  * hand-picked subset of that item's NDCs ("non-DEHP-confirmed D5W bags only").
+ * Without a pinned item, the subset may span several items ("the 1 g and 2 g vials").
  * The packages the line can be pulled from are resolved down that chain and kept
  * as the slot's candidates.
  *
@@ -17,7 +18,10 @@ export interface Constraint {
 	dosableComponentId: string;
 	/** Only this formulary item; null admits every item of the component. */
 	formularyItemId: string | null;
-	/** Only these packages of `formularyItemId`; empty admits all of its packages. */
+	/**
+	 * Only these packages: of `formularyItemId` when it is set, else of any of the
+	 * component's items. Empty admits all of them.
+	 */
 	packageIds: string[];
 }
 
@@ -146,8 +150,6 @@ export async function resolveConstraint(
 			packageIds = packageIds.filter((packageId) => subset.includes(packageId));
 		}
 	} else {
-		if (constraint.packageIds.length)
-			throw new CompoundError('Choose a formulary item before narrowing to NDCs.', 400);
 		packageIds = [
 			...new Set(
 				items.flatMap((item) =>
@@ -155,6 +157,13 @@ export async function resolveConstraint(
 				)
 			)
 		];
+		// A subset may also span several of the component's items ("the 1 g and 2 g vials").
+		const subset = [...new Set(constraint.packageIds)];
+		if (subset.length) {
+			if (subset.some((packageId) => !packageIds.includes(packageId)))
+				throw new CompoundError('Only NDCs of this drug and route can be allowed.', 409);
+			packageIds = packageIds.filter((packageId) => subset.includes(packageId));
+		}
 	}
 	if (!packageIds.length)
 		throw new CompoundError('No package on the formulary fits that choice.', 409);
@@ -173,7 +182,7 @@ export async function writeConstraint(
 	constraint: Constraint & { reason?: string | null }
 ) {
 	const packageIds = await resolveConstraint(tx, scopeId, constraint);
-	const subset = constraint.formularyItemId ? [...new Set(constraint.packageIds)] : [];
+	const subset = [...new Set(constraint.packageIds)];
 	await tx.formulaSlotPackageRestriction.deleteMany({ where: { slotId } });
 	await tx.formulaSlot.update({
 		where: { id: slotId },
