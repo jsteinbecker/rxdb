@@ -5,9 +5,9 @@ import type { SplProduct } from '../../labels/spl-ingredients';
 import { exclusionReason } from '../../catalog/package-facts';
 import {
 	fdaApiKeysFrom,
+	providerFailures,
 	setFdaApiKeys,
-	setRateLimitPolicy,
-	providerFailures
+	setRateLimitPolicy
 } from '../providers/transport';
 import { searchFdaProducts } from '../providers/openfda';
 import { completeMoieties, enrichPackages, labelIngredientsOf } from './enrich-packages';
@@ -411,6 +411,64 @@ test('DailyMed is queried by labeled hyphenation and SPL product detail is parse
 		assert.equal(ingredient.unii, 'P380M0454Z');
 		assert.equal(ingredient.basis, 'moiety');
 		assert.equal(ingredient.strength, '1 g');
+		assert.deepEqual(
+			ingredient.moieties.map((m) => m.name),
+			['CEFAZOLIN']
+		);
+	} finally {
+		globalThis.fetch = original;
+	}
+});
+
+test('cefazolin vial uses the declared gram despite a rounded 330 mg/mL concentration', async () => {
+	const original = globalThis.fetch;
+	const xml = `<document><manufacturedProduct><manufacturedProduct>
+		<code code="0143-9262" codeSystem="2.16.840.1.113883.6.69"/><name>Cefazolin</name>
+		<formCode code="INJ" displayName="INJECTION, POWDER, FOR SOLUTION"/>
+		<ingredient classCode="ACTIM"><quantity><numerator value="330" unit="mg"/><denominator value="1" unit="mL"/></quantity>
+		<ingredientSubstance><code code="P380M0454Z" codeSystem="2.16.840.1.113883.4.9"/><name>CEFAZOLIN SODIUM</name>
+		<activeMoiety><activeMoiety><name>CEFAZOLIN</name></activeMoiety></activeMoiety></ingredientSubstance></ingredient>
+		<asContent><containerPackagedProduct><code code="0143-9262-25" codeSystem="2.16.840.1.113883.6.69"/></containerPackagedProduct></asContent>
+	</manufacturedProduct></manufacturedProduct><section><text>Cefazolin for Injection, USP is supplied in vials containing cefazolin sodium equivalent to 1 gram cefazolin.</text></section></document>`;
+	globalThis.fetch = async (input) => {
+		const url = new URL(String(input));
+		if (url.pathname === '/drug/ndc.json')
+			return Response.json({
+				results: [
+					{
+						product_ndc: '0143-9262',
+						dosage_form: 'INJECTION, POWDER, FOR SOLUTION',
+						active_ingredients: [{ name: 'CEFAZOLIN SODIUM', strength: '330 mg/mL' }],
+						packaging: [
+							{
+								package_ndc: '0143-9262-25',
+								description: '25 VIAL in 1 CARTON (0143-9262-25) / 3 mL in 1 VIAL (0143-9262-01)'
+							}
+						]
+					}
+				]
+			});
+		if (url.pathname.endsWith('/spls.json'))
+			return Response.json({
+				data:
+					url.searchParams.get('ndc') === '0143-9262-25'
+						? [{ setid: 'abc', title: 'CEFAZOLIN', spl_version: 7 }]
+						: []
+			});
+		if (url.pathname.endsWith('/abc.xml')) return new Response(xml);
+		return Response.json({});
+	};
+	try {
+		const [item] = await enrichPackages(['00143926225']);
+		assert.equal(item.doseForm, 'INJECTION, POWDER, FOR SOLUTION');
+		assert.equal(item.splPresent, true);
+		assert.equal(item.splSetId, 'abc');
+		assert.equal(item.details?.spl?.version, '7');
+		const [ingredient] = item.details!.spl!.ingredients;
+		assert.equal(ingredient.unii, 'P380M0454Z');
+		assert.equal(ingredient.basis, 'moiety');
+		assert.equal(ingredient.strength, '1000 mg');
+		assert.match(ingredient.strengthNotes![0], /990 mg/);
 		assert.deepEqual(
 			ingredient.moieties.map((m) => m.name),
 			['CEFAZOLIN']

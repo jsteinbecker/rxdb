@@ -398,6 +398,52 @@ function substancePattern(name: string): string {
 }
 
 /**
+ * A rounded reconstitution concentration can undershoot or overshoot the
+ * vial content. Match the named salt and moiety, using the calculated mass
+ * only to select a nearby presentation on a multi-strength label.
+ */
+export function declaredVialMg(
+	ingredient: SplIngredient,
+	row: CheckedStrength,
+	fillMl: number,
+	text: string,
+	rxName: string | null
+): number | null {
+	if (
+		ingredient.kind !== 'active' || ingredient.basis !== 'moiety' ||
+		ingredient.moieties.length !== 1 || row.per !== 1 || !/^ml$/i.test(row.perUnit ?? '') ||
+		row.corrections.length || !(fillMl > 0)
+	) return null;
+	const base = ingredient.moieties[0].name;
+	if (!namesMoiety(ingredient.name, base)) return null;
+	const calculated = (massMg(row.strength, row.strengthUnit) ?? 0) * fillMl;
+	if (!(calculated > 0)) return null;
+	const near = (mg: number) => mg > 0 && Math.abs(mg - calculated) <= mg * 0.02;
+	const salt = substancePattern(ingredient.name);
+	const drug = substancePattern(base);
+	const counterion = escaped(counterionOf(ingredient.name, base)?.split(/\s+/)[0] ?? '');
+	const pattern = new RegExp(
+		String.raw`\b${salt}\b[\s,]*(?:USP[\s,]*)?\(?\s*equivalent\s+to\s+` +
+		String.raw`(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d*\.?\d+)\s*(g|grams?|mg|milligrams?|mcg|µg|ug|micrograms?)\s+(?:of\s+)?` +
+		String.raw`${drug}\b(?![\s,-]+${counterion}\b)(?!\s*(?:/|per\s+)(?:\d*\.?\d*\s*)?(?:ml|l|milliliters?)\b)`,
+		'gi'
+	);
+	const candidates = new Set<number>();
+	for (const match of text.matchAll(pattern)) {
+		const unit = /^g/i.test(match[2]) ? 'g' : /^m(?:g|illi)/i.test(match[2]) ? 'mg' : 'mcg';
+		const mg = massMg(Number(match[1].replaceAll(',', '')), unit);
+		if (mg && near(mg)) candidates.add(mg);
+	}
+	const rx = rxNormStrengths(rxName).filter((r) => !r.perUnit && sameSubstance(r.name, base));
+	if (rx.length === 1) {
+		const mg = massMg(rx[0].value, rx[0].unit);
+		if (mg && near(mg) && (!candidates.size || candidates.has(mg))) return mg === calculated ? null : mg;
+		if (mg) return null;
+	}
+	return candidates.size === 1 && !candidates.has(calculated) ? [...candidates][0] : null;
+}
+
+/**
  * Whether the label text gives a substance the row's amount: `1 gram of
  * cefiderocol`, `L-Lysine Acetate USP 1.2 g`. Either order, a few words apart
  * at most. `as` is `salt` for the ingredient as named, whose hydrate word a

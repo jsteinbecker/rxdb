@@ -100,7 +100,7 @@ Usage:
                                                                   </th>
                                                                   <td class="step">
                                                                         {#if pick.step}
-                                                                              + {fmt(pick.step.diluentMl)} mL {pick.step.diluents[0] ?? 'diluent'}
+                                                                              + {fmt(pick.step.diluentMl)} mL {pick.step.diluents.join(' or ') || 'diluent'}
                                                                               {#if pick.mgPerMl}→ {pick.approximate ? '≈' : ''}{fmt(pick.mgPerMl)} mg/mL{/if}
                                                                         {:else}
                                                                               <span class="missing">no step</span>

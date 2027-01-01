@@ -255,7 +255,8 @@ Usage:
             align-items: center;
             gap: 0.25rem;
             min-width: 0;
-            height: 1.9rem;
+            min-height: 1.9rem;
+            cursor: default;
             padding: 0 0.35rem;
             border-right: 1px solid var(--grid-line, #dde2ea);
             border-bottom: 1px solid var(--grid-line, #dde2ea);
@@ -271,12 +272,13 @@ Usage:
       .identity {
             gap: 0.4rem;
             font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
+            flex-wrap: wrap;
+            padding-block: 0.25rem;
       }
       .label {
-            overflow: hidden;
-            text-overflow: ellipsis;
+            min-width: 0;
+            white-space: normal;
+            overflow-wrap: anywhere;
       }
       .sub {
             flex: none;

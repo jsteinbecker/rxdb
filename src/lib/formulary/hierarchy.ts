@@ -32,6 +32,7 @@ export type FormularyRow = {
 	ndc: string;
 	formularyItemId: string;
 	formularyItem: string;
+	prescribableName?: string | null;
 	/** The item's own strength display style (`ItemStrengthStyle`); absent follows the formulary's rules. */
 	strengthStyle?: string | null;
 	/** The item's chosen ingredient order (keys); display only, never how rows group. */

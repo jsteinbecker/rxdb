@@ -8,14 +8,14 @@ marks, pencils and number formatting are the parent's snippets; the open row men
 with the parent so one menu is open at a time.
 -->
 <script lang="ts">
-      import type { Snippet } from 'svelte';
-      import type { StagedPackage } from '../../catalog/types';
-      import type { SourceId } from './format.ts';
-      import { nextAddedRowId } from '#lib/curation/property-override-fields.ts';
-      import { liquidConcentration } from '#lib/catalog/package-title.ts';
-      import { mgPer } from '#lib/medication/units.ts';
-      import { dualChamber } from '#lib/labels/dual-chamber.ts';
-      import { isOralDryFillForm } from '#lib/medication/ingredient-content.ts';
+      import type {Snippet} from 'svelte';
+      import type {StagedPackage} from '../../catalog/types';
+      import type {SourceId} from './format.ts';
+      import {nextAddedRowId} from '#lib/curation/property-override-fields.ts';
+      import {liquidConcentration} from '#lib/catalog/package-title.ts';
+      import {mgPer} from '#lib/medication/units.ts';
+      import {dualChamber} from '#lib/labels/dual-chamber.ts';
+      import {isOralDryFillForm} from '#lib/medication/ingredient-content.ts';
       import ReconstitutionDiagram from '#lib/components/ReconstitutionDiagram.svelte';
       import DualChamberDiagram from '#lib/components/DualChamberDiagram.svelte';
 

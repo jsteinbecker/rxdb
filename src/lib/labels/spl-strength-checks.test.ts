@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { parseSplIngredients, strengthText } from './spl-ingredients';
-import { checkProductStrengths, rxNormStrengths } from './spl-strength-checks';
+import { checkProductStrengths, declaredVialMg, rxNormStrengths } from './spl-strength-checks';
 
 const ingredient = (classCode: string, name: string, unii: string, qty: string, moiety = '') => `
 	<ingredient classCode="${classCode}">
@@ -602,7 +602,8 @@ const corrected: LabelCase[] = [
 		moiety: ['CEFAZOLIN', 'IHS69L0Y4T'],
 		coded: ['10.48', 'g'],
 		rxNormName: 'cefazolin 330 MG/ML Injectable Solution',
-		labelText: 'Each pharmacy bulk vial contains 10 g cefazolin (equivalent to 10.48 g cefazolin sodium).',
+		labelText:
+			'Each pharmacy bulk vial contains 10 g cefazolin (equivalent to 10.48 g cefazolin sodium).',
 		expected: '10 g'
 	},
 	{
@@ -629,7 +630,8 @@ const corrected: LabelCase[] = [
 		moiety: ['ONDANSETRON', '4AF302ESOS'],
 		coded: ['4990', 'mg'],
 		rxNormName: 'ondansetron 2 MG/ML Injectable Solution',
-		labelText: 'Each bulk vial contains 4.5 g ondansetron (equivalent to 4.99 g ondansetron hydrochloride).',
+		labelText:
+			'Each bulk vial contains 4.5 g ondansetron (equivalent to 4.99 g ondansetron hydrochloride).',
 		expected: '4500 mg'
 	},
 	{
@@ -638,7 +640,8 @@ const corrected: LabelCase[] = [
 		moiety: ['VANCOMYCIN', '6Q205EH1VU'],
 		coded: ['1.025', 'g'],
 		rxNormName: 'vancomycin 50 MG/ML Oral Solution',
-		labelText: 'Each bottle contains 1.025 g vancomycin hydrochloride equivalent to 1 g vancomycin base.',
+		labelText:
+			'Each bottle contains 1.025 g vancomycin hydrochloride equivalent to 1 g vancomycin base.',
 		expected: '1 g'
 	},
 	{
@@ -647,7 +650,8 @@ const corrected: LabelCase[] = [
 		moiety: ['GEMCITABINE', 'B76N6SBZ8R'],
 		coded: ['1.139', 'g'],
 		rxNormName: 'gemcitabine 38 MG/ML Injectable Solution',
-		labelText: 'Each vial contains 1 g Gemcitabine (equivalent to\n1.139 g Gemcitabine Hydrochloride), mannitol and sodium acetate.',
+		labelText:
+			'Each vial contains 1 g Gemcitabine (equivalent to\n1.139 g Gemcitabine Hydrochloride), mannitol and sodium acetate.',
 		expected: '1 g'
 	}
 ];
@@ -675,7 +679,7 @@ const untouched: LabelCase[] = [
 		expected: '5 mg'
 	},
 	{
-		title: 'formula line agrees with the coded number as the moiety\'s',
+		title: "formula line agrees with the coded number as the moiety's",
 		salt: ['CEFAZOLIN SODIUM', 'P380M0454Z'],
 		moiety: ['CEFAZOLIN', 'IHS69L0Y4T'],
 		coded: ['10', 'g'],
@@ -691,7 +695,7 @@ const untouched: LabelCase[] = [
 		expected: '2.386 g'
 	},
 	{
-		title: 'heavy salt beyond the light-salt window is not this rule\'s',
+		title: "heavy salt beyond the light-salt window is not this rule's",
 		salt: ['LYSINE ACETATE', 'TTL6G7LIWZ'],
 		moiety: ['LYSINE', 'K3Z4F929H6'],
 		coded: ['1.2', 'g'],
@@ -699,7 +703,7 @@ const untouched: LabelCase[] = [
 		expected: '1.2 g'
 	},
 	{
-		title: 'basis coded ACTIB: the number is the salt\'s, as named',
+		title: "basis coded ACTIB: the number is the salt's, as named",
 		salt: ['DOXYCYCLINE HYCLATE', '19XTS3T51U'],
 		moiety: ['DOXYCYCLINE', 'N12000U13O'],
 		coded: ['115.4', 'mg'],
@@ -708,11 +712,12 @@ const untouched: LabelCase[] = [
 		expected: '115.4 mg'
 	},
 	{
-		title: 'a different drug\'s formula line in a combination label',
+		title: "a different drug's formula line in a combination label",
 		salt: ['TAZOBACTAM SODIUM', 'UXA545ABTT'],
 		moiety: ['TAZOBACTAM', 'SE10G96M8W'],
 		coded: ['0.25', 'g'],
-		labelText: '2 g piperacillin (equivalent to 2.085 g piperacillin sodium) and 0.25 g tazobactam.',
+		labelText:
+			'2 g piperacillin (equivalent to 2.085 g piperacillin sodium) and 0.25 g tazobactam.',
 		expected: '0.25 g'
 	},
 	{
@@ -728,7 +733,8 @@ const untouched: LabelCase[] = [
 		salt: ['VANCOMYCIN HYDROCHLORIDE', '71WO621TJD'],
 		moiety: ['VANCOMYCIN', '6Q205EH1VU'],
 		coded: ['10.25', 'g'],
-		labelText: 'Store 10 g vancomycin vials refrigerated; 10.25 g vancomycin hydrochloride per carton.',
+		labelText:
+			'Store 10 g vancomycin vials refrigerated; 10.25 g vancomycin hydrochloride per carton.',
 		expected: '10.25 g'
 	}
 ];
@@ -751,4 +757,27 @@ test('label text never double-corrects what RxNorm already corrected', () => {
 	assert.equal(strengthText(row), '500 mg');
 	assert.equal(row.corrections.filter((x) => x.kind === 'salt-equivalent').length, 1);
 	assert.doesNotMatch(row.corrections[0].note, /per the label/);
+});
+
+test('rounded dry vial concentration resolves only to a matching whole-vial mass', () => {
+	const product = parseSplIngredients(
+		single('CEFAZOLIN SODIUM', 'P380M0454Z', 'CEFAZOLIN', 'IHS69L0Y4T', '330', 'mg', '1', 'mL')
+	)[0];
+	const [row] = checkProductStrengths(product);
+	const resolve = (text: string, rx: string | null = null) =>
+		declaredVialMg(product.ingredients[0], row, 3, text, rx);
+	const label =
+		'Cefazolin for Injection, USP is supplied in vials containing cefazolin sodium equivalent to 1 gram cefazolin.';
+	assert.equal(resolve(label), 1000);
+	assert.equal(
+		resolve(label.replace('1 gram', '1,000 mg of').replace('equivalent to', 'USP, equivalent\nto')),
+		1000
+	);
+	assert.equal(resolve('', 'cefazolin 1000 MG Injection'), 1000);
+	assert.equal(resolve('', 'cefazolin 330 MG/ML Injection'), null);
+	assert.equal(resolve(label.replace('1 gram', '2 grams')), null);
+	assert.equal(resolve(label.replace('gram cefazolin.', 'gram cefazolin per mL')), null);
+	assert.equal(resolve(label.replace('sodium', 'potassium')), null);
+	assert.equal(resolve(label + label.replace('1 gram', '980 mg')), null);
+	assert.equal(resolve(label, 'cefazolin 980 MG Injection'), null);
 });

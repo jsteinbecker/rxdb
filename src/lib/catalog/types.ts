@@ -4,18 +4,18 @@
  *
  * @module
  */
-import type { UnitOfUseSize } from './ndc-packaging';
-import type { ProseReconstitution, ResolvedDryFillVolume } from '../labels/dry-fill-volume';
-import type { KitComposition } from '../labels/kit-parts';
-import type { PropertyOverride } from '../curation/property-override-fields';
-import type { LocalConceptView } from '../curation/local-concept-view';
-import type { IngredientKind } from '../labels/spl-ingredients';
-import type { StrengthCorrectionKind } from '../labels/spl-strength-checks';
-import type { PillAppearance } from '../labels/spl-characteristics';
-import type { DoseFormCorrection } from '../labels/dose-form-correction';
-import type { LabelBlock } from '../labels/spl-sections';
-import type { LabelScope } from '../labels/label-relevance';
-import type { ConceptMatch } from './search-relevance';
+import type {UnitOfUseSize} from './ndc-packaging';
+import type {ProseReconstitution, ResolvedDryFillVolume} from '../labels/dry-fill-volume';
+import type {KitComposition} from '../labels/kit-parts';
+import type {PropertyOverride} from '../curation/property-override-fields';
+import type {LocalConceptView} from '../curation/local-concept-view';
+import type {IngredientKind} from '../labels/spl-ingredients';
+import type {StrengthCorrectionKind} from '../labels/spl-strength-checks';
+import type {PillAppearance} from '../labels/spl-characteristics';
+import type {DoseFormCorrection} from '../labels/dose-form-correction';
+import type {LabelBlock} from '../labels/spl-sections';
+import type {LabelScope} from '../labels/label-relevance';
+import type {ConceptMatch} from './search-relevance';
 
 /**
  * A unit of use the directory states as the salt's mass, restated as the
@@ -45,6 +45,7 @@ export type RxProperty = { name: string; value: string };
 export type RxRelated = { rxcui: string; name: string; tty: string | null };
 /** Everything RxNav says about a concrete drug concept beyond its identity. */
 export type RxConceptDetails = {
+	prescribableName?: string | null;
 	synonym: string | null;
 	species: { human: boolean; vet: boolean } | null;
 	ingredients: RxRelated[];

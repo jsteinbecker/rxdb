@@ -138,12 +138,13 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 	}
 
 	const rows = $derived.by(() => {
-		const term = filter.trim().toLowerCase();
+		const normalize = (s: string) => s.toLowerCase().replace(/['’]/g, '');
+		const term = normalize(filter.trim());
 		if (!term) return displayedRows;
 		return displayedRows.filter((row: FormularyRow) =>
-			[row.ndc, formatNdc(row.ndc), rowTitle(row), strengthOf(row, strengthRules(row.strengthStyle), row.ingredientOrder), row.formularyItem, row.description, row.brandName, row.genericName, row.labeler]
+			[row.ndc, formatNdc(row.ndc), rowTitle(row), strengthOf(row, strengthRules(row.strengthStyle), row.ingredientOrder), row.formularyItem, row.prescribableName ?? null, row.description, row.brandName, row.genericName, row.labeler]
 				.concat(row.ingredients.map((item) => item.name))
-				.some((value) => value?.toLowerCase().includes(term))
+				.some((value) => normalize(value ?? '').includes(term))
 		);
 	});
 
@@ -285,7 +286,7 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 						</BrandedName>
 						</span>
 						<span class="small">
-							{[!levels.some((level) => level === 'strength' || level === 'strength~') ? rowTitle(row) : null, row.concentrationOnly ? 'Verify package volume' : packageSize(row), row.labeler]
+							{[row.prescribableName, !levels.some((level) => level === 'strength' || level === 'strength~') ? rowTitle(row) : null, row.concentrationOnly ? 'Verify package volume' : packageSize(row), row.labeler]
 								.filter(Boolean)
 								.join(' · ')}
 						</span>
@@ -330,6 +331,12 @@ with filters and a "View as" bar. Posts combination-dose display choices to
 										>{MERGE_SEPARATOR}</span
 									>{/if}{@render segmentLabel(node, segment, depth)}{/each}</span
 						>
+						{#if combo || item}
+							{@const psn = firstRow(node)?.prescribableName}
+							{#if psn && nodeRows(node).every((row) => row.prescribableName === psn)}
+								<span class="small">{psn}</span>
+							{/if}
+						{/if}
 						{#if node.equivalent}
 							<span
 								class="equiv"
